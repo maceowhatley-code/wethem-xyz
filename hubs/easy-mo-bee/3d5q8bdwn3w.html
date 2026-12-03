@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Easy Mo Bee brings out a cassette deck and shows how pause tapes were made, looping a break by hand with the pause button.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/easy-mo-bee/3d5q8bdwn3w">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44) · Easy Mo Bee · We Them Media">
+    <meta property="og:description" content="Easy Mo Bee brings out a cassette deck and shows how pause tapes were made, looping a break by hand with the pause button.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/easy-mo-bee/3d5q8bdwn3w">
+    <meta property="og:image" content="https://i.ytimg.com/vi/3d5Q8bDWn3w/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/3d5Q8bDWn3w/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)">
+    <title>Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44) · Easy Mo Bee &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Easy Mo Bee",
+   "item": "https://wethem.xyz/hubs/easy-mo-bee"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Easy Mo Bee talks about 'pause tapes' and how technology has restricted creativity (Pt 5/44)"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-02-22" data-pf-who="The Sample Lounge" data-pf-show="Easy Mo Bee" data-pf-partner="easy-mo-bee">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Easy Mo Bee</a></li><li aria-current="page">Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)</h1>
+<p class="wt-byline">Easy Mo Bee &middot; Beats and Sessions</p>
+<button type="button" class="hub-play hub-thumb" data-v="3d5Q8bDWn3w" data-t="Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)" aria-label="Play the video: Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)"><img src="https://i.ytimg.com/vi/3d5Q8bDWn3w/hqdefault.jpg" alt="Thumbnail of the video: Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Easy Mo Bee brings out a cassette deck and shows how pause tapes were made, looping a break by hand with the pause button. He calls it the affordable version of studio tape editing and a copy of what the first hip-hop DJs did with two records. He argues that having every tool has made producers lazy, and says he still uses the SP-1200.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: The Sample Lounge. Published Thursday 22 February 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=3d5Q8bDWn3w" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to The Sample Lounge. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I have a tape deck right in the other room. I wish I could go and get it, but then I would have to walk away from the, uh, the screen. I would love to like actually like illustrate how- Go ahead. You can hold just for like 15 seconds for me to go.</p>
+<p id="s19"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=19s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:19 on YouTube (opens in a new tab)">0:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, of course, of course. Go ahead.</p>
+<p id="s20"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=20s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:20 on YouTube (opens in a new tab)">0:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Hold on.</p>
+<p id="s21"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=21s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:21 on YouTube (opens in a new tab)">0:21</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>All right, this is dope.</p>
+<p id="s25"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=25s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:25 on YouTube (opens in a new tab)">0:25</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And this is just so far so good.</p>
+<p id="s27"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=27s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:27 on YouTube (opens in a new tab)">0:27</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>There&#x27;s a whole new level, bro.</p>
+<p id="s29"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=29s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:29 on YouTube (opens in a new tab)">0:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Good next to it.</p>
+<p id="s30"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=30s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:30 on YouTube (opens in a new tab)">0:30</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, yeah, this is epic, epic, epic.</p>
+<p id="s33"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=33s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:33 on YouTube (opens in a new tab)">0:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hey, speaking of, do you guys know what Pool&#x27;s Tape is, by the way?</p>
+<p id="s37"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=37s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:37 on YouTube (opens in a new tab)">0:37</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I&#x27;ve heard of</p>
+<p id="s39"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=39s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:39 on YouTube (opens in a new tab)">0:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>it. Yeah, I&#x27;ve heard of it. Yeah, yeah, I&#x27;m gonna ask him to break it down to it. Oh, that&#x27;s some good chicken right there.</p>
+<p id="s45"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=45s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:45 on YouTube (opens in a new tab)">0:45</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, that&#x27;s some good chicken right there, man.</p>
+<p id="s47"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=47s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:47 on YouTube (opens in a new tab)">0:47</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Come on now, I got chicken, I got a drink, bro. I&#x27;m in a little corner.</p>
+<p id="s53"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=53s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:53 on YouTube (opens in a new tab)">0:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hey,</p>
+<p id="s53-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=53s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:53 on YouTube (opens in a new tab)">0:53</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>speaking of, uh,</p>
+<p id="s55"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=55s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:55 on YouTube (opens in a new tab)">0:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>he&#x27;s back, he&#x27;s back, he&#x27;s back, he&#x27;s back, he&#x27;s back.</p>
+<p id="s57"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=57s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:57 on YouTube (opens in a new tab)">0:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, it&#x27;s a little, uh, dusty from laying around. And I got- man, I&#x27;m, I&#x27;m a collector of, uh, vintage equipment, all kinds of equipment. Uh, most of it is in storage. I can&#x27;t keep it all here, but this is one that I kept here just to show you. The top is a little dusty, but, um, this is a Harman Kardon cassette tape deck. It plays and records. Right. Now I&#x27;ll show you. On the front of the machine, you can&#x27;t really see it that clearly, but there&#x27;s play, record, pause, rewind, fast forward. Okay, so what I would do is, and I&#x27;m right here at the turntable, right? Right. Play the record and just say, um, just say magic disco machine scratching, scratching this. Okay, I&#x27;ll put the needle on the record and the part is coming that I want. I open the pause button. I have the pause waiting and record. And when it gets to that- pause. Right. Direct it back.</p>
+<p id="s149"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s150"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=150s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:30 on YouTube (opens in a new tab)">2:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And it&#x27;s coming up again. Open. Ah, unpause. And, and it&#x27;s a process that takes ages. That&#x27;s it, man. We would sit there just to make a pause tape, and me and my boy, rest in peace, Witch Doc Norman G- he was one-third of the Blues Brothers, so they produced, um, me and my And I couldn&#x27;t- I didn&#x27;t want to say that word. Me and Mobb Deep. And Everyday Struggle and the album version of One More Chance. Me and him, we started out as best DJ friends and pause tape homeboys. Yeah. Collectors of records and digging and We would make like 60 and 90-minute, we&#x27;ve made like 120-minute cassette tapes. This all pauses and it takes forever to sit there. It&#x27;s an intricate process, but what we were doing is actually an extension, an extension of what the tape edits. What the engineers were doing in the studio with the master tapes, something called tape editing. And they would splice with the razor tape to, um, loop certain parts of a record. A lot of disco records that, that we know, a lot of, um, records from the &#x27;70s and the &#x27;80s like the 12-inch extended disco mix, a lot of those records were made from tape splicing and what you call tape edits. So again, pause tape was the ghetto version of that. The affordable version, because, you know, we didn&#x27;t have 24-track machines in our house. We couldn&#x27;t afford music like that. Plus, pause tape was an imitation really is an imitation of what the earliest hip-hop DJs were doing, like Grandmaster Flash or Jazzy J, Grand Wizard Theodore. It all starts with the concept of getting 2 copies of the same record. Yeah. And I&#x27;m here at the turntables and you running that part over and over, keeping it. And Grandmaster Flash is the one that comes along and gets the credit for it. Keeping the beat seamless and flawless and keeping the beat going. 1, 2, 3, 4. 1, 2, 3, 4. In the early Kool Herc days, it would do it, but it was a little offbeat. It would be like 1, 2, 3, 4. 1, 2, 3. And Flash is the one that came in and said, wait a minute, this is throwing the dancers off on the floor. It&#x27;s making them- So he&#x27;s the one that perfected that. You take Theme from SWAT by Rhythm Head Heritage. 1, 2, 3, 4. This way the beat continues seamless and the dancers can keep dancing on beat. It&#x27;s a really, really deep thing when you look back at it. A lot of the earliest DJs in hip-hop, we don&#x27;t give them the credit that they should have, that they should receive. They are responsible for this whole hip-hop thing. Whatever you see today that&#x27;s happening with beats, with samples, it is all an imitation and a reiteration of what they originally did on the turntables. From pause tape to sampling, it all comes from them. They&#x27;re the pioneers of hip-hop.</p>
+<p id="s413"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=413s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:53 on YouTube (opens in a new tab)">6:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>For sure. Shout out to the, to the people that laid the groundwork, man. Um, so now you, you, you just explained to intricate processes, right, with the, uh, as you described, the 2, um, discs that you got alternate when you&#x27;re mixing, and then the pause tapes, right? So those are like limitations, right, when you compare them to the technology that&#x27;s available today, right? Now, I&#x27;ve always had this- I&#x27;ve always believed limitations- when you&#x27;re limited, it makes you more creative, right? Now-</p>
+<p id="s447"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=447s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:27 on YouTube (opens in a new tab)">7:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Absolutely.</p>
+<p id="s448"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=448s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:28 on YouTube (opens in a new tab)">7:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Right, right. So now, wait, wait, now when you compare it to what&#x27;s available today, I would argue it makes people less creative. What&#x27;s your thoughts on that?</p>
+<p id="s457"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=457s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:37 on YouTube (opens in a new tab)">7:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You&#x27;re being, you&#x27;re being polite when you say, say it the way you say it. I&#x27;m just gonna come out and say it has made us lazy. Um, hip-hop was born out of Nothing. Um, everything that was, uh, limiting hip-hop is still fight. They fought and, and persevered against it. Okay, we want to take our equipment outside in the park. Well, wait a minute, we&#x27;re outside, we need power. Jack that power from that light pole. Wow. Yeah, I&#x27;ve even seen in, in my projects, I remember guys used to come outside and they have, um, the music out in the park and they would have this long extension cord hooked to another extension cord hooked to another extension cord going up to the second floor.</p>
+<p id="s517"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=517s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:37 on YouTube (opens in a new tab)">8:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Wow, that&#x27;s crazy.</p>
+<p id="s519"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=519s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:39 on YouTube (opens in a new tab)">8:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Getting some power from- so no, and I&#x27;ll give you another example, like with me with, with the SP-1200. any of us that used it, there were only 8 seconds. 8? The SP-1200 has always had nothing more than 8 seconds. The, the most, um, updated reissue of the SP-1200, now it has 20 seconds. But all those records that I did, um, except for, um, like Another Victory and Call Him Mr. Welfare, I told you that was done on a Synclavier in the studio with Kane. But everything after that, when I got my SP-1200, everything that you hear was done with SP-1200. And for extra sampling time, I would MIDI, uh, Akai S900, S950, S300, the rack mount line of samplers that Akai was making. So I agree with you. Um, hip-hop was born out of nothing. As a matter of fact, if you ask me what the definition of hip-hop is, I would say hip-hop is making something out of nothing.</p>
+<p id="s598"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=598s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:58 on YouTube (opens in a new tab)">9:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Right, right.</p>
+<p id="s600"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=600s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:00 on YouTube (opens in a new tab)">10:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So now I&#x27;m glad that you said that because now that we have everything, you would think that the techniques of production would be upped.</p>
+<p id="s610"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=610s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:10 on YouTube (opens in a new tab)">10:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s612"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=612s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:12 on YouTube (opens in a new tab)">10:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It seems to be making us lazier because we have all of these features, we have all of these amenities before us, so the hunger is not there anymore. That&#x27;s why I stuck to my- I like to still use my SP-1200 because it makes me scramble. It makes me, you know, work harder to fit in as much as I can. I got the 22nd version, the new reissue. But besides that, there&#x27;s nothing that sounds like that machine. It has like an analog type of chunk that- oh, I&#x27;m a sonic man. It&#x27;s- for me, it&#x27;s all about like the way things hit the speakers. Um, as you can see here, I&#x27;ll show you. We&#x27;ll turn it slightly. I&#x27;m sitting in front of My, uh, my setup, my turntables. You might see in the background there, I was gifted, um, the logo in a frame, um, by the people that, um, tune into my stream. I will stream on Twitch every Friday and Saturday nights where I see classic, classic disco, rare groove, and house. Call the Time Machine Sessions. On the weekends, I call it TMS Weekend. But DJing and DJ culture, for that matter, as early back as the block parties I was telling you about, mobile DJ culture, that&#x27;s the kind of place that I come from. The kind of place where Like Larry Levan when he brought, uh, which- the guy Richard Long in to design, um, actually build inside of the garage so that the acoustics would sound a certain way. Like, music is- music is that important to me. Like, I&#x27;m still on that. I&#x27;m still on it. I&#x27;m into the technique. But sonically, that&#x27;s important to me too. The way the music, the way the audio hits the speaker, because depending on how it hits the speaker is how the people respond. It&#x27;s all about sonics.</p>
+<p id="s760"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=760s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:40 on YouTube (opens in a new tab)">12:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s all about detail.</p>
+<p id="s761"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=761s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:41 on YouTube (opens in a new tab)">12:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It has a lot to do with technique, but it has a lot more to do with Sonic, Sonics.</p>
+<p id="s770"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=770s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:50 on YouTube (opens in a new tab)">12:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>As I&#x27;m looking at your, uh, your decks there, I bet you, you&#x27;d probably be ashamed of me. I&#x27;ve got like a Serato, uh, controller. What do you, what do you think about Serato?</p>
+<p id="s782"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=782s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:02 on YouTube (opens in a new tab)">13:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I think, I think it&#x27;s beautiful. It&#x27;s just that I haven&#x27;t- all these years I haven&#x27;t used it yet. I love Vinyl DJing. I just love vinyl DJing, you know. And no disrespect to a lot of the newer hip-hop artists, but it&#x27;s not a lot that impresses me right now. It&#x27;s a lot that, um, I don&#x27;t know, I&#x27;m, I&#x27;m, I&#x27;m for the, the jazz, funk, and soul sound. A lot of what has been- a lot of what has evolved in hip-hop, I don&#x27;t know if I love it. I don&#x27;t know if I love all of it. Some of it is okay with me, but I&#x27;m still into- I still get happy, man, when I hear like Tribe Called Quest, you know, Pete Rock. J Dilla, Large Professor, Diamond D, DJ Premier. These- that&#x27;s, that&#x27;s, that&#x27;s my life. That&#x27;s my- that&#x27;s me. That&#x27;s me. And if, and if you look, this is just one room. I got like another one. I&#x27;ve been collecting records since I was 8 years old.</p>
+<p id="s865"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=865s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:25 on YouTube (opens in a new tab)">14:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I believe you when you say that.</p>
+<p id="s869"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=869s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:29 on YouTube (opens in a new tab)">14:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;ll just put- pick up anything here, like random, and it shows my taste in music too. Um, this is, um, on South Soul Records. I caught, um, a copy of Chato. Remember she used to say cuchi cuchi? I caught a 12-inch copy of her, uh, song Dance a Little Bit Closer. I always had the album, never had the 12. Um, all the way to jazz, something like, um, Diodato.</p>
+<p id="s902"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=902s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:02 on YouTube (opens in a new tab)">15:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh wow.</p>
+<p id="s903"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=903s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:03 on YouTube (opens in a new tab)">15:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>On CTI.</p>
+<p id="s905"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=905s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:05 on YouTube (opens in a new tab)">15:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How many, how many records you reckon you got back there?</p>
+<p id="s909"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=909s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:09 on YouTube (opens in a new tab)">15:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m not, I&#x27;m not, uh, I&#x27;m not vain like that. I&#x27;ve never ever counted. I&#x27;m not vain like that. There are people that I don&#x27;t know if you like to be able to quote a certain number. I have 582,623 records. So what? So what? You know, I&#x27;m not vain like that. I have been collecting- let&#x27;s just say I&#x27;ve been collecting records since 8 years old. My father was the first one to buy me records. And, um, From there on, I caught the bug from him and it just kind of happened. I used to get $5 allowance as a kid and I would- I remember I would save up sometimes, like I wouldn&#x27;t spend that $5 the first week. I&#x27;d wait 2 or 3 weeks till I get $10 or $15 and go buy the new Earth, Wind&amp; Fire album. Things like that. This is a very, very serious, um, labor of love, and it&#x27;s taken up a large part of my life, and I&#x27;m still doing it. And sometimes it makes me wonder, and I say to myself, like, why do you go through all this?</p>
+<p id="s990"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=990s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:30 on YouTube (opens in a new tab)">16:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You know, it&#x27;s a blessing to have something that you love that much for as long as you&#x27;ve been loving it. So, you know,</p>
+<p id="s1000"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=1000s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:40 on YouTube (opens in a new tab)">16:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s a labor of love, and you know, we gotta love something, we gotta do something. And, uh, I&#x27;m just glad that at an early age, not just hip-hop but music itself kept me off the streets. I never ever sold drugs ever before in my life. I never aspired, I never wanted to, you know. I&#x27;m not into robbing or anything like that. Music is what kept me You know, kept me sane, kept me occupied, and it turned into an actual career. Yeah. Pays my bills and everything to this day. There have been uptimes and there have been downtimes, but when you love something, you just don&#x27;t give up.</p>
+<p id="s1050"><a class="wt-at" href="https://www.youtube.com/watch?v=3d5Q8bDWn3w&amp;t=1050s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:30 on YouTube (opens in a new tab)">17:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>If you do something you love, For a living, you never work a day in your life, as they, as they say. All right, so we&#x27;re gonna, we&#x27;re gonna go on to the, the next song, right? Uh, we are now gonna, gonna go to the year 1992. Uh, how old was I then? I was 1 year old. 1992. All right, let&#x27;s check this out, guys.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="my9mbqrrtuc.html">Easy Mo Bee LIVE on SP1200 + Exclusive Beatmaking Masterclass | BEATCON</a></li>
+<li><a href="xoreec7uhxk.html">Easy Mo Bee Performs Classic Biggie, Busta Rhymes &amp; Craig Mack Beats on the SP1200</a></li>
+<li><a href="4s1ptxic4ss.html">Easy Mo Bee talks about the making of Tupac&#x27;s &quot;Temptations&quot; and the Erick Sermon  sample (Pt 31/44)</a></li>
+<li><a href="8t941btfyfo.html">Easy Mo Bee Reveals His Secret Role On Mobb Deep’s &#x27;The Infamous&#x27;</a></li>
+<li><a href="rb2bpxjdp8w.html">EASY MO BEE:  It’s Not What You Use, It’s How You Use It 🎶</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

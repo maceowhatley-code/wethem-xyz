@@ -1,0 +1,693 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The recording picks up partway through the crew reports.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/pizza-dao/wfqlrocekkm">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PizzaDAO Community Call October 27 2024 · PizzaDAO on YouTube · We Them Media">
+    <meta property="og:description" content="The recording picks up partway through the crew reports.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/pizza-dao/wfqlrocekkm">
+    <meta property="og:image" content="https://i.ytimg.com/vi/WfQLRoCEKkM/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/WfQLRoCEKkM/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: PizzaDAO Community Call October 27 2024">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: PizzaDAO Community Call October 27 2024">
+    <title>PizzaDAO Community Call October 27 2024 · PizzaDAO on YouTube &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "PizzaDAO on YouTube",
+   "item": "https://wethem.xyz/hubs/pizza-dao"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "PizzaDAO Community Call October 27 2024"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-10-27" data-pf-who="PizzaDAO" data-pf-show="PizzaDAO on YouTube" data-pf-partner="pizza-dao">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">PizzaDAO on YouTube</a></li><li aria-current="page">PizzaDAO Community Call October 27 2024</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">PizzaDAO Community Call October 27 2024</h1>
+<p class="wt-byline">PizzaDAO on YouTube &middot; Weekly community calls, 2024</p>
+<button type="button" class="hub-play hub-thumb" data-v="WfQLRoCEKkM" data-t="PizzaDAO Community Call October 27 2024" aria-label="Play the video: PizzaDAO Community Call October 27 2024"><img src="https://i.ytimg.com/vi/WfQLRoCEKkM/hqdefault.jpg" alt="Thumbnail of the video: PizzaDAO Community Call October 27 2024" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The recording picks up partway through the crew reports. Members explain the new finance crew, which tracks invoices, sponsor payments and cash flow, and the host gives a treasury update and a rough budget for the next global pizza party, with about 250,000 dollars still to raise. They also talk about growing the Discord and a free pizza t-shirt.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: PizzaDAO. Published Sunday 27 October 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=WfQLRoCEKkM" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to PizzaDAO. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>recorded it and I didn&#x27;t record it. And now we&#x27;re recording the call. Fuck, this is an amazing- wow, the first thing on the call is fuck. This is a great community call recording. We miss P&#x27;s amazing- we&#x27;re not gonna redo it today, but let&#x27;s keep going.</p>
+<p id="s14"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=14s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:14 on YouTube (opens in a new tab)">0:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s October 27th, 2024, and we&#x27;re rolling through the rest of the crew sheet. Uh, creative crew led by Crispy Corleone. We started working on the creative crew sheet, then discussed possible content products to create, and potential creative advertisements. If you&#x27;re interested in the creative crew, hit up the homie Crispy. You will not be disappointed. And you can also check out the additional crew notes from the crew sheets. Check out the schedule for the different crews. And if you want to join a crew, you can go to the join a crew channel thing, uh, button, whatever it&#x27;s called. They&#x27;ll post it in the chat. And I encourage you to come participate more in the DAO and get more active. You will meet a bunch of incredible people, and they&#x27;re all doing incredible work. Thank you for this roundup of the crew reports.</p>
+<p id="s62"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=62s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:02 on YouTube (opens in a new tab)">1:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Do we have any questions? Thank you.</p>
+<p id="s82"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=82s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:22 on YouTube (opens in a new tab)">1:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Do we have any complaints, suggestions, or questions about any of the things that we talked about in the crew report? Please let us know now or forever hold your peace.</p>
+<p id="s93"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=93s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:33 on YouTube (opens in a new tab)">1:33</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, so before I give my comment on that, uh, Snacks, Enzo, you did call my name earlier. I didn&#x27;t hear what you said. Wanted to sync back on that before we are so far out.</p>
+<p id="s106"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=106s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:46 on YouTube (opens in a new tab)">1:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yes, I created a profile sheet for you. I&#x27;d love it if you fill it out. Let me tag you and send it to you right now. So that you can fill it out. This, this is linked to your name in the crew document. The point of this is mostly to know what skills you can offer the familia, a little more specific than us knowing that you are a Leonardo and a Raphael, but maybe like some more specifics about what kind of stuff you do.</p>
+<p id="s128"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=128s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:08 on YouTube (opens in a new tab)">2:08</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, I see some- thank you. Awesome.</p>
+<p id="s131"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=131s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:11 on YouTube (opens in a new tab)">2:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I see some other new names that joined the call who probably don&#x27;t have a PizzaDAO profile, a PizzaDAO crew profile. We want you to make one too, so that&#x27;s you Dona Buffa, that&#x27;s you. Pizza Omen, that&#x27;s you. Pineapple Sorbino, I don&#x27;t think we made you one yet either. So I&#x27;ll make all of you profiles now.</p>
+<p id="s149"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Awesome. Please, I wanted to ask, can you walk us through what exactly this finance group does? Are we searching for funding? Are we getting funding? That&#x27;s a question for Pepper Mortensen.</p>
+<p id="s174"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=174s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:54 on YouTube (opens in a new tab)">2:54</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Hi, I&#x27;m here. Hey. So the question was about what the finance crew is doing, and to answer that, I would say we met for the first time last week. I think the gap we&#x27;re trying to fill or expand is an understanding of how our invoicing and how to track basically payments coming in and out to make sure we don&#x27;t miss anything and that, you know, sponsors for events are, are paying on time. So we&#x27;re receiving funds to fund the events that we&#x27;re doing. So it&#x27;s not exactly glamorous work, but it&#x27;s about trying to find a process where things don&#x27;t get lost. In the, in the mix, if that makes sense. Does that answer your question?</p>
+<p id="s229"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=229s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:49 on YouTube (opens in a new tab)">3:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And also some degree of cash flow management, because we, like, I currently am the only one who&#x27;s dealing with like, okay, where is our money? Where do we need it to be? Um, you know, do we need it in our, in our payments multisig? Do we need it in our bank account? Those are mostly the 2 places that it goes before getting sent out. And I just am the one who&#x27;s like, when do I sell ETH? Like, all of these decisions. I don&#x27;t love making those decisions by myself.</p>
+<p id="s255"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=255s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:15 on YouTube (opens in a new tab)">4:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, they shouldn&#x27;t be made in a vacuum. So I think, yeah, if you have-</p>
+<p id="s260"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=260s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:20 on YouTube (opens in a new tab)">4:20</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, so I guess you want to leave that to the finance group?</p>
+<p id="s264"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=264s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:24 on YouTube (opens in a new tab)">4:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s265"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=265s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:25 on YouTube (opens in a new tab)">4:25</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Like, if you feel like you have a good grasp of, uh, the exchanges and, and, and what to move things into as well, I mean, that kind of information is always appreciated.</p>
+<p id="s280"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=280s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:40 on YouTube (opens in a new tab)">4:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So I think I can help out at least on the African side. Uh, very good. I run local operations for startup, uh, in Africa, and I&#x27;ll be very good with helping with the organizations financing. I&#x27;m also very good with exchanges too, exchanging and exchanging. So, uh, so on the African side, so I think I pretty have a little bit of insight. provide a couple of moments to help out if Pepper will have any. So that&#x27;s basically that. So when&#x27;s the final crew call? Hello?</p>
+<p id="s327"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=327s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:27 on YouTube (opens in a new tab)">5:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s Wednesdays at, I think, 2 PM, right, Pepper?</p>
+<p id="s331"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=331s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:31 on YouTube (opens in a new tab)">5:31</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, 2 PM Eastern Standard Time. So I&#x27;m not sure where you&#x27;re located, but let me just add it.</p>
+<p id="s341"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=341s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:41 on YouTube (opens in a new tab)">5:41</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>It&#x27;s not on- it&#x27;s actually not on the Discord thing yet. Is it there? Okay, it is there. Yes, I just added it to my schedule. I&#x27;m looking forward to Wednesday then, Peppa. Awesome.</p>
+<p id="s363"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=363s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:03 on YouTube (opens in a new tab)">6:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And reminder that if anyone- sorry, if anyone ever wants to know when a meeting is, there&#x27;s a Google Calendar, calendar.peets.xyz. Sorry, Pepper.</p>
+<p id="s372"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=372s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:12 on YouTube (opens in a new tab)">6:12</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>No, I was just gonna say it&#x27;s kind of like part accounting, part finance trading stuff.</p>
+<p id="s380"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=380s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:20 on YouTube (opens in a new tab)">6:20</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, it&#x27;s nice. I don&#x27;t know, is this updated, some of the crew dates? Did this get the update? Because I didn&#x27;t think- I don&#x27;t think my calendar received the update, or will I have to reconnect afresh?</p>
+<p id="s395"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=395s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:35 on YouTube (opens in a new tab)">6:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I think the calendar should change. It is possible that we got out of sync. The most up-to-date times for the cruise are going to be the Discord events and the crew sheet. I&#x27;ll take a look through now and just make sure that is not out of sync.</p>
+<p id="s418"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=418s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:58 on YouTube (opens in a new tab)">6:58</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, so Finance Crew isn&#x27;t on the calendar. Just checking now. Only Biz Dev on Wednesdays, Biz Dev and Education on Wednesdays. Tuesdays, you add crews, event crews. Oh, here, I&#x27;ll change that right now. Yeah, then also Ops Crew and Music Crew is on Monday. I don&#x27;t know if that&#x27;s correct.</p>
+<p id="s447"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=447s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:27 on YouTube (opens in a new tab)">7:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, and, and all of them are listed in crew.pizzadao.xyz, is probably like the best place to see. And then, but now it&#x27;s going to be everywhere. Thank you for letting me know, I&#x27;m updating it right now.</p>
+<p id="s459"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=459s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:39 on YouTube (opens in a new tab)">7:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, thank you very much. I&#x27;m getting to free up more time to help out with the DAO. as much as I can. So I want to really see what I can do and how I can help out. So yes, I&#x27;m here. I need to have everybody. I need to help out. Okay, thank you.</p>
+<p id="s479"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=479s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:59 on YouTube (opens in a new tab)">7:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Awesome.</p>
+<p id="s482"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=482s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:02 on YouTube (opens in a new tab)">8:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Uh, hey, yes, Max, before I leave, there was a document we are meant to draft or, um, to send to unlock, if I&#x27;m not wrong, for the payments they&#x27;re meant to make- they&#x27;re meant to make for the bar pizza party and the mobile and the monthly invoicing. I don&#x27;t know, can you tag me to that thing? I&#x27;ve been unable to find it on the chat section from our last, I think, BizDev call.</p>
+<p id="s514"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=514s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:34 on YouTube (opens in a new tab)">8:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is for us invoicing unlock?</p>
+<p id="s520"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=520s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:40 on YouTube (opens in a new tab)">8:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, I think they were meant to make either Unlock or one other brand, but they were meant to make a payment on for the Global Pizza Party and a monthly payment.</p>
+<p id="s532"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=532s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:52 on YouTube (opens in a new tab)">8:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You&#x27;re talking about the- so Mushroom Heist was actually working on a draft of that. How&#x27;s that going? Mushroom Heist? I&#x27;m sorry, draft of what?</p>
+<p id="s547"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=547s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:07 on YouTube (opens in a new tab)">9:07</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>The MEU?</p>
+<p id="s548"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=548s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:08 on YouTube (opens in a new tab)">9:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, with unlock.</p>
+<p id="s551"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=551s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:11 on YouTube (opens in a new tab)">9:11</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, the MEU.</p>
+<p id="s553"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=553s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:13 on YouTube (opens in a new tab)">9:13</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, I need to still work on that, but yeah, I intend to have something for the meeting.</p>
+<p id="s575"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=575s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:35 on YouTube (opens in a new tab)">9:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Whoopsies, I lost my place in our- it&#x27;s funny, so I&#x27;ve written all of these manuals for how to do PizzaDAO stuff, and now I don&#x27;t remember how to do this stuff anymore. I read the manual that I wrote. So, okay, treasury update. Uh, I want to give a quick treasury update. So we haven&#x27;t claimed our ETH from unlock. I mean, excuse me, from opt-in. So we have $121K in the treasury currently, but that does not include, uh, the- now let me just get the exact number of how much ETH we have to claim on unlock. We have, we have another $28,000, um, in unlock. So that means our total is actually $150K. In the treasury currently, and we do still have some outstanding invoices. So holy crap, everyone, this is the first time our treasury has ever gone up a little bit in a long time. Yay! And we&#x27;ve also been making some box sales. So shout out to everyone. I don&#x27;t know if anyone in this call bought a box recently, but we have had a few purchases over the last, like, week and a half. Um, yeah.</p>
+<p id="s651"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=651s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:51 on YouTube (opens in a new tab)">10:51</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>And do we have a budget for- well, I mean, I&#x27;m guessing a part of that&#x27;s going to be going toward the annual party next May, or-</p>
+<p id="s662"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=662s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:02 on YouTube (opens in a new tab)">11:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We haven&#x27;t decided yet what portion of our own treasury we&#x27;re going to spend on the pizza parties. Of course, we&#x27;ll spend our 10 ETH for the Epic, uh, hires, but, um, we do have a budget. I guess that is maybe a good thing for us to bring up, uh, here for, for a minute is just like what we&#x27;re looking at. This, this- I apologize, this spreadsheet is a little messy that I&#x27;m sharing here, but, but this is our current thinking on, on the budgeting for next year. Um, we&#x27;re estimating in total, including PizzaDAO hires and expenses for Nounish stuff, we&#x27;re gonna have about- it&#x27;s about $307,000. Um, in expenses for PizzaDAO, and that&#x27;s $625 each for 420 parties plus $20,000 in ad expenses plus 10 ETH or about $25K in PizzaDAO hires. Um, so far we have $25,000 committed from Unlock. We have at least $25,000 committed from Stand With Crypto. I think I can- I, I bet I can get Own the Doge to do $13,000. And then we have some work to do. I&#x27;m thinking we asked Nouns for more than last year, but I&#x27;m not sure the exact number. And, but yeah, basically, okay, if we need $300,000, so far we have about $50,000, so we have $250,000 to raise.</p>
+<p id="s746"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=746s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:26 on YouTube (opens in a new tab)">12:26</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s the thing in finance. I know that we&#x27;re talking a lot about reconciliation and all that accounting stuff that I hated in college, but That we need to collaborate on an actual budget. And I know it&#x27;s come up with like the $625 per city, blah, blah, blah. But I think we need to actually put our heads together and also build in some contingency to create like a buffer for that. And so how much money? I personally think it&#x27;ll be a little bit more than we&#x27;ve illustrated to this point, but I think we need to kind of brainstorm on a budget, an actual budget, and really explore those different line items together.</p>
+<p id="s789"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=789s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:09 on YouTube (opens in a new tab)">13:09</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>either in finance and also probably like biz dev, carrying it over to there as well to collaborate on that so that we actually have a really- so we can build towards a bigger and scaled-up kind of global pizza party day. So yeah.</p>
+<p id="s806"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=806s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:26 on YouTube (opens in a new tab)">13:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>100%. And we&#x27;ve been talking about giving cities kind of like rankings and scorings based on their history as parties. Like, for instance, Dona Bufala, who&#x27;s been crushing it in Milan for years now, deserves maybe more budget. than a brand new city. So- Oh, wow. So that&#x27;s one thing that we&#x27;ve been talking about. Okay, I want to make space for any proposals that are currently open, if anyone would like to advocate on any or for any. And while we do that, we have a poll up. So please think about if you&#x27;d like to advocate for a proposal, please do. Otherwise, I can just read through the open ones. But to claim the POAP today, you type /poap and then you press tab, or if you&#x27;re on a phone, you have to select the formula, and then the claim phrase is Gruyère, G-R-U-Y-E-R-E.</p>
+<p id="s861"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=861s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:21 on YouTube (opens in a new tab)">14:21</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Say G-I-Y-E-R-E.</p>
+<p id="s867"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=867s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:27 on YouTube (opens in a new tab)">14:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>G-R-U-Y-E-R-E. E-R-E. So if you, if you, uh, don&#x27;t know that or you don&#x27;t know how to claim, please DM me and I&#x27;ll help you. We also have a raffle that I&#x27;m going to be running momentarily, uh, and you get weighted entries for all the community calls. So we&#x27;re going to actually do it for the last 4 community calls. They will be eligible for this raffle. So you get like a weighted entry the more community calls you go to. Only 3 people have played the current community call one though, so I&#x27;m going to wait, uh, to run it.</p>
+<p id="s908"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=908s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:08 on YouTube (opens in a new tab)">15:08</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Um, what&#x27;s the slash again?</p>
+<p id="s911"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=911s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:11 on YouTube (opens in a new tab)">15:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>/claim. This is free to use from Collabland, yes. And if you want to know how to-</p>
+<p id="s920"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=920s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:20 on YouTube (opens in a new tab)">15:20</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>yeah, yeah, it&#x27;s just a full No, no, I think you should finish your statement, then I-</p>
+<p id="s929"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=929s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:29 on YouTube (opens in a new tab)">15:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I should-</p>
+<p id="s932"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=932s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:32 on YouTube (opens in a new tab)">15:32</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>like, you are saying something, you should finish your train of thought so I see why I can interrupt you. I don&#x27;t interrupt you.</p>
+<p id="s938"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=938s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:38 on YouTube (opens in a new tab)">15:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, and here we have a guide on how to do this, Donaboo Follow, and that lives in our manual. Along with all our other guides.</p>
+<p id="s952"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=952s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:52 on YouTube (opens in a new tab)">15:52</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Awesome. Thank you. It&#x27;s really cool.</p>
+<p id="s959"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=959s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:59 on YouTube (opens in a new tab)">15:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We&#x27;re getting there.</p>
+<p id="s961"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=961s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:01 on YouTube (opens in a new tab)">16:01</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s965"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=965s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:05 on YouTube (opens in a new tab)">16:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Cool.</p>
+<p id="s966"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=966s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:06 on YouTube (opens in a new tab)">16:06</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>I&#x27;m sorry, what was the phrase again?</p>
+<p id="s968"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=968s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:08 on YouTube (opens in a new tab)">16:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It is G-R-U-Y-E-R-E, Gruyère. And you&#x27;ll notice the art on the POAP is our rare pizza&#x27;s Gruyère topping. by Pepper Mortensen. Yes, it&#x27;s- yes, it&#x27;s- no, no, no, it&#x27;s not on PoApp, it&#x27;s within the Discord. You have to type /claim and it&#x27;ll do /poapp claim. It&#x27;s, it&#x27;s a Collabland bot feature and it&#x27;ll send you a link.</p>
+<p id="s995"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=995s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:35 on YouTube (opens in a new tab)">16:35</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so Snacks, what I wanted to ask about is about the rare pizza boxes. Um, so I&#x27;ve had some local people ask me One about how they can get one. Yes. But, but the thing is, they have actually gone to the Rare Pizza Box website and it&#x27;s a little bit- they said it&#x27;s a little bit high, too high, not really affordable. So they, they said I should ask on the call if anybody had multiple Rare Pizza Boxes and wanted to sell a little bit lower. So, um, I have a couple of people that want to buy. Just make it out there. And like, you see, you seem to be the highest holder of rare pizza boxes. Wow, your, your collection is crazy on, um, what&#x27;s it called, on OpenSea.</p>
+<p id="s1051"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1051s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:31 on YouTube (opens in a new tab)">17:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I have a lot.</p>
+<p id="s1052"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1052s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:32 on YouTube (opens in a new tab)">17:32</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so you&#x27;re asking me who is Snacks. I said, is it you? Is it really you? Because I said you have the craziest amount in the collection, you know, the craziest amount of the rare creatures boxes in the collection. So they want to ask if you&#x27;re selling any. They were interested in buying. So I&#x27;m not selling, but we, we do have members who are selling.</p>
+<p id="s1081"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1081s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:01 on YouTube (opens in a new tab)">18:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I think if they want to buy, they could maybe post in the channel what they want to offer, and maybe someone would sell. Um, I mostly, I give mine out to, uh, to people who do favors for PizzaDAO. Usually I just try and give them as gifts, and I&#x27;ve been trying to do that more lately.</p>
+<p id="s1096"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1096s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:16 on YouTube (opens in a new tab)">18:16</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, okay, that&#x27;s, that&#x27;s 2 ways to get pizza boxes. Um, that&#x27;s awesome. I&#x27;ll also let them know too. Thank you.</p>
+<p id="s1107"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1107s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:27 on YouTube (opens in a new tab)">18:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, yeah. And okay, so announce- I also, I know we started this call pretty late, uh, but we got through a lot. We have 5 minutes left, so Um, I want to- there were a couple things I wanted to discuss, which, uh, number one is, um, does anyone have an idea on how to grow our Discord? How do we get people in this Discord?</p>
+<p id="s1127"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1127s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:47 on YouTube (opens in a new tab)">18:47</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>Yeah, yeah. Hey, uh, Gaurav here. Uh, Omen, I think the best way is honestly to- depends on the DAO, but for you guys, I think best way to do is organically You meet people, everyone you meet at an event or whatever, get them in the Discord.</p>
+<p id="s1144"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1144s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:04 on YouTube (opens in a new tab)">19:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So just really ask them to get in the Discord because we&#x27;re not necessarily trying so hard. So maybe it&#x27;s, maybe it&#x27;s an idea like do it at the event, promote the Discord at events.</p>
+<p id="s1154"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1154s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:14 on YouTube (opens in a new tab)">19:14</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yeah, I feel like, yes, sorry, that&#x27;s exactly what we&#x27;re going to do at the New to Web3 event with the onboarding booth, uh, of PizzaDAO. It&#x27;s actually, that&#x27;s the goal of the booth. It&#x27;s the, instead of like sponsorships from protocols, it&#x27;s like a lot of activities for newcomers. And the Join a DAO booth, it&#x27;s a PizzaDAO booth. And the prompt is for people to join PizzaDAO. And also there at the event, there&#x27;s gonna be mentors And maybe mentors can get motivated to buy Rare Pizza NFTs. But yeah, that, that&#x27;s exactly it. Instead of, um, yeah, having like sponsorships and protocols and stuff like that, it&#x27;s, uh, it&#x27;s an event of, uh, only activities for newcomers. So one second there to shill the proposal there. It&#x27;s live, friends. If, um, Love- would love your support. Uh, it&#x27;s an event right before DEF CON on Friday, November 8th.</p>
+<p id="s1226"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1226s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:26 on YouTube (opens in a new tab)">20:26</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>Awesome, awesome. I look forward to being there.</p>
+<p id="s1231"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1231s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:31 on YouTube (opens in a new tab)">20:31</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yay!</p>
+<p id="s1232"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1232s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:32 on YouTube (opens in a new tab)">20:32</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Oh shit, definitely. Probably next year. Yeah, I hope I&#x27;ll be there. See you at DEF CON next year.</p>
+<p id="s1241"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1241s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:41 on YouTube (opens in a new tab)">20:41</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Let&#x27;s go!</p>
+<p id="s1242"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1242s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:42 on YouTube (opens in a new tab)">20:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>One other thing I wanted to bring up, um, I wanted to see What about emails?</p>
+<p id="s1248"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1248s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:48 on YouTube (opens in a new tab)">20:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>We talked about emails a lot over the last calls. So we have a lot of registrations. You collect emails, you collect wallet addresses. You can actually use that to actively engage, move them from their emails to Discord and the rest, right? Because we have a lot of signups. Even what we did at Web3 Lagos, I shot personal emails to the personal collection of, um, collection of like emails I&#x27;ve been having from events in Lagos and also the venue too. So it&#x27;s a kind of like a combined effort. I believe emails too can help the conversion rate to convert them, come be active on Discord and the rest. But if you notice, some of the Telegram groups created for Global Pizza Day across each region maybe may not be active to Global Pizza Day. But why wait, right? Why wait? Why not get them active now? They&#x27;re also active during Global Pizza Day. I think it may even be as crazy as probably hosting all the states in Nigeria. So like, get people active. Let&#x27;s get people active through their emails or Telegram, just whatever works for them.</p>
+<p id="s1320"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1320s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:00 on YouTube (opens in a new tab)">22:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Pepper, you&#x27;re, you&#x27;re not able to claim? It&#x27;s the Collabland bot. It should work. Okay, the other thing, what do we think of our free pizza t-shirt? Would you wear a free pizza t-shirt? Yes. And it wouldn&#x27;t have any PizzaDAO branding. The idea is to make it so you can- when people are like, what, free pizza? Then you tell the story of PizzaDAO.</p>
+<p id="s1346"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1346s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:26 on YouTube (opens in a new tab)">22:26</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>I think it may make sense to have a little bit of PizzaDAO branding, maybe on the back. I don&#x27;t I don&#x27;t know.</p>
+<p id="s1354"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1354s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:34 on YouTube (opens in a new tab)">22:34</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay, I think, yeah, a little bit of PizzaDAO branding would be good. Like, it just says maybe just a logo with no-</p>
+<p id="s1363"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1363s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:43 on YouTube (opens in a new tab)">22:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>sorry, there are too many people talking at the same time.</p>
+<p id="s1369"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1369s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:49 on YouTube (opens in a new tab)">22:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And then from Raja, or maybe Mushroom Heist said- what do you want?</p>
+<p id="s1374"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1374s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:54 on YouTube (opens in a new tab)">22:54</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>I was just gonna say logo. Yeah, just maybe the logo with no wording.</p>
+<p id="s1380"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1380s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:00 on YouTube (opens in a new tab)">23:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Somewhere. Okay, at Rhizome. Okay, okay, okay, okay.</p>
+<p id="s1389"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1389s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:09 on YouTube (opens in a new tab)">23:09</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So what I was gonna say is, is the point of the shirt to be like, like free pizza, like free Ross, or is it like we&#x27;re giving out free pizza?</p>
+<p id="s1399"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1399s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:19 on YouTube (opens in a new tab)">23:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I, I mean, the- it&#x27;s gonna be large impact font, white on black, really simple shirt.</p>
+<p id="s1415"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1415s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:35 on YouTube (opens in a new tab)">23:35</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>I think it sounds a little bit like a wasted opportunity, right? Like, I mean, on the one hand we&#x27;re talking about how do we drive people to the Discord. On the other hand, we&#x27;re talking about a shirt with no branding. A little bit of branding, a little bit of branding, I think would, would make a big difference.</p>
+<p id="s1428"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1428s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:48 on YouTube (opens in a new tab)">23:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Clear QR code to Discord on the shirt.</p>
+<p id="s1433"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1433s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:53 on YouTube (opens in a new tab)">23:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, all right, I&#x27;m gonna run this POAP raffle right now. We&#x27;re- I&#x27;m sorry the call is running a little late, everyone. Uh, we&#x27;ll be done in a couple minutes here. Um, we have 68 tickets and 38, uh, wallets that are going to be part of this POAP raffle, and I&#x27;m starting the draw now. If you didn&#x27;t get your POAP, I am sorry. Better luck next time. But you can still claim, and it will get you higher eligibility for next time. Pepper, how is it possible that you failed this? Um, I know you can do Discord commands. It should look like this on your screen. Uh, let me just drop a picture of it. You&#x27;re on phone? Yeah, it should work on phone. Um, you have to type /poapclaim and then it will- you click You have to click the function will pop up underneath, or like above actually, and if you tap that, it will fill in claim phrase, and then you have to type the phrase, and then it should work. Yeah, it worked for me. It says I already claimed. Um, okay, well, I can, um, What I can do for you is just send you the link if it&#x27;s totally failing. All right. I think that&#x27;s all we have. Yeah, that&#x27;s all we have. So the PoApp raffle is running. I&#x27;ll update you as we determine victors. Otherwise, I&#x27;m sorry we were so late today. I was cooking at the- and my phone told me the wrong time. That&#x27;s okay. Because I was looking at a recipe and it had like the time at the top of the screenshot of my recipe, and I thought it was that time. What was I doing?</p>
+<p id="s1551"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1551s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:51 on YouTube (opens in a new tab)">25:51</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Axe making food, imagine that.</p>
+<p id="s1560"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1560s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:00 on YouTube (opens in a new tab)">26:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, we have our first winner. Uh, the pizza sticks NFT goes to Ox4 E4FAB3. They only have our October 6th community call. The good thing about this prize though is that we can just send them one. I think Durian Corleone is just here for our POAP. Any other major announcements?</p>
+<p id="s1609"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1609s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:49 on YouTube (opens in a new tab)">26:49</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>No, I have a question. Yes, thank you. Um, on the proposal for the new Web3 event, if for whatever reason it doesn&#x27;t reach quorum Can it be downgraded? Like, could the ask be downgraded?</p>
+<p id="s1627"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1627s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:07 on YouTube (opens in a new tab)">27:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You could resubmit.</p>
+<p id="s1627-2"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1627s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:07 on YouTube (opens in a new tab)">27:07</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Resubmit, and that goes through the same process again, like 7 days?</p>
+<p id="s1632"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1632s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:12 on YouTube (opens in a new tab)">27:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1634"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1634s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:14 on YouTube (opens in a new tab)">27:14</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Oh, okay. So what are my options? Can I downgrade it this week?</p>
+<p id="s1642"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1642s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:22 on YouTube (opens in a new tab)">27:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1644"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1644s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:24 on YouTube (opens in a new tab)">27:24</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>All right. Okay. Okay. Thank you. I will get it.</p>
+<p id="s1649"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1649s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:29 on YouTube (opens in a new tab)">27:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I guess that&#x27;s an important process. Yeah. Right now we just kind of- yeah, I think that&#x27;s fine. But, you know, you could also really do- DMs are what get these things passed, I think. So asking the people you know within pizzaDAO to vote, maybe attend a crew. If you see a crew on in the week and it&#x27;s really packed, you know, join the crew and say hello.</p>
+<p id="s1669"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1669s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:49 on YouTube (opens in a new tab)">27:49</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yes, I will, I will, I will. It&#x27;s just that this past week was the last, like, push at the event, and now next week is more More chill. So I&#x27;ll get on that. Thank you.</p>
+<p id="s1683"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1683s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:03 on YouTube (opens in a new tab)">28:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, and oh, and, and MC, uh, Pineapple Ford Coppola, you won a copy of Snow Crash. So I will buy you a copy of Snow Crash and have it shipped to you.</p>
+<p id="s1696"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1696s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:16 on YouTube (opens in a new tab)">28:16</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Best book.</p>
+<p id="s1698"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1698s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:18 on YouTube (opens in a new tab)">28:18</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I&#x27;m gonna, I&#x27;m gonna send you the, the PizzaDAO party kit request form so you can get your address in. And then, uh, we&#x27;ll, we&#x27;ll send that to you.</p>
+<p id="s1710"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1710s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:30 on YouTube (opens in a new tab)">28:30</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Oh, and also another question. Sorry, go ahead. I&#x27;ll go. Okay. Um, if I were to request like stickers, PizzaDAO swag, or yeah, whatever possible for November 8th, is anyone going to be there or should I get them shipped or? Is it too late?</p>
+<p id="s1737"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1737s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:57 on YouTube (opens in a new tab)">28:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I would get them printed locally.</p>
+<p id="s1740"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1740s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:00 on YouTube (opens in a new tab)">29:00</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>All right. And I can get that from the designs on Figma or-</p>
+<p id="s1745"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1745s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:05 on YouTube (opens in a new tab)">29:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;ll DM you the current Molto Benny design right now. I believe it lives in- oh no, you know what? I have, I think stickers.rarepizzas or stickers.pizzadot. Let&#x27;s see if I remember which one it is.</p>
+<p id="s1760"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1760s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:20 on YouTube (opens in a new tab)">29:20</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s1761"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1761s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:21 on YouTube (opens in a new tab)">29:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And I&#x27;ll send you that link.</p>
+<p id="s1763"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1763s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:23 on YouTube (opens in a new tab)">29:23</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>All right, that&#x27;s great. Thank you.</p>
+<p id="s1765"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1765s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:25 on YouTube (opens in a new tab)">29:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, here it is. Boom, got it. And that lives at, uh, I think stickers.rarepizzas.com, everyone.</p>
+<p id="s1774"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1774s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:34 on YouTube (opens in a new tab)">29:34</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Perfect. All right, thank you.</p>
+<p id="s1778"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1778s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:38 on YouTube (opens in a new tab)">29:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It does have cut lines on it, so, um, yeah. Be aware.</p>
+<p id="s1791"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1791s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:51 on YouTube (opens in a new tab)">29:51</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>All right.</p>
+<p id="s1791-2"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1791s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:51 on YouTube (opens in a new tab)">29:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, and the winner of last- of the proof of pizza, I don&#x27;t know who this is, so we&#x27;re going to owe them. If anyone knows Ox268, looks like they&#x27;re very noun-ish, so we&#x27;ll have to figure that out. But that&#x27;s our call for the day. Thank you everyone for coming. Sorry we&#x27;re a little late. We&#x27;ll be much more timely next week when I&#x27;m not trying to make beef stew before starting the call.</p>
+<p id="s1825"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1825s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:25 on YouTube (opens in a new tab)">30:25</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>Thanks, guys.</p>
+<p id="s1827"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1827s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:27 on YouTube (opens in a new tab)">30:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, and did I send you your profile?</p>
+<p id="s1831"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1831s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:31 on YouTube (opens in a new tab)">30:31</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>Yeah, yeah, yeah. I added it to the crew.</p>
+<p id="s1838"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1838s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:38 on YouTube (opens in a new tab)">30:38</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, Snark, is it possible you could send a guide for filling out the profiles? Um, I think I&#x27;m facing a little bit of difficulty.</p>
+<p id="s1850"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1850s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:50 on YouTube (opens in a new tab)">30:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We do actually have- I think we have a guide. Oh, we haven&#x27;t made that guide yet. All right, well, I&#x27;m adding it as a line in the manual and we&#x27;ll make a guide. Would anyone like to volunteer to make that guide?</p>
+<p id="s1866"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1866s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:06 on YouTube (opens in a new tab)">31:06</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Which guide is it?</p>
+<p id="s1868"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1868s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:08 on YouTube (opens in a new tab)">31:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s a guide on how to create your PTL profile.</p>
+<p id="s1891"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1891s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:31 on YouTube (opens in a new tab)">31:31</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Let&#x27;s go.</p>
+<p id="s1892"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1892s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:32 on YouTube (opens in a new tab)">31:32</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, and I&#x27;ll, and I&#x27;ll see many of you, uh, in the back room. Anyone who has pizza.</p>
+<p id="s1920"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1920s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:00 on YouTube (opens in a new tab)">32:00</a> <span class="wt-spk" title="Speaker I" data-pagefind-ignore>I<span class="visually-hidden">: </span></span>When dawn would hit your eye like the big hitch on Highland, tomorrow. That&#x27;s tomorrow. When the world seems to shine like you&#x27;ve had too much wine. That&#x27;s the morning. That&#x27;s the morning.</p>
+<p id="s1944"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1944s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:24 on YouTube (opens in a new tab)">32:24</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Bells will ring.</p>
+<p id="s1945"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1945s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:25 on YouTube (opens in a new tab)">32:25</a> <span class="wt-spk" title="Speaker I" data-pagefind-ignore>I<span class="visually-hidden">: </span></span>Ding-a-ling-a-ling.</p>
+<p id="s1946"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1946s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:26 on YouTube (opens in a new tab)">32:26</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Ding-a-ling-a-ling. And you&#x27;ll sing Vita Bella. Vita Bella, Vita Bella. Hearts will play.</p>
+<p id="s1954"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1954s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:34 on YouTube (opens in a new tab)">32:34</a> <span class="wt-spk" title="Speaker I" data-pagefind-ignore>I<span class="visually-hidden">: </span></span>Tippy tippy tay, tippy tippy tay, like a gay clarinella. Lucky fella. When the stars are bright. I&#x27;ll make you drool just like Fazlur Fazlul. That&#x27;s amore. That&#x27;s amore. When you dance down the street with the cloud at your feet, you&#x27;re in love.</p>
+<p id="s1983"><a class="wt-at" href="https://www.youtube.com/watch?v=WfQLRoCEKkM&amp;t=1983s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:03 on YouTube (opens in a new tab)">33:03</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>When you walk in a dream but you know you&#x27;re You&#x27;re not dreaming, signore. Scusami, but you see back in old Napoli, that&#x27;s amore. Amore. That&#x27;s amore.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="f82hrlxdo9i.html">PizzaDAO Community Call December 15 2024</a></li>
+<li><a href="a1oxs0tqwpk.html">PizzaDAO Community Call December 8 2024</a></li>
+<li><a href="fytujnfqvxo.html">PizzaDAO Community Call December 1 2024</a></li>
+<li><a href="h6f6yaxjzia.html">PizzaDAO Community Call November 24 2024</a></li>
+<li><a href="pde8j55p1ti.html">PizzaDAO Community Call November 17 2024</a></li>
+<li><a href="tmyoovrx7w0.html">PizzaDAO Community Call November 10 2024</a></li>
+<li><a href="car6ivc54ly.html">PizzaDAO Community Call November 3 2024</a></li>
+<li><a href="0n64qt6gyau.html">PizzaDAO Community Call October 20 2024</a></li>
+<li><a href="zaq03fge6lo.html">PizzaDAO Community Call October 13 2024</a></li>
+<li><a href="ypa3zbcyhaq.html">PizzaDAO Community Call October 6 2024</a></li>
+<li><a href="mal32aiffjw.html">PizzaDAO Community Call September 29 2024</a></li>
+<li><a href="eqco1zpoxx4.html">PizzaDAO Community Call September 22 2024</a></li>
+<li><a href="utynczy7xdq.html">PizzaDAO Community Call September 15 2024</a></li>
+<li><a href="5zjf3fzxusc.html">PizzaDAO Community Call September 8 2024</a></li>
+<li><a href="micenocqlp8.html">PizzaDAO Community Call September 1 2024</a></li>
+<li><a href="ey86rgxwkcc.html">PizzaDAO Community Call August 25 2024</a></li>
+<li><a href="qa8ewhvzi3s.html">PizzaDAO Community Call August 18 2024</a></li>
+<li><a href="jrlogw0b7gm.html">PizzaDAO Community Call August 11 2024</a></li>
+<li><a href="p23snvrtzjw.html">PizzaDAO Community Call August 4 2024</a></li>
+<li><a href="ek7qpmhqdna.html">PizzaDAO Community Call July 28 2024</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

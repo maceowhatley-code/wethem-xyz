@@ -1,0 +1,681 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ted Josiah, a Kenyan music producer, describes starting in music production in 1990 and later moving into video, television and animation.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/3ogxum8d70i">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene! · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="Ted Josiah, a Kenyan music producer, describes starting in music production in 1990 and later moving into video, television and animation.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/3ogxum8d70i">
+    <meta property="og:image" content="https://i.ytimg.com/vi/3Og_UM8d70I/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/3Og_UM8d70I/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!">
+    <title>Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene! · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-01-04" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="3Og_UM8d70I" data-t="Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!" aria-label="Play the video: Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!"><img src="https://i.ytimg.com/vi/3Og_UM8d70I/hqdefault.jpg" alt="Thumbnail of the video: Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Ted Josiah, a Kenyan music producer, describes starting in music production in 1990 and later moving into video, television and animation. He explains how he founded Joka Jok, a leather bag company using African leather, started with a small design payment, built the brand slowly and used colour as its selling point.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Thursday 4 January 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=3Og_UM8d70I" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I was literally like a hitman living out of a suitcase with a couple of laptops, a hard drive, and a camera consistently, and a tripod. So even when I walked around, people would be like, yo, what does that guy do? Because you have this long tripod box and people don&#x27;t know it&#x27;s a tripod. People think, yeah, okay, this is special ops or some, some crazy stuff.</p>
+<p id="s19"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=19s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:19 on YouTube (opens in a new tab)">0:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ted Josiah is a legendary music producer in Kenya known for his hits like I Am Unbreakable, by Gidi Gidi Maji Maji. But before we move forward, hit the subscribe button to stay tuned to our future stories. At the moment, Ted owns Joka Jok, a luxury leather bags company.</p>
+<p id="s38"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=38s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:38 on YouTube (opens in a new tab)">0:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I started music production back in 1990, straight after high school. What happened was I had a love for music, and there was never any urban music When I say urban, I mean there was no music that was Ngoma, Wase Wamta, Unajuwa. There was music from River Road music, you know, banger music was there. And then there was a lot of Western R&amp;B and country and all of that. I thought to myself, wait a minute, how come the young people in East Africa don&#x27;t have an East African sound? Yes. And young people at that time were listening to hip-hop, they were listening to rap, reggae. Ragga, you know, R&amp;B. I thought to myself, how about if we try and fuse all of these things but use local language, especially Sheng? Um, what will happen, you know? Uh, what will be the outcome? Will, will there be an impact? And through that, um, journey, um, I then created people like Hearthstone who had the song Ohiki. Um, I created people like Shades of Black with, um, songs like Serengeti Groove. And then Fast forward, people like Kalamashaka, Tafsirihi, which was hip-hop in Sheng. It was actually one of the first hip-hop pieces of music to come out in Sheng and to hit as much as it did. And then I moved to people like Gidi Gidi Maji Maji with songs like Atoti, songs like Anbuogbo. Then I ventured into mixing all these genres And when we mixed them, we had a guy called Bamzi who was a hip-hop head, and then we had a guy called Waire who was, um, very ragga and R&amp;B inspired, and then we had Nazizi who was hip-hop and reggae inspired. And I put them all together and we created what we call Necessary Noise. We called it Necessary Noise because it was a mishmash of everything- Kenyan Boy, Kenyan Girl, um, and a lot of other songs came out of of that group. And then, um, I moved on to people like, uh, Nicky, um, Sheila Mwaniga. I moved on to a lot of other artists, Deej, who we decided to do something that was a bit more Swahili-oriented, but a lot more not R&amp;B but neo-soul. So fusing jazz, fusing soul into a sound that we created which was called, uh, Swah-R&amp;B. Later on, I worked with people like E.D. from Mombasa, E.D. Singer, and people like Massaoudi, and just brought out their careers using that same, same sound. Yeah, so that&#x27;s a bit about my journey. I&#x27;ve, in total, I&#x27;ve worked with maybe over 100 Kenyan musicians through their careers.</p>
+<p id="s218"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=218s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:38 on YouTube (opens in a new tab)">3:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>As Ted&#x27;s journey unfolded, he began exploring various aspects of the music industry.</p>
+<p id="s223"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=223s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:43 on YouTube (opens in a new tab)">3:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I was only using one facet of, of my talent, which was sound. And now I&#x27;m not just a music producer, I am a creative. So I wanted to work with video. And in working with video, then I thought to myself, let&#x27;s start doing music videos. People like, what&#x27;s he called, Waire with his songs, and then people like Deej. And I started doing videos for other artists who were not on my record label. Record label as well because people liked the, the picture quality that we were creating at the time. And then I branched into television production. So I started producing TV shows, uh, people like Mongolo and Deej on a very popular local television program called VP. And I moved into a couple of other shows, and then I got poached out of Kenya went to TZ, went to Nigeria, did work there, and, um, now I, I ventured more into the visual side of things. Um, in, in doing that, then I started producing stuff like documentaries as well, um, ads for, for different ad campaigns across Africa. And I found myself in the UK by 2007. Um, back in 2007, um, What I wanted to do was train a bit more and introduce animation to my knowledge base so that I could be more versatile in terms of what I could offer. So I worked for Steel Drum Studios in London. Some of the work we did was for Adidas, Puma, Nike, the Mayor of London. and a whole host of other productions, but these were now more film and animation oriented and very little sound. Then I moved to Nigeria and I did a lot of documentaries from governors to presidents to different people, and at some point I just got- I got tired because I was living out of a suitcase. consistently. You know, you&#x27;re not based in one place. You&#x27;re constantly literally like a- what are they called? Like, um, what are those gangsters called? Hitman. I was literally like a hitman living out of a suitcase with a couple of laptops, a hard drive, and a camera consistently, and a tripod. So even when I walked around, people would be like, yo, what does that guy do? Because you have this long tripod box and people don&#x27;t know it&#x27;s a tripod. People think you Okay, this is special ops or some, some crazy stuff. So I came back home, and, um, coming back home, I realized that the music industry had changed. The sound that people wanted to listen to was not the sound that I wanted to make anymore, um, and I was in a transition mentally. Yeah. So at the transition point, I just thought to myself, maybe let me take a break, um, start my family. um, figure out what it is that I really want to leave as a legacy because I wasn&#x27;t feeling the music anymore. You know, it gets to a point as a creative you&#x27;ve challenged yourself so much that you now don&#x27;t have any more challenge in you for that specific thing. Yeah. And what you&#x27;re creating is- how do I explain it? Um, You&#x27;re trying to create sound that has never been created before. Yeah. So people are looking and listening to what you&#x27;re doing and they&#x27;re like, um,</p>
+<p id="s450"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=450s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:30 on YouTube (opens in a new tab)">7:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>when you listen to the music produced by Ted or experience his creations, you can feel the passion.</p>
+<p id="s456"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=456s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:36 on YouTube (opens in a new tab)">7:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>People say I wear my, my, my heart on my sleeve. If I put myself into something, I want to see the best of it. Um, even if it hasn&#x27;t been done before, I want us to challenge and not just do a basic thing, but really, how far can we push this envelope? How far can we take it so that people go like, wow, I didn&#x27;t expect that to come out of Africa? Or- because there&#x27;s so much beauty in Africa, but the creatives don&#x27;t challenge themselves to a point where they can create over and beyond what has been created before. copy paste, copy paste, because that&#x27;s easier to do. You know, you see something or you listen to something and you say, well, I can copy that in the studio. I can, you know, let me take my camera and try and copy that. But for me, it&#x27;s always been, um, how far with this camera or with this piece of leather or with this microphone, how far can I push the envelope and what else can be done from it, as opposed to what we&#x27;re just normally used to seeing or hearing. Because, um, you know, if, if you&#x27;re copying and pasting, you&#x27;re not going to stand out. Yeah. The people who stand out are the people who dare to push the envelope slightly further, you know. And for me, that&#x27;s so important. Leave your mark through a legacy of that guy did what other people didn&#x27;t dare to do. Uh, you know, they call it pace-setting. Um, I think I&#x27;m- I just been born to be a pioneer and a pace-setter. That&#x27;s, uh, it&#x27;s a blessing and a curse because sometimes, you know, um, but that&#x27;s just how it is for me. I, I like to be- that&#x27;s where I thrive. I don&#x27;t thrive in copying and pasting. I thrive in how can this be different? Yeah, what can we do possibly that makes us look, sound, feel different?</p>
+<p id="s583"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:43 on YouTube (opens in a new tab)">9:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Whether it&#x27;s his music, luxury leather brand, or the room where this video was shot, you&#x27;ll sense a strong African influence.</p>
+<p id="s592"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=592s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:52 on YouTube (opens in a new tab)">9:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I was born in Africa, or rather Africa was born in me. How do I portray it? I portray it through the works of my hands. So things around me must be African. I am not white. I was born black. Yes. And I was born in a continent that has been known as the Dark Continent. In other words, you&#x27;re trying to cover it so that people don&#x27;t see it and people think it&#x27;s a bad place to be. Africa is colorful. Africa is vibrant. Africa is beautiful. And just those 3 things there&#x27;s so much that you can derive just, you know, using, using what we have at our fingertips. For instance, the leather we work with is 100% African. The furthest we go to acquire leather is Ethiopia, Tanzania, and Uganda. So all of those are African bases that we&#x27;re getting our leather from. Yeah. We get a large majority of our leather from Kenya, when I started out, people wouldn&#x27;t tell you that leather was available in Kenya. It was like very hush-hush because there are a lot of people afraid that if Kenyans find out that these raw materials are available, they might, you know, um, create something that we have no control of.</p>
+<p id="s676"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=676s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:16 on YouTube (opens in a new tab)">11:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s677"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=677s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:17 on YouTube (opens in a new tab)">11:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But in creating things We create jobs, we create opportunities, we feed families, we enable people to progress. Now that is what we should all be about, you know. Um, you guys as a media team, you&#x27;ve created something that wasn&#x27;t there before you started. Yes. Now it may just be what you guys look at as a small channel, but you&#x27;re having an impact on other people. You&#x27;re having an influence on other people. People are watching what you&#x27;re doing and saying to themselves, oh, so it can be done. Your friends are looking at you and they might not be saying it, but they&#x27;re looking at you in admiration of- Yes. Let me also come out and do something or join them. you&#x27;re creating opportunities, and those opportunities create money opportunities, and money means food on your table, and it means that you can&#x27;t wait for government to empower you. It&#x27;s your mindset that empowers you. So if you are going to have a mindset of constantly giving up, then you&#x27;re going to be Nothing. But if you&#x27;re going to have the mindset of I too can do, then you go out and do it and you&#x27;ll create something out of nothing. I mean, think about Mark, um, Meta, the story of Meta and Mark. Um, before Mark, there was no Meta. Yeah. How much is Meta worth since 2007? If you fast forward, it&#x27;s a very short time. But how much is it worth? How many job opportunities has Meta created? You know, how many job opportunities? You&#x27;re on YouTube. Before 2006, there was no YouTube. There was no what we call VOD, video on demand. Yes. But now that it&#x27;s there, how many opportunities have, have been created for people? It&#x27;s a lot. And it takes just one person to say, no, let&#x27;s not do it how it was done, let&#x27;s try and do it different. And by doing it different, all of a sudden-</p>
+<p id="s819"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=819s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:39 on YouTube (opens in a new tab)">13:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Settling down, Ted decided to start a brand inspired by his late wife.</p>
+<p id="s824"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=824s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:44 on YouTube (opens in a new tab)">13:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, the story of Joko Joko is a, is, is a very emotive story. Um, what happened is when I came back, um, I I spent a couple of years just floating in the wind, not knowing what I really want to do. But then, um, I was busy trying to think that maybe we should fuse music and fashion. Yeah. And in fusing music and fashion, we&#x27;ll be able to sell, um, t-shirts, merchandise, and that kind of stuff, and push the brand, but also push the name. Um, so I created something called Swar&amp;B, Swahili R&amp;B. But I realized, first of all, one, uh, naming is everything. If you have SWA, a white person is not going to pronounce those. SWA becomes hard for them to pronounce. And it was SWAR&amp;B. It&#x27;s not a word, you know, it&#x27;s a made-up word. it became very difficult, and marketing that became hard. And I was just doing t-shirts, basically. I was flipping t-shirts. So you buy t-shirts, you put, you know, put your brand on it and go and sell it. Yeah. And I thought to myself, that&#x27;s not challenging, man. Yeah, you know, how can you be more challenging? And at that same time, it just so happened that I met, uh, Regina, who&#x27;s now late, and my late wife had the knack of pushing you slightly further, pushing you slightly further. And we started doing jackets, leather jackets, we started doing stuff like that. But then she conceived, and it was a very difficult pregnancy. So through that difficulty, she had to have bed rest. But just before that, she had bought a bag from- I think it was from Kikomba or something, but it was made out of sisal. Sisal. Um, and, um, she said, I really wish we could find leather and make bags. I think bags would be- ones like these ones, we can sell them a lot. And that stuck in my mind. So fast forward, uh, Regina gives birth to my little daughter JJ, Jamila. Yeah. And, um, after she gave birth, she said, um, I think now I&#x27;m ready. You know, no more bed rest. As soon as this child hits 3 months, I want to do my brand, a fashion brand. So I designed a label for her, uh, we started doing the marketing. This was like on a Wednesday, I designed the label Thursday, she posted the label, um, Friday she passed away, which was really like- that caught me off guard. So I took a year off just to raise the child, because now here I was with a 3-month-old child. Um, Regina&#x27;s mom is in mourning, my mom is too old to be raising a child, I&#x27;ve got no nanny. So I had to take time off, raise the child alone. Yeah. Um, when the child hit the 1-year mark, I started thinking to myself all the conversations that we had had, and I thought I think I can make bags. Yes. Let me start doing my R&amp;D, research and development, of where can I find leather, um, and also using my design background to build and design a bag. And after I finished the prototype, I remember the guy who was my assistant saying There&#x27;s one thing missing. We have a bag, but we don&#x27;t have a name. Yeah. And literally I said, we&#x27;ll call it Jokajok. And he looks at me and he says, what? We were in a restaurant at that time. And I said, um, let&#x27;s dash back home. It&#x27;s in my head. I don&#x27;t know how, but it&#x27;s just in my head. Let&#x27;s call it Jokajok. So I went and the design that I had envisioned in my head, I created it. And that&#x27;s the logo that we have to date. It has never changed. It&#x27;s J-O, which stands for Josiah, K-A, which stands for Katar, which is my late wife&#x27;s surname. Josiah is my surname. And J-O, which is my daughter&#x27;s surname, Josiah. And the K is Kenya. So Joka Jok came to life. And it has what we call the warrior, the African warrior with his spear protecting Africa, and he stands on the A, which protects all of Africa. And I believe that us, as the descendants of those African warriors who had fought for us to stay, to gain independence all over Africa, all those Mau Mau warriors and all of those people, Akinadede and all those people, um, they fought for our independence so that we we could do what? We could protect ourselves and create. So Joka Jok stands for the protection of African raw materials, the value-add that we should add, and the circular economy that we need to create within ourselves so that we then can buy from each other. And in buying from each other, what we do is we create a circular economy and the economy starts to spiral up a bit like a tornado. At the bottom of the tornado is a small little circle, but the higher you go, the bigger it is. So that is how we can create wealth, you know. It starts with a small little circle, and the circular economy becomes bigger and bigger and bigger as we grow. And people don&#x27;t see the value in value addition of African raw material. People think, oh, food and beverage- the answer is right there. Enter YouTube, figure out how to make tomato sauce and ketchup and chili. Enter no noise of itundoko, ansa nazo kwa jikonyako, tenya nje izoma tomato sauce, tuze, tuta nonua. Next thing you know, ukondanya ama supermarket. You have what have you done? Value add. And in creating that chain, what have you done with that half acre? You&#x27;ve created jobs and you&#x27;ve created wealth for yourself. That is so important. We don&#x27;t see the value of the little things that we have that can become big.</p>
+<p id="s1244"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1244s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:44 on YouTube (opens in a new tab)">20:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Starting any brand typically involves facing the challenge of limited resources.</p>
+<p id="s1249"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1249s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:49 on YouTube (opens in a new tab)">20:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>People always say that I started my chicken farm with one egg. Yeah, bro, it&#x27;s not like that. And then Um, once you&#x27;ve passed what people call youth, you can&#x27;t go to GAVA and ask for funding. And even if you&#x27;re young, you still can&#x27;t go to GAVA and ask for funding. You have to figure out where is the money to do this concept of, of making ketchups going to come from, because you&#x27;re going to need some machines here and there. Yeah. And, uh, as soon as you Google, you Google, and you realize Oh, these things need like $20,000 US dollars, um, or 4 million. Um, but for me it was, let&#x27;s start with what we have, the little we have.</p>
+<p id="s1299"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1299s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:39 on YouTube (opens in a new tab)">21:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1299-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1299s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:39 on YouTube (opens in a new tab)">21:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And let&#x27;s just start growing it, grow the brand slowly by slowly. So I didn&#x27;t actually start with a lot of money. Um, what I had was the wise words of Snoop Dogg. Do you know them? You have to know them. You&#x27;re younger than me, so you have to know them. Use what you got to get what you want.</p>
+<p id="s1321"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1321s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:01 on YouTube (opens in a new tab)">22:01</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1323"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1323s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:03 on YouTube (opens in a new tab)">22:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>okay. And I thought to myself, what do I have? I have cameras,</p>
+<p id="s1328"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1328s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:08 on YouTube (opens in a new tab)">22:08</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>yes,</p>
+<p id="s1329"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1329s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:09 on YouTube (opens in a new tab)">22:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>microphones, a whole studio. What does that mean? Already in advertising, I can cough and I can create an ad because I have all the tools. Okay, um, and I have prototypes of bags. Take the photographs. And what else do I have? I have social media numbers. At the time, I think we had only 3,000 followers, but I said to myself, if 3 people a month buy this bag, that&#x27;s 1% of my followers.</p>
+<p id="s1356"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1356s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:36 on YouTube (opens in a new tab)">22:36</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1357"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1357s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:37 on YouTube (opens in a new tab)">22:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s not too bad. Let me build my social media following so that it&#x27;s big enough to sustain more than 3 bags a month. And let&#x27;s price the items in such a way that we&#x27;re not burning, but we&#x27;re not making a profit. We&#x27;re just building the brand.</p>
+<p id="s1378"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1378-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because if you think you&#x27;re going to make profit from day one, that&#x27;s a rumor. You won&#x27;t. Um, and in building the brand, um, we did almost I think 2 years of just brand building. So no salaries, no nothing, just, just brand building. That means you can pay your electricity, you can pay your water, you can pay your workers, you can get your raw material, blah blah blah, but you just keep going because you know somewhere up ahead it will just- the floodgates will open. Yeah. And at that point, if you have not been brand building and you&#x27;ve not been getting the workers to constantly create brand and create brand and make the mistakes and then correct the mistakes and, you know, figure out how it should be done and how, how fast they can do it. When the floodgates open, you won&#x27;t be ready. Um, so we did that, and our growth started with- actually, it&#x27;s funny because today I was trying to remember how much money I started Jockajock with, and it was About $2,000. That&#x27;s what I had from a project that I had done. Um, remember I told you I was doing film and animation? So somebody said, I&#x27;m starting a news channel, can you create for me the logo for the channel and blah blah blah. And I said, okay, I&#x27;ll create the logo. I created the logo, I worked remotely, sent the stuff to the client, the client was happy. Yeah. I took the money and straight started buying leather to do the prototypes and stuff like that. And I said, even if we sell and get the 2,000 back, we&#x27;ve not gotten at a loss. And if we managed to pay all the guys who were working for us- it was only 2 guys at the time- um, then we&#x27;re cool because they&#x27;ve gotten their money, we&#x27;ve gotten bags, we&#x27;ve gotten marketing, and it&#x27;s going to start to grow slowly. So it wasn&#x27;t a hustle. Yeah. I don&#x27;t use the word hustle. Because I grew up in Chicago and I know what the real word hustle means, which is &quot;kuo shawatu, kuo shawase, mis kwa no shawase.&quot; I mean, di kwa na make sure na teng neza bag, yo bag ni up to spec na kuze ya bag na chukwaezo pesa na rudisha kwa diya shara na teng neza bag ingine kama bag ineza zana.</p>
+<p id="s1529"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1529s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:29 on YouTube (opens in a new tab)">25:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When someone believes in your brand as much as you do, it provides the motivation to keep moving forward.</p>
+<p id="s1534"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:34 on YouTube (opens in a new tab)">25:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>One December, I was just sitting down and somebody, I remember, sent me a message, and they were from Norway or Denmark, and they said, hi, I&#x27;d like to buy 4 of your bags?</p>
+<p id="s1547"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1547s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:47 on YouTube (opens in a new tab)">25:47</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1547-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1547s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:47 on YouTube (opens in a new tab)">25:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m like, what? So I put my phone aside and I was like, I was just inquiring. So I thought to myself, this must be just one of those hype things. And the next day she sent a message and said, I&#x27;m serious, I want to buy these bags. I&#x27;m currently in Kenya. Where can I get them? I don&#x27;t have the bags, um, but I have the raw material and I have the workers. So I put them to work and she took 4 bags and, um, the first payoff was maybe 150K.</p>
+<p id="s1587"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1587s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:27 on YouTube (opens in a new tab)">26:27</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1588"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1588s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:28 on YouTube (opens in a new tab)">26:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>She paid 150K for bags</p>
+<p id="s1590"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1590s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:30 on YouTube (opens in a new tab)">26:30</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>and</p>
+<p id="s1591"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1591s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:31 on YouTube (opens in a new tab)">26:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I said, wait a minute, this means that I am on to something that somebody somewhere Is willing to pay 150k for?</p>
+<p id="s1603"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1603s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:43 on YouTube (opens in a new tab)">26:43</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1605"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1605s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:45 on YouTube (opens in a new tab)">26:45</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Get up, go, and do it. That&#x27;s all the validation I need.</p>
+<p id="s1609"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1609s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:49 on YouTube (opens in a new tab)">26:49</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1609-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1609s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:49 on YouTube (opens in a new tab)">26:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I just said, &quot;Kahende kahende, sasa ka mabaya mabaya. Nikarudi kwatana ri nikachukwa manghozi nikandu ndiyamawake. Sasa jaza tu, jaza tu, jaza tu.&quot; She did this in December, and that that was the validation that I needed. Yeah. The validation of somebody can afford to pay 150k for bags. Um, and, and believe in the brand more than me. And as soon as that happened, I realized that, um, this person has become a blessing. So by Valentine&#x27;s the following year, um, I just started stocking up as much as I, I could afford to, you know. And, um, I said, sell this bag at break-even. So I created a bag called the Wendotort Bag, and the Wendotort Bag was at the time about 9K, um, but it had zero profit on it. And I said, I don&#x27;t care.</p>
+<p id="s1663"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1663s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:43 on YouTube (opens in a new tab)">27:43</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1663-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1663s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:43 on YouTube (opens in a new tab)">27:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>it&#x27;s not about the profit, it&#x27;s about the narrative. If we get this bag into many people&#x27;s hands, it will become the story of Joka Jok. So get it into as many people&#x27;s hands at the most affordable price.</p>
+<p id="s1679"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1679s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:59 on YouTube (opens in a new tab)">27:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Joka Jok bags are exclusively crafted from leather.</p>
+<p id="s1683"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1683s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:03 on YouTube (opens in a new tab)">28:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Now leather is an expensive trade because when you&#x27;re buying leather, you buy it per square foot. Yeah. And you cannot say, how the hide is, is how you&#x27;re going to buy the hide. So the hide can be 13 square feet or 4 square feet or whatever. So you buy it in terms of feet and hides. Um, and, and also it&#x27;s not like going to Kikomba and saying or going down to Rivatex or Kikomi or whatever and saying, give me 3 yards of yellow, 4 yards of blue. You can&#x27;t do that with leather. You have to actually order the color, wait. And if you&#x27;re ordering a color, it means that you have to order 300, 400 square feet per color. Now, at Joka Joke, you realize that we have a lot of color. Yes. That for me was is, um, the unique selling point. You have to have a USP. What&#x27;s your unique selling point? When I came into the industry, people were doing brown bags, black bags, end of story. I said no, give me red, give me blue, give me yellow, give me green. In fact, actually, it&#x27;s not me who said it, it&#x27;s my mom who told me how you&#x27;re going to stand out.</p>
+<p id="s1757"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1757s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:17 on YouTube (opens in a new tab)">29:17</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1757-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1757s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:17 on YouTube (opens in a new tab)">29:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Is if you make bags with color.</p>
+<p id="s1759"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1759s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:19 on YouTube (opens in a new tab)">29:19</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1759-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1759s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:19 on YouTube (opens in a new tab)">29:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because women women like color. And I thought, oh, I hadn&#x27;t thought about that. So I started buying color, and, um, I&#x27;d buy like 2, 3 pieces, 2, 3 pieces wherever I could find them and make the bag. Some colors did very well, some colors collapsed. So still you&#x27;re doing R&amp;D and trying to stay afloat, research and development and trying to stay afloat.</p>
+<p id="s1786"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1786s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:46 on YouTube (opens in a new tab)">29:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>The growth of Joka Jok has been consistent despite encountering challenges along the way.</p>
+<p id="s1792"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1792s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:52 on YouTube (opens in a new tab)">29:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But now fast forward, we&#x27;re at the maybe 2.5-year mark, 3-year mark now, and we have managed to stable- stabilize our production end in terms of the tanneries and production end in terms of staffing, because staffing is also a challenge. We&#x27;ve expanded staffing by almost 100%. Yeah. We&#x27;ve expanded machinery. We started with one, one stitching machine. We&#x27;ve expanded that as well. Where we are right now is where- it&#x27;s not where we started from. We started from one very dingy dungeon. Literally, we used to call it the dungeon because we were working down here and sometimes rats would be walking on top. You leave a piece of leather and you find the carrot has eaten it or scratched it or crapped on it or pissed on it, which is even worse because it&#x27;s chemical. Um, uh, but God has been faithful, but it&#x27;s also been hard work, very hard work. When I tell you hard work, I&#x27;m not just saying it because to say it.</p>
+<p id="s1864"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1864s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:04 on YouTube (opens in a new tab)">31:04</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1865"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1865s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:05 on YouTube (opens in a new tab)">31:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, if you&#x27;re passionate about something, you&#x27;re going to be tested. Yes. When those tests come, they are not easy tests. Sometimes, like today, I&#x27;ve just gotten news that there&#x27;s a tannery that is no longer going to be doing a certain color of leather because acquiring the chemicals has become too expensive because of the dollar rate, which means that now we have to kill one of our highest-selling colors. For me, that&#x27;s going to affect the bottom line, you know, and there&#x27;s very little I can do I don&#x27;t have money to go and open up a tannery. Um, just to give you the scope of how much money a tannery spends, in a month a tannery&#x27;s electricity bill can be over half a million Kenyan shillings. The electricity bill alone. Yeah. Not the water bill, because tanneries need a whole lot of water. Not the staffing bill, because tanneries need over 100 employees. So just imagine when a person like that tells you, I&#x27;m sorry, I cannot give you any more bag leather because it is proving to be an unviable and unsustainable, uh, um, product for me.</p>
+<p id="s1937"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1937s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:17 on YouTube (opens in a new tab)">32:17</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1937-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1937s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:17 on YouTube (opens in a new tab)">32:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know, it- you have to go back to the drawing board. Yeah. And figure some, some stuff out. So there are challenges, and I&#x27;m sure there are challenges for everyone in The MSME sector, you know, micro and small enterprises.</p>
+<p id="s1954"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1954s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:34 on YouTube (opens in a new tab)">32:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ted embarked on Joko Joke later in life, proving that age shouldn&#x27;t hinder your dreams, no matter how ambitious they may be.</p>
+<p id="s1961"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=1961s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:41 on YouTube (opens in a new tab)">32:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Your first idea might be the most ridiculous idea ever, and people might laugh at you. Your second idea might also be stupid. You might be too old, quote unquote. When I started Joka Joka, I was 48. You know, um, u shat chapa sell by, o make expire. Ata madima kikucekiwa, so eh Buddha. I mean, imbabas Buddha o eti make. Um, see, normal. It&#x27;s part of life. What is your journey? The guy who started KFC started when he was 65. Now madima na some u shat chapa. KFC. I love her. Um, Samsung started as a supermarket.</p>
+<p id="s2008"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2008s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:28 on YouTube (opens in a new tab)">33:28</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2009"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2009s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:29 on YouTube (opens in a new tab)">33:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, let me give you another story of somebody who started. Nacet. Gillette Nacet. The guy was 45, walking down the rail- the railway line that led to where the gold miners were mining for gold. Now, they would mine for gold with their jembes. Now, those jembes, when the, when the iron had sort of become, uh, bland or broken, they would throw them outside, and some of them would land on the railway line.</p>
+<p id="s2047"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2047s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:07 on YouTube (opens in a new tab)">34:07</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2048"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2048s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:08 on YouTube (opens in a new tab)">34:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Now, the railway line is made out of iron, and those big bogeys also. They&#x27;re carrying heavy weights with iron, and what would happen is they would run over those chippings, those metal chippings, and those chippings would become sharp.</p>
+<p id="s2064"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2064s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:24 on YouTube (opens in a new tab)">34:24</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2065"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2065s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:25 on YouTube (opens in a new tab)">34:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And he took one and did this and said, these people need to shave. Actually, this is a good shaving blade. Think about it. Gillette now said, how much money are they on now? How much? Everybody&#x27;s got a shaver.</p>
+<p id="s2084"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2084s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:44 on YouTube (opens in a new tab)">34:44</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2084-2"><a class="wt-at" href="https://www.youtube.com/watch?v=3Og_UM8d70I&amp;t=2084s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:44 on YouTube (opens in a new tab)">34:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>He went, patented it, and started making this thing and became a billionaire. The rest is history. Um, so when I say don&#x27;t think that your idea is stupid, in other words, See a dog just searching, searching, searching, searching, and that&#x27;s how the dog is going to find the bone. Consider yourself the dog. Consider the ground the world of ideas. Find your bone.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="eti8ggxux8c.html">Why African Writers Were Never Paid: Until This App</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="ja3rvdc6hco.html">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="4gy9jos65mq.html">Why This Startup Lost $1.5 Million in 2022</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="qaqchvq4ocg.html">FROM LAW TO TECH INNOVATION</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="cwjg5puscfc.html">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

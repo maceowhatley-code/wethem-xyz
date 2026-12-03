@@ -1,0 +1,1241 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Videos from City Arts Salon, a Germantown, Philadelphia art gallery: artist talks, interviews and notes on each show. Hours, address, artists and every video.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="wtm-v2.css">
+    <link rel="stylesheet" href="cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/city-arts-salon">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="City Arts Salon">
+    <meta property="og:description" content="Videos from City Arts Salon, a Germantown, Philadelphia art gallery: artist talks, interviews and notes on each show. Hours, address, artists and every video.">
+    <meta property="og:url" content="https://wethem.xyz/city-arts-salon">
+    <meta property="og:image" content="https://wethem.xyz/og/hubs/city-arts-salon.jpg?v=068f5655d7">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="City Arts Salon: a We Them Media hub">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/hubs/city-arts-salon.jpg?v=068f5655d7">
+    <meta name="twitter:image:alt" content="City Arts Salon: a We Them Media hub">
+    <title>City Arts Salon &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://wethem.xyz/city-arts-salon",
+  "url": "https://wethem.xyz/city-arts-salon",
+  "name": "City Arts Salon",
+  "description": "Videos from City Arts Salon, a Germantown, Philadelphia art gallery: artist talks, interviews and notes on each show. Hours, address, artists and every video.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "about": {
+    "@type": "Organization",
+    "name": "City Arts Salon",
+    "url": "https://www.cityartssalon.com"
+  },
+  "spatialCoverage": "Germantown, Philadelphia, Pennsylvania, United States",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 48,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://www.youtube.com/watch?v=fDT8bgwS6G0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://www.youtube.com/watch?v=FlHFOD_qIjw"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://www.youtube.com/watch?v=EpM_78wWLII"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://www.youtube.com/watch?v=t6xVrfT8W2c"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://www.youtube.com/watch?v=X-lDALccKAc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://www.youtube.com/watch?v=Ih6D2PnYNnI"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://www.youtube.com/watch?v=0azKukN-Pyg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://www.youtube.com/watch?v=lxVDUQFoeQw"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://www.youtube.com/watch?v=oFOsHF5l00k"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "url": "https://www.youtube.com/watch?v=qejpqkHTypk"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "url": "https://www.youtube.com/watch?v=wCPeZg2fZec"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "url": "https://www.youtube.com/watch?v=2X3SM0A13TU"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "url": "https://www.youtube.com/watch?v=iSaDIMsYL3I"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "url": "https://www.youtube.com/watch?v=2JBbUlIUOPY"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "url": "https://www.youtube.com/watch?v=YVEoDYr6Wgc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "url": "https://www.youtube.com/watch?v=qLIqcZHqkX0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "url": "https://www.youtube.com/watch?v=tGtroH0n0Rg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "url": "https://www.youtube.com/watch?v=kcrTgLpN8QQ"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "url": "https://www.youtube.com/watch?v=WXwjwkF2u5E"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "url": "https://www.youtube.com/watch?v=j5w36UzuiC8"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "url": "https://www.youtube.com/watch?v=FteOjjvELZ0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "url": "https://www.youtube.com/watch?v=EbzOPI7esRk"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "url": "https://www.youtube.com/watch?v=cKkvz2U_ghg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "url": "https://www.youtube.com/watch?v=-nuEWvM5Wpg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "url": "https://www.youtube.com/watch?v=QtMZBXn9xms"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "url": "https://www.youtube.com/watch?v=xVlZrnFkdqQ"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "url": "https://www.youtube.com/watch?v=WIHNqf-8R9o"
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "url": "https://www.youtube.com/watch?v=qSOUCpEK1po"
+      },
+      {
+        "@type": "ListItem",
+        "position": 29,
+        "url": "https://www.youtube.com/watch?v=4vuqhzuh-Wo"
+      },
+      {
+        "@type": "ListItem",
+        "position": 30,
+        "url": "https://www.youtube.com/watch?v=oMX1LyPSYR4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 31,
+        "url": "https://www.youtube.com/watch?v=4ru9TFwdDXA"
+      },
+      {
+        "@type": "ListItem",
+        "position": 32,
+        "url": "https://www.youtube.com/watch?v=faviHJ-iBCA"
+      },
+      {
+        "@type": "ListItem",
+        "position": 33,
+        "url": "https://www.youtube.com/watch?v=mEJ1WKfvX5Q"
+      },
+      {
+        "@type": "ListItem",
+        "position": 34,
+        "url": "https://www.youtube.com/watch?v=cFfDwrBrHeE"
+      },
+      {
+        "@type": "ListItem",
+        "position": 35,
+        "url": "https://www.youtube.com/watch?v=DYZ7Lil-C4A"
+      },
+      {
+        "@type": "ListItem",
+        "position": 36,
+        "url": "https://www.youtube.com/watch?v=ZJJtftj9SCw"
+      },
+      {
+        "@type": "ListItem",
+        "position": 37,
+        "url": "https://www.youtube.com/watch?v=ofNwJD9jDdE"
+      },
+      {
+        "@type": "ListItem",
+        "position": 38,
+        "url": "https://www.youtube.com/watch?v=Z0bwf_g1B_Y"
+      },
+      {
+        "@type": "ListItem",
+        "position": 39,
+        "url": "https://www.youtube.com/watch?v=Ye5IR7HQL3Y"
+      },
+      {
+        "@type": "ListItem",
+        "position": 40,
+        "url": "https://www.youtube.com/watch?v=CHOcMw7_RJc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 41,
+        "url": "https://www.youtube.com/watch?v=UILKEAf9NR4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 42,
+        "url": "https://www.youtube.com/watch?v=mXIwVVxYZWQ"
+      },
+      {
+        "@type": "ListItem",
+        "position": 43,
+        "url": "https://www.youtube.com/watch?v=b1RedDxSL8c"
+      },
+      {
+        "@type": "ListItem",
+        "position": 44,
+        "url": "https://www.youtube.com/watch?v=LghF-4c6qfc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 45,
+        "url": "https://www.youtube.com/watch?v=1d36Z4x30F4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 46,
+        "url": "https://www.youtube.com/watch?v=r8MmExixGtU"
+      },
+      {
+        "@type": "ListItem",
+        "position": 47,
+        "url": "https://www.youtube.com/watch?v=_goiP4rNbAg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 48,
+        "url": "https://www.youtube.com/watch?v=11PH3DNWkR8"
+      }
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  }
+}
+    </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "City Arts Salon"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="index.html" class="brand">
+            <picture><source srcset="wtm-mark-64.webp 1x, wtm-mark-128.webp 2x" type="image/webp"><img src="wtm-mark-64.png" srcset="wtm-mark-64.png 1x, wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+
+<article class="wrap wt-piece">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">City Arts Salon</li>
+        </ol>
+    </nav>
+<style>
+.cas-note { border-radius: 18px; padding: 14px 18px; margin: 0 0 26px; background: var(--glass-bg-look); box-shadow: var(--glass-edge); }
+.cas-note p { margin: 0; }
+.cas-quote { margin: 18px 0; padding: 0 0 0 18px; border-left: 3px solid var(--rule-color); }
+.cas-quote p { margin: 0 0 6px; font-size: 1.15rem; }
+.cas-quote cite { font-style: normal; color: var(--text-muted); font-size: .95rem; }
+.cas-feature { max-width: 880px; margin: 8px 0 14px; }
+.cas-grid { display: grid; gap: 22px 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 18px 0 30px; padding: 0; list-style: none; }
+.cas-card { display: grid; gap: 8px; align-content: start; }
+.cas-card .report-title { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+.cas-meta { margin: 0; color: var(--text-muted); font-size: .9rem; }
+.cas-shows { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.cas-shows th, .cas-shows td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule-color); font-size: .98rem; }
+.cas-shows th { font-weight: 700; width: 30%; }
+.cas-wrap { overflow-x: auto; }
+.cas-list { padding-left: 1.1em; }
+@media (max-width: 720px) { .tw-row { display: none; } }
+.cas-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; margin: 0 0 12px; }
+.cas-more summary::before { content: '+'; margin-right: 10px; }
+.cas-more[open] summary::before { content: '-'; }
+.cas-visit address { font-style: normal; font-size: 1.1rem; line-height: 1.6; margin: 0 0 12px; }
+.cas-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.cas-artists { columns: 3 200px; column-gap: 24px; list-style: none; padding: 0; margin: 14px 0 28px; }
+.cas-artists li { margin: 0 0 6px; break-inside: avoid; }
+.cas-list li { margin: 0 0 10px; }
+</style><div data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show], r[data-pf-r]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-11-19" data-pf-who="City Arts Salon" data-pf-show="Germantown, Philadelphia" data-pf-partner="city-arts-salon" data-pf-r="gallery">
+    <p class="wt-byline">Germantown, Philadelphia</p>
+    <h1 class="wt-title">City Arts Salon</h1>
+    <section class="qa-more" id="start">
+        <h2>Start here</h2>
+        <div class="cas-feature"><div class="report-thumb"><lite-yt videoid="kcrTgLpN8QQ" duration="3:42" title="Play: City Arts Salon" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/kcrTgLpN8QQ/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg" srcset="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/kcrTgLpN8QQ/hqdefault.jpg 480w" alt="" loading="eager" decoding="async"></lite-yt></div></div>
+        <p class="cas-meta">City Arts Salon, 10 October 2024, 3:42</p>
+        <div class="cas-quote"><p>&ldquo;a relaxed unpretentious atmosphere where artists community members patrons and collectors can meet network and exchange creative energy&rdquo;</p>
+        <cite>Kenny White, artistic director and curator, in the channel's welcome video, October 2024</cite></div>
+        <div class="wt-prose">
+            <p>A sitting area has been part of the gallery since 2011. On the Fox 29 visit, Kenny White says, &ldquo;since 2011 we've always had a sitting area&rdquo;.</p>
+            <p>During a show it is a place where artists and patrons talk about the work, and Kenny White says there are no phones in that area. <a href="https://www.youtube.com/watch?v=iSaDIMsYL3I" rel="noopener">Watch the visit</a></p>
+        </div>
+    </section>
+
+    <div class="wt-prose">
+        <p>A contemporary art gallery in Germantown, started in March 2011 by the photographer Kenny White. These are the gallery's own
+        videos, from its own YouTube channel: artist talks, interviews and notes on each show. They play from the gallery's channel, so the
+        views stay with the gallery.</p>
+        <p>48 videos, about 11 hours, posted between 24 May 2022 and 4 November 2026.</p>
+    </div>
+
+    <section class="qa-more" id="visit">
+        <h2>Visit</h2>
+        <div class="cas-visit">
+            <address>City Arts Salon<br>5838 Germantown Avenue<br>Philadelphia, Pennsylvania 19144<br>
+            <a href="tel:+12679757622">267 975 7622</a><br><a href="mailto:[email removed]">[email removed]</a></address>
+            <p>Gallery hours, as the gallery lists them: Wednesday, Thursday and Friday 11 am to 3 pm; Saturday 12 pm to 3 pm; and by appointment.</p>
+            <p>The gallery's line: &ldquo;Where the arts and community come together.&rdquo;</p>
+            <p class="cas-links"><a href="https://www.cityartssalon.com" rel="noopener">Website</a> <a href="https://www.cityartssalon.com/cas15shoppe" rel="noopener">Artworks for sale</a>
+            <a href="https://www.instagram.com/cityartssalon.gallery" rel="noopener">Instagram</a> <a href="https://www.facebook.com/cityartssalongermantown" rel="noopener">Facebook</a>
+            <a href="https://www.eventbrite.com/o/59181822003" rel="noopener">Events on Eventbrite</a> <a href="https://www.cityartssalon.com/contact-9" rel="noopener">Join the mailing list</a></p>
+            <p class="cas-meta">Address, phone, hours and links from the gallery's own site, read 19 November 2026.</p>
+        </div>
+    </section>
+
+    <section class="qa-more" id="shows">
+        <h2>The shows</h2>
+        <div class="wt-prose"><p>What the gallery has put on, newest first, from its own videos. The gallery's site says it gives artists at every stage of their
+        careers, without exclusive gallery representation, a place to show, and that two-artist shows are a specialty.</p></div>
+        <div class="cas-wrap"><table class="cas-shows">
+<tbody>
+<tr><th scope="row">Memory Made Visible</th><td>Closing artist talks, posted 4 November 2026.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=fDT8bgwS6G0" rel="noopener">Watch, 18:15</a></span></td></tr>
+<tr><th scope="row">Organic Improvisation</th><td>Watercolors and wood sculptures. Artist talk Sunday 23 March 2025; on view until 19 April.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=2X3SM0A13TU" rel="noopener">Watch, 5:37</a>, <a href="https://www.youtube.com/watch?v=qejpqkHTypk" rel="noopener">Watch, 12:42</a>, <a href="https://www.youtube.com/watch?v=wCPeZg2fZec" rel="noopener">Watch, 8:30</a></span></td></tr>
+<tr><th scope="row">The Emerging Paradox</th><td>Artist talks, posted 10 June 2025; on view until 12 July.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=lxVDUQFoeQw" rel="noopener">Watch, 24:14</a>, <a href="https://www.youtube.com/watch?v=oFOsHF5l00k" rel="noopener">Watch, 15:14</a></span></td></tr>
+<tr><th scope="row">Mystical Visions</th><td>The last walkthrough of the show, posted 30 January 2025.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=2JBbUlIUOPY" rel="noopener">Watch, 5:42</a>, <a href="https://www.youtube.com/watch?v=qLIqcZHqkX0" rel="noopener">Watch, 30:08</a></span></td></tr>
+<tr><th scope="row">Into the Light</th><td>Paintings by Ade Oyelami, on view into October 2024. A walkthrough in September and updates in October.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=WXwjwkF2u5E" rel="noopener">Watch, 4:13</a>, <a href="https://www.youtube.com/watch?v=kcrTgLpN8QQ" rel="noopener">Watch, 3:42</a>, <a href="https://www.youtube.com/watch?v=tGtroH0n0Rg" rel="noopener">Watch, 6:20</a>, <a href="https://www.youtube.com/watch?v=YVEoDYr6Wgc" rel="noopener">Watch, 10:21</a></span></td></tr>
+<tr><th scope="row">Out of Place</th><td>Artist talks, July 2024.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=EbzOPI7esRk" rel="noopener">Watch, 24:14</a>, <a href="https://www.youtube.com/watch?v=FteOjjvELZ0" rel="noopener">Watch, 22:56</a></span></td></tr>
+<tr><th scope="row">Dialogue III: Abstraction in conversation</th><td>A walkthrough of the show, open until 13 April 2024.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=QtMZBXn9xms" rel="noopener">Watch, 2:37</a></span></td></tr>
+<tr><th scope="row">Dialogue II</th><td>Updates on the show, posted 25 October 2023.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=qSOUCpEK1po" rel="noopener">Watch, 3:03</a></span></td></tr>
+<tr><th scope="row">Constructed/Inspirations</th><td>Artist talks, posted in May 2023.<br><span class="cas-meta"><a href="https://www.youtube.com/watch?v=mEJ1WKfvX5Q" rel="noopener">Watch, 16:57</a>, <a href="https://www.youtube.com/watch?v=faviHJ-iBCA" rel="noopener">Watch, 21:27</a></span></td></tr>
+</tbody></table></div>
+    </section>
+
+    <section class="qa-more" id="talks">
+        <h2>Artist talks and Hot Mic interviews <span class="cas-meta">(13)</span></h2>
+        <div class="wt-prose"><p>The gallery's own series: interviews and artist talks with its artists, posted from July 2024 to November 2026.</p></div>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="fDT8bgwS6G0" duration="18:15" title="Play: City Arts Salon Gallery Memory Made Visible Artist Talks" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/fDT8bgwS6G0/mqdefault.jpg 320w, https://i.ytimg.com/vi/fDT8bgwS6G0/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/fDT8bgwS6G0/mqdefault.jpg" srcset="https://i.ytimg.com/vi/fDT8bgwS6G0/mqdefault.jpg 320w, https://i.ytimg.com/vi/fDT8bgwS6G0/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Gallery Memory Made Visible Artist Talks</h3>
+                <p class="cas-meta">Posted 4 November 2026 &middot; <a href="https://www.youtube.com/watch?v=fDT8bgwS6G0" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="EpM_78wWLII" duration="11:07" title="Play: CAS Hot Mic interview with Gail Lloyd" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/EpM_78wWLII/mqdefault.jpg 320w, https://i.ytimg.com/vi/EpM_78wWLII/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/EpM_78wWLII/mqdefault.jpg" srcset="https://i.ytimg.com/vi/EpM_78wWLII/mqdefault.jpg 320w, https://i.ytimg.com/vi/EpM_78wWLII/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Gail Lloyd</h3>
+                <p class="cas-meta">Posted 21 July 2026 &middot; <a href="https://www.youtube.com/watch?v=EpM_78wWLII" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="t6xVrfT8W2c" duration="19:17" title="Play: CAS Hot Mic interview with Keshida Layone" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/t6xVrfT8W2c/mqdefault.jpg 320w, https://i.ytimg.com/vi/t6xVrfT8W2c/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/t6xVrfT8W2c/mqdefault.jpg" srcset="https://i.ytimg.com/vi/t6xVrfT8W2c/mqdefault.jpg 320w, https://i.ytimg.com/vi/t6xVrfT8W2c/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Keshida Layone</h3>
+                <p class="cas-meta">Posted 22 June 2026 &middot; <a href="https://www.youtube.com/watch?v=t6xVrfT8W2c" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="X-lDALccKAc" duration="9:43" title="Play: CAS Hot Mic interview with Oronde Kairi" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/X-lDALccKAc/mqdefault.jpg 320w, https://i.ytimg.com/vi/X-lDALccKAc/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/X-lDALccKAc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/X-lDALccKAc/mqdefault.jpg 320w, https://i.ytimg.com/vi/X-lDALccKAc/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Oronde Kairi</h3>
+                <p class="cas-meta">Posted 12 June 2026 &middot; <a href="https://www.youtube.com/watch?v=X-lDALccKAc" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="Ih6D2PnYNnI" duration="14:30" title="Play: CAS Hot Mic interview with Francis Beaty" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Ih6D2PnYNnI/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ih6D2PnYNnI/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Ih6D2PnYNnI/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Ih6D2PnYNnI/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ih6D2PnYNnI/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Francis Beaty</h3>
+                <p class="cas-meta">Posted 26 September 2025 &middot; <a href="https://www.youtube.com/watch?v=Ih6D2PnYNnI" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="0azKukN-Pyg" duration="8:47" title="Play: CAS Hot Mic interview with Robin Tedesco" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/0azKukN-Pyg/mqdefault.jpg 320w, https://i.ytimg.com/vi/0azKukN-Pyg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/0azKukN-Pyg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/0azKukN-Pyg/mqdefault.jpg 320w, https://i.ytimg.com/vi/0azKukN-Pyg/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Robin Tedesco</h3>
+                <p class="cas-meta">Posted 22 August 2025 &middot; <a href="https://www.youtube.com/watch?v=0azKukN-Pyg" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul>
+        <details class="cas-more"><summary>7 more videos</summary>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="lxVDUQFoeQw" duration="24:14" title="Play: The Emerging Paradox Artist Talks" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/lxVDUQFoeQw/mqdefault.jpg 320w, https://i.ytimg.com/vi/lxVDUQFoeQw/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/lxVDUQFoeQw/mqdefault.jpg" srcset="https://i.ytimg.com/vi/lxVDUQFoeQw/mqdefault.jpg 320w, https://i.ytimg.com/vi/lxVDUQFoeQw/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">The Emerging Paradox Artist Talks</h3>
+                <p class="cas-meta">Posted 10 June 2025 &middot; <a href="https://www.youtube.com/watch?v=lxVDUQFoeQw" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="oFOsHF5l00k" duration="15:14" title="Play: CAS Hot Mics with Robert Zurer" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/oFOsHF5l00k/mqdefault.jpg 320w, https://i.ytimg.com/vi/oFOsHF5l00k/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/oFOsHF5l00k/mqdefault.jpg" srcset="https://i.ytimg.com/vi/oFOsHF5l00k/mqdefault.jpg 320w, https://i.ytimg.com/vi/oFOsHF5l00k/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mics with Robert Zurer</h3>
+                <p class="cas-meta">Posted 23 May 2025 &middot; <a href="https://www.youtube.com/watch?v=oFOsHF5l00k" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="qejpqkHTypk" duration="12:42" title="Play: City Arts Salon Gallery Hot Mic artist talk with Cory Neale" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/qejpqkHTypk/mqdefault.jpg 320w, https://i.ytimg.com/vi/qejpqkHTypk/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/qejpqkHTypk/mqdefault.jpg" srcset="https://i.ytimg.com/vi/qejpqkHTypk/mqdefault.jpg 320w, https://i.ytimg.com/vi/qejpqkHTypk/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Gallery Hot Mic artist talk with Cory Neale</h3>
+                <p class="cas-meta">Posted 28 March 2025 &middot; <a href="https://www.youtube.com/watch?v=qejpqkHTypk" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="wCPeZg2fZec" duration="8:30" title="Play: City Arts Salon&#x27;s Hot Mic Artist Talk with Alan Levine" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/wCPeZg2fZec/mqdefault.jpg 320w, https://i.ytimg.com/vi/wCPeZg2fZec/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/wCPeZg2fZec/mqdefault.jpg" srcset="https://i.ytimg.com/vi/wCPeZg2fZec/mqdefault.jpg 320w, https://i.ytimg.com/vi/wCPeZg2fZec/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon's Hot Mic Artist Talk with Alan Levine</h3>
+                <p class="cas-meta">Posted 27 March 2025 &middot; <a href="https://www.youtube.com/watch?v=wCPeZg2fZec" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="YVEoDYr6Wgc" duration="10:21" title="Play: CAS Hot Mic Interview with Ade Oyelami" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/YVEoDYr6Wgc/mqdefault.jpg 320w, https://i.ytimg.com/vi/YVEoDYr6Wgc/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/YVEoDYr6Wgc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/YVEoDYr6Wgc/mqdefault.jpg 320w, https://i.ytimg.com/vi/YVEoDYr6Wgc/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic Interview with Ade Oyelami</h3>
+                <p class="cas-meta">Posted 12 December 2024 &middot; <a href="https://www.youtube.com/watch?v=YVEoDYr6Wgc" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="qLIqcZHqkX0" duration="30:08" title="Play: CAS Hot Mic interview with Rochelle Marcus Dinkin" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/qLIqcZHqkX0/mqdefault.jpg 320w, https://i.ytimg.com/vi/qLIqcZHqkX0/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/qLIqcZHqkX0/mqdefault.jpg" srcset="https://i.ytimg.com/vi/qLIqcZHqkX0/mqdefault.jpg 320w, https://i.ytimg.com/vi/qLIqcZHqkX0/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Rochelle Marcus Dinkin</h3>
+                <p class="cas-meta">Posted 11 December 2024 &middot; <a href="https://www.youtube.com/watch?v=qLIqcZHqkX0" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="j5w36UzuiC8" duration="9:45" title="Play: CAS Hot Mic interview with Mikel Elam" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/j5w36UzuiC8/mqdefault.jpg 320w, https://i.ytimg.com/vi/j5w36UzuiC8/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/j5w36UzuiC8/mqdefault.jpg" srcset="https://i.ytimg.com/vi/j5w36UzuiC8/mqdefault.jpg 320w, https://i.ytimg.com/vi/j5w36UzuiC8/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Hot Mic interview with Mikel Elam</h3>
+                <p class="cas-meta">Posted 13 July 2024 &middot; <a href="https://www.youtube.com/watch?v=j5w36UzuiC8" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul></details>
+    </section>
+    <section class="qa-more" id="conversations">
+        <h2>Conversations, 2022 to 2024 <span class="cas-meta">(19)</span></h2>
+        <div class="wt-prose"><p>The earlier interviews and artist talks, posted between May 2022 and July 2024.</p></div>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="FteOjjvELZ0" duration="22:56" title="Play: City Arts Salon&#x27;s artist talk with Sofya Mirvis" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/FteOjjvELZ0/mqdefault.jpg 320w, https://i.ytimg.com/vi/FteOjjvELZ0/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/FteOjjvELZ0/mqdefault.jpg" srcset="https://i.ytimg.com/vi/FteOjjvELZ0/mqdefault.jpg 320w, https://i.ytimg.com/vi/FteOjjvELZ0/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon's artist talk with Sofya Mirvis</h3>
+                <p class="cas-meta">Posted 10 July 2024 &middot; <a href="https://www.youtube.com/watch?v=FteOjjvELZ0" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="EbzOPI7esRk" duration="24:14" title="Play: City Arts Salon&#x27;s Out Of Place artist talk with Wendy Osterweil 7/13/2024" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/EbzOPI7esRk/mqdefault.jpg 320w, https://i.ytimg.com/vi/EbzOPI7esRk/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/EbzOPI7esRk/mqdefault.jpg" srcset="https://i.ytimg.com/vi/EbzOPI7esRk/mqdefault.jpg 320w, https://i.ytimg.com/vi/EbzOPI7esRk/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon's Out Of Place artist talk with Wendy Osterweil 7/13/2024</h3>
+                <p class="cas-meta">Posted 10 July 2024 &middot; <a href="https://www.youtube.com/watch?v=EbzOPI7esRk" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="-nuEWvM5Wpg" duration="11:31" title="Play: Albert Fung Artist Talk" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/-nuEWvM5Wpg/mqdefault.jpg 320w, https://i.ytimg.com/vi/-nuEWvM5Wpg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/-nuEWvM5Wpg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/-nuEWvM5Wpg/mqdefault.jpg 320w, https://i.ytimg.com/vi/-nuEWvM5Wpg/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">Albert Fung Artist Talk</h3>
+                <p class="cas-meta">Posted 10 April 2024 &middot; <a href="https://www.youtube.com/watch?v=-nuEWvM5Wpg" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="xVlZrnFkdqQ" duration="16:37" title="Play: CAS Talks w/ Ana Vizcarra Rankin &amp; Philippa Beardsley." poster="hqdefault" postersrcset="https://i.ytimg.com/vi/xVlZrnFkdqQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/xVlZrnFkdqQ/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/xVlZrnFkdqQ/mqdefault.jpg" srcset="https://i.ytimg.com/vi/xVlZrnFkdqQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/xVlZrnFkdqQ/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">CAS Talks w/ Ana Vizcarra Rankin &amp; Philippa Beardsley.</h3>
+                <p class="cas-meta">Posted 5 February 2024 &middot; <a href="https://www.youtube.com/watch?v=xVlZrnFkdqQ" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="WIHNqf-8R9o" duration="22:48" title="Play: City Arts Salon Artist Talk with Rachel Romano and Laura Demme" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/WIHNqf-8R9o/mqdefault.jpg 320w, https://i.ytimg.com/vi/WIHNqf-8R9o/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/WIHNqf-8R9o/mqdefault.jpg" srcset="https://i.ytimg.com/vi/WIHNqf-8R9o/mqdefault.jpg 320w, https://i.ytimg.com/vi/WIHNqf-8R9o/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Artist Talk with Rachel Romano and Laura Demme</h3>
+                <p class="cas-meta">Posted 7 December 2023 &middot; <a href="https://www.youtube.com/watch?v=WIHNqf-8R9o" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="4vuqhzuh-Wo" duration="33:36" title="Play: City Arts Salon Conversations an ArtistTalk with Mikel Elam" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/4vuqhzuh-Wo/mqdefault.jpg 320w, https://i.ytimg.com/vi/4vuqhzuh-Wo/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/4vuqhzuh-Wo/mqdefault.jpg" srcset="https://i.ytimg.com/vi/4vuqhzuh-Wo/mqdefault.jpg 320w, https://i.ytimg.com/vi/4vuqhzuh-Wo/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an ArtistTalk with Mikel Elam</h3>
+                <p class="cas-meta">Posted 1 July 2023 &middot; <a href="https://www.youtube.com/watch?v=4vuqhzuh-Wo" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul>
+        <details class="cas-more"><summary>13 more videos</summary>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="faviHJ-iBCA" duration="21:27" title="Play: City Arts Salon Artist Talk with photographer Daniel Venture" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/faviHJ-iBCA/mqdefault.jpg 320w, https://i.ytimg.com/vi/faviHJ-iBCA/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/faviHJ-iBCA/mqdefault.jpg" srcset="https://i.ytimg.com/vi/faviHJ-iBCA/mqdefault.jpg 320w, https://i.ytimg.com/vi/faviHJ-iBCA/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Artist Talk with photographer Daniel Venture</h3>
+                <p class="cas-meta">Posted 9 May 2023 &middot; <a href="https://www.youtube.com/watch?v=faviHJ-iBCA" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="mEJ1WKfvX5Q" duration="16:57" title="Play: City Arts Salon Conversations an Artist Talk w Kathleen Studebaker" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/mEJ1WKfvX5Q/mqdefault.jpg 320w, https://i.ytimg.com/vi/mEJ1WKfvX5Q/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/mEJ1WKfvX5Q/mqdefault.jpg" srcset="https://i.ytimg.com/vi/mEJ1WKfvX5Q/mqdefault.jpg 320w, https://i.ytimg.com/vi/mEJ1WKfvX5Q/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an Artist Talk w Kathleen Studebaker</h3>
+                <p class="cas-meta">Posted 8 May 2023 &middot; <a href="https://www.youtube.com/watch?v=mEJ1WKfvX5Q" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="DYZ7Lil-C4A" duration="16:33" title="Play: City Arts Salon Artist Talk with Sculptor Constance McBride" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/DYZ7Lil-C4A/mqdefault.jpg 320w, https://i.ytimg.com/vi/DYZ7Lil-C4A/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/DYZ7Lil-C4A/mqdefault.jpg" srcset="https://i.ytimg.com/vi/DYZ7Lil-C4A/mqdefault.jpg 320w, https://i.ytimg.com/vi/DYZ7Lil-C4A/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Artist Talk with Sculptor Constance McBride</h3>
+                <p class="cas-meta">Posted 2 April 2023 &middot; <a href="https://www.youtube.com/watch?v=DYZ7Lil-C4A" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="ofNwJD9jDdE" duration="11:23" title="Play: City Arts Salon Artist talk w/ artist David Callaway." poster="hqdefault" postersrcset="https://i.ytimg.com/vi/ofNwJD9jDdE/mqdefault.jpg 320w, https://i.ytimg.com/vi/ofNwJD9jDdE/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/ofNwJD9jDdE/mqdefault.jpg" srcset="https://i.ytimg.com/vi/ofNwJD9jDdE/mqdefault.jpg 320w, https://i.ytimg.com/vi/ofNwJD9jDdE/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Artist talk w/ artist David Callaway.</h3>
+                <p class="cas-meta">Posted 10 November 2022 &middot; <a href="https://www.youtube.com/watch?v=ofNwJD9jDdE" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="Ye5IR7HQL3Y" duration="30:32" title="Play: City Arts Salon Conversations Artist talk with Paula Cahill." poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Ye5IR7HQL3Y/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ye5IR7HQL3Y/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Ye5IR7HQL3Y/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Ye5IR7HQL3Y/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ye5IR7HQL3Y/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations Artist talk with Paula Cahill.</h3>
+                <p class="cas-meta">Posted 1 July 2022 &middot; <a href="https://www.youtube.com/watch?v=Ye5IR7HQL3Y" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="UILKEAf9NR4" duration="18:34" title="Play: City Arts Salon Conversations an interview with artist David Horwitz" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/UILKEAf9NR4/mqdefault.jpg 320w, https://i.ytimg.com/vi/UILKEAf9NR4/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/UILKEAf9NR4/mqdefault.jpg" srcset="https://i.ytimg.com/vi/UILKEAf9NR4/mqdefault.jpg 320w, https://i.ytimg.com/vi/UILKEAf9NR4/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an interview with artist David Horwitz</h3>
+                <p class="cas-meta">Posted 29 May 2022 &middot; <a href="https://www.youtube.com/watch?v=UILKEAf9NR4" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="mXIwVVxYZWQ" duration="12:20" title="Play: City Arts Salon interview with artist Pauline Houston McCall" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/mXIwVVxYZWQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/mXIwVVxYZWQ/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/mXIwVVxYZWQ/mqdefault.jpg" srcset="https://i.ytimg.com/vi/mXIwVVxYZWQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/mXIwVVxYZWQ/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon interview with artist Pauline Houston McCall</h3>
+                <p class="cas-meta">Posted 25 May 2022 &middot; <a href="https://www.youtube.com/watch?v=mXIwVVxYZWQ" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="b1RedDxSL8c" duration="12:37" title="Play: City Arts Salon interview with artist Glenn F. Kellum" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/b1RedDxSL8c/mqdefault.jpg 320w, https://i.ytimg.com/vi/b1RedDxSL8c/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/b1RedDxSL8c/mqdefault.jpg" srcset="https://i.ytimg.com/vi/b1RedDxSL8c/mqdefault.jpg 320w, https://i.ytimg.com/vi/b1RedDxSL8c/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon interview with artist Glenn F. Kellum</h3>
+                <p class="cas-meta">Posted 25 May 2022 &middot; <a href="https://www.youtube.com/watch?v=b1RedDxSL8c" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="LghF-4c6qfc" duration="10:32" title="Play: City Arts Salon interview with Artist Wanda E Payne" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/LghF-4c6qfc/mqdefault.jpg 320w, https://i.ytimg.com/vi/LghF-4c6qfc/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/LghF-4c6qfc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/LghF-4c6qfc/mqdefault.jpg 320w, https://i.ytimg.com/vi/LghF-4c6qfc/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon interview with Artist Wanda E Payne</h3>
+                <p class="cas-meta">Posted 25 May 2022 &middot; <a href="https://www.youtube.com/watch?v=LghF-4c6qfc" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="1d36Z4x30F4" duration="11:58" title="Play: City Arts Salon interview with artist Courtney Roberts" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/1d36Z4x30F4/mqdefault.jpg 320w, https://i.ytimg.com/vi/1d36Z4x30F4/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/1d36Z4x30F4/mqdefault.jpg" srcset="https://i.ytimg.com/vi/1d36Z4x30F4/mqdefault.jpg 320w, https://i.ytimg.com/vi/1d36Z4x30F4/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon interview with artist Courtney Roberts</h3>
+                <p class="cas-meta">Posted 25 May 2022 &middot; <a href="https://www.youtube.com/watch?v=1d36Z4x30F4" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="r8MmExixGtU" duration="21:03" title="Play: City Arts Salon Conversations an interview with artist Cory Neale" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/r8MmExixGtU/mqdefault.jpg 320w, https://i.ytimg.com/vi/r8MmExixGtU/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/r8MmExixGtU/mqdefault.jpg" srcset="https://i.ytimg.com/vi/r8MmExixGtU/mqdefault.jpg 320w, https://i.ytimg.com/vi/r8MmExixGtU/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an interview with artist Cory Neale</h3>
+                <p class="cas-meta">Posted 24 May 2022 &middot; <a href="https://www.youtube.com/watch?v=r8MmExixGtU" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="_goiP4rNbAg" duration="12:59" title="Play: City Arts Salon Conversations an interview with artist Jed Williams" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/_goiP4rNbAg/mqdefault.jpg 320w, https://i.ytimg.com/vi/_goiP4rNbAg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/_goiP4rNbAg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/_goiP4rNbAg/mqdefault.jpg 320w, https://i.ytimg.com/vi/_goiP4rNbAg/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an interview with artist Jed Williams</h3>
+                <p class="cas-meta">Posted 24 May 2022 &middot; <a href="https://www.youtube.com/watch?v=_goiP4rNbAg" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="11PH3DNWkR8" duration="14:58" title="Play: City Arts Salon Conversations an interview with artist Albert Fung" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/11PH3DNWkR8/mqdefault.jpg 320w, https://i.ytimg.com/vi/11PH3DNWkR8/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/11PH3DNWkR8/mqdefault.jpg" srcset="https://i.ytimg.com/vi/11PH3DNWkR8/mqdefault.jpg 320w, https://i.ytimg.com/vi/11PH3DNWkR8/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations an interview with artist Albert Fung</h3>
+                <p class="cas-meta">Posted 24 May 2022 &middot; <a href="https://www.youtube.com/watch?v=11PH3DNWkR8" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul></details>
+    </section>
+    <section class="qa-more" id="updates">
+        <h2>Updates, walkthroughs and channel notes <span class="cas-meta">(13)</span></h2>
+        <div class="wt-prose"><p>News from the gallery and walkthroughs of the shows, as the gallery posted them.</p></div>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="2X3SM0A13TU" duration="5:37" title="Play: City Arts Salon March 2025 Update" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/2X3SM0A13TU/mqdefault.jpg 320w, https://i.ytimg.com/vi/2X3SM0A13TU/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/2X3SM0A13TU/mqdefault.jpg" srcset="https://i.ytimg.com/vi/2X3SM0A13TU/mqdefault.jpg 320w, https://i.ytimg.com/vi/2X3SM0A13TU/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon March 2025 Update</h3>
+                <p class="cas-meta">Posted 16 March 2025 &middot; <a href="https://www.youtube.com/watch?v=2X3SM0A13TU" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="2JBbUlIUOPY" duration="5:42" title="Play: City Arts Salon update and video Walk through." poster="hqdefault" postersrcset="https://i.ytimg.com/vi/2JBbUlIUOPY/mqdefault.jpg 320w, https://i.ytimg.com/vi/2JBbUlIUOPY/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/2JBbUlIUOPY/mqdefault.jpg" srcset="https://i.ytimg.com/vi/2JBbUlIUOPY/mqdefault.jpg 320w, https://i.ytimg.com/vi/2JBbUlIUOPY/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon update and video Walk through.</h3>
+                <p class="cas-meta">Posted 30 January 2025 &middot; <a href="https://www.youtube.com/watch?v=2JBbUlIUOPY" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="tGtroH0n0Rg" duration="6:20" title="Play: City Arts Salon Episode 2" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/tGtroH0n0Rg/mqdefault.jpg 320w, https://i.ytimg.com/vi/tGtroH0n0Rg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/tGtroH0n0Rg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/tGtroH0n0Rg/mqdefault.jpg 320w, https://i.ytimg.com/vi/tGtroH0n0Rg/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Episode 2</h3>
+                <p class="cas-meta">Posted 11 October 2024 &middot; <a href="https://www.youtube.com/watch?v=tGtroH0n0Rg" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="kcrTgLpN8QQ" duration="3:42" title="Play: City Arts Salon" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/kcrTgLpN8QQ/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg" srcset="https://i.ytimg.com/vi/kcrTgLpN8QQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/kcrTgLpN8QQ/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon</h3>
+                <p class="cas-meta">Posted 10 October 2024 &middot; <a href="https://www.youtube.com/watch?v=kcrTgLpN8QQ" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="WXwjwkF2u5E" duration="4:13" title="Play: Into the light walkthrough at the City Arts Salon" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/WXwjwkF2u5E/mqdefault.jpg 320w, https://i.ytimg.com/vi/WXwjwkF2u5E/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/WXwjwkF2u5E/mqdefault.jpg" srcset="https://i.ytimg.com/vi/WXwjwkF2u5E/mqdefault.jpg 320w, https://i.ytimg.com/vi/WXwjwkF2u5E/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">Into the light walkthrough at the City Arts Salon</h3>
+                <p class="cas-meta">Posted 12 September 2024 &middot; <a href="https://www.youtube.com/watch?v=WXwjwkF2u5E" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="cKkvz2U_ghg" duration="3:24" title="Play: City Arts Salon Conversations #1" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/cKkvz2U_ghg/mqdefault.jpg 320w, https://i.ytimg.com/vi/cKkvz2U_ghg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/cKkvz2U_ghg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/cKkvz2U_ghg/mqdefault.jpg 320w, https://i.ytimg.com/vi/cKkvz2U_ghg/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Conversations #1</h3>
+                <p class="cas-meta">Posted 24 April 2024 &middot; <a href="https://www.youtube.com/watch?v=cKkvz2U_ghg" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul>
+        <details class="cas-more"><summary>7 more videos</summary>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="QtMZBXn9xms" duration="2:37" title="Play: Dialogue III Abstraction in conversation Walkthrough featuring Allison Hudson and Albert Fung" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/QtMZBXn9xms/mqdefault.jpg 320w, https://i.ytimg.com/vi/QtMZBXn9xms/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/QtMZBXn9xms/mqdefault.jpg" srcset="https://i.ytimg.com/vi/QtMZBXn9xms/mqdefault.jpg 320w, https://i.ytimg.com/vi/QtMZBXn9xms/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">Dialogue III Abstraction in conversation Walkthrough featuring Allison Hudson and Albert Fung</h3>
+                <p class="cas-meta">Posted 24 March 2024 &middot; <a href="https://www.youtube.com/watch?v=QtMZBXn9xms" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="qSOUCpEK1po" duration="3:03" title="Play: City Arts Salon “DIALOGUE II” Updates" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/qSOUCpEK1po/mqdefault.jpg 320w, https://i.ytimg.com/vi/qSOUCpEK1po/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/qSOUCpEK1po/mqdefault.jpg" srcset="https://i.ytimg.com/vi/qSOUCpEK1po/mqdefault.jpg 320w, https://i.ytimg.com/vi/qSOUCpEK1po/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon “DIALOGUE II” Updates</h3>
+                <p class="cas-meta">Posted 25 October 2023 &middot; <a href="https://www.youtube.com/watch?v=qSOUCpEK1po" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="oMX1LyPSYR4" duration="6:47" title="Play: City Arts Salon News and Updates June 2023" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/oMX1LyPSYR4/mqdefault.jpg 320w, https://i.ytimg.com/vi/oMX1LyPSYR4/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/oMX1LyPSYR4/mqdefault.jpg" srcset="https://i.ytimg.com/vi/oMX1LyPSYR4/mqdefault.jpg 320w, https://i.ytimg.com/vi/oMX1LyPSYR4/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon News and Updates June 2023</h3>
+                <p class="cas-meta">Posted 14 June 2023 &middot; <a href="https://www.youtube.com/watch?v=oMX1LyPSYR4" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="4ru9TFwdDXA" duration="8:17" title="Play: City Arts Salon’s News and Updates 5/14/23" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/4ru9TFwdDXA/mqdefault.jpg 320w, https://i.ytimg.com/vi/4ru9TFwdDXA/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/4ru9TFwdDXA/mqdefault.jpg" srcset="https://i.ytimg.com/vi/4ru9TFwdDXA/mqdefault.jpg 320w, https://i.ytimg.com/vi/4ru9TFwdDXA/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon’s News and Updates 5/14/23</h3>
+                <p class="cas-meta">Posted 14 May 2023 &middot; <a href="https://www.youtube.com/watch?v=4ru9TFwdDXA" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="cFfDwrBrHeE" duration="4:58" title="Play: City Arts Salon April 2023 News an Updates" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/cFfDwrBrHeE/mqdefault.jpg 320w, https://i.ytimg.com/vi/cFfDwrBrHeE/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/cFfDwrBrHeE/mqdefault.jpg" srcset="https://i.ytimg.com/vi/cFfDwrBrHeE/mqdefault.jpg 320w, https://i.ytimg.com/vi/cFfDwrBrHeE/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon April 2023 News an Updates</h3>
+                <p class="cas-meta">Posted 14 April 2023 &middot; <a href="https://www.youtube.com/watch?v=cFfDwrBrHeE" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="ZJJtftj9SCw" duration="3:52" title="Play: City Arts Salon Fall 2022 Season Final" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/ZJJtftj9SCw/mqdefault.jpg 320w, https://i.ytimg.com/vi/ZJJtftj9SCw/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/ZJJtftj9SCw/mqdefault.jpg" srcset="https://i.ytimg.com/vi/ZJJtftj9SCw/mqdefault.jpg 320w, https://i.ytimg.com/vi/ZJJtftj9SCw/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Fall 2022 Season Final</h3>
+                <p class="cas-meta">Posted 22 December 2022 &middot; <a href="https://www.youtube.com/watch?v=ZJJtftj9SCw" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="CHOcMw7_RJc" duration="3:19" title="Play: City Arts Salon Podcast" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/CHOcMw7_RJc/mqdefault.jpg 320w, https://i.ytimg.com/vi/CHOcMw7_RJc/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/CHOcMw7_RJc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/CHOcMw7_RJc/mqdefault.jpg 320w, https://i.ytimg.com/vi/CHOcMw7_RJc/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Podcast</h3>
+                <p class="cas-meta">Posted 21 June 2022 &middot; <a href="https://www.youtube.com/watch?v=CHOcMw7_RJc" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul></details>
+    </section>
+    <section class="qa-more" id="events">
+        <h2>Events, television, a podcast and a performance <span class="cas-meta">(3)</span></h2>
+        <div class="wt-prose"><p>A television visit, an October 2022 performance and a podcast episode from 2026.</p></div>
+        <ul class="cas-grid">
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="FlHFOD_qIjw" duration="32:48" title="Play: City Arts Salon Gallery Events: The Art of Collaboration Podcast Ep01" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/FlHFOD_qIjw/mqdefault.jpg 320w, https://i.ytimg.com/vi/FlHFOD_qIjw/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/FlHFOD_qIjw/mqdefault.jpg" srcset="https://i.ytimg.com/vi/FlHFOD_qIjw/mqdefault.jpg 320w, https://i.ytimg.com/vi/FlHFOD_qIjw/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon Gallery Events: The Art of Collaboration Podcast Ep01</h3>
+                <p class="cas-meta">Posted 26 October 2026 &middot; <a href="https://www.youtube.com/watch?v=FlHFOD_qIjw" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="iSaDIMsYL3I" duration="29:55" title="Play: City Arts Salon on Fox 29&#x27;s Good Day Uncut 3/28" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/iSaDIMsYL3I/mqdefault.jpg 320w, https://i.ytimg.com/vi/iSaDIMsYL3I/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/iSaDIMsYL3I/mqdefault.jpg" srcset="https://i.ytimg.com/vi/iSaDIMsYL3I/mqdefault.jpg 320w, https://i.ytimg.com/vi/iSaDIMsYL3I/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">City Arts Salon on Fox 29's Good Day Uncut 3/28</h3>
+                <p class="cas-meta">Posted 7 March 2025 &middot; <a href="https://www.youtube.com/watch?v=iSaDIMsYL3I" rel="noopener">On YouTube</a></p>
+            </li>
+            <li class="cas-card">
+                <div class="report-thumb"><lite-yt videoid="Z0bwf_g1B_Y" duration="11:42" title="Play: Salome Cosmique Performance at the City Arts Salon October 22, 2022" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Z0bwf_g1B_Y/mqdefault.jpg 320w, https://i.ytimg.com/vi/Z0bwf_g1B_Y/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Z0bwf_g1B_Y/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Z0bwf_g1B_Y/mqdefault.jpg 320w, https://i.ytimg.com/vi/Z0bwf_g1B_Y/hqdefault.jpg 480w" alt="" loading="lazy" decoding="async"></lite-yt></div>
+                <h3 class="report-title">Salome Cosmique Performance at the City Arts Salon October 22, 2022</h3>
+                <p class="cas-meta">Posted 7 November 2022 &middot; <a href="https://www.youtube.com/watch?v=Z0bwf_g1B_Y" rel="noopener">On YouTube</a></p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="qa-more" id="around">
+        <h2>Around the gallery</h2>
+        <ul class="cas-list">
+<li>The gallery's March 2025 update says it supported the Germantown Jazz Festival with a dinner and live music on Sunday 30 March 2025. <a href="https://www.youtube.com/watch?v=2X3SM0A13TU" rel="noopener">Watch</a></li>
+<li>The October 2024 update puts the gallery in the Philadelphia Open Studio tours on Saturday 19 October. <a href="https://www.youtube.com/watch?v=kcrTgLpN8QQ" rel="noopener">Watch</a></li>
+        </ul>
+    </section>
+
+    <section class="qa-more" id="artists">
+        <h2>The artists <span class="cas-meta">(38)</span></h2>
+        <div class="wt-prose"><p>The artists the gallery lists on its own artists page, in the gallery's order and spelling.
+        <a href="https://www.cityartssalon.com/artists" rel="noopener">See them on the gallery's site</a>.</p></div>
+        <ul class="cas-artists">
+            <li>Linda Gail Sanders</li>
+            <li>Tory Smith</li>
+            <li>Gloria Gammage-Davis</li>
+            <li>vuLoN_</li>
+            <li>Keshida Layone</li>
+            <li>Oronde Kairi</li>
+            <li>Gail Lloyd</li>
+            <li>Abbey Stace</li>
+            <li>Francis Beaty</li>
+            <li>Robin Tedesco</li>
+            <li>Lisa Fedon</li>
+            <li>Robert Zurer</li>
+            <li>Mia Fabrizio</li>
+            <li>Alan Levine</li>
+            <li>Cory Neale</li>
+            <li>Rochelle Marcus Dinkin</li>
+            <li>Prince Ade Oyelami</li>
+            <li>Sofya Mirvis</li>
+            <li>Wendy Osterweil</li>
+            <li>Lauren E. Peters</li>
+            <li>Kenny White</li>
+            <li>Allison Hudson</li>
+            <li>Albert Fung</li>
+            <li>Ana Vizcarra Rankin</li>
+            <li>Philippa Beardsley</li>
+            <li>Rachel Romano</li>
+            <li>Laura Demme</li>
+            <li>Mikel Elam</li>
+            <li>Daniel Lopez Venture</li>
+            <li>Katheleen Studebaker</li>
+            <li>Sandi Neiman Lovitz</li>
+            <li>Dan Rose</li>
+            <li>Stanwyck Cromwell</li>
+            <li>Constance McBride</li>
+            <li>Cathey White</li>
+            <li>David Calloway</li>
+            <li>Salome Cosmique</li>
+            <li>Anthony Johnson</li>
+        </ul>
+    </section>
+
+    <section class="qa-more" id="more-hubs">
+        <div class="wt-prose">
+<h2>More hubs</h2>
+<p class="cas-meta">Also in Philadelphia</p>
+<ul class="cas-list">
+<li><a href="hubs/black-and-nobel/">Black and Nobel</a></li>
+<li><a href="hubs/easy-mo-bee/">Easy Mo Bee</a></li>
+<li><a href="hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a></li>
+</ul>
+<p class="cas-meta"><a class="wt-at" href="hubs/">All hubs</a></p>
+        </div>
+    </section>
+
+    <section class="qa-more" id="about-this-page">
+        <h2>About this page</h2>
+        <div class="wt-prose">
+            <p>The gallery's own pages are at <a href="https://www.cityartssalon.com" rel="noopener">cityartssalon.com</a> and its channel is
+            <a href="https://www.youtube.com/channel/UCJin6dKFPu3jW54SfD28gow" rel="noopener">City Arts Salon on YouTube</a>. We Them Media made this page from the gallery's public videos and website.
+            The March 2011 start is from the gallery's <a href="https://www.cityartssalon.com/about-1" rel="noopener">About page</a>. Titles are the gallery's own as posted. Dates, lengths and counts were read from the channel on 19 November 2026. The two quoted lines come from the captions YouTube shows on the videos and have not been checked against the audio.</p>
+            <p>Our own videos filmed in Germantown and around Philadelphia are on the <a href="philadelphia.html">Philadelphia hub</a>. Anyone named in a video can ask us to change or remove their name, in writing, at <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a>.</p>
+        </div>
+    </section>
+</div>
+</article>
+
+<section class="wrap ask" aria-label="Support us">
+    <div class="ask-in">
+        <span class="ask-k">Keep this going</span>
+        <p class="ask-t"><a href="onequestion.html">Join the One Question</a>: teach one person how money works on camera and, if your entry passes, share in the bounty. <span data-count="oq_count" data-count-cap>More than 50</span> people have been asked so far. It closes Thursday 10 December.</p>
+        <div class="ask-cta">
+            <a class="btn btn-primary" href="onequestion.html#join">Join the One Question</a>
+            <a class="btn btn-line" href="supporter.html">Support us</a>
+            <a class="btn btn-line" href="film.html">Film one near you</a>
+        </div>
+    </div>
+</section>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="where-to-start.html">Watch first</a></li>
+                    <li><a href="portfolio.html">Watch</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="fascism.html">Fascism</a></li>
+                    <li><a href="clips.html">Clips</a></li>
+                    <li><a href="library.html">The library</a></li>
+                    <li><a href="places.html">Where we filmed</a></li>
+                    <li><a href="guests.html">Who is on the tape</a></li>
+                    <li><a href="hubs/">Hubs</a></li>
+                    <li><a href="dispatches.html">Updates</a></li>
+                    <li><a href="podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="start.html">About</a></li>
+                    <li><a href="about.html">Mission</a></li>
+                    <li><a href="history.html">How this started</a></li>
+                    <li><a href="people.html">Correspondents</a></li>
+                    <li><a href="team.html">The editor roster</a></li>
+                    <li><a href="books.html">Books from the community</a></li>
+                    <li><a href="state.html">State of the network</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="ledger.html">What we have not published</a></li>
+                    <li><a href="privacy.html">What this site keeps about you</a></li>
+                    <li><a href="privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="supporter.html">Support</a></li>
+                    <li><a href="work-with-us.html">Work with us</a></li>
+                    <li><a href="dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="onequestion.html">One Question</a></li>
+                    <li><a href="commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<aside aria-label="Newsletter"><a href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" class="wtm-newsletter-pill" aria-label="The We Them Weekly, once a week by email: what went up and what we are asking next">The We Them Weekly, once a week by email <span class="wtm-newsletter-pill-arrow">&rarr;</span></a></aside>
+<script src="wtm-player.js" defer></script>
+<script src="wtm-core.js" defer></script>
+</body>
+</html>

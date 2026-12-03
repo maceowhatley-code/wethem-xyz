@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Leon Knight says at FWB Fest 2024 in Idyllwild, California, that the people there are down to fund ideas, and that he wants to direct animation next.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/fwb-fest-2024/fku1ynxbnoa">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas · FWB Fest 2024, Idyllwild, California · We Them Media">
+    <meta property="og:description" content="Leon Knight says at FWB Fest 2024 in Idyllwild, California, that the people there are down to fund ideas, and that he wants to direct animation next.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/fwb-fest-2024/fku1ynxbnoa">
+    <meta property="og:image" content="https://i.ytimg.com/vi/FkU1ynxbNOA/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/FkU1ynxbNOA/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas">
+    <title>Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas · FWB Fest 2024, Idyllwild, California &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "FWB Fest 2024, Idyllwild, California",
+   "item": "https://wethem.xyz/hubs/fwb-fest-2024"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-11-18" data-pf-who="We Them Media" data-pf-show="FWB Fest 2024, Idyllwild, California" data-pf-partner="fwb-fest-2024">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">FWB Fest 2024, Idyllwild, California</a></li><li aria-current="page">Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas</h1>
+<p class="wt-byline">FWB Fest 2024, Idyllwild, California &middot; Saturday 3 August 2024</p>
+<button type="button" class="hub-play hub-thumb" data-v="FkU1ynxbNOA" data-t="Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas" aria-label="Play the video: Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas"><img src="https://i.ytimg.com/vi/FkU1ynxbNOA/hqdefault.jpg" alt="Thumbnail of the video: Leon Knight Says People at FWB Fest 2024 Are Down to Fund Ideas" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Leon Knight says at FWB Fest 2024 in Idyllwild, California, that the people there are down to fund ideas, and that he wants to direct animation next. He talks about his bands, his songs, and getting signed, and closes with a freestyle. The recording is an edited cut of a 24-minute interview, and its language is as spoken. Filmed by Maceo for We Them Media at FWB Fest 2024 in Idyllwild, California, Saturday 3 August 2024.</p>
+</div>
+<p class="hub-note">From We Them Media. Published Wednesday 18 November 2026.</p>
+<p class="hub-note">Executive produced by C.Y. Lee. Made possible by the Patrons of We Them Media.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=FkU1ynxbNOA" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<p class="wt-note">The video is an edited cut of the interview. This transcript follows the video, and its language is as spoken.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s1"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:01 on YouTube (opens in a new tab)">0:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>He said, yeah, it&#x27;ll be. Um, what&#x27;s up everybody and welcome to another episode of We the Niggas. Today I&#x27;m out here in the mountains of Idyllwild, California, closing out FWB Fest with the one, the only, Leon Knight.</p>
+<p id="s13"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=13s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:13 on YouTube (opens in a new tab)">0:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>King of rock and roll.</p>
+<p id="s14"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=14s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:14 on YouTube (opens in a new tab)">0:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>King of rock and roll. Don&#x27;t let me miss the point. Uh, how are you doing today?</p>
+<p id="s18"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=18s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:18 on YouTube (opens in a new tab)">0:18</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, I&#x27;m good, man. Um, came out here, um, with my friends The Park.</p>
+<p id="s22"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=22s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:22 on YouTube (opens in a new tab)">0:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Shout out to The Park.</p>
+<p id="s23"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=23s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:23 on YouTube (opens in a new tab)">0:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, they had me, um, performing some songs with them. We had these songs that went pretty crazy on the blockchain, man. Yeah, and I just love working with those dudes, man. We&#x27;ve been locked in. I&#x27;ve become like a revolving member of the band, you know.</p>
+<p id="s35"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=35s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:35 on YouTube (opens in a new tab)">0:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I noticed that.</p>
+<p id="s36"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=36s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:36 on YouTube (opens in a new tab)">0:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, no, it feels really good. It feels really good. Yeah, you know, because it&#x27;s like genuine. I&#x27;ve never been in a band before. Before that, I always, um, had my own band and led bands like since I was mad young, like 17.</p>
+<p id="s46"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=46s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:46 on YouTube (opens in a new tab)">0:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, really?</p>
+<p id="s47"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=47s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:47 on YouTube (opens in a new tab)">0:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I got signed when I was 17 and then, uh, moved to LA and it was doing bands since then.</p>
+<p id="s52"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=52s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:52 on YouTube (opens in a new tab)">0:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How&#x27;d you first get connected with The Park though? They kind of brought you into this Web3 space?</p>
+<p id="s55"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=55s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:55 on YouTube (opens in a new tab)">0:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, through my boy Tim Anderson. He was like a mentor to my older brother and, you know, I was just around and hanging out and then me and Tim became friends. Naturally. Yeah, so then I started hanging out with them and yeah, we did a session with the Park. It was magic, man. We just made, uh, I Don&#x27;t Care About Your Man, our very first session.</p>
+<p id="s70"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=70s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:10 on YouTube (opens in a new tab)">1:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh yeah, you guys performed that today. That&#x27;s pretty dope.</p>
+<p id="s72"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=72s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:12 on YouTube (opens in a new tab)">1:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And that song is like a monster. That&#x27;s like better than all my other songs, my own shit.</p>
+<p id="s77"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=77s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:17 on YouTube (opens in a new tab)">1:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I hear that. It&#x27;s definitely fun. You know, my first song, I told you earlier, the first song I ever heard by you was, uh, Was in the Submarine. I&#x27;d love to hear like how you came to make that song because that for me was kind of like an introduction to Leon Knight. My friend Gennaro, shout out Gennaro, he had me, he played that for me like 30 times in a row.</p>
+<p id="s91"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=91s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:31 on YouTube (opens in a new tab)">1:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, that shit is like social experiment, you know.</p>
+<p id="s96"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=96s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:36 on YouTube (opens in a new tab)">1:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, reacting to the world, commenting on the world?</p>
+<p id="s99"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=99s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:39 on YouTube (opens in a new tab)">1:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, like kind of. I made a song about Coachella artist pass because -- about the Coachella artist passes because I was lucky, just blown. I couldn&#x27;t get an artist pass, you know what I mean? So I made a song about that shit, about people being thirsty for it, and that is what went viral first. And then after that, I was like, okay, if there&#x27;s things people are talking about that are trending, you know what I mean, I try to make a song about it, but it&#x27;s just got to be a good song. It can&#x27;t be like You know, you can&#x27;t just say the name of the fucking event that happened in like --</p>
+<p id="s123"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=123s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:03 on YouTube (opens in a new tab)">2:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>30 times.</p>
+<p id="s123-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=123s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:03 on YouTube (opens in a new tab)">2:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, Trump shooter, Trump shooter, Trump shooter, Trump. You gotta have like bars, it&#x27;s gotta have like a -- so that&#x27;s why people would be like hitting me up to like any, any world event that happens, any fucking world event. I get a text message, niggas just be sending me beats. Like Donald Trump got shot, niggas just sent me beats with no context. But I&#x27;m like, man, it&#x27;s fun because I get to show off my animation, which is like the whole point. You know what I mean? Um, but yeah, rapping, I&#x27;m not just too crazy about it. It&#x27;s just more like a -- it&#x27;s a -- it&#x27;s a -- I can express a different idea than I can with singing. You just be more arrogant, like say crazier shit, get away with it.</p>
+<p id="s156"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=156s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:36 on YouTube (opens in a new tab)">2:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s like --</p>
+<p id="s157"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=157s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:37 on YouTube (opens in a new tab)">2:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>it&#x27;s like rap armor, you know what I mean? You know, I didn&#x27;t know about slapping the bitches and be fucking Nickelodeon. Yeah, you know what I&#x27;m saying? So yeah, rappers get a lot of, uh --</p>
+<p id="s169"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=169s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:49 on YouTube (opens in a new tab)">2:49</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>They&#x27;re clapping because the sun just fell behind the rock.</p>
+<p id="s171"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=171s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:51 on YouTube (opens in a new tab)">2:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>White people, am I right?</p>
+<p id="s175"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:55 on YouTube (opens in a new tab)">2:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Shout out to the universe. What&#x27;s it called?</p>
+<p id="s177"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=177s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:57 on YouTube (opens in a new tab)">2:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I love white people. That was just a joke.</p>
+<p id="s180"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=180s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:00 on YouTube (opens in a new tab)">3:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>There&#x27;s no no hate on white people.</p>
+<p id="s181"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=181s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:01 on YouTube (opens in a new tab)">3:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>My track record is my track record is Dr. Umar would not be proud of me.</p>
+<p id="s186"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=186s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:06 on YouTube (opens in a new tab)">3:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Let it be known.</p>
+<p id="s188"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=188s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:08 on YouTube (opens in a new tab)">3:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Dr. Umar.</p>
+<p id="s189"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=189s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:09 on YouTube (opens in a new tab)">3:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Dr. Umar is probably not fucking with We Them Niggas podcast himself that much.</p>
+<p id="s192"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=192s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:12 on YouTube (opens in a new tab)">3:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yeah, no.</p>
+<p id="s192-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=192s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:12 on YouTube (opens in a new tab)">3:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>One day you&#x27;re welcome to Dr. Umar to come and let us know your perspectives. You know, we we don&#x27;t hate on the doctors out there.</p>
+<p id="s197"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=197s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:17 on YouTube (opens in a new tab)">3:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We would love to talk to you, Dr. Umar.</p>
+<p id="s199"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=199s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:19 on YouTube (opens in a new tab)">3:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, what&#x27;s it called? But how has it been to be, uh, at FWD Fest? This is the most Web3 event you&#x27;ve been to?</p>
+<p id="s204"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=204s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:24 on YouTube (opens in a new tab)">3:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, yeah, it&#x27;s the first one, man. It was cool, man. I met mad cool people, man. Um, it&#x27;s so cool how, um, willing the people are here to, um -- yeah, I dropped my damn straw in my drink. I didn&#x27;t litter, it was somebody else. But yeah, the people are so down to fund ideas here, man. Like, good ideas though.</p>
+<p id="s224"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=224s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:44 on YouTube (opens in a new tab)">3:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s225"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=225s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:45 on YouTube (opens in a new tab)">3:45</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know what I mean? And it&#x27;s like, I don&#x27;t know, being a music artist that does animation and all that type of shit, um, you know, it&#x27;s just so time-consuming and expensive. I felt like I had to blow up as a music artist first.</p>
+<p id="s235"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=235s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:55 on YouTube (opens in a new tab)">3:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s236"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=236s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:56 on YouTube (opens in a new tab)">3:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>To, uh, be able to sustain, to make films and animation and shit.</p>
+<p id="s240"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=240s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:00 on YouTube (opens in a new tab)">4:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>But that&#x27;s what you think to work towards, just like films?</p>
+<p id="s242"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=242s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:02 on YouTube (opens in a new tab)">4:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I want to do movies, TV shows.</p>
+<p id="s245"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=245s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:05 on YouTube (opens in a new tab)">4:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. What inspires you to even think about that? Like, I didn&#x27;t know that.</p>
+<p id="s249"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=249s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:09 on YouTube (opens in a new tab)">4:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, really? Yeah, but well, I mean, the submarine -- like, you don&#x27;t like the submarine song because it&#x27;s the song, bro. You like it because of the video.</p>
+<p id="s255"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=255s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:15 on YouTube (opens in a new tab)">4:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I mean, I think the video is what made it funny, but honestly, I was driving Uber Eats just listening to music. Like, I didn&#x27;t even know there was a video like that.</p>
+<p id="s261"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=261s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:21 on YouTube (opens in a new tab)">4:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, that&#x27;s crazy. A good song first, but I don&#x27;t know, I don&#x27;t think it would have blew up without the video.</p>
+<p id="s267"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=267s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:27 on YouTube (opens in a new tab)">4:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I, I believe that. I believe that. I feel like that&#x27;s for social media.</p>
+<p id="s270"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=270s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:30 on YouTube (opens in a new tab)">4:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, it was like a low-key, like a SpongeBob episode.</p>
+<p id="s273"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=273s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:33 on YouTube (opens in a new tab)">4:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I mean, that&#x27;s true, that&#x27;s true. Are you a big SpongeBob fan?</p>
+<p id="s277"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=277s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:37 on YouTube (opens in a new tab)">4:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, when I was a kid.</p>
+<p id="s280"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=280s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:40 on YouTube (opens in a new tab)">4:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, what would you say, like, in the world of multimedia, complex media, like film, stuff like that, what kind of stuff would you like -- do you aspire to, if that makes sense?</p>
+<p id="s287"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=287s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:47 on YouTube (opens in a new tab)">4:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I love Robert Rodriguez, um, the Spy Kids movies. I like, just like the way he makes films, man, like, like Sin City, shit like that. I want to make films like that, like all on green screen and like mix -- just like mixed media type shit. But I&#x27;m really obsessed with the idea of like real people on these fake backdrops. You know what I mean? Just over-exaggerated, you know what I mean? So yeah, Robert Rodriguez, I love his movies. Definitely want to work with that dude. So yeah, that&#x27;s what I would say is the inspiration for me in the film.</p>
+<p id="s314"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=314s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:14 on YouTube (opens in a new tab)">5:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And what about in the world of music?</p>
+<p id="s315"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=315s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:15 on YouTube (opens in a new tab)">5:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, I like it, like Steve Vai, shit like that, like instrumental guitar music, you know what I mean? I&#x27;m like slowly building -- Who is Steve Vai? Oh, Steve Vai is a sick guitarist, amazing guitarist and composer, really. Frank Gambale, cats like that. That&#x27;s mostly what I listen to if I&#x27;m just like listening to music by myself. It&#x27;s like instrumental guitar shit.</p>
+<p id="s336"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=336s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:36 on YouTube (opens in a new tab)">5:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When did you start playing guitar? I saw you up there looking sick.</p>
+<p id="s339"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=339s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:39 on YouTube (opens in a new tab)">5:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I got one for Christmas, man, when I was like 10. And I just had picked it up on and off throughout life. I still got a lot of work to do. I&#x27;m like, I&#x27;m all right.</p>
+<p id="s347"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=347s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:47 on YouTube (opens in a new tab)">5:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I mean, I thought you sounded dope at the Fridays at the Park yesterday. And then like today, you&#x27;re up there playing the guitar and with stage presence. I feel like it takes a lot to do the song right.</p>
+<p id="s356"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=356s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:56 on YouTube (opens in a new tab)">5:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You got to put on a show, man. You know what I mean? I can&#x27;t just stand there with the microphone and sing. You got to put on a show. Yeah, somebody&#x27;s got to do it because y&#x27;all ain&#x27;t.</p>
+<p id="s365"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=365s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:05 on YouTube (opens in a new tab)">6:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s true, that&#x27;s true. They gave you a stage for a reason.</p>
+<p id="s368"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=368s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:08 on YouTube (opens in a new tab)">6:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>King of rock and roll, man.</p>
+<p id="s369"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=369s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:09 on YouTube (opens in a new tab)">6:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>King of rock and roll. What is it like to be the king of rock and roll at a crypto Web3 event?</p>
+<p id="s374"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=374s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:14 on YouTube (opens in a new tab)">6:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s dope.</p>
+<p id="s377"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=377s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:17 on YouTube (opens in a new tab)">6:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, like outside of like people funding --</p>
+<p id="s378"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:18 on YouTube (opens in a new tab)">6:18</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Being the king of rock and roll is great everywhere.</p>
+<p id="s379"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=379s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:19 on YouTube (opens in a new tab)">6:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah, but outside of like funding great ideas, like what do you think about like the -- just like this event as a premise as a whole? Like we&#x27;re at out here for music festival, crypto conference?</p>
+<p id="s387"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=387s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:27 on YouTube (opens in a new tab)">6:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, it&#x27;s cool. It&#x27;s just bringing all the cool nerds together, bro. Like, everybody I met has been nerdy as fuck and cool as hell, you know what I mean?</p>
+<p id="s394"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=394s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:34 on YouTube (opens in a new tab)">6:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, definitely.</p>
+<p id="s395"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=395s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:35 on YouTube (opens in a new tab)">6:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, just like me, you know what I mean?</p>
+<p id="s397"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=397s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:37 on YouTube (opens in a new tab)">6:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I&#x27;m right here on a rock in a mountain in California talking about crypto to a man I discovered through meme rap on Instagram through my friend vicariously.</p>
+<p id="s408"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=408s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:48 on YouTube (opens in a new tab)">6:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, the meme rap is fun, bro. I&#x27;m never gonna stop, but, um, I just want to get into some more stuff, man. Actually, at this festival, I met this dude that, um, that, um, he was like -- we were just talking about stuff, you know what I mean, for animation and stuff. And then I showed him, um, one of my videos. He was like, yo, I work at -- I&#x27;m one of the producers of Robot Chicken. Like, you should direct an episode.</p>
+<p id="s426"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=426s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:06 on YouTube (opens in a new tab)">7:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s super cool.</p>
+<p id="s427"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=427s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:07 on YouTube (opens in a new tab)">7:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But I&#x27;m like, making the meme stuff, I&#x27;m not really -- really, that&#x27;s not -- that wasn&#x27;t the context I was thinking about it. But I&#x27;m like, yo, that shit would make -- like, that style, just my direction style. Yeah, yeah, it&#x27;s like totally some Robot Chicken shit. Like, I could totally do it. But it was cool. Yeah, I was telling him, um, you know, with a Black writer, Robot Chicken would be amazing because you can just -- you can like talk about nigga shit on Robot Chicken. Yeah, never been done. Like, if we make Robot Chicken for like the -- for like young niggas, that shit would be the biggest.</p>
+<p id="s454"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=454s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:34 on YouTube (opens in a new tab)">7:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>People be dying.</p>
+<p id="s456"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=456s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:36 on YouTube (opens in a new tab)">7:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, so I mean, but that was cool. I didn&#x27;t -- it just got my gears turning because I had -- I wrote -- I&#x27;ve been writing a television series for like low-key since in high school, man. I&#x27;ve had the name and But I got a whole thing written, but this is all stuff that I like did test animation for and all that and just put on the shelf because I felt like I had to blow up, you know, doing this music shit first. Yeah, then I come to like a Web3 event and like I&#x27;m talking to people, it&#x27;s like, no, it&#x27;s just as easy as making a deck and sending it, and like I could probably help you get funding for this because that&#x27;s a good idea. And I&#x27;m like, wait, really? There&#x27;s no like movie studio, record label, fucking, I don&#x27;t know, weird intentions and like run around, you know what I mean? Cats are just like, nah, I&#x27;ve done it before, I can help you.</p>
+<p id="s491"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=491s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:11 on YouTube (opens in a new tab)">8:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah, yeah.</p>
+<p id="s493"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=493s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:13 on YouTube (opens in a new tab)">8:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I think people are just so down to, um, help make good art. So yeah, this shit gonna save the world for real.</p>
+<p id="s498"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=498s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:18 on YouTube (opens in a new tab)">8:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You heard that? It&#x27;s gonna save the world.</p>
+<p id="s501"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=501s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:21 on YouTube (opens in a new tab)">8:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s gonna save the world when we stop calling it crypto. Like, if we just call it money, like, they&#x27;ll be like, what are you talking about? Like, you don&#x27;t got money? Like, what? No, you don&#x27;t. Oh, you must not got no money. You know what I mean? Yeah, because like, we all sending it to each other and all that type of shit.</p>
+<p id="s517"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=517s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:37 on YouTube (opens in a new tab)">8:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, that&#x27;s true. It is just money at the end of the day. Do you feel like your understanding of money has shifted being at like a crypto Web3 event?</p>
+<p id="s524"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=524s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:44 on YouTube (opens in a new tab)">8:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>My understanding of money?</p>
+<p id="s526"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=526s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:46 on YouTube (opens in a new tab)">8:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I feel like being in Web3, my understanding of money has shifted dramatically over the course of like 2 years. And so I&#x27;m curious, like --</p>
+<p id="s534"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:54 on YouTube (opens in a new tab)">8:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I don&#x27;t know, man, I&#x27;m pretty bad with money, to be honest. I&#x27;m not the nigga to ask about money. I make rock and roll music in 2000 -- 2024.</p>
+<p id="s543"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=543s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:03 on YouTube (opens in a new tab)">9:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, and so what&#x27;s that like? What&#x27;s it like to be making --</p>
+<p id="s546"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=546s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:06 on YouTube (opens in a new tab)">9:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Rock and roll&#x27;s dead. I&#x27;m just a little bit ahead of the curve, but it&#x27;s gonna catch up.</p>
+<p id="s549"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=549s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:09 on YouTube (opens in a new tab)">9:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And you think so?</p>
+<p id="s550"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=550s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:10 on YouTube (opens in a new tab)">9:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yeah, for sure. For classic rock, like that sound? Yeah, it&#x27;s gonna come back.</p>
+<p id="s554"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=554s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:14 on YouTube (opens in a new tab)">9:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Who do you feel like is pushing us like back in that direction?</p>
+<p id="s557"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=557s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:17 on YouTube (opens in a new tab)">9:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Nobody, nigga. Lenny Kravitz, maybe the only one still making that type of shit from as far as I know. I could be wrong though.</p>
+<p id="s563"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=563s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:23 on YouTube (opens in a new tab)">9:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so what role do you want to play in that? You say you want -- you&#x27;re ahead of the curve, but like, do you feel like you&#x27;d like to repopularize that? And why do you feel like it needs to be, or that&#x27;s worth doing? Like, why shouldn&#x27;t it die?</p>
+<p id="s575"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=575s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:35 on YouTube (opens in a new tab)">9:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, to repopularize. Yeah, you know what? Yeah, I don&#x27;t know. I was trying to think of some deep shit, but yeah, fuck it. Yeah, let&#x27;s repopularize it.</p>
+<p id="s583"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:43 on YouTube (opens in a new tab)">9:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>As opposed to?</p>
+<p id="s584"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=584s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:44 on YouTube (opens in a new tab)">9:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I mean, as opposed to -- I don&#x27;t know, man. People listen to -- people, a lot of people just haven&#x27;t heard like original classic rock, like good new original classic rock, like that sound. It&#x27;s really like that singing style, like, oh yeah.</p>
+<p id="s597"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=597s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:57 on YouTube (opens in a new tab)">9:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And who are people you look up to that, that were doing that, or that you feel like were the originals?</p>
+<p id="s601"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=601s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:01 on YouTube (opens in a new tab)">10:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Fucking Prince. Michael, um, Sammy Hagar from Van Halen, shit, David Lee Roth. David Lee Roth, yeah, for sure, because he, he was on the attack sounding -- I heard like a, I heard like a, um, a cappella in him singing and he sounded fucking nuts. And I was like, like, like, like, like crazy, like a drunk-ass white man. Like, oh yeah, but I was kind of like mocking that when I started like making like rock rock shit. And I was like, wait, no, that actually sounds fucking dope. Oh yeah.</p>
+<p id="s630"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=630s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:30 on YouTube (opens in a new tab)">10:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s631"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=631s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:31 on YouTube (opens in a new tab)">10:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh! Like, that&#x27;s it?</p>
+<p id="s633"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=633s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:33 on YouTube (opens in a new tab)">10:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s633-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=633s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:33 on YouTube (opens in a new tab)">10:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s what I&#x27;m bringing back, like that.</p>
+<p id="s635"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=635s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:35 on YouTube (opens in a new tab)">10:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Like, it&#x27;s energy.</p>
+<p id="s636"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=636s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:36 on YouTube (opens in a new tab)">10:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The energy, yeah, like that James Brown shit. Come on! You know what I mean?</p>
+<p id="s640"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=640s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:40 on YouTube (opens in a new tab)">10:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nah, I do hear that.</p>
+<p id="s641"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=641s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:41 on YouTube (opens in a new tab)">10:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Shit, and them good -- and that good music, man. The melody&#x27;s like a song, nigga.</p>
+<p id="s646"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=646s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:46 on YouTube (opens in a new tab)">10:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What do you think of music as it is right now? Like, like the landscape as it exists?</p>
+<p id="s649"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=649s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:49 on YouTube (opens in a new tab)">10:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, it&#x27;s just mad accessible, so it&#x27;s gonna be a whole bunch of bullshit because it&#x27;s just like -- I remember growing up, I was the only nigga with a studio.</p>
+<p id="s654"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=654s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:54 on YouTube (opens in a new tab)">10:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s655"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=655s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:55 on YouTube (opens in a new tab)">10:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>In like my whole school. Really? Yep.</p>
+<p id="s657"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=657s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:57 on YouTube (opens in a new tab)">10:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>In high school?</p>
+<p id="s658"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=658s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:58 on YouTube (opens in a new tab)">10:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is middle school.</p>
+<p id="s659"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=659s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:59 on YouTube (opens in a new tab)">10:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Middle school.</p>
+<p id="s660"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=660s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:00 on YouTube (opens in a new tab)">11:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s660-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=660s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:00 on YouTube (opens in a new tab)">11:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Studio at home?</p>
+<p id="s661"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=661s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:01 on YouTube (opens in a new tab)">11:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Had a studio at home. Yeah, my dad, I used to sneak on his home studio and he just ended up giving it to us.</p>
+<p id="s665"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=665s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:05 on YouTube (opens in a new tab)">11:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so what kind of musician was your dad?</p>
+<p id="s667"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=667s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:07 on YouTube (opens in a new tab)">11:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, he did instrumental jazz, but my dad&#x27;s a currency designer. He designed the $100 bill.</p>
+<p id="s671"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=671s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:11 on YouTube (opens in a new tab)">11:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s crazy.</p>
+<p id="s672"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=672s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:12 on YouTube (opens in a new tab)">11:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Blueface.</p>
+<p id="s672-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=672s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:12 on YouTube (opens in a new tab)">11:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, Blueface.</p>
+<p id="s673"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=673s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:13 on YouTube (opens in a new tab)">11:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So yeah, he got caught up with the art shit and, um, he got caught up with the art shit and then like just gave us the music setup.</p>
+<p id="s680"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=680s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:20 on YouTube (opens in a new tab)">11:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That makes sense. And so you feel like that shifted your, like, how much you were doing music stuff?</p>
+<p id="s683"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=683s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:23 on YouTube (opens in a new tab)">11:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, because I could just like, I was just waking up in this Getting on the computer, cooking up, writing songs, making beats and shit.</p>
+<p id="s688"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:28 on YouTube (opens in a new tab)">11:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And what was the stuff that you were first cooking? Like, what was first stuff?</p>
+<p id="s691"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=691s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:31 on YouTube (opens in a new tab)">11:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, hip-hop. Yeah, rap. Started as a rapper.</p>
+<p id="s693"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=693s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:33 on YouTube (opens in a new tab)">11:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh yeah?</p>
+<p id="s695"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=695s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:35 on YouTube (opens in a new tab)">11:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s why I can rap now, like, on the meme stuff so easy, because I&#x27;ve been rapping for a long time. But I started taking rock serious when I got signed. I moved to LA, so, you know, I had paperwork and shit. I had to like show up for that shit.</p>
+<p id="s706"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=706s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:46 on YouTube (opens in a new tab)">11:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That makes sense.</p>
+<p id="s706-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=706s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:46 on YouTube (opens in a new tab)">11:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So yeah, my music was dog shit. I had like -- I was signed to Red Light Management when I was Uh, 18. Yeah, I signed to Red Light for a while, but then, um, if you look at my video Virginity, that video came out the year Prince died. And like, I&#x27;m just like 130 pounds with a long-ass perm, bro, skinny as fuck, pink guitar, abs. And then Prince dies right before they were about to drop my music.</p>
+<p id="s731"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=731s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:11 on YouTube (opens in a new tab)">12:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s732"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=732s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:12 on YouTube (opens in a new tab)">12:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The management people, they at least they were straight up. They were like, look, everybody&#x27;s telling us to not go anywhere near this. And I was like fucking like 21 or some shit because I was signed with them, but you know, it took a while to get that first release out. But yeah, so I pretty much, yeah, lost all my motion.</p>
+<p id="s749"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:29 on YouTube (opens in a new tab)">12:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And what was that like for you to like lose all that momentum?</p>
+<p id="s751"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=751s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:31 on YouTube (opens in a new tab)">12:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, uh, it should have made me a savage, bro. That&#x27;s why I&#x27;m so nice.</p>
+<p id="s755"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=755s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:35 on YouTube (opens in a new tab)">12:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hmm. You feel like it was a lot to shift or a lot to acclimate to? It was a big shift in the trajectory of where you thought things were going?</p>
+<p id="s763"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=763s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:43 on YouTube (opens in a new tab)">12:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah. Shit, that shit made me cold.</p>
+<p id="s766"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:46 on YouTube (opens in a new tab)">12:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, you know that. When you started rapping, like, who people made you want to do that? And like you say, like when you got this deal, you were like, &quot;I&#x27;m gonna lean more into rock,&quot; and then maybe you couldn&#x27;t.</p>
+<p id="s773"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=773s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:53 on YouTube (opens in a new tab)">12:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, because I had made a rock demo tape that um got passed around my community, and then it got to the homie that got to the other homie. Yeah.</p>
+<p id="s785"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=785s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:05 on YouTube (opens in a new tab)">13:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And that&#x27;s how you got connected with that.</p>
+<p id="s786"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=786s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:06 on YouTube (opens in a new tab)">13:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, he heard my shit was like, &quot;Yo, I want to manage you. Come move to LA.&quot; My nigga Justin.</p>
+<p id="s789"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=789s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:09 on YouTube (opens in a new tab)">13:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm. You still connect with Justin?</p>
+<p id="s791"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=791s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:11 on YouTube (opens in a new tab)">13:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, that&#x27;s my boy.</p>
+<p id="s792"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=792s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:12 on YouTube (opens in a new tab)">13:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, that&#x27;s nice. So in spite of all that stuff, you feel like you were still able to preserve relationships?</p>
+<p id="s796"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=796s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:16 on YouTube (opens in a new tab)">13:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, for sure. Yeah, we still cool.</p>
+<p id="s798"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=798s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:18 on YouTube (opens in a new tab)">13:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And do you feel like there&#x27;s people, like a lot of people like that, that are kind of still a part of your, like, I guess, creative community?</p>
+<p id="s804"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=804s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:24 on YouTube (opens in a new tab)">13:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, yeah. I love hanging out with niggas I grew up with.</p>
+<p id="s807"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=807s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:27 on YouTube (opens in a new tab)">13:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That you grew up with?</p>
+<p id="s808"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=808s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:28 on YouTube (opens in a new tab)">13:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s809"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=809s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:29 on YouTube (opens in a new tab)">13:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You have a lot of friends from growing up?</p>
+<p id="s810"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=810s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:30 on YouTube (opens in a new tab)">13:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>When I say grew up with, like came up with.</p>
+<p id="s812"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=812s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:32 on YouTube (opens in a new tab)">13:32</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You know what I mean? Like working on the projects?</p>
+<p id="s814"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=814s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:34 on YouTube (opens in a new tab)">13:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, yeah. My brother, Shaboozy, that&#x27;s my dog. We grew up making music in my mom&#x27;s basement.</p>
+<p id="s818"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=818s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:38 on YouTube (opens in a new tab)">13:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Your brother Shaboozy yourself?</p>
+<p id="s820"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=820s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:40 on YouTube (opens in a new tab)">13:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, Shaboozy&#x27;s not my brother. I&#x27;m talking about my brother. 3 people.</p>
+<p id="s822"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=822s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:42 on YouTube (opens in a new tab)">13:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I see. And what&#x27;s your brother, what&#x27;s Shaboozy doing now?</p>
+<p id="s825"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=825s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:45 on YouTube (opens in a new tab)">13:45</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, my brother, he&#x27;s Wave IQ. He&#x27;s a popular music producer. Shaboozy got the number 1 song in the country right now. No bullshit. The, uh, the Tipsy song, the bar song.</p>
+<p id="s834"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=834s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:54 on YouTube (opens in a new tab)">13:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, the Bargain Tipsy, that song. Oh, that&#x27;s pretty cool. I think I heard that here today, honestly. Yeah, that&#x27;s super dope. And do you feel like they inspire you with the music they make still? Like, do you feel -- do you guys get like --</p>
+<p id="s845"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=845s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:05 on YouTube (opens in a new tab)">14:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>oh yeah, yeah, they both They both work hard.</p>
+<p id="s848"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=848s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:08 on YouTube (opens in a new tab)">14:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>But do you all collaborate at all now? Do you guys make music each other&#x27;s company?</p>
+<p id="s851"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=851s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:11 on YouTube (opens in a new tab)">14:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, um, me and my brother every now and then. Me and Boosie, nah, he&#x27;s like on some -- he&#x27;s on -- he does country music. He got his team and all that, you know what I mean? It&#x27;s like, I don&#x27;t know, you don&#x27;t need to collaborate with everybody. Like, you know what I&#x27;m saying? Like, if it happens organically, like me and Boosie have like made songs, like rap songs, just bar for bar, but not like a hit record. So I don&#x27;t know if it&#x27;ll ever come out. Maybe on some fun shit one day or something. But me and my brother, yeah, we make -- my brother produced the Submarine song.</p>
+<p id="s878"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=878s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:38 on YouTube (opens in a new tab)">14:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh yeah?</p>
+<p id="s879"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=879s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:39 on YouTube (opens in a new tab)">14:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, so Titan Crash, that nigga sent me the beat. He was like, you know what you got to do. I was like, loaded that bitch up. I had like 30 minutes.</p>
+<p id="s887"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=887s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:47 on YouTube (opens in a new tab)">14:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I believe it.</p>
+<p id="s888"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=888s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:48 on YouTube (opens in a new tab)">14:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>30 minutes, I had that bitch done.</p>
+<p id="s890"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=890s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:50 on YouTube (opens in a new tab)">14:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I showed it to my -- like, after I left Fest last year, I showed it to my uncles, to my parents. I showed that video to a lot of people like in the ensuing week. So it&#x27;s, it&#x27;s very funny to me. I think it&#x27;s very full circle to To meet you here. I feel like it&#x27;s very cool, you know. I think like you talked about like people being willing to fund like good ideas in this space, you know. Like I met my patron as well here at Fest last year. He&#x27;s been supporting me and like documenting Black people in this space. Um, at that point, you know, like you had my attention, you know. Like who in the space had my attention? Like not a lot of people, to be honest. Um, but it&#x27;s really cool to see like people who are emergent and talented and thinking creatively and strategically about how to, you know, build a brand and identity, uh, like find their way to this space.</p>
+<p id="s1057"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1057s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:37 on YouTube (opens in a new tab)">17:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, uh-huh. Comical. But, uh, it&#x27;s dope to hear about like your artist journey. What do you feel like the milestones have been in your journey as an artist?</p>
+<p id="s933"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=933s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:33 on YouTube (opens in a new tab)">15:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>My milestones?</p>
+<p id="s934"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=934s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:34 on YouTube (opens in a new tab)">15:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s934-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=934s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:34 on YouTube (opens in a new tab)">15:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Fuck, man. Today?</p>
+<p id="s936"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=936s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:36 on YouTube (opens in a new tab)">15:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And what about today feel special?</p>
+<p id="s940"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=940s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:40 on YouTube (opens in a new tab)">15:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m just raw.</p>
+<p id="s943"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=943s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:43 on YouTube (opens in a new tab)">15:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You hear you&#x27;re being yourself, you&#x27;re doing your thing?</p>
+<p id="s944"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=944s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:44 on YouTube (opens in a new tab)">15:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I&#x27;m just cold, man.</p>
+<p id="s947"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=947s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:47 on YouTube (opens in a new tab)">15:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Was it --</p>
+<p id="s948"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=948s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:48 on YouTube (opens in a new tab)">15:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I couldn&#x27;t always say that.</p>
+<p id="s950"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=950s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:50 on YouTube (opens in a new tab)">15:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You just, you feel like you weren&#x27;t like doing your craft justice? Is that what you mean by that?</p>
+<p id="s953"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=953s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:53 on YouTube (opens in a new tab)">15:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Nah, man, it&#x27;s just age and experience.</p>
+<p id="s960"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=960s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:00 on YouTube (opens in a new tab)">16:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You feel you have more wisdom in your approach?</p>
+<p id="s962"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=962s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:02 on YouTube (opens in a new tab)">16:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, man. I&#x27;m just seasoned, bro. Like, that show tonight, I haven&#x27;t done the splits like that in like a year, really. I had like a fucked up year just last year.</p>
+<p id="s971"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=971s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:11 on YouTube (opens in a new tab)">16:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm.</p>
+<p id="s972"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=972s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:12 on YouTube (opens in a new tab)">16:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Just fine, just financially. But, um, I don&#x27;t know, I&#x27;m not worried about money no more. I&#x27;m just gonna keep making art and just like do the best I can.</p>
+<p id="s978"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=978s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:18 on YouTube (opens in a new tab)">16:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s979"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=979s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:19 on YouTube (opens in a new tab)">16:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know what I mean? But now that I got clarity and like, you know what I mean, like things to follow up on after this I&#x27;m not really worried at all. I&#x27;m just gonna make the stuff.</p>
+<p id="s989"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=989s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:29 on YouTube (opens in a new tab)">16:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so like, what&#x27;s one thing you like to, like to see yourself accomplish or shift in like the next 365?</p>
+<p id="s995"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=995s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:35 on YouTube (opens in a new tab)">16:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Next 365, get into film and TV, like directing animated series. It&#x27;s just, it&#x27;s not something that I thought about, um, necessarily other than my own show that I wrote. But like, yeah, yeah, the guy that I was talking to, we just put it into perspective for me. I was like, man, yeah, I&#x27;m totally overqualified to do this because I&#x27;ve just done so many mixed media animation stuff.</p>
+<p id="s1020"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1020s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:00 on YouTube (opens in a new tab)">17:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, you just haven&#x27;t made the ask or pursued it.</p>
+<p id="s1022"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1022s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:02 on YouTube (opens in a new tab)">17:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And then my knowledge of sound design and stuff, because, uh, animation starts with the audio first. Usually, like, you&#x27;ll write the script and then record the audio and then animate to that in like an animated series type thing.</p>
+<p id="s1034"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1034s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:14 on YouTube (opens in a new tab)">17:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s all news to me. Do you have a favorite animated series?</p>
+<p id="s1039"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1039s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:19 on YouTube (opens in a new tab)">17:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, favorite animated series, it was, uh, shit, that new Black Dynamite is funny as fuck. Boondocks, shit like that.</p>
+<p id="s1047"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1047s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:27 on YouTube (opens in a new tab)">17:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I fuck with that. All right, well, I appreciate you sharing with us, you know, about your journey, about where you&#x27;re at, about being here at FWB Fest. Like I said, I, uh, I heard you. I feel like literally like some R.E.A.M. song, like it had to be the month prior. I was doing so much Uber Eats the month before because I had no money to get to the fest. Like, it was a fake mission. I fell asleep doing Uber Eats. My parents say, you&#x27;re not gonna do any more Uber Eats. We&#x27;re gonna give you money and you&#x27;re gonna go and come back and pay us back. And I was like, thank you.</p>
+<p id="s1069"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1069s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:49 on YouTube (opens in a new tab)">17:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s what&#x27;s up.</p>
+<p id="s1070"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1070s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:50 on YouTube (opens in a new tab)">17:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, it was very real though.</p>
+<p id="s1071"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1071s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:51 on YouTube (opens in a new tab)">17:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s not just a quote, that&#x27;s real.</p>
+<p id="s1073"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1073s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:53 on YouTube (opens in a new tab)">17:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So real. But, you know, then to, you know, get here and be around these people and like be so inspired, connect with my patron, like things that really were like huge turning points for me. And then to go back home and be like, I have a patron. What does that mean? Like, I&#x27;m also not clear what that means, to be honest. It&#x27;s like very unclear actually. And, you know, be showing them your video and they&#x27;re like, okay, like, we know what this is. This is funny. They&#x27;re like, what the fuck is crypto? And to see you on-chain and then to see you here in person, like, I feel like this space to me does feel magical. I say frequently, it&#x27;s just like, I don&#x27;t really, I had like one meme rap song and it&#x27;s just like me and my friend, he asked my other friend who&#x27;s a producer, do you have any clown type beats? And my friend was super offended. I don&#x27;t make clown music.</p>
+<p id="s1114"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1114s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:34 on YouTube (opens in a new tab)">18:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh my God.</p>
+<p id="s1114-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1114s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:34 on YouTube (opens in a new tab)">18:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>He said, but I have this one Calvin Harris kind of thing I made once. And it&#x27;s just like me like singing like I&#x27;m Sonic and other nonsense, just like entertaining myself. as characters, um, until it&#x27;s over, you know. But I think like, I think there is an art to, to rap in general, and I feel like there&#x27;s not a lot of commentary left in the hip-hop you listen to. So I think it&#x27;s something that you approach --</p>
+<p id="s1133"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1133s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:53 on YouTube (opens in a new tab)">18:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, that&#x27;s why I make songs about stupid, stupid-ass shit. Like I said, I&#x27;m at your bitch house, no pants on, just a shirt like Winnie the Pooh. Stick my hand in that honey jar, I&#x27;m gonna eat it like Winnie the Pooh. Oh, stick my face in that honey jar, bitch, I&#x27;m greedy like Winnie the Pooh. Every day a new adventure, baby girl. Yeah, so much we could do. Pussy pink like piglet, don&#x27;t hear girl jiggling. I used to be Christopher Robin, niggas, I used to be ignorant. These niggas gonna sleep all day like Eeyore, niggas ain&#x27;t getting it. The wonderful thing about Tigger, my niggas hop straight to them Benjamins. Pooh, period. Niggas don&#x27;t play about that honey, my tummy get rumbly, serious. I done rode a 100-acre backwood with organic material. I&#x27;ma swerve the Pooh Bear Bentley truck, got honey interior. That&#x27;s all, man. That&#x27;s all y&#x27;all deserve.</p>
+<p id="s1175"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:35 on YouTube (opens in a new tab)">19:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You wanna hit us with like a couple quick bars about FWB Fest or the park?</p>
+<p id="s1181"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1181s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:41 on YouTube (opens in a new tab)">19:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, do I?</p>
+<p id="s1185"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1185s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:45 on YouTube (opens in a new tab)">19:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I hear you a little beatbox.</p>
+<p id="s1186"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1186s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:46 on YouTube (opens in a new tab)">19:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, fuck it. I&#x27;ll do a little 16 off the top. Yeah. Yeah. Look. Bitch, I got now syndrome. Person, place, or thing. With the park, yeah, we did our thing. Bitch only on night, I don&#x27;t buy that bitch a ring. FWB, yeah, we friends with benefits. I&#x27;mma have sex, I don&#x27;t really been a bitch. Hit my ride, gold spinners, bitch. Hit my ride, I need a different bitch. FWB, yeah, friends with benefits. Yeah, we at the festival talking shit, you might end up a vegetable. Um, yeah, I got so much fucking ETH About to hit Johnny Dang with some E.T. Bitch, I&#x27;m out of space. They think I&#x27;m E.T. Think I&#x27;m Harriet Tubman. Niggas gonna free me. Let&#x27;s do it. FWB, bitch. Get into it.</p>
+<p id="s1246"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1246s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:46 on YouTube (opens in a new tab)">20:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I like that. I appreciate that.</p>
+<p id="s1248"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1248s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:48 on YouTube (opens in a new tab)">20:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, that was wholesome.</p>
+<p id="s1250"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1250s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:50 on YouTube (opens in a new tab)">20:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, very wholesome. I don&#x27;t think I had any other freestyles on my podcast, but I&#x27;m glad that it&#x27;s here. You know, this is a year. You know, I realized this past month I was in Nigeria. I did like 12 interviews with different artists. I started out wanting to be someone interviewing artists, like a cultural journalism, music journalist, and I end up doing crypto journalism. And I&#x27;m like, I don&#x27;t know how to ask these niggas anything. I&#x27;m like, so what are you working on? You know, how&#x27;d you get into music? And I&#x27;m like, but I feel like there&#x27;s no like heart to it because I feel like what I&#x27;m like, like, get ready to get excited about is crypto.</p>
+<p id="s1275"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1275s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:15 on YouTube (opens in a new tab)">21:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And I&#x27;m like, you know, I feel like I need to shift my whole mindset as I enter these kinds of interviews. But I&#x27;m so excited to also feel like, you know, I have the space to start doing more of these kinds of interviews. I feel like if what I&#x27;m doing is successful, we&#x27;ll start seeing more artists of color entering the space. And it won&#x27;t just be conversations about how&#x27;d you get into Web3, but also like, what are you experimenting on now? You know, how is this space expanding your horizons? Like, what are you most excited about? And like, when it comes to this, but also just like life, I feel like.</p>
+<p id="s1299"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1299s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:39 on YouTube (opens in a new tab)">21:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, but this space is dope because, man, you just got to be raw. If you&#x27;re not raw, you can&#x27;t just be a nigga coming in here trying to get money, bro.</p>
+<p id="s1304"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1304s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:44 on YouTube (opens in a new tab)">21:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s true.</p>
+<p id="s1304-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1304s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:44 on YouTube (opens in a new tab)">21:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because it&#x27;s not gonna work for you.</p>
+<p id="s1306"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1306s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:46 on YouTube (opens in a new tab)">21:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, but I think it&#x27;s about asking, you know, what&#x27;s my role in this ecosystem? You know, how can I, you know, support this movement? Because at the end of the day, crypto&#x27;s movement, it&#x27;s movement towards open source technology, towards ownership leveraged by decentralized internet. You know, it&#x27;s a movement towards creating currencies that can&#x27;t be devalued by centralized powers, you know, things that pertain to like the way that our labor is valued out in the world. But, you know, I think it&#x27;s a real movement towards more -- a more just world in a number of ways. And so figuring out, you know, how you see that and what you see is like how that could support you and empower you and your people, I think that&#x27;s the shit for real. So I&#x27;m excited to be here and be on this wave and just be documenting it and Hopefully we make it more lit.</p>
+<p id="s1344"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1344s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:24 on YouTube (opens in a new tab)">22:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, I feel like that&#x27;s really, that&#x27;s really like, yeah, I mean, we gotta put some swag in this shit. Yeah, you know what I&#x27;m saying? Yeah, it&#x27;s just like, you know, that&#x27;s why I&#x27;m not judging. I&#x27;m not, I&#x27;m not judging nobody, but you know, we&#x27;re gonna, we&#x27;re gonna, we&#x27;re gonna spread some swag to the next shit, man. We&#x27;re gonna spread some space. Hey, I&#x27;ve been, I&#x27;ve been a big Lil B fan. I got a Lil B number. Lil B is the only feature on my Rock album. Oh yeah, so I&#x27;ve been a Based Boy my whole life. So I found about the Based Coin, I&#x27;m like, yeah, Based Boys is like in this bitch. Nigga, thank you, Bass God.</p>
+<p id="s1373"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1373s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:53 on YouTube (opens in a new tab)">22:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Thank you, baby.</p>
+<p id="s1373-2"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1373s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:53 on YouTube (opens in a new tab)">22:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I need to get a little -- I&#x27;m gonna get a little bit -- I&#x27;m gonna get a little bit on bass.</p>
+<p id="s1376"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1376s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:56 on YouTube (opens in a new tab)">22:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, stop playing with it. You heard that.</p>
+<p id="s1378"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You heard that. I don&#x27;t know if you&#x27;re on the blockchain or not, but bro, you gotta get your minting on bass. You the Bass God, bro.</p>
+<p id="s1385"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1385s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:05 on YouTube (opens in a new tab)">23:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Fuck yeah. Well, do you have any final words for my audience before we kind of close out the interview?</p>
+<p id="s1389"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1389s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:09 on YouTube (opens in a new tab)">23:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, yeah, I&#x27;m gonna say, um, hear ye, hear ye, I&#x27;m here to claim my throne as the king Of rock and motherfucking roll. And if I&#x27;m not, then who is, bitch? Let me know.</p>
+<p id="s1400"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1400s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:20 on YouTube (opens in a new tab)">23:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>At least not for poetic justice.</p>
+<p id="s1404"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1404s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:24 on YouTube (opens in a new tab)">23:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You hear all them crickets? Hold up. You hear the crickets? Yeah, I hear. King of rock and roll.</p>
+<p id="s1416"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1416s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:36 on YouTube (opens in a new tab)">23:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hell yeah. Well, thank you everybody for coming and listening to another episode of We Them Niggas right here on the mountainside in Idyllwild. The sun has set, the sky is dark.</p>
+<p id="s1425"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1425s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:45 on YouTube (opens in a new tab)">23:45</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I love you, nigga. I&#x27;m getting off this fucking rock.</p>
+<p id="s1426"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1426s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:46 on YouTube (opens in a new tab)">23:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, it&#x27;s wet. And it&#x27;s -- we&#x27;ve been sitting on hard rock, you know. The king of rock and roll sits on hard rock, a throne of hard rock.</p>
+<p id="s1433"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1433s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:53 on YouTube (opens in a new tab)">23:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The highest I&#x27;ve ever been in an interview.</p>
+<p id="s1435"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1435s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:55 on YouTube (opens in a new tab)">23:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Fuck, it&#x27;s the only interview he ever done too, so fuck it, we ball. But thank you again. You all can hopefully join us in the community calls online, whatever the fuck. Come say hello.</p>
+<p id="s1443"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1443s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:03 on YouTube (opens in a new tab)">24:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Sincere.</p>
+<p id="s1444"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1444s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:04 on YouTube (opens in a new tab)">24:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, it&#x27;s about building together, it&#x27;s about building a new future. It&#x27;s nice to be here, it&#x27;s crazy to be here. Peace and blessings. I could say booyah, he&#x27;s going, but fuck it. Booyah. Oh, you can still say booyah. Say booyah.</p>
+<p id="s1455"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1455s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:15 on YouTube (opens in a new tab)">24:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m off camera, but booyah, nigga.</p>
+<p id="s1457"><a class="wt-at" href="https://www.youtube.com/watch?v=FkU1ynxbNOA&amp;t=1457s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:17 on YouTube (opens in a new tab)">24:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>There it is. Yeah. Booyah. What do you think</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="oapxmiwlkhc.html">Three Women Close the Stage With an Afrofuturism Song at FWB Fest 2024</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

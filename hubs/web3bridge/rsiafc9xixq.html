@@ -1,0 +1,937 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="In an alumni spotlight, a Web3 Bridge host interviews Ayomide Pamilerin, a software developer and creator who now works in developer relations at a layer 1 blockchain.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/web3bridge/rsiafc9xixq">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin · Web3Bridge · We Them Media">
+    <meta property="og:description" content="In an alumni spotlight, a Web3 Bridge host interviews Ayomide Pamilerin, a software developer and creator who now works in developer relations at a layer 1 blockchain.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/web3bridge/rsiafc9xixq">
+    <meta property="og:image" content="https://i.ytimg.com/vi/RSiaFC9xixQ/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/RSiaFC9xixQ/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin">
+    <title>Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin · Web3Bridge &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Web3Bridge",
+   "item": "https://wethem.xyz/hubs/web3bridge"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2025-05-24" data-pf-who="Web3Bridge" data-pf-show="Web3Bridge" data-pf-partner="web3bridge">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Web3Bridge</a></li><li aria-current="page">Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin</h1>
+<p class="wt-byline">Web3Bridge &middot; From the Web3Bridge channel</p>
+<button type="button" class="hub-play hub-thumb" data-v="RSiaFC9xixQ" data-t="Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin" aria-label="Play the video: Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin"><img src="https://i.ytimg.com/vi/RSiaFC9xixQ/hqdefault.jpg" alt="Thumbnail of the video: Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>In an alumni spotlight, a Web3 Bridge host interviews Ayomide Pamilerin, a software developer and creator who now works in developer relations at a layer 1 blockchain. They describe finding Web3 Bridge, the intensity of the on-site course, and how writing articles led to a job. Advice includes creating value, keeping an abundance mindset and treating tech as a profession.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Web3Bridge. Published Saturday 24 May 2025.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=RSiaFC9xixQ" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Web3Bridge. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m like, you know what, I can&#x27;t be teaching for so long when I now know quite a little stuff about programming. Jude is like the founder of GetEquity. So he posted on X that smart contract auditors earn $15,000 per month. I&#x27;m like, oh, really? Is there a job that pays somebody $15,000 per month?</p>
+<p id="s20"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=20s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:20 on YouTube (opens in a new tab)">0:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I want to call it like an Anambra boy or like an Igbo guy, because it was your driving force.</p>
+<p id="s26"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=26s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:26 on YouTube (opens in a new tab)">0:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, yeah, it was money that actually drove out that I applied for like So 3Bridge just came at the right time, you know, providing internet, food, accommodation. I&#x27;m like, this is what I need. My notion, right, for contributing to work, that you can do great things from a small place. Yeah, right. Um, so we just have to not stop and we have to just keep creating. You have to have like an abundance mindset that no matter what comes my way, I can do this.</p>
+<p id="s56"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=56s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:56 on YouTube (opens in a new tab)">0:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I know.</p>
+<p id="s56-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=56s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:56 on YouTube (opens in a new tab)">0:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>There&#x27;s no field, there&#x27;s no profession, there is no job where it&#x27;s a get-rich-quick scheme.</p>
+<p id="s65"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=65s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:05 on YouTube (opens in a new tab)">1:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hey guys, welcome back to another episode of Alumni Spotlight, and today we have- join me, okay guys, we have Bamilele in the house. I want to say your full name. We have Bamilele Aremi Itau</p>
+<p id="s84"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=84s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:24 on YouTube (opens in a new tab)">1:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>here. I&#x27;m very well, and you? I&#x27;m doing just fine.</p>
+<p id="s90"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=90s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:30 on YouTube (opens in a new tab)">1:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, that&#x27;s great. So I think I know you like to an extent, so I want you to introduce yourself, like briefly introduce yourself to the people.</p>
+<p id="s97"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=97s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:37 on YouTube (opens in a new tab)">1:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah. Hi guys. Like she said, my name is Ayomikok Pamilemi Ayobami, right? And I&#x27;m a software developer and also open source tinkerer and also a creator, right? I enjoy creating codes, content, and also products, experimenting with various ideas, right? Um, other than that, I play musical instruments, right? Outside of work, right? Which is the bass guitar. And, um, yeah, pretty much. And I like learning new stuff. In this case, it helps me to like, you know, learn new landscapes, right? Um, also that&#x27;s pretty much about me, right? So recently I started learning how to swim. I mean, oh, cool.</p>
+<p id="s143"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:23 on YouTube (opens in a new tab)">2:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nice.</p>
+<p id="s143-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:23 on YouTube (opens in a new tab)">2:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, so because, you know, when accident or something emergency happens, I can, you know, swim around the ocean and whatnot. Other than that, that&#x27;s pretty much about me. And yeah.</p>
+<p id="s152"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=152s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:32 on YouTube (opens in a new tab)">2:32</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>All right, nice. Very nice introduction. So seeing that you drove here today, I feel like it&#x27;s proof that you&#x27;ve come a long way after you left Web3 Bridge. So what was life before you found Web3 Bridge?</p>
+<p id="s166"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=166s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:46 on YouTube (opens in a new tab)">2:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, nice. So the life before I found Web3 Bridge was trying to juggle between finding my foot in tech, right? because originally I found out tech from like a friend while I was serving.</p>
+<p id="s179"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=179s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:59 on YouTube (opens in a new tab)">2:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s180"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=180s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:00 on YouTube (opens in a new tab)">3:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Right, like my service year. The guy would be indoor and writing codes, building website for people. At the time he was earning like 200K per site. I&#x27;m like, okay, cool, because I studied accounting. And I&#x27;m like, okay, who&#x27;s this guy? That&#x27;s like my monthly salary as like a banker at the time. And then this person gets it in one job building websites. So I&#x27;m like, okay, you know what, just tell me about this. And at the time he taught me MySQL. I dumped it though. I, I, I tried to like figure out web development, right? Um, at the time I didn&#x27;t have a laptop, so the, the school I was serving at, you know, it was one of like the senator school named after her. So they had like a library with these small, small books. Mm-hmm. um, laptops that are small. So I use that to like code. And so that means that I have to drop the laptop once I&#x27;m done serving, right? So as I use my phone also, right? Um, I use SoloLearn a lot to like learn HTML, CSS, and whatnot. And then afterwards, you know, I think Anambra at the time, that was where I served, was the highest paying state for corpsmen. Right? Um, so I saved up all of the money I got from my, my service here, both from like federal government and from Anambra State. So I invested it in all these schemes that, you know, you get 30% back or whatnot. So yeah, for, for quite a while, all my alabi was there. And so when I finished, um, service, right, I had to collect all of those savings and bought a laptop Right. Dell, to be precise. I mean, Dell is like the strong guys for, for you just starting out. Right. And so at the time, after, after once I started learning, and then the major turning point was when I got my first job to build a website for someone. But before then I was, um, juggling teaching.</p>
+<p id="s303"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=303s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:03 on YouTube (opens in a new tab)">5:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s304"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=304s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:04 on YouTube (opens in a new tab)">5:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah. Because it was not all smooth, so I had to pay for my data. I had to pay for all of those things. So I would usually do part-time teaching job. I was teaching, um, business studies. I remember that I graduated as an accountant or in accounting, so I still had, you know, those skills or those knowledge. So I was teaching mathematics and business studies to like junior students. So I was using that to like fend and pay for stuff, right? Um, so afterwards I&#x27;m like, you know what, I can&#x27;t be teaching for so long when I now know Quite a little stuff about programming, right? So I, I stopped teaching and I was looking for where to work that relates to computer. So I started working for a cafe or at a cafe per se. So the cafe pays me, say like ₦10,000. Yes. ₦10,000. Uh, I mean, it&#x27;s, it&#x27;s just to like buy data and whatnot, right? Uh, afterwards It was same cafe where I got my first clients to like build a website. Yeah. So I&#x27;m like, okay, nice. So the person paid me, um, I had to buy like domain hosting and whatnot. So I got, um, up to like 70K afterwards, right? I&#x27;m like, okay, cool. If I can get, you know, a deal as this from building one website, I can do more. Because even my friend started building websites, the person that introduced me to tech, right? And, um, it was getting to 100K and I mean, I started with 70K. I&#x27;m, I&#x27;m like, okay, cool, cool, cool. So that was like the moments where it kind of like clicked that, okay, maybe I should like double down. And yeah, since then I, I, I&#x27;ve been doubling down and, you know, learning. So that&#x27;s like what I&#x27;ve been doing before Web3 Bridge. Mm-hmm. Practically just building websites for people. And also, um, yeah, that&#x27;s it.</p>
+<p id="s415"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=415s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:55 on YouTube (opens in a new tab)">6:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s not just practically just building websites, teaching,</p>
+<p id="s419"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=419s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:59 on YouTube (opens in a new tab)">6:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>teaching</p>
+<p id="s419-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=419s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:59 on YouTube (opens in a new tab)">6:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>and a whole lot. I want to call it like an, an umbrella boy or like an evil guy. Cause you know, it was your Uh, yeah, yeah.</p>
+<p id="s426"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=426s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:06 on YouTube (opens in a new tab)">7:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right.</p>
+<p id="s428"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=428s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:08 on YouTube (opens in a new tab)">7:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I</p>
+<p id="s428-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=428s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:08 on YouTube (opens in a new tab)">7:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>mean, it will still get to the point where it was money that actually drove how that I applied for like Web3 Bridge.</p>
+<p id="s435"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=435s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:15 on YouTube (opens in a new tab)">7:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, I&#x27;d like to ask you this question. So in all of this, how did you find Web3 Bridge?</p>
+<p id="s440"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=440s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:20 on YouTube (opens in a new tab)">7:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, so I found Web3 Bridge on X. So I don&#x27;t know if you know Polysaccharide, um, Jude. So Jude is like the founder of GetEquity. So he posted on X that smart contract auditors earn $15,000 per month. I&#x27;m like, oh really? Is there a job that pays somebody $15,000 per month? And so in his next tweet, tweet the previous day, he now said if you want to learn Web3, join Web3 Bridge. And at the time I think Web3 Bridge, there was like, the form was opened, right?</p>
+<p id="s478"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=478s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:58 on YouTube (opens in a new tab)">7:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s478-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=478s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:58 on YouTube (opens in a new tab)">7:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So this was the point where I&#x27;m like, I&#x27;m like, you know what, let&#x27;s, let&#x27;s, let&#x27;s do a little bit of transition. So that was when I applied for Web3 Bridge because I&#x27;m like, so somebody can be earning $15,000 USD per month, which of course is true as a smart contract auditor. Mm-hmm. Right. I&#x27;m like, okay, I want to do this. So I basically just, you know, I was still coding, right? Pretty much I was still building website, but or decided I had to now apply. So once I got the email that, oh, um, I&#x27;ll be having an interview, I&#x27;m like, yes, this is it. So I did all of the tests, and by God&#x27;s grace, I was accepted. And pretty much that was how, you know, the journey started.</p>
+<p id="s519"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=519s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:39 on YouTube (opens in a new tab)">8:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Awesome. That&#x27;s like such a very lonely and money- okay,</p>
+<p id="s526"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=526s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:46 on YouTube (opens in a new tab)">8:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>very- I mean, it&#x27;s not like money-driven. It&#x27;s like, if you can invest your time in doing something that can bring so much return, then do it.</p>
+<p id="s535"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=535s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:55 on YouTube (opens in a new tab)">8:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Actually, yes, that&#x27;s so nice. So when you got to Web3 Bridge, what was the experience like?</p>
+<p id="s539"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=539s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:59 on YouTube (opens in a new tab)">8:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Out of the world, because, um, I had not, or I have not seen that kind of experience before. Um, so just a quick note that in, while I was learning how to code, all right, I applied for a boot camp, or I paid for a boot camp around the Sikorodu area, somewhere close, New Horizon. But New Horizons wasn&#x27;t so- I mean, I&#x27;m not bashing them. I wasn&#x27;t getting a lot of, um, drive with New Horizons. So what I did was, oh, I&#x27;m like, I need a boot camp that can be in person, that is not me just going and coming, or me being taught and not feeling it like that. So Web3 Bridge just came at the right time, or, you know, providing internet, food, accommodation. I&#x27;m like, this is what I need, that intensity.</p>
+<p id="s589"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=589s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:49 on YouTube (opens in a new tab)">9:49</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s590"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=590s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:50 on YouTube (opens in a new tab)">9:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Compared to like New Horizon where you just go, you go sometimes, and then when you are done with coding, when you get home, maybe you get to have family issues that you have to kind of like- but in VectoriBridge, you now have a family of people who are like driven towards the same goal, and that tenacity and intensity is one of the best things that actually happened to me. I mean, I was, I was discussing with one of my friends saying we graduated from a free bridge, which is Kelvin, right? Um, where I mentioned that I&#x27;m still looking for a scenario where we&#x27;ll be housed again for like the next 5 months, because to be honest, we built a lot of, um, grit, right? And so the, the kind of work that I do now is because of what I&#x27;ve been, you know, how I&#x27;ve been incubated with that experience. So The experience is out of the world. Um, having the best tutor, right, who is like an industry leader, having like the community of people where you learn together. Sometimes we don&#x27;t sleep even though we are done with class, right? And seeing people around you who wants to do stuff and change the world, you have no choice than to also be motivated to want to change the world. Yeah. So that&#x27;s the experience. The experience is given me a mind shift towards a global, um, contribution.</p>
+<p id="s677"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=677s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:17 on YouTube (opens in a new tab)">11:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, I&#x27;m so glad. I&#x27;m really, really happy that that&#x27;s your experience out of Web3 Bridge. Now this brings me to my next question. So currently you work at Kaya, right? Did I get that right?</p>
+<p id="s688"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:28 on YouTube (opens in a new tab)">11:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s689"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=689s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:29 on YouTube (opens in a new tab)">11:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, great. So do you think Web3 Bridge have like a role to play? Because recently, you like just now you mentioned that, oh, where you work now, it&#x27;s part of like what you got from Web3 Bridge. So do you think Web3 Bridge had a role to play? And also, how did you like land your role Oh,</p>
+<p id="s704"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=704s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:44 on YouTube (opens in a new tab)">11:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>so absolutely, because I currently work at a Web3 company, right? A layer 1 blockchain. Uh, so after Web3 Bridge, yeah, after I left the tenacity- now anybody was boiling, you know, just graduated from the bootcamp and you had a lot of, you know, value you want to dish out. So before leaving Web3 Bridge, um, we started creating a lot of content. Some of us were creating videos, some of us were writing articles. I was part of those people writing articles, right? And Mr. Ayo infused that in us where you have to share your value to the world. Mm-hmm. Um, because that&#x27;s how people get to know you, that you do these things. Mm-hmm. So before I left the bootcamp, right, I was already publishing article. And then afterwards, my, my, my job came as a result of me creating.</p>
+<p id="s756"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=756s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:36 on YouTube (opens in a new tab)">12:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hmm.</p>
+<p id="s756-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=756s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:36 on YouTube (opens in a new tab)">12:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Right. You know, I said I, I, I, I love creating whether it&#x27;s code, content, or even experimenting with products. Right. And so that was how my job came after the bootcamp, everybody was hunting for hackathons. Oh, did I mention that my first money I got from WebTV was from hackathon? Yeah. In-house. Also, we applied for a hackathon and, um, we, we got, we got like the prize money for like a sponsor pool. And before, while I was presenting, because, you know, we had quite a number of internet issues, I was saying, can you see my screen? Can you see my screen? So in those times, my, my mates will like tease me and like, can you see my screen? When we see each other outside, I&#x27;m like, I see this. I&#x27;m like, you guys should just chill out. So, um, so that first experience of winning Hackathon Learning gave us like, oh, so we can actually do this, right? Um, other than that also, I think I won like the CTF prize during the boot camp, which I also lost because I didn&#x27;t have rigid experience on how to handle stuff, right? What I&#x27;m driving at is after the bootcamp, we started now applying for hackathons because we had seen it happen in the bootcamp, right? Because we applied and we won. So we applied for this hackathon and we got in. Then afterwards, I personally started scouting for hackathons to apply. Then I found this hackathon, Clayton and Covalent. At the turn, Um, Kaya was previously Clayton, right? It&#x27;s like, we kind of like, um, amalgamated with Finshare, right? And so what that means is after the hackathon, when I built a product, I saw that it was EVM compatible, right? I&#x27;m like, okay, maybe I should start contributing here. So all of the knowledge that I had building on Ethereum. I just transferred it to Klaytn at the time. So I was writing article, I was writing technical guides, I was building sample codes and all of those things. So I was like really active even on the Discord such that, um, sometimes when developers come to the Discord,</p>
+<p id="s891"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=891s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:51 on YouTube (opens in a new tab)">14:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s891-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=891s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:51 on YouTube (opens in a new tab)">14:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>They&#x27;re like, oh, they&#x27;re looking for a social solution. And the team member will just ask them to refer to my article. And so it went kind of like that for quite- for some months. And afterwards I just got a DM that, do I have any partnership with, you know, them? I&#x27;m like, no, I&#x27;m just writing, right? Or I&#x27;m just doing my stuff. And it&#x27;s like, do I need anything from them? Like, what do you mean, do I need anything? Of course, of course. Um, yeah, of course. Then he said, oh, we have so-so-so rule. Um, and he just linked me up with the Order of Technology Advocacy. And so that was how we started. Um, I did interview, passed the technical round, and yeah, awesome. That was how I got-</p>
+<p id="s939"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=939s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:39 on YouTube (opens in a new tab)">15:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s great. I think a lot came off or came from you being in Berkeley Bridge. Now I want to know, in what court exactly?</p>
+<p id="s947"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=947s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:47 on YouTube (opens in a new tab)">15:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Court 6.</p>
+<p id="s948"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=948s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:48 on YouTube (opens in a new tab)">15:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What year was that?</p>
+<p id="s949"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=949s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:49 on YouTube (opens in a new tab)">15:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>2022. Awesome.</p>
+<p id="s953"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=953s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:53 on YouTube (opens in a new tab)">15:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s, that&#x27;s so great. So now my next question is this. from Ikwerre? Because I know you mentioned that, oh, you were already in Ikwerre before, then you certainly were like an on-site student, right? So being in Ikwerre now, from Ikwerre to Singapore, how- we&#x27;re surprised, I know that. So I want to understand, how&#x27;s the feeling like, you know, moving, like traveling internationally because of your work?</p>
+<p id="s975"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=975s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:15 on YouTube (opens in a new tab)">16:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, um, the feeling is like generational. When I say generational, it means that there&#x27;s a lot of work to be done and that you can just be whatever thing you want to be. And so it&#x27;s generational because it&#x27;s going to be with me to the end of my life, right? That I can fix my gaze on something and just become that thing.</p>
+<p id="s999"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=999s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:39 on YouTube (opens in a new tab)">16:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s999-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=999s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:39 on YouTube (opens in a new tab)">16:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right. I mean, so what that means is that working with, um, Kara, um, at the time we creating at the time. Um, I, I, there was like a developer event, right, at Token2049. So I had to be there to coordinate on, you know, the event, especially for developers because I work as a DevRel engineer. So we had to, you know, coordinate this developer event where, um, and it kind of like went straight down to my bone, how that, um, I&#x27;m making contribution for the next phase of the internet, right? Where, you know, it doesn&#x27;t just stop here because some of the sample codes that I build, some of the tutorials that I write, mm-hmm, will be used by builders who end up building really amazing stuff.</p>
+<p id="s1057"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1057s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:37 on YouTube (opens in a new tab)">17:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s1058"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1058s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:38 on YouTube (opens in a new tab)">17:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Which would, at the end of the day, be used by people globally. So that kind of made, um, my, my notion, right, for contributing to work, that you can do great things from a small place. Yeah, right. Um, so we just have to not stop and you have to just keep creating. The universe has a way to like reward people that, um, don&#x27;t stop creating. Yeah.</p>
+<p id="s1084"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1084s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:04 on YouTube (opens in a new tab)">18:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think that&#x27;s get back. You don&#x27;t have to stop, you just have to keep creating. So now, working in like the global space, what has it taught you that you didn&#x27;t like expect?</p>
+<p id="s1094"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1094s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:14 on YouTube (opens in a new tab)">18:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Working in the global space, right, is basically, um, the, the mindset that we now have, right? And so that means that working with, um, great stuff, great people in your in your workplace because they are going to be sharing values and knowledge that you don&#x27;t have originally, right? And so that means that you can bring that even to like this current landscape in Africa.</p>
+<p id="s1123"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1123s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:43 on YouTube (opens in a new tab)">18:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1124"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1124s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:44 on YouTube (opens in a new tab)">18:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And also, you know, incubate that, you know, in Africa. And so that&#x27;s like what I&#x27;ve seen in the past 3 years, you know, working, uh, with an international company Um, the values, the ethics, and also the knowledge, and also the network, right? Hmm. The network of people that you get to meet and you get to establish, because at the end of the day is part of what would help you to be able to, um, accelerate in whatever you are creating codes, whatever you are creating content, whether, whether you&#x27;re also building a product or a company. Because it&#x27;s that network of people or network of amazing builders that you now have that help you accelerate those things, right? So that&#x27;s like one thing that I&#x27;ve seen working with an international company and also solving problems for the world in general, right? Because Kara is a high-performance blockchain designed for enterprise solutions. That means that you can build amazing use cases. And at the end of the day, it&#x27;s being used widely by users globally, and that accelerates mass adoption, right? And so that&#x27;s the kind of things that I&#x27;ve learned, that you&#x27;re solving problems that are innate in your environment. Mm-hmm. And it&#x27;s being used by people who actually need them.</p>
+<p id="s1213"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1213s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:13 on YouTube (opens in a new tab)">20:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Gosh, that&#x27;s great. That&#x27;s very great. So now I want to know, I heard you did something. Lemme tell you, I want to know.</p>
+<p id="s1219"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1219s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:19 on YouTube (opens in a new tab)">20:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1220"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1220s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:20 on YouTube (opens in a new tab)">20:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So I heard that outside your cohort, you came back and just like say hello call it our founder, and you gave him $300 at the time. So I want to know, like, inspired that gesture? Yes. Because I remember, like, a lot of people would think of coming to, like, give back, but you thought of it. And now you didn&#x27;t give him a naira, you gave him $300. So I want to, like, understand more. What inspired that?</p>
+<p id="s1246"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1246s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:46 on YouTube (opens in a new tab)">20:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, and I&#x27;m- because Mr. Ayo is like one of the best persons that I&#x27;ve met in my life. And, you know, coming from somebody who was juggling teaching and trying to find his foot, um, in tech, right, I had to, I had to skip a lot of, um, uncertainties because I had a practical guide. I mean, imagine if I had been on my own.</p>
+<p id="s1274"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1274s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:14 on YouTube (opens in a new tab)">21:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1275"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1275s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:15 on YouTube (opens in a new tab)">21:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Imagine if I&#x27;d done it just by myself. And because there was like community, there was the support and all of those things. So it kind of like accelerated, um, a lot of things. And so it just makes sense because afterwards, now I told you I started with 70K, right? Mm-hmm. And working for like a global company, and you got like times 500 or something, and you&#x27;re like, okay, cool. I mean, if you multiply, um, 75K times 500, I don&#x27;t know what that means, but yeah. getting that kind of X on your salary, it speaks a lot, right? So it just makes sense that, oh, I mean, you know, it&#x27;s a story of staying in the Bible where, you know, those people were grateful and part of the town and one came back, right? Yeah, the house of luck. So that&#x27;s just practically it. And from my salary at the time, I had to also, you know, just say I appreciate Um, the work that you do. And trust me, if I have more, I&#x27;m going to do more.</p>
+<p id="s1340"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1340s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:20 on YouTube (opens in a new tab)">22:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s great. So I feel like you think giving back is a thing. So now you run a podcast, like a YouTube channel. So that- is that like a form of giving back too?</p>
+<p id="s1349"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1349s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:29 on YouTube (opens in a new tab)">22:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, yes, which is like based on the goal of trying to amplify founders because Africa has like the sweet spot for all of the amazing use cases blockchain brings. Right. Peer-to-peer payments and also stablecoins, real-world assets and all of those things. So we have quite a number of amazing founders who are doing great stuff. And we also have a number of builders who knows how to build, who are great developers. And so who also are on the verge of wanting to build amazing products. So what Builder&#x27;s Block is doing is to give back in the sense that we are building that mindset that you can do what these people are doing.</p>
+<p id="s1404"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1404s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:24 on YouTube (opens in a new tab)">23:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1404-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1404s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:24 on YouTube (opens in a new tab)">23:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Just to understand their journey, their struggle, and how that they&#x27;ve been able to get to where they are. So that&#x27;s like a way of giving back to kind of like accelerate our product landscape, especially in Africa.</p>
+<p id="s1419"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1419s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:39 on YouTube (opens in a new tab)">23:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I feel like it&#x27;s almost the same thing, or like similar to what we&#x27;re trying to do now, right? Trying to make people see like, oh, they too can be like great developers and all of that. That&#x27;s like a really good one. So let&#x27;s talk about your, your, um, your YouTube channel. Why? Why? But I want to understand, why is it just centered around founders? Because you are a developer, or now- so people would like normally expect that, oh, if you&#x27;re going to like have a YouTube channel, it&#x27;s going to be centered around developers. but you went as fast to have a YouTube channel that&#x27;s centered around founders. Why?</p>
+<p id="s1452"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1452s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:12 on YouTube (opens in a new tab)">24:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, um, so I mentioned that I, I love experimenting with products, right? Because at the end of the day, what I envision is also becoming a founder later on.</p>
+<p id="s1463"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1463s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:23 on YouTube (opens in a new tab)">24:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, I see.</p>
+<p id="s1465"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1465s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:25 on YouTube (opens in a new tab)">24:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Later on in the coming months or like coming years, right? And so what I&#x27;m trying to do is also to understand their journey, their pain, their struggles, right? So also it&#x27;s building our mindset as to, I can also do this, right? And also building other people&#x27;s mindset who are currently in my shoes, who are trying to first make ends meet, or like still working for a company, but they have it in mind to build great products, right? Because we have a lot of builders like that who are- they are sufficient enough to build a product or a company, but they&#x27;re still currently on like the old of working for other people. But you know, they&#x27;ve not just transitioned yet. So what GlabBlock does is to help you see that you can be what these people are. And so at the end of the day, also accelerate our product, um, landscape in Africa and Nigeria.</p>
+<p id="s1522"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1522s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:22 on YouTube (opens in a new tab)">25:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s, that&#x27;s a good one. So now you&#x27;ve always had to be the host. How does it feel like? Because again, the idea is to bring founders into the spotlight. So now you are being brought into the spotlight. How does that make you feel?</p>
+<p id="s1537"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1537s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:37 on YouTube (opens in a new tab)">25:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yeah, I mean, it speaks to the fact that probably you have something going on first, right? And which is all tied back to the provision that Web3 Bridge made from the onset. And so without that, I might never have been in Web3. Maybe I&#x27;ll be at the counter counting cash or something. I see. But where I feel honored and I feel like I&#x27;m sharing my story to also like impact other people, which is great to be honest. Um, being the lamp where other people see to like, to shine on their own path also. So I think,</p>
+<p id="s1582"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1582s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:22 on YouTube (opens in a new tab)">26:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s1582-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1582s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:22 on YouTube (opens in a new tab)">26:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>nice. It makes me feel like, oh well, the journey is just, um, zero, still zero yet. That&#x27;s going to one. We are still in 0.2.</p>
+<p id="s1591"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1591s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:31 on YouTube (opens in a new tab)">26:31</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>This point you think you&#x27;re still zero?</p>
+<p id="s1592"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1592s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:32 on YouTube (opens in a new tab)">26:32</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, 0.2. Oh, 0.1. So that&#x27;s going to one. We are in 0.1. I&#x27;m saying, yeah, it&#x27;s cool.</p>
+<p id="s1598"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1598s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:38 on YouTube (opens in a new tab)">26:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So why didn&#x27;t you remain as a musical, like, playing like the musical instruments? Why did you decide to do the channel? just play the musical instrument?</p>
+<p id="s1607"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1607s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:47 on YouTube (opens in a new tab)">26:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So you know what they say about like, um, passion?</p>
+<p id="s1611"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1611s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:51 on YouTube (opens in a new tab)">26:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1612"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1612s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:52 on YouTube (opens in a new tab)">26:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. So the idea is basically outside of work, I, I love to listen to music, I love to play music.</p>
+<p id="s1619"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:59 on YouTube (opens in a new tab)">26:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s1619-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:59 on YouTube (opens in a new tab)">26:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, and so that means that I think, was it last year, I went out on a show, like I went to play for a live band, right? Although the money was small, but I&#x27;m like Okay, you guys actually gave me money, like, that&#x27;s cool. I&#x27;m like, bro, I don&#x27;t want to do this full-time, but because I enjoyed- or I enjoyed playing, so I had to like, okay, it&#x27;s fine. How much did you give me then? Like 5K or something? The baby can&#x27;t keep- Because I enjoy playing. I mean, all of the money was from the money that was paid to like the musician and stuff, so we just had to like share that amongst ourselves, which of course is common. Okay, yeah, but I&#x27;m not doing this full-time. I&#x27;m doing it because I actually enjoy doing it. So I play bass guitar for my church. So yeah.</p>
+<p id="s1671"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1671s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:51 on YouTube (opens in a new tab)">27:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay. I mean, your journey sounds really amazing and inspiring, but I believe there were like difficult moments. So walk me through, what was like the hardest or like the most difficult moment during your journey and how were you able to push through?</p>
+<p id="s1685"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1685s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:05 on YouTube (opens in a new tab)">28:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Difficult moments. Not sure I have like one because I see editing as part of like the journey and it&#x27;s just, um, just trying to forge a new skin, right? So you just, you just need to stay, uh, difficult. I would like to attribute it to how that, um, the space is fast-paced</p>
+<p id="s1715"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1715s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:35 on YouTube (opens in a new tab)">28:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>where you</p>
+<p id="s1715-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1715s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:35 on YouTube (opens in a new tab)">28:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>have to actually keep learning.</p>
+<p id="s1716"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1716s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:36 on YouTube (opens in a new tab)">28:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1717"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1717s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:37 on YouTube (opens in a new tab)">28:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And if you are not careful, you might be left behind, right? I mean, so you have to be on your 10 toes for some reasons. And so the difficulties around trying to catch up on these things- so what would I do majorly is, you know, there&#x27;s a time I was dedicating 1 hour each day to like catch up on trends. Wow. And, um, it was more about, um, breadth Right. I dunno if you understand, it&#x27;s not about breadth. And sometimes because I know my niche, which is, um, DevRel, I currently work as a DevRel. Mm-hmm. So I go more depth in that and try to like understand certain concepts, breadth.</p>
+<p id="s1762"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1762s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:22 on YouTube (opens in a new tab)">29:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s1762-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1762s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:22 on YouTube (opens in a new tab)">29:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Right. Um, I cannot do all, um, will I say use case or of niche, but I try to understand what&#x27;s going on, the nitty-gritties and whatnot. They also have depth in certain, um, niche. So that&#x27;s how I kind of like, um, figure out how to, uh, how to be, you know, up and doing in the space. So I, I, I prioritize depth in one thing and breadth in other stuff.</p>
+<p id="s1792"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1792s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:52 on YouTube (opens in a new tab)">29:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s a good one. So now a lot of people, you know, are like, lots of But I see like lots of people in Ikorodu, maybe and beyond, you know, like, uh, probably dreaming of, you know, a breakthrough like yours. I&#x27;m saying like, like how you started earning from ₦70K to getting your job at Kaya. So what advice do you have for those kind of people?</p>
+<p id="s1813"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1813s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:13 on YouTube (opens in a new tab)">30:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, the advice is just to first provide value, to be honest. Um, don&#x27;t stop creating. Like I mentioned, the universe has a way of, you know, rewarding people well up and doing. It might just take time.</p>
+<p id="s1829"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1829s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:29 on YouTube (opens in a new tab)">30:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s1829-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1829s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:29 on YouTube (opens in a new tab)">30:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It might just be, you know, you just being in that cycle of creating, but because you love what you&#x27;re doing, right? You just keep doing it. And once the reward comes, you accelerate from there. And that&#x27;s why, you know, you see successful people and you&#x27;ll be like, oh, where is this guy from? Because you just, just met him or you just get to hear of him. But trust me, that&#x27;s not been the time he has been grinding.</p>
+<p id="s1854"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1854s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:54 on YouTube (opens in a new tab)">30:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s1854-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1854s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:54 on YouTube (opens in a new tab)">30:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>He has been grinding way far than that. Mm-hmm. But once they come to the limelight, it&#x27;s like, ah, this one I overexerted on editing. The real zone is like that. So what I&#x27;ll advise is create value. Your mindset also- have an abundance mindset is really, really important. Don&#x27;t, don&#x27;t look down on yourself that you can&#x27;t do stuff. I mean, I&#x27;ve seen quite a lot in the industry, and what I tell myself is I can do more. And so some of the things that I do now is as a result of the fact that I know that I can do it even if I don&#x27;t have the skills. You can learn the skills, right? Um, so that would mean that even if you are not qualified for a job, trust me, you can apply for the job.</p>
+<p id="s1902"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1902s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:42 on YouTube (opens in a new tab)">31:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1902-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1902s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:42 on YouTube (opens in a new tab)">31:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And learn in the job. So don&#x27;t self-sabotage yourself, right? Um, exactly. The abundance mindset is really, really important. And also, be delusional.</p>
+<p id="s1914"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1914s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:54 on YouTube (opens in a new tab)">31:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why do you say that?</p>
+<p id="s1916"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1916s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:56 on YouTube (opens in a new tab)">31:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>To be delusional, you know, I mean, it goes back to the point that, oh, I can, I can do this, like, I can&#x27;t do this, right? So regardless, because that would make you self-sabotage yourself, and it kind of like has something in your head where even if you see something that you can do you feel like you can&#x27;t even do it. So you have to have like an abundance mindset that, oh, no matter what comes my way, I can do this.</p>
+<p id="s1944"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1944s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:24 on YouTube (opens in a new tab)">32:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. So what about people who think that tech is a get-rich-quick scheme? What do you have for those people?</p>
+<p id="s1951"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1951s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:31 on YouTube (opens in a new tab)">32:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, for those people, I think you have to reorient. We have to have like a sort of reorientation. Yeah, right. Um, there&#x27;s, there&#x27;s a saying that for you to get to be an expert, it takes 10,000 hours. for you to be an expert in certain things. And then, and as a result of that, that would mean that you have to have done the work. Trust me, there&#x27;s no field, there&#x27;s no profession, there is no job where it&#x27;s a get-rich-quick scheme. Whether you&#x27;re working in oil and gas,</p>
+<p id="s1984"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1984s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:04 on YouTube (opens in a new tab)">33:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mm-hmm.</p>
+<p id="s1985"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=1985s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:05 on YouTube (opens in a new tab)">33:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>whether you&#x27;re working in government, tech is not, um, I don&#x27;t want to say this, but well, see tech as a profession, right? And not just a place where you can go and say, oh, maybe when you spend 6 months you can get a job.</p>
+<p id="s2003"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2003s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:23 on YouTube (opens in a new tab)">33:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Do</p>
+<p id="s2004"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2004s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:24 on YouTube (opens in a new tab)">33:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>you get- when you spend 6 months you can get a job that will change your lifestyle? Oh no, because there are a lot of people- I&#x27;m not saying that you can&#x27;t get a job after 6 months, but the requirements are changing. Like the landscape is changing, what is required of you is changing, and you have to be able to keep up with that. So once you see tech as a profession and not a get-rich-quick scheme- because of course that might be as a result of the fact that you&#x27;ve seen a lot of people transitioned.</p>
+<p id="s2034"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2034s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:54 on YouTube (opens in a new tab)">33:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2034-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2034s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:54 on YouTube (opens in a new tab)">33:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And who are making it, but I think you are not considering the fact that they grounded, right? So because you see them now maybe at events speaking to people and all of those things, what does it mean that they haven&#x27;t paid their own dues? So I think that for every profession you have to pay your dues.</p>
+<p id="s2055"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2055s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:15 on YouTube (opens in a new tab)">34:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s right.</p>
+<p id="s2056"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2056s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:16 on YouTube (opens in a new tab)">34:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, so for you thinking that tech is a get-rich-quick scheme, you&#x27;re on the wrong- yes, you&#x27;re on the wrong path. Yeah, so we have to pay our dues also. I mean, pretty much</p>
+<p id="s2068"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2068s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:28 on YouTube (opens in a new tab)">34:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>it Right. So finally, if we were like given 60 seconds to pitch the power of Web3 Bridge to a stranger, what would you say?</p>
+<p id="s2076"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2076s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:36 on YouTube (opens in a new tab)">34:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, so it&#x27;s talent wars for the next generation of builders, right? Uh, one thing that I&#x27;ve seen to work everywhere for whether artists or for, um, even for any type of profession, right? You agree with me that barbers, they go into apprenticeship, right?</p>
+<p id="s2100"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2100s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:00 on YouTube (opens in a new tab)">35:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2101"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2101s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:01 on YouTube (opens in a new tab)">35:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>um, tailors, they do apprenticeship. So Web3 Bridge is like that talent warehouse that shapes how you accelerate in Web3 industry. So a barber have to do like 5 years before they kind of like graduate, and once they graduate, they are a boss on their own.</p>
+<p id="s2120"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2120s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:20 on YouTube (opens in a new tab)">35:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2120-2"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2120s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:20 on YouTube (opens in a new tab)">35:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>so same tone for Web3 Bridge. But people build this talent warehouse for, you know, the next amazing stuff that you see in Africa, whether builders, whether founders, whether developers. I mean, quite a many of our guys from the cohorts, um, they&#x27;re now founders.</p>
+<p id="s2137"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2137s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:37 on YouTube (opens in a new tab)">35:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2138"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2138s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:38 on YouTube (opens in a new tab)">35:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>They&#x27;re working on something. A lot of us are still working with companies. So you see like a speck of different, um, cadre and people. springing up because Wethu Bridge is that talent warehouse for, you know, the explosion that you see in the coming years.</p>
+<p id="s2156"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2156s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:56 on YouTube (opens in a new tab)">35:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s so great to have you, Pamela, and your story is like really, really inspiring. You know what I want you to do? I want you to like just quickly just tell them your YouTube channel, maybe every social media handle that you have so they can like, you know, follow, watch, and also like get inspired.</p>
+<p id="s2172"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2172s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:12 on YouTube (opens in a new tab)">36:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yes, and for my YouTube channel, which is focused on builders blocks. You can just search for Oxpam Pam and also for my X, Oxpam_Pam. And then LinkedIn also, it&#x27;s Ayomide Pamilerin. Pretty much it. So you guys should please subscribe.</p>
+<p id="s2189"><a class="wt-at" href="https://www.youtube.com/watch?v=RSiaFC9xixQ&amp;t=2189s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:29 on YouTube (opens in a new tab)">36:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Guys, subscribe to his channel. So we&#x27;ve come to the end of this episode, and I hope that you enjoyed this just as much as I did. See you on the next one. Do not forget to give this video a like, a comment, and subscribe if you haven&#x27;t subscribed. Catch you on the next one. Bye!</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="onkaxs8krxk.html">Web3Bridge Weekly Update Vlog 3</a></li>
+<li><a href="gqrbjnxz8bu.html">Web3Bridge Weekly Update Vlog 2 1</a></li>
+<li><a href="ylkgxihfta4.html">Web3Bridge Weekly Update Vlog 1</a></li>
+<li><a href="ipy3zutpo0c.html">Web3Bridge Experience  Uche</a></li>
+<li><a href="vdysypdgjs8.html">Web3Bridge Experience Vicentia</a></li>
+<li><a href="kbejrsmjtyy.html">Web3Bridge Experience Tosin</a></li>
+<li><a href="q7qefxeisz0.html">Web3Bridge Student Experience</a></li>
+<li><a href="aixcrobisd8.html">Web3Bridge Experience Mitchell</a></li>
+<li><a href="u1xvg7h12ty.html">Web3Bridge Experience Abiodun</a></li>
+<li><a href="agws9bqhc7o.html">Web3Bridge Live Stream</a></li>
+<li><a href="nsudozjxofq.html">Web3 Lagos Conference 2022</a></li>
+<li><a href="ei6bpwarytu.html">Web3Bridge 3rd anniversary Documentary</a></li>
+<li><a href="u2liewrixvq.html">Meet The Students of Web3bridge Cohort 09 - Part I</a></li>
+<li><a href="bxxxh9jxxkw.html">Meet The Students of Web3bridge Cohort 09 - Part II</a></li>
+<li><a href="ivqm8a802eg.html">Cohort 09 Week 01 Students&#x27; Report</a></li>
+<li><a href="imxbc942qts.html">Cohort 09 Week 02 Students&#x27; Report</a></li>
+<li><a href="x3kgktikmgy.html">Question &amp; Answer Session With Vitalik Buterin</a></li>
+<li><a href="q7u0pkamrk0.html">Pushing the boundaries of Web3 UX - Richa Joshi</a></li>
+<li><a href="pjyfgxpxtmy.html">Implications of the National Policy of Blockchain in Nigeria on the growth of the Web3 ecosystem</a></li>
+<li><a href="xjk5zbw6xg4.html">Cohort 09 Week 03 Students&#x27; Report</a></li>
+<li><a href="morykazere0.html">Cohort 09 Web3bridgers in Class</a></li>
+<li><a href="ebcgaxotwba.html">Understanding Blockchain For Beginners - Hezekiah Suleman</a></li>
+<li><a href="pd7iyxwg4sg.html">Exciting Insights: Students Reflect on Their Week 04 Learnings!</a></li>
+<li><a href="y7wkntzcoj0.html">Taking a Breather: Our Students Stepped Away from Classes for Conference and Workshop Week 05</a></li>
+<li><a href="e5l0nyhmgy4.html">The Students Share Their Eviction Test Experience Week 06</a></li>
+<li><a href="mxeuuo6n5he.html">The Students Spent The Whole Week Building Projects Week 07</a></li>
+<li><a href="bcjsbhcktng.html">An Introduction to Web3 Frontend: Students Sharing Their Experiences Week 08</a></li>
+<li><a href="4bnabrsjppe.html">The Students Talk About The Dapps They Built Week 09</a></li>
+<li><a href="ufqsnwzhxbo.html">Web3bridge Odyssey: Documentary Telling The Story of Web3bridge</a></li>
+<li><a href="0urso2wxtma.html">Exploring Foundry: Students Share Their Learning Journey Week 10</a></li>
+<li><a href="xnyssqijxcs.html">Students Explain Diamond Standard (EIP-2535) | Week 11</a></li>
+<li><a href="tvx94h3abos.html">Smart Contract Code Review: The Students Share Their Experience Week 12</a></li>
+<li><a href="m9uoiqtmld8.html">Students Share Their Experience With Smart Contract Security Class Week 13</a></li>
+<li><a href="lbxc76xwnjq.html">Starting &amp; Building a Career in Blockchain - Michael Jerry</a></li>
+<li><a href="81govib5u5m.html">Web3: Community &amp; Protocol - Ayodele Aransiola</a></li>
+<li><a href="ksaq2ihdm0s.html">Understanding &amp; Contributing to DAOs - Odebunmi Fiyinfoluwa</a></li>
+<li><a href="yxmlg88a1fg.html">Hacking distribution for web3 startups - Olatinwo Barakat Anuoluwa</a></li>
+<li><a href="iao2rqd8qqg.html">How crypto can regenerate the world - Kevin Owocki</a></li>
+<li><a href="cyzhx0vy9ui.html">The Future of Work in a Decentralized World - Emmanuel Tope</a></li>
+<li><a href="7x1dtsxe2dg.html">Blockchain for Africa: Why we should care - Amarachi Amaechi</a></li>
+<li><a href="t626kxvg3lg.html">Web3bridge Cohort X Onsite Arrival Footage</a></li>
+<li><a href="vvae4mxgqng.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part I</a></li>
+<li><a href="uzho9kyqdx4.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part II</a></li>
+<li><a href="xqnhdh8szau.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part III</a></li>
+<li><a href="dauy1tjrwf8.html">Centralized vs Decentralized Networks: Insights from The Msg Senders</a></li>
+<li><a href="2dfgnktfbxu.html">Team ZK Shares Their Knowledge Concerning Smart Contract and It&#x27;s Advantages</a></li>
+<li><a href="mq1xl1r7u0g.html">Happy International Women&#x27;s Day From Web3bridge</a></li>
+<li><a href="sdm2hxhzizk.html">Our Students Share Insight to What Consensus Mechanism is on Blockchain</a></li>
+<li><a href="ziebnes3xbe.html">Utilizing JSON RPC as a Communication Protocol for Blockchain</a></li>
+<li><a href="spwsz0h0x08.html">The Life of a Web3bridger in The Cohort: Abigael Irene Nyangasi from kenya</a></li>
+<li><a href="anibnnveiww.html">The Life of a Web3bridger in The Cohort: Mary Gathoni Wangui from kenya</a></li>
+<li><a href="dimwzxmxdn0.html">Team MsgSender Shares Their Insight on Dapps, What They Learned, and Built</a></li>
+<li><a href="ijxwx5whoqq.html">Team Zero Knowledge Shares Their Insight on Dapps, and What They Learned</a></li>
+<li><a href="pwfjb5wfsc4.html">Team Alpha.Eth || Solidity</a></li>
+<li><a href="6c8vylhepqk.html">Exploring Smart Contracts || Cohort X Shares Insight</a></li>
+<li><a href="emuygehlabq.html">Our Students Break Down Multisig Wallet || Cohort X</a></li>
+<li><a href="7xjh4sjcmfg.html">Our Students Explain Mainnet Forking: Mirroring The Live Blockchain || Cohort X</a></li>
+<li><a href="fth9dvq1hww.html">Exploring Smart Contract Interaction || Cohort X</a></li>
+<li><a href="imalg0rl3qq.html">A Weekly Recap: What Cohort X Learned at Web3Bridge</a></li>
+<li><a href="f3lzxpxtdxe.html">Interacting with Web3: Frontend Development in Cohort X</a></li>
+<li><a href="31plpnt7vtg.html">Project Week: Cohort X Shares Insights and Emotions on Eviction Test</a></li>
+<li><a href="xbg7khe0y6s.html">Watch Our Students Break Down the Diamond Standard in Blockchain || Cohort X</a></li>
+<li><a href="wab8rxf8w8i.html">Starknet Fundamentals</a></li>
+<li><a href="j3j1rt7vyxe.html">Cairo Programming Language I</a></li>
+<li><a href="xkvmucwefco.html">Cairo Programming Language II</a></li>
+<li><a href="uxx8erxv5be.html">Writing Cairo Smart Contract on Starknet I</a></li>
+<li><a href="xkuos2ekbhg.html">Writing Cairo Smart Contract on Starknet II</a></li>
+<li><a href="lhnceixqihc.html">Testing</a></li>
+<li><a href="cpvgticjlxm.html">Check out what our ZK masterclass students said about their experiences in the program.</a></li>
+<li><a href="a6dmidq7ixi.html">Starknet Architecture</a></li>
+<li><a href="udxt0wfcryk.html">Frontend Interaction With Cairo Smart Contract on Starknet</a></li>
+<li><a href="kon5pqcrxzu.html">Quick Review: Understanding Account Abstraction in Blockchain</a></li>
+<li><a href="hx7agiki07o.html">Quick Review: EIP-4844 Proto-Danksharding on Ethereum</a></li>
+<li><a href="b7eytlb9dpc.html">Quick Review: Blockchain Layer Two Solutions Explained</a></li>
+<li><a href="lyrfvn1bais.html">Quick Review: Oracles in Blockchain Technology</a></li>
+<li><a href="m7ytsw481xy.html">Beyond Web3Bridge: Ayomide Adebara’s Success Story</a></li>
+<li><a href="xvtvchxfjm8.html">Beyond Web3Bridge: Casweeney Ojukwu’s Success Story</a></li>
+<li><a href="yppezsez8em.html">Beyond Web3Bridge: Etim Paul’s Success Story</a></li>
+<li><a href="bs1t5rmqepq.html">Beyond Web3Bridge: Faith Robert’s Success Story</a></li>
+<li><a href="waxcvwb4zb0.html">Beyond Web3Bridge: Emmanuel Glory Praise’s Success Story</a></li>
+<li><a href="tlbsntnp6io.html">Beyond Web3Bridge: Chinonso Idogwu’s Success Story</a></li>
+<li><a href="ok4w1yvhxh8.html">Beyond Web3Bridge: Ginika Chinonso’s Success Story</a></li>
+<li><a href="5zlwrawcmiu.html">Beyond Web3Bridge: Mayowa Obisesan&#x27;s Success Story</a></li>
+<li><a href="bjuoovz80wk.html">Beyond Web3Bridge: Mitong Dapal&#x27;s Success Story</a></li>
+<li><a href="wmkni4jakxa.html">Beyond Web3Bridge: Musa Abdulkareem&#x27;s Success Story</a></li>
+<li><a href="sazvqpkp2cw.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part I</a></li>
+<li><a href="fap8uj9a0ym.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part II</a></li>
+<li><a href="t9xfdg5uahi.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part III</a></li>
+<li><a href="wyqokilgumm.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part IV</a></li>
+<li><a href="xmlz4oo2rco.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part V</a></li>
+<li><a href="gtev5dhvsvu.html">Web3 Lagos Conference 2024: Innovation, Networking &amp; Game-Changing Insights - Day 1 &amp; 2 Highlights!</a></li>
+<li><a href="qvqahjmi5xc.html">Web3 Lagos Conference 2024 Recap: Innovation, Hackathons, and Blockchain Breakthroughs!</a></li>
+<li><a href="08vixjhlyrc.html">Supercharging user onboarding; Building with social logins and smart wallet - Ayomitan Pamilerin</a></li>
+<li><a href="09em9ffbx6i.html">Web3bridge Journey; A look into the Future - Ayodeji Awosika</a></li>
+<li><a href="tzqxjiv2gzu.html">Mental Model for Building Smart Contracts on Bitcoin - Abimbola Adebayo</a></li>
+<li><a href="17ijm8gqev0.html">Beyond DX; Building World Class Developer Documentation for Web3 - Owanate Amachree</a></li>
+<li><a href="nxjux4jyvbk.html">DAOs and Onchain Governance - Fiyin Odebunmi</a></li>
+<li><a href="ihxzn4pr4fg.html">Build In Public; The Web3 Advantage - Kevin Chibuoyim</a></li>
+<li><a href="twxqrf4nvws.html">Building Scalable Dapps - Israel Rex</a></li>
+<li><a href="rrqcdrbngxw.html">Web3bridge Students (cohort 11) Share What They’ve Learned: What is blockchain?</a></li>
+<li><a href="cxxgigoxhdc.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Understanding Ethereum</a></li>
+<li><a href="uymutbdjxis.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Nodes and Clients</a></li>
+<li><a href="d0rznneo1h4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Consensus mechanism.</a></li>
+<li><a href="c78o1scxs9q.html">The Future of Data in Web3 - Ivy Elebesunu</a></li>
+<li><a href="rxd4u5mdgde.html">Empowering Underserved Markets Onchain  An Exposition to Real World Assets RWAs - Oluwole Kayode</a></li>
+<li><a href="ycw2qnp0of4.html">Introduction to Blockchain - Hezekiah Suleman</a></li>
+<li><a href="okecbj4zmhm.html">Real World Assets Fluke or For real - Emmanuel Tope</a></li>
+<li><a href="xcbrb1surew.html">Science on the blockchain - Introduction to Decentralized Science - Scott Itepu</a></li>
+<li><a href="nwc1byotsk8.html">Product Roadmaps and Team Management in a Decentralized World - Adedoyinsolami Adeyeye</a></li>
+<li><a href="imii0usp92w.html">The Role of Social Media in Building Web3 Communities  Best Practices and Pitfalls - Amara Achusi</a></li>
+<li><a href="kshfc4q32zc.html">Working as a writer in Web3; How to build their brand - Toluwalope Ajetunmobi</a></li>
+<li><a href="vpweusmroq8.html">A DePIN protocol for unlocking Africa&#x27;s solar energy potential and solving Energ - Ifeanyi Christwin</a></li>
+<li><a href="nizhcs76hok.html">Introduction to Arbitrum - Oluwafemi Samuel</a></li>
+<li><a href="iq4jlomwyks.html">Web3 UX from a Wallet point of view - John Odey</a></li>
+<li><a href="7xnuffovhoc.html">How to write content that connects with Target audience - Victor Fawole</a></li>
+<li><a href="zvxypsoaawq.html">The Role of User Experience in Web3 Adoption - Favour Ohanekwu</a></li>
+<li><a href="atr10pctsxg.html">Building a Career in Web3 - Purity Ogheneochuko</a></li>
+<li><a href="bv7kc1xdxos.html">Scroll Technical Workshop - Wisdom Ogwu</a></li>
+<li><a href="nl1cdg4nvmq.html">Web3 Documentation Best Practices - Lessons from Rootstock - Wisdom Nwokocha</a></li>
+<li><a href="bls6jnylxfa.html">Interchain applications  Cosmos and the IBC - Peter Anyaogu</a></li>
+<li><a href="q6rdgbxg21s.html">Developers guide to building on Solana  - Alex</a></li>
+<li><a href="eeffjnocz1k.html">Future of Wallet and Custody - Peter Olawuyi</a></li>
+<li><a href="p6bbnerswfe.html">Field Notes from the Trenches - Ukeme David Eseme</a></li>
+<li><a href="amfnadroufk.html">Web3bridge Students (cohort 11) Share What They’ve Learned: An Account</a></li>
+<li><a href="fjnyqbjzenq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: The EVM</a></li>
+<li><a href="yqnm3odmyxq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Public and Private Keys</a></li>
+<li><a href="cpue0k3i6eq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Transaction</a></li>
+<li><a href="7adeqcl4t6i.html">Web3bridge at 5 Full Documentary | Ayodeji Awosika on the Web3 Journey and Growth</a></li>
+<li><a href="64thluny5dw.html">Invariants Testing for Smart Contracts in the World of Medusa - Joshua Adesanya</a></li>
+<li><a href="dkcoxsgvmv0.html">Improving web3 User experience through chain abstraction - Collins Enebeli</a></li>
+<li><a href="fy6egklav9w.html">The Future of Technical Communication in Web3 - Victoria Adedayo</a></li>
+<li><a href="clvsvacfcc8.html">CoreDAO workshop</a></li>
+<li><a href="vyjjzvf76gw.html">Build On Bitcoin Leveraging Rootstock - Chekwube Peters</a></li>
+<li><a href="xixto87ww3q.html">Building Scalable Web3 Applications - Amani Kanu</a></li>
+<li><a href="qq9f9maiw3a.html">The Future of Social Media for Blockchain Startups  - Motolani Omotuyi</a></li>
+<li><a href="sfaoab6yqce.html">Buidling Decentralized App quickly - KC Pele</a></li>
+<li><a href="uviolx1lrsu.html">Building the Future  Decentralized Computing Infrastructure for Web 3.0 - Uchechukwu Azubuko</a></li>
+<li><a href="z4xwcncpxxc.html">Understanding the Lisk Protocol  - Lisk Workshop</a></li>
+<li><a href="cxxtbubbwia.html">ZK Workshop - PSE team</a></li>
+<li><a href="7rsrraaosfo.html">From Ancestors to Algorithms  Harmonizing Trust Based Cultures  - Abidemi Adenle</a></li>
+<li><a href="pnnl5wcjdte.html">DeSci  Web3 and the Future of Scientific Collaboration - Daniel Anomfueme</a></li>
+<li><a href="tphrvlhvpng.html">Exploring Career Paths in Web3  An Introductory Guide for Beginners - Glory Praise</a></li>
+<li><a href="vmjs0o4rdmq.html">Building beyond the Hype - Titus Adenugba</a></li>
+<li><a href="djoxzmfzmiy.html">The Future of Digital Trust  Leveraging Ceramic for Global Trust System - Kenechukwu Orjiene</a></li>
+<li><a href="3n71avrjpym.html">Building a Global Web3 Community  - The SuperTeam Case Study</a></li>
+<li><a href="wbhhzb8rxw0.html">Meet Push Notification - Push Ambassador</a></li>
+<li><a href="vgydobryz0o.html">Introduction to DEXPAY</a></li>
+<li><a href="bdlnxg7uecq.html">Understanding the East African Ecosystem - David Lumala</a></li>
+<li><a href="kqfvpi95fcy.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Building Function Modifiers</a></li>
+<li><a href="orzpfasbusm.html">Web3bridge Students (cohort 11) Share What They’ve Learned: EVM Explained</a></li>
+<li><a href="tva5st4zvna.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Account</a></li>
+<li><a href="djlsu4qtxg8.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Wallet</a></li>
+<li><a href="mmr5xv7onfa.html">Web3bridge Students (cohort 11) Share What They’ve Learned :Contract structure</a></li>
+<li><a href="miff3fknxh4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Function Visibility</a></li>
+<li><a href="b7xbf2iz4eo.html">Web3bridge Students (cohort 11) Share What They’ve Learned: DApps</a></li>
+<li><a href="kxecxcuekou.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Deploying  a  Smart-Contract</a></li>
+<li><a href="bty9n7s7eay.html">Cohort 11 Student Shares How Our Training Facility Fuels Success: Meet Akinwunmi Akinrimisi.</a></li>
+<li><a href="txemhhbi5cu.html">OFFICIAL PARTNERSHIP ANNOUNCEMENT</a></li>
+<li><a href="xjw6vtxu3uu.html">Cohort XI - Eviction Week</a></li>
+<li><a href="dtpmmuhx8aa.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Interface, Interaction &amp; Mainnet forking</a></li>
+<li><a href="bb4p6kxsfde.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multisig Wallet</a></li>
+<li><a href="ybjjyliog2o.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="jqumkkec3pk.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="9wtqdnymeiu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: ABI</a></li>
+<li><a href="7oshsy2eqzc.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Intro to REACT</a></li>
+<li><a href="g3kmpxzwf5y.html">Web3Bridge Journey: A Ugandan Student&#x27;s Path to Blockchain Excellence</a></li>
+<li><a href="jv10uzgepcm.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: JSON RPC and Ethereum JSON RPC</a></li>
+<li><a href="pw9wwoazh1w.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Wallet, Providers and Signers</a></li>
+<li><a href="3atnibozyye.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Advanced DApps</a></li>
+<li><a href="8xpxtjqnxnu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: IPFS &amp; IPNS</a></li>
+<li><a href="cjstjndxbs0.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: MetaMask &amp; MetaMask SDK</a></li>
+<li><a href="s2qo9xdm8d8.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multicall</a></li>
+<li><a href="vqxlm3q7fvq.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Subgraph</a></li>
+<li><a href="qzxukakhxri.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Calls</a></li>
+<li><a href="23n8o2l35so.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Diamond Standard</a></li>
+<li><a href="mkvwpmtsk4c.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: EIP 2535 Diamond Standard</a></li>
+<li><a href="zuljweskobu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Upgradeable Smart Contract</a></li>
+<li><a href="zmvhgxgx1em.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part I</a></li>
+<li><a href="gvngnrxlxno.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part II</a></li>
+<li><a href="vxauohxxklq.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part III</a></li>
+<li><a href="vy0ofwdrmse.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part IV</a></li>
+<li><a href="vigjensdrf8.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Cryptography, Ethereum, and Wallets.</a></li>
+<li><a href="ce2wb5tn7l4.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Solidity, Functions, and Data Locations</a></li>
+<li><a href="vfrpwxu42mc.html">Scroll Meets Web3Bridge: Exclusive Talk with the Founder!</a></li>
+<li><a href="udvdkqwle7o.html">The Visit!</a></li>
+<li><a href="xnxpuhspzpy.html">Web3bridge Students Share What They’ve Learned: Blockchain, Distributed Ledger &amp; Consensus Mechanism</a></li>
+<li><a href="vizbotn5lce.html">Lisk &amp; CVVC Labs Visit Web3Bridge: Power Moves in African Web3</a></li>
+<li><a href="2t9uegqnut8.html">Alumni Spotlight: Wilfred, Co-Founder of Audioblocks</a></li>
+<li><a href="wjwx295qfv8.html">Alumni Spotlight: Michael, Co-Founder of Coinsafe</a></li>
+<li><a href="adwm2zucin4.html">This Man&#x27;s Determination Will Leave You Speechless - Alumni Spotlight EP3: Casweeney Ojukwu</a></li>
+<li><a href="qcgeyvxpyz4.html">Breaking Into Tech as a Woman - Alumni Spotlight EP4: Glory Praise Emmanuel</a></li>
+<li><a href="txo1xwnehm8.html">From Machines to Code | Switched Gears into Tech - Alumni Spotlight EP5: Olorunsogo Banwo</a></li>
+<li><a href="9jqcdfqqwmu.html">Web3  Lagos Conference 4.0 Is Coming! Africa’s Biggest #web3  Event</a></li>
+<li><a href="rm8nmxxcb4s.html">Introducing the Web3Bridge Cohort Xiii students</a></li>
+<li><a href="8gwdde4qzxe.html">DeFi Diaries: Building Wealth Community and Resilience in Web3</a></li>
+<li><a href="atv0ipdpoam.html">The Future of Privacy - Olayinka Oshidipe</a></li>
+<li><a href="kyewf8gq0ws.html">The Future of Payments: From Card Swipes to Stablecoins - Iyanu Faleye</a></li>
+<li><a href="zhyf4xfocum.html">Blockchain-Enabled AI for Smart Grid Optimization in Africa - Nnamdi Onuigbo</a></li>
+<li><a href="xii9xrrdghg.html">Introduction to Arbitrum and the Arbitrum Technologies - Olatunji Samuel</a></li>
+<li><a href="nsmxkqlx724.html">Data-driven Community Building: Metrics that Matter in Web3 - Mfonobong Umondia</a></li>
+<li><a href="wxn29xoiu0y.html">Panel Session VI: How Stablecoins are Powering the New Pan-African Economy.</a></li>
+<li><a href="56zuvmgy5og.html">From ChatGPT to ChainGPT: Shipping Autonomous Agents on Ethereum - Opeyemi Stephen</a></li>
+<li><a href="wa0stv3pymi.html">Understanding and building on Polkadot - Bekka</a></li>
+<li><a href="gxwzs2l09o4.html">Panel Session IV: Onchain data or Community-led Models: Which works Better for Today&#x27;s Market?</a></li>
+<li><a href="yuevixtdjrq.html">Panel Session II: From Grants to Growth Capital: The Evolving Web3 Playbook For Web3 African Founder</a></li>
+<li><a href="pgvcr6o0xjk.html">Designing for Web3: Crafting Useful Products, Beyond DAOs, DeFis, and Wallets - Mercy Kolapo</a></li>
+<li><a href="fo6qyabqmo8.html">Understanding Qubic - Israel Qubic</a></li>
+<li><a href="b7hjlmye0wu.html">Developer Experience Done Right: Proven DX Strategies to Onboard and Retain More Developers - Joshua</a></li>
+<li><a href="1jlybgnn3zu.html">Dexpay Showcase</a></li>
+<li><a href="riouzl3fr8s.html">Bridging Traditional Fintech with Decentralized Finance - Motunrayo Koyejo</a></li>
+<li><a href="pqx70mtzuue.html">Composable Yields - Peter Anyaogu</a></li>
+<li><a href="kifcg8pkjbs.html">A Guide to Crypto Data Analytics. Building Your First Dashboard With Dune - Oladayo Oladipupo</a></li>
+<li><a href="tjfevirlici.html">The Vaults Economy: Supercharging Crypto Market Money with ERC-4626 - Olaoluwa Oluwatunmise</a></li>
+<li><a href="pqnfky3my28.html">Creating Public Goods: The Missing Link in Your Developer Marketing - John Fawole</a></li>
+<li><a href="zqkoqkqqr2o.html">Web3Bridge Turns 6! 🎉</a></li>
+<li><a href="7kowdzaio3q.html">6th Anniversary Appreciation</a></li>
+<li><a href="xsygxothaho.html">RWA Tokenization - Ginger Eke-Daniel</a></li>
+<li><a href="6xjhai0zxu8.html">Stop Yapping, Start Building: Real African Contributions to Web3 - Chukwuemeka Uche</a></li>
+<li><a href="gcwsem8e5m8.html">Starknet: Opportunities and how to get started -  Faith Roberts</a></li>
+<li><a href="ov3z37xshdo.html">Stellar and it&#x27;s Ecosystem - Levai Agbara</a></li>
+<li><a href="vzr8c4e557u.html">Content Marketing For Onchain Products: A playbook for Builders and Marketers. - Joy Joe</a></li>
+<li><a href="xihv8xvkxwq.html">Beyond Audits: Securing Web3 in the Age of Lazarus - Gracious Igwe</a></li>
+<li><a href="dwrfx6jn6wi.html">The State of Onchain UX. Why Crypto Still Feels Broken (How We Fix It) - Nnamdi Ernest</a></li>
+<li><a href="oeoobxqrwwk.html">Inclusive by Design, Compliance by Default. The Blueprint for Web3 Success - Deborah Enyone Oni</a></li>
+<li><a href="shxggjckexo.html">Why Storytelling Matters in Web3 - Gloria Echendu</a></li>
+<li><a href="p6olpcfdnti.html">Harnessing The Ripple Effects as African Creators - The Content Chef</a></li>
+<li><a href="rt5twdkuhuc.html">Panel Session: Finding the right path to protocol development and growth as a Web3 Developer</a></li>
+<li><a href="3zaikr9kv3c.html">Panel session I: The rise of builder hubs in Nigeria, lessons &amp; opportunity</a></li>
+<li><a href="gktflsqhosm.html">The Future of Payments: Spend Crypto like Cash - Amarachi Agwu</a></li>
+<li><a href="thgnldhcwms.html">Pathway to Continuous Growth as a Developer || Mayowa Tudonu  || Alumni Retreat</a></li>
+<li><a href="nrw6vwt1pp0.html">Enterprise Blockchain: What You Should Know and Prepare For || Adebayo Fabamise || Alumni Retreat</a></li>
+<li><a href="pmqmaeuxcom.html">Crypto and Tax in Nigeria: A Practical Guide to the New Rules || Mitong Dapal || Alumni Retreat</a></li>
+<li><a href="zyik0tak5xm.html">What to Expect from Web3bridge in 2026</a></li>
+<li><a href="r9fxpkxlxzy.html">Web3Bridge Cohort XIV Arrival Day Highlight</a></li>
+<li><a href="xw4miuq90ms.html">Web3Bridge: Not a Shortcut, But a Launchpad</a></li>
+<li><a href="eq9hv27c82m.html">Meet the new builders of Web3bridge Cohort XIV || PART 1</a></li>
+<li><a href="7wgibxhdw0q.html">Meet the new builders of Web3bridge Cohort XIV || PART 2</a></li>
+<li><a href="htzhbrvbm84.html">COHORT XIV INTRODUCTION PART 3</a></li>
+<li><a href="3ab1yaavx7q.html">COHORT XIV INTRODUCTION PART 4</a></li>
+<li><a href="0t4jmqf9r8a.html">COHORT XIV INTRODUCTION PART 5</a></li>
+<li><a href="ztszbwknfgk.html">Web3 Lagos Conference 2026  FINALE</a></li>
+<li><a href="kmbqvdylpie.html">Web3 Lagos Conference 2026</a></li>
+<li><a href="l47orwh8hle.html">WAs for African Money Markets and SMEs | Abidemi Ademola @Web3LagosCon</a></li>
+<li><a href="8pvz8pgf5io.html">The Hard Truth: Why Most Nigerian Startups Never Raise Venture Capital | Adeola Adesina</a></li>
+<li><a href="dmtsdxvvyrc.html">Why Every Blockchain Needs an Intelligence Layer | Christian Obi @Web3LagosCon</a></li>
+<li><a href="bpmxtzvyyiu.html">AI-Powered Infrastructure:Building More with Fewer Servers &amp; Nodes | KC Pele @Web3LagosCon</a></li>
+<li><a href="nfelw7v12vc.html">Scaling Your Web3 Startup to Mainstream Adoption | Oluwasanmi Timilehin @Web3LagosCon</a></li>
+<li><a href="rg10nrit6yu.html">Onchain Lending for Productive Assets | Kayode Oluwole @Web3LagosCon</a></li>
+<li><a href="7zvztchbnjo.html">The Trust Layer for a Trillion Agents: Blockchain, AI &amp; the Next Internet | Ukeme David</a></li>
+<li><a href="tuxfp7jxtva.html">Trust Machines: What Crypto Actually Does for Credit in Africa | Favour Aniogor @Web3LagosCon</a></li>
+<li><a href="xhghji1d8u0.html">Stablecoins as a Tool for Financial Inclusion | Ajayi Matthew (OnyxFi) @Web3LagosCon</a></li>
+<li><a href="wrbux9ajkso.html">Tokenization: The Future of Ownership | Solomon Amaechi @Web3LagosCon</a></li>
+<li><a href="csp4lks4j4u.html">DePIN &amp; Decentralised AI | Panel Session @Web3LagosCon</a></li>
+<li><a href="hdlnvdvxs3e.html">The Missing Layer in AI: Incentives, Trust &amp; Accountability | Aishat Suleiman @Web3LagosCon</a></li>
+<li><a href="69p8qxgs270.html">Money in Crypto, Life in Fiat | Francis Codex @Web3LagosCon</a></li>
+<li><a href="chjsxn6x5my.html">Optimizing for AI Agents: Why Founders Must Build for AI, Not Human Eyes | Adugbo Victory</a></li>
+<li><a href="7yljshbh4yc.html">Decentralization Across Borders | Adetola Ogunsanya @Web3LagosCon</a></li>
+<li><a href="cwo07w1kr0o.html">Stablecoins &amp; the Future of Digital Payments in Africa | Panel Session @Web3LagosCon  5.0</a></li>
+<li><a href="ukox0svsemw.html">AI Is Reshaping the Cybersecurity Landscape but How? | Damilola Abiona @Web3LagosCon  5.0</a></li>
+<li><a href="dsitlc8j90e.html">Scaling Web3 in Africa: Growth Strategies &amp; Adoption | Growth Panel @Web3LagosCon  5.0</a></li>
+<li><a href="1lygcpecl9i.html">Building Pan-African Payment Rails with Stablecoins | Suleiman Suleiman @Web3LagosCon  5.0</a></li>
+<li><a href="uvdgxbctyvw.html">The Global Builder Pathway: Where Ethereum&#x27;s Next Applications Come From | Pablo EAG @Web3LagosCon</a></li>
+<li><a href="hpovqyqywpc.html">Why Every Fintech Is Rebuilding the Same Stablecoin Liquidity Stack | Amadi Chibuotu @Web3LagosCon</a></li>
+<li><a href="lme1xmxb1fu.html">Legal &amp; Compliance in Web3: Navigating Blockchain Regulations | Panel Session @Web3LagosCon</a></li>
+<li><a href="gm56ou9ckwa.html">The Creator Economy with Stablecoins | Ike Orizu @Web3LagosCon  5.0</a></li>
+<li><a href="9qlmivxbcbg.html">Stablecoins Beyond the Hype: Building Africa&#x27;s Cross-Border Payment Infrastructure | Mercy Emmanuel</a></li>
+<li><a href="bb2tyx45d7g.html">Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

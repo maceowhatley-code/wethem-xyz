@@ -1,0 +1,683 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="A former lawyer who founded an app connecting artisans with work explains how the idea came from watching construction sites turn away workers.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/qaqchvq4ocg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FROM LAW TO TECH INNOVATION · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="A former lawyer who founded an app connecting artisans with work explains how the idea came from watching construction sites turn away workers.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/qaqchvq4ocg">
+    <meta property="og:image" content="https://i.ytimg.com/vi/qaqchVq4oCg/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/qaqchVq4oCg/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: FROM LAW TO TECH INNOVATION">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: FROM LAW TO TECH INNOVATION">
+    <title>FROM LAW TO TECH INNOVATION · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "FROM LAW TO TECH INNOVATION"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-04-26" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">FROM LAW TO TECH INNOVATION</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">FROM LAW TO TECH INNOVATION</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="qaqchVq4oCg" data-t="FROM LAW TO TECH INNOVATION" aria-label="Play the video: FROM LAW TO TECH INNOVATION"><img src="https://i.ytimg.com/vi/qaqchVq4oCg/hqdefault.jpg" alt="Thumbnail of the video: FROM LAW TO TECH INNOVATION" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>A former lawyer who founded an app connecting artisans with work explains how the idea came from watching construction sites turn away workers. He talks about what legal training taught him, raising capital, accelerator programs, and testing ideas quickly before money runs out. He describes a shift to serving businesses, work with government on regulation, and says success has no secret beyond steady work.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Friday 26 April 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=qaqchVq4oCg" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Burning 10 mil and shutting down shouldn&#x27;t really, really, really, really be a huge issue, and especially if the problem you are solving is what I call a shark bite kind of a problem. A shark bite kind of a problem for me is one that is big enough and painful enough. The only way to tackle this is to move really fast. You have to prioritize speed over efficiency, and that&#x27;s how you see a lot of startups burn a lot of cash. But usually what happens is 1 in 10 will succeed.</p>
+<p id="s35"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=35s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:35 on YouTube (opens in a new tab)">0:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Today we meet Alex Mwangi, a former legal practitioner who decided to get into tech, starting Fundiz app, which secured $500,000 funding from operations in big Kenyan cities like Nairobi, Nakuru, and Mombasa. But before we get into the story, please hit the subscribe button.</p>
+<p id="s55"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=55s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:55 on YouTube (opens in a new tab)">0:55</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So the idea about Fundiz was first conceived, uh, August of 2018. 2015. Okay. At that time, I was working in a law firm, and I had a couple of friends who were involved around various infrastructural development in the country. One notable was the construction of the Thika-Roos Superhighway, and this friend of mine was supervising a huge section of it, and we started noticing from our conversation that him as a site manager Every other day you wake up, you&#x27;re on site, 200 people are showing up on site, you perhaps need only 20, and you have to turn away maybe another 180 artisans. And we were trying to wonder, is there no other way where we can be able to know how to pick the right person for the job instead of having to do all this trial and error? So initially what they would do, they would have the artisans getting onto site And then the moment they realize somebody is not doing well as they say they&#x27;re able to do, then you are chased away from the site. So the simple idea was, can we find a sort of a labor subcontracting agency for the larger construction space? And by default, we ended up learning that the exact same artisan who works on the large construction site is the same you&#x27;re going to call for a simple repairs or maintenance job. So then the idea was born where we said, OK, let&#x27;s have what we call the Kundiza. Kundiza. So that was how the idea started.</p>
+<p id="s150"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=150s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:30 on YouTube (opens in a new tab)">2:30</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, so I have heard you have said like, you know, you were in a law firm before. So were you in law before you decided like, you know, to get into tech or to get into things?</p>
+<p id="s161"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=161s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:41 on YouTube (opens in a new tab)">2:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, um, so by training I did legal studies, so I&#x27;m supposed to be very much practicing, but I knew I wanted to work around a space where we are solving big problems, finding things that if we solve, we could solve for many more people. And I think within that period, I started realizing I&#x27;m so much drawn to finding solutions for youth unemployment. So I think that&#x27;s what made me move from the legal practice to coming into this tech ecosystem.</p>
+<p id="s193"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=193s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:13 on YouTube (opens in a new tab)">3:13</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, how was it like, you know, moving from law to tech? Which things were you- did you adapt to be able to get into tech?</p>
+<p id="s201"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=201s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:21 on YouTube (opens in a new tab)">3:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, I think the beauty about, um, working in a sort of a legal practice setting is it allows you to really touch on a lot of many, many, many other industries. From a perspective of preparing for different cases, you get to interact with lots of many other practices, lots of many other sectors. And obviously, I think that sort of analytical mind, being able to identify facts, being able to look at what are the issues, what are the problems, for me it was very, very, very, very helpful. In terms of identifying there was an opportunity, because that was around that space from 2014, 2015 is when the tech ecosystem in Kenya was just picking. So it was kind of easy to leverage on different network points, different contacts to be able to figure out how to come into that space. So I think for me, the biggest skill for me in terms of adaptability was just being able to figure out what is the biggest need that needs to be solved? Because big problems always equal big solutions, and, and big solutions equal success. So for me, just being able to identify what&#x27;s the issue that needs to be solved, how would life change as we know it by solving that particular issue? So I think for me, uh, that particular legal training really helped in terms of being able to adapt and move into such a new space as tech.</p>
+<p id="s292"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=292s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:52 on YouTube (opens in a new tab)">4:52</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay. So my other question, just about, like, you know, the adaptability. Most of the time, like, you know, if someone founds a company about, like, you know, like Fundiz, there&#x27;s the coding side or the programming side or the learning how to code. So how did you go about that?</p>
+<p id="s313"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=313s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:13 on YouTube (opens in a new tab)">5:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And of course, that has been a huge, huge, huge journey and evolution to date. Essentially, whether you&#x27;re selling water or you&#x27;re selling charcoal or you&#x27;re in the tech business,</p>
+<p id="s329"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=329s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:29 on YouTube (opens in a new tab)">5:29</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s329-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=329s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:29 on YouTube (opens in a new tab)">5:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>what&#x27;s really, really, really, really important in terms of factors of production is your understanding of the business side of every trade. So the moment you have all factors of production combined together, you realize the most essential one is that component of entrepreneurship. Being able to combine all these other elements, bring them together. So in terms of figuring out how are we going to build the infrastructure, that has been a journey in evolution. I still don&#x27;t code. I&#x27;m trying every other day to understand code, to understand the whole bit of how that really works, but the most important thing is just understanding What are we solving? So what&#x27;s the problem? What&#x27;s the solution? Where is the money? Where is the business model? What kind of revenue model are we going to operate? So essentially it becomes very key. Once you have that part figured out, you&#x27;ll be able to combine all the others together. So I think in fact right now tech is one of our largest dockets over time. I think by close of last year it was more than half the larger team that we have that is on a full-time basis. So for me, I&#x27;ve not so much still felt as if there was so much a challenge where I need to code myself, because as long as you understand the basic business fundamentals, then tech is one of them. So you&#x27;re combining that particular part of capital, you&#x27;re combining the human talent, and tech just being one of them. So I think for me, what has been really key is now learning how to work with the techies, how to work with programmers, how to understand how do they function, how do you make, um, whatever you are building together to thrive very, very, very well. So I think that, that, I think that is what I would say from a perspective of adapting to a tech, a tech ecosystem.</p>
+<p id="s444"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=444s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:24 on YouTube (opens in a new tab)">7:24</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, interesting.</p>
+<p id="s445"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=445s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:25 on YouTube (opens in a new tab)">7:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s445-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=445s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:25 on YouTube (opens in a new tab)">7:25</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So what can you say, like, um, is the most, like, uh, crucial part of such a company like Fundy? Like, you know, that one thing needs to run for the company, like, you know, to continue, even though everybody say, like, you know, we&#x27;ll not be reporting to work today?</p>
+<p id="s460"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=460s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:40 on YouTube (opens in a new tab)">7:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And that&#x27;s a tough question you&#x27;ve asked right there, because that question, if I interpret it correctly, is almost like, what&#x27;s the backbone of what we&#x27;re doing? What&#x27;s the foundation?</p>
+<p id="s476"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=476s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:56 on YouTube (opens in a new tab)">7:56</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, that&#x27;s right.</p>
+<p id="s476-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=476s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:56 on YouTube (opens in a new tab)">7:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That if you removed everything else, that idea would still go on, um, by itself? Um, and the way I&#x27;ll answer that question is, for me, it&#x27;s outside the business itself. Yeah. And I&#x27;ll, and I&#x27;ll qualify that answer. For me, it&#x27;s about the size of the problem that we are solving. A problem worth solving will still be worth solving 5 years after, 10 years after, And we have even had to iterate Fundiz a couple of times in the last 5 years. So for me, the biggest thing is take everything else. Is the problem still big enough, still painful enough? Because then it means whether it&#x27;s Fundiz or somebody else, somebody will still be trying to solve that particular problem and combining all these, those other factors together. So I think the biggest component for me is what&#x27;s the size of the problem. What&#x27;s the, you know, emotional connectivity of the problem you are solving? Is this something that keeps people up at night? Yeah, I think that for me is the key component, the key foundation.</p>
+<p id="s545"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=545s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:05 on YouTube (opens in a new tab)">9:05</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, so, uh, you guys have been into business like, you know, 5 years. That is, you guys started back in 2019?</p>
+<p id="s553"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=553s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:13 on YouTube (opens in a new tab)">9:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That is 2019, May, May 2nd.</p>
+<p id="s555"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=555s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:15 on YouTube (opens in a new tab)">9:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So when you are- you guys were starting out like since then which capital or which support, or have you guys gotten funding? How has it been?</p>
+<p id="s565"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=565s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:25 on YouTube (opens in a new tab)">9:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And that straight falls within my docket as the Chief Executive Officer. I mean, I think one of my top jobs is selling, and that involves selling to customers as well as selling to investors. So we have done- to date, we have done a hybrid of capital combinations. So we have venture capital, we have grant money as well, and we are also working closely with the donor funders. So we are combining in terms of just thinking around what&#x27;s the right capital for us. So we&#x27;ve been in the last, in the last maybe that 5 years, we haven&#x27;t raised much. We have maybe done about $500K USD by now, but this is the first time that now we are trying to do a proper larger round.</p>
+<p id="s618"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=618s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:18 on YouTube (opens in a new tab)">10:18</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s619"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:19 on YouTube (opens in a new tab)">10:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, we are actively currently raising- we are trying to do a seed round of a million USD. And this was, of course, uh, last year we scaled out of Nairobi. We are now in Mombasa, Nakuru, Machakos, and this year we are going to Kisumu. So of course that capital is to help us keep enlarging what, what we are doing. And ours is a very, um, capital-intensive business, not from an asset side, but from the necessary components you need to build together to have a really good expert. So think of it this way, um, as a continent, we don&#x27;t have an agreement on what makes for a good plumber, what makes for a good carpenter, yeah, what makes for a good nanny. What makes for a good cleaner. So we are trying to build that yardstick, that particular gold standard ground up. So you realize we are doing a lot of assessment, we are doing a lot of upskilling, we are doing a lot of certification. And then last component, then being able to match these people with incoming jobs. So that&#x27;s where we are in terms of capital. We&#x27;ve done a combination of different types of capital.</p>
+<p id="s687"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=687s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:27 on YouTube (opens in a new tab)">11:27</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay. Yeah. So just to get back to funding, So when did you get the funding? Like, how many years were you guys into operation before you got the funding, or did you get the funding the first few years?</p>
+<p id="s700"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=700s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:40 on YouTube (opens in a new tab)">11:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, interestingly, our first investor in Fundyuz was a local family fund known as Korea Capital, and for us, Korea Capital invested pre-incorporation. So that means we had not incorporated the company by the time Korea Capital invested, and of course they have grown with us over that, um, 5 years.</p>
+<p id="s721"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=721s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:01 on YouTube (opens in a new tab)">12:01</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s721-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=721s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:01 on YouTube (opens in a new tab)">12:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But that was also because before incorporation, I had spent- as a founder, I had spent about 1 year in an acceleration program moving from concept to idea to a business case. So the very first investor we brought, um, in was pre-incorporation. Um, that term sheet, we got it on 25th December So that was a couple of months just before we incorporated. And of course, Courier Capital alongside other investors that have come in have grown with us over that period, 5 years after.</p>
+<p id="s754"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=754s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:34 on YouTube (opens in a new tab)">12:34</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay. Yeah. So you have said like, you know, you are in an acceleration program. So how was it like, you know, for you? Like, for example, we featured someone like, you know, before they got funding, they got into hackathon. So in terms of when you say acceleration, like, how was it? Like, maybe can you tell, like, you know, how was that process?</p>
+<p id="s776"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=776s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:56 on YouTube (opens in a new tab)">12:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I have a saying that I keep using a lot of time, and I always say that success leaves clues and so does failure. The simple principle there being that if you want to get or achieve what other people have achieved, you have to model yourself around what they have done. When we talk about accelerator programs, and there are many of those right now across the continent, the simple idea is how do you compress decades into days? How do I move what took another person 10 years, I&#x27;m able to do it in 1 year? So for us, we&#x27;ve done a couple of acceleration programs, local and international. with the whole aim of being able to condense decades into days, meaning how do we shorten the learning curve? Um, how do you quickly learn how to scale a business? How do you quickly learn how to hire without making the mistake other people have, have made? But of course, accelerators are also a really good way to have deeper roots within the ecosystem. Yeah. A lot of our early clients were straight from this particular ecosystem, it, it prepares you in, in fact for all the elements of investor readiness. This is where you get to properly learn what are investors looking for, what kind of capital is right for me, um, how do I structure things like, you know, my, my cap table and all those kinds of things. How do I even prepare for due diligence? So for me, accelerators are really about compressing decades into days And as that name suggests, acceleration is really how do you move from 0 to 100 in the very shortest time possible. That&#x27;s what for me acceleration is all about.</p>
+<p id="s883"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=883s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:43 on YouTube (opens in a new tab)">14:43</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay. So considering like, you know, your experience, so there&#x27;s a question I want to ask about in terms of like, you know, running the company. That is specifically like, you know, the amount of money spent like, you know, in running a company. For example, we see some companies get funded, let&#x27;s say, like $2M, and then after 2 years or even after 1 year, the company has gone bankrupt. So how much is spent running such a company that is a technology company?</p>
+<p id="s917"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=917s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:17 on YouTube (opens in a new tab)">15:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And I&#x27;ll tell you what, especially when it comes to the tech ecosystem, that is a concept that is largely misunderstood. today. Yeah. Um, there&#x27;s a whole habit happening in the last 2 years where, you know, people are bashing startups for, you know, you have raised $10 million USD, you are closing. There are guys who have raised as much as $40 million USD and you are closing. And I think for me, a lot of the bashing that is happening is out of not fully understanding how the tech ecosystem should be able to run.</p>
+<p id="s956"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=956s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:56 on YouTube (opens in a new tab)">15:56</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s957"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=957s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:57 on YouTube (opens in a new tab)">15:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>When you think about how businesses are built in Silicon Valley, there is the whole concept what we call blitzscaling. And blitzscaling essentially means scaling over efficiency. It means speed over efficiency. If you&#x27;re trying to take on an entire continent, My friend, you&#x27;re going to be- you&#x27;re going to need to burn serious cash.</p>
+<p id="s982"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=982s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:22 on YouTube (opens in a new tab)">16:22</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s982-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=982s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:22 on YouTube (opens in a new tab)">16:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But I usually qualify and say that startups are not smaller versions of big companies. A startup by definition is a temporary organization that is built to find a repeatable, scalable business model. In fact, the other way to define a startup is to say a startup is an experiment. And like all good experiments, when you&#x27;re going to do an experiment, you go out with a hypothesis. You quickly do discovery to test whether it&#x27;s an acid or a base. You&#x27;re expecting that it&#x27;s going to turn whatever color. So I think for me, fundamentally, it&#x27;s being able to quickly test your hypothesis, test your theory before you run out of money. So I&#x27;ll tell you what in the graveyard of startups, burning $10 mil and shutting down shouldn&#x27;t really, really, really, really be a huge issue, and especially if the problem you are solving is what I call a shark bite kind of a problem. A shark bite kind of a problem for me is one that is big enough and painful enough. The only way to tackle this is to move really fast. You have to prioritize speed over efficiency, and that&#x27;s how you see a lot of startups burn a lot of cash. But usually what happens is 1 in 10 will succeed, and that 1 in 10 makes all the difference. That&#x27;s where you get your unicorns.</p>
+<p id="s1074"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1074s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:54 on YouTube (opens in a new tab)">17:54</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So are you guys facing any kind of competition from international companies?</p>
+<p id="s1089"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1089s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:09 on YouTube (opens in a new tab)">18:09</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>In our space, it&#x27;s a little bit nascent, or what you would say quite early stage from a perspective of the fusion of jobs and technology, because we are riding on what you call job tech, and job tech is very, very, very, very its very early stages.</p>
+<p id="s1113"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1113s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:33 on YouTube (opens in a new tab)">18:33</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1114"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1114s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:34 on YouTube (opens in a new tab)">18:34</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, we have had a couple of big external, um, players who came into the Kenyan market. Um, some, you know, publicly well known that had even raised so much money that ended up, you know, um, closing out. Uh, so the space- our space is, um, growing quite very fast. And this is because, like many other spaces, technology is also touching the job space. So we- there are a couple of players around in our space, none so big from a perspective of external players coming into this market. But we expect, of course, in the next maybe 2-3 years that will change. Um, and it&#x27;s for the simple reason, I think, We are where fintech was 10 years ago, and that&#x27;s where drop tech is right now. So it means those who go in first are the people who build the foundation, and then everybody else build on that foundation that was built. So right now there&#x27;s not so many continental type of players or global types of players. So you find across the continent you have startups in very small pockets, each trying to solve solve the exact same problem. And the idea is that we know someone, uh, will build a continental outfit, and hopefully that person is going to be us. So that, that, I think that&#x27;s how- that&#x27;s generally my outlook for the space right now. Okay.</p>
+<p id="s1204"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1204s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:04 on YouTube (opens in a new tab)">20:04</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So in terms of, uh, markets, what can you say, like, you know, is the- I don&#x27;t want to use the word trust, but what exactly are the type of people? I know you basically, you are based in Nairobi and Mombasa, Nakuru. What kind of people do you target, or what kind of people use Fundy?</p>
+<p id="s1223"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1223s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:23 on YouTube (opens in a new tab)">20:23</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, in the last, let&#x27;s say, what, 3 months now, we have completely now, I would say, spin our business 100%. Like, what Fundys we like in the next 3 years is not anything that we have had in the last 5 years. In the last 5 years, the simple concept was that when you really need a good service, where do you go to get that good service?</p>
+<p id="s1257"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1257s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:57 on YouTube (opens in a new tab)">20:57</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1258"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1258s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:58 on YouTube (opens in a new tab)">20:58</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So initially we were largely a consumer kind of outfit. We were largely serving homes in the individuals for simple repairs, maintenance, installation here, whether it&#x27;s at home, at the workplace, or anywhere in between. But we have now completely pivoted our model to a whole new area, and I would want you to think of it this way. Today in Africa, for every 4 young people that are coming into the labor market, yeah, only 1 formal sector job is available. That means an overwhelming majority of young people will be forced to make ends meet within the larger informal sector. If you look at our Kenyan space the last maybe 5 to 10 years, all the new jobs that are being created every year, they are being created by what we call informal sector. Yeah, the juakali, kibaluwa, all these- whatever now people are even giving a fancy name and calling it the larger gig economy, which is really not anything new because Kipaluwa has been here as old as the nation is. Um, so when we look at that particular trajectory, we have now moved completely to about 90% B2B. So right now we are focused on- think about any job hiring process,</p>
+<p id="s1342"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1342s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:22 on YouTube (opens in a new tab)">22:22</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s1342-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1342s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:22 on YouTube (opens in a new tab)">22:22</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>and if you are to strip it down to a couple of components. For instance, scoping to do a JD is a core component. Doing a call-out is a component. Shortlisting is a component. Interviewing, onboarding is a component. Fundis is now about serving specific industry across those 10- those about 10 job, uh, what you call job processes. For instance, there are companies who will be supporting doing interviewing only, and that is a service we are charging for.</p>
+<p id="s1375"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1375s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:55 on YouTube (opens in a new tab)">22:55</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1375-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1375s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:55 on YouTube (opens in a new tab)">22:55</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>There are companies we&#x27;re gonna be supporting in terms of just continuous and never, never-ending training of their workers.</p>
+<p id="s1382"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1382s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:02 on YouTube (opens in a new tab)">23:02</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1382-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1382s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:02 on YouTube (opens in a new tab)">23:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>But our large focus right now is on the vocational type of skills. So what you&#x27;re going to see is right now we are talking about how do we enable construction companies to find and hire workers.</p>
+<p id="s1395"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1395s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:15 on YouTube (opens in a new tab)">23:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1395-2"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1395s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:15 on YouTube (opens in a new tab)">23:15</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And that&#x27;s not just in Kenya, but continentally and globally. So right now we are thinking about- we are getting requests, for instance, we need to take people to Canada, we need to take people to the UAE and all these other places. And we are not just talking about labor as people have known it in the past. We are talking about workers that have been assessed, they have been graded, they have been upskilled, they have been certified. That&#x27;s what we are working on. So we are now moving more towards that type of, um, some of our biggest clients right now is, for instance, property managers. Think of someone who is managing maybe 50 properties, 100 properties. Every now and then they need to have really good skill set that maintains those properties. So we are completely moving from B2C to B2B, and I think that&#x27;s going to be our next 5 years, um, not just in Kenya but across the continent as well.</p>
+<p id="s1448"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1448s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:08 on YouTube (opens in a new tab)">24:08</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, so in In terms of challenges, what can you say are your main challenges that you guys are facing?</p>
+<p id="s1453"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1453s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:13 on YouTube (opens in a new tab)">24:13</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Of course, and this will sound cliché, number one is capital. I know everybody else out there is crying that we are in a sort of an investment winter. Investors are not using cash anymore. Of course, there is the demands of building a marketplace, the demands of building a platform business model, because a platform- a platform business model prioritizes for you to find users.</p>
+<p id="s1483"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1483s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:43 on YouTube (opens in a new tab)">24:43</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1484"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1484s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:44 on YouTube (opens in a new tab)">24:44</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>First, before then you move into the key components of monetization. For us, of course, number one is, um, that whole capital element. So we are still inviting more investors to come on board and, you know, redefine the future of how the continent finds and keeps gives jobs. But then number 2 is, um, as a job tech player, we are intersecting on a couple of industries. Let me give you a good example. For the last 5 years, although we are a complete job tech player, our focus has been on the construction space- the repairs, maintenance, construction, housing value chain. That also means sometimes people are wondering, is Fundiz a prop tech, it&#x27;s fully a comtech, it&#x27;s fully a job tech. So you find we have the unique challenge of operating in what I call a regulatory gray area, meaning, for instance, um, if you look at how ride-hailing has evolved, where in some jurisdictions, um, Uber riders and Uber drivers are seen as company employees.</p>
+<p id="s1553"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1553s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:53 on YouTube (opens in a new tab)">25:53</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1554"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1554s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:54 on YouTube (opens in a new tab)">25:54</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>That are unionizable, that are, you know, should be able to have all the other statutory, um, what you call statutory interactions here. I mean, we are operating in an area where we are figuring out a lot of stuff. So you find one of the things Fujisa has done is, I think right now we are partnering with about 3 key national government ministries and a couple of county governments in a bid for us to understand all these regulatory space. For instance, in construction only, you might have about 7 statutory authorities, all of them established by acts of parliament, each one mandated to do something. And those are the things we are trying to move through. So we have to work in a way we are not redefining the wheel, we are building on what is already existing. So I think those 2 are the key things I would look at, um, in our space, especially as a vocational type job tech company. I think those would be the 2 I would highlight.</p>
+<p id="s1612"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1612s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:52 on YouTube (opens in a new tab)">26:52</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>What advice, like, specifically can you give to founders who have just started or considering your experience?</p>
+<p id="s1619"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:59 on YouTube (opens in a new tab)">26:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, so I have, I have, I have a coach. I have had, um, in my entire Um, 5 years journey as a founder.</p>
+<p id="s1633"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1633s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:13 on YouTube (opens in a new tab)">27:13</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Shout out to, to Michael Flynn, just in case you&#x27;re gonna be watching this. And the first time we started talking- so he&#x27;s a retired, um, he&#x27;s a retired, what I would call, a captain of the industry. So worked for, you know, global outfits- IKEA, Coca-Cola, Colgate, all those kinds outfits you can think about. And he has this saying that repetition is the mother of skill, that the more you do something, the more you become good at it. So we learn to succeed by succeeding. So for any maybe early-stage founders, you know, the first thing is to understand that every established guru was once a beginner. You know, every master was once a beginner. So I think what really counts is there is no product without a process. There is nothing like overnight success. Whatever people call overnight success is what people are working at nearly 10 years every day, every night. So I think the key wisdom here is if you do what other successful people do, you will get the exact same results as they do. And if you don&#x27;t, you won&#x27;t, and life just doesn&#x27;t care. So there is, um, think of success in anything, whether it&#x27;s in a career or is, is, is in a business. Think of it from, um, recipes, principles, and formulas. If you apply the right combination, the lock will unlock itself. If you apply the right ingredients, the dish will taste just exactly as it tastes when You know, the chief chefs do it. So I think it&#x27;s about just understanding there is no product without process. We have to put in the work, and the work means showing up and showing up and showing up and showing up again. I think that for me is the key, the key advice. You know, somebody told me, you know, what&#x27;s the secret to success? The secret to success is that there is no secret. Every one of us is working day in, day out to get there. So if you see somebody on the top, it&#x27;s because they started at the bottom, and every one of us must be willing to do it.</p>
+<p id="s1767"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1767s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:27 on YouTube (opens in a new tab)">29:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And I think that really applies for African founders today. Yeah, if you&#x27;re trying to do what other people have done, you have to go through the process.</p>
+<p id="s1773"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1773s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:33 on YouTube (opens in a new tab)">29:33</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So we have concluded this episode with one advice, that is the key to success is there&#x27;s no secret.</p>
+<p id="s1783"><a class="wt-at" href="https://www.youtube.com/watch?v=qaqchVq4oCg&amp;t=1783s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:43 on YouTube (opens in a new tab)">29:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The secret to success is that there is no secret. Every one of us is working really, really, really hard. That&#x27;s the secret.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="eti8ggxux8c.html">Why African Writers Were Never Paid: Until This App</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="ja3rvdc6hco.html">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="4gy9jos65mq.html">Why This Startup Lost $1.5 Million in 2022</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="3ogxum8d70i.html">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="cwjg5puscfc.html">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Easy Mo Bee tells his story to camera: a first job at a Brooklyn health food store, block party DJs who made him want to play records, and a utility job before music.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/easy-mo-bee/g95zrzibyze">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Easy Mo Bee Stripes Interview · Easy Mo Bee · We Them Media">
+    <meta property="og:description" content="Easy Mo Bee tells his story to camera: a first job at a Brooklyn health food store, block party DJs who made him want to play records, and a utility job before music.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/easy-mo-bee/g95zrzibyze">
+    <meta property="og:image" content="https://i.ytimg.com/vi/g95zRZiBYzE/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/g95zRZiBYzE/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Easy Mo Bee Stripes Interview">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Easy Mo Bee Stripes Interview">
+    <title>Easy Mo Bee Stripes Interview · Easy Mo Bee &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Easy Mo Bee",
+   "item": "https://wethem.xyz/hubs/easy-mo-bee"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Easy Mo Bee Stripes Interview"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2008-08-03" data-pf-who="JUMPOFF" data-pf-show="Easy Mo Bee" data-pf-partner="easy-mo-bee">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Easy Mo Bee</a></li><li aria-current="page">Easy Mo Bee Stripes Interview</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Easy Mo Bee Stripes Interview</h1>
+<p class="wt-byline">Easy Mo Bee &middot; Career Interviews</p>
+<button type="button" class="hub-play hub-thumb" data-v="g95zRZiBYzE" data-t="Easy Mo Bee Stripes Interview" aria-label="Play the video: Easy Mo Bee Stripes Interview"><img src="https://i.ytimg.com/vi/g95zRZiBYzE/hqdefault.jpg" alt="Thumbnail of the video: Easy Mo Bee Stripes Interview" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Easy Mo Bee tells his story to camera: a first job at a Brooklyn health food store, block party DJs who made him want to play records, and a utility job before music. He names the elements of hip-hop and how the culture has changed, calls producing a jazz great his proudest work, credits his faith, and describes going independent with his own label.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: JUMPOFF. Published Sunday 3 August 2008.</p>
+<p>An interview in which Easy Mo Bee tells of growing up in a Brooklyn housing project, a first job, DJing and the road to producing.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=g95zRZiBYzE" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to JUMPOFF. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s9"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=9s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:09 on YouTube (opens in a new tab)">0:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is Eazy-Mo-B. I&#x27;m a music producer. I produced Miles Davis, Craig Mack, Notorious B.I.G., Tupac, Busta Rhymes. I&#x27;m Most recently Alicia Keys. A lot of y&#x27;all know my Lost Boys records too, you know, the Jeeps, the Lex Scoops, the Beamers, and the Benz, all those records. My first real job was an after-school job at this health food store called Yahuru Food Co-op on Fulton and Franklin in Brooklyn, not too far from where I live at. And, um, that was the first, uh, training and discipline and having a job and just being responsible. Made $62.51 a week, and with that I felt like a man. I bought my own cigarettes, my own weed, my, my own- of course, my own records. At an early age I eventually started to DJ. I was real turned on by the, the local DJs on my block. I&#x27;m from- I was born in the housing project Lafayette Gardens in Brooklyn, and these dudes used to come outside with, with their sets. They bring the big ass kicker speakers and 2 turntables and the mixer out in the street, and they having the block party, you know, that, that kind of stuff. It turned me on. You know, I watched them. They were in control of the crowd. They&#x27;d play music and it seemed like they made the people- they had control over the people, made them do whatever they wanted to just because they played the music and they played it right. So from the moment I saw those guys, I said, that&#x27;s what I want to do. I always told my mother, we&#x27;d be walking past the park, like, Mommy, Mommy, I I want some turntables. That&#x27;s what I want to do. He&#x27;s like, oh, forget about you. Come on here. Didn&#x27;t really take me that seriously. But that $62.51 a week, that after-school job, that&#x27;s what got me my first turntable and mixer. And, um, the DJing just eventually evolved into Producing. Producing. It&#x27;s true, like if you&#x27;re a DJ, sometimes it&#x27;ll happen to you. You play music long enough until you want to make it. It&#x27;s how I&#x27;ve liked to describe it. My first break came from the artist Big Daddy Kane in &#x27;88 going on &#x27;89 when he was recording The- it&#x27;s a Big Daddy Thing album, and I did 2 tracks on there, um, Another Victory and another song called Calling Mr. Welfare featuring DJ Red Alert. So here I am, my first rec production, one of the first records I&#x27;m working on. And then a hero of mine, somebody who I feel like made me do what I was doing, is on the record with me. I&#x27;m talking about DJ Red Alert. I have a lot of respect for those people. Those people influenced the whole culture. We&#x27;re doing what we&#x27;re doing today because of them. People like Kool J- Kool DJ Red Alert. To this day, I got to know him real well. My man Grandmaster Caz from the Cold Crush Brothers, Kool Herc. I&#x27;m able to say, like, I know these people now. You know, Afrika Bambaataa, people like that. Those are my heroes, man. It&#x27;s the reason why I&#x27;m doing this. Just not being able to have enough time for your girlfriend. That&#x27;s one thing. And, um, sometimes you don&#x27;t eat right, sometimes you don&#x27;t sleep right. There&#x27;s a lot of things you have to give up just in order to always be there to be able to do this. Like, this here is playing in the background, Notorious B.I.G., Party and Bullshit. When I started recording with Biggie for Bad Boy, Puffy was like a damn slave driver. He would call you up at like 1 o&#x27;clock in the morning. Yo, Moby, yo, we need you over here to mix this record down, man. Or, you gotta bring another sample, you gotta fix this, we can&#x27;t use this sample, take this out. Big need one more joint, come over. This is 1, 2 o&#x27;clock in the morning. So they need me, so I jump up and I run over there and I do it. It&#x27;s my job. Well, my goals before music was, um, I went to George Westonhouse High School It&#x27;s right at the foot of the Brooklyn Bridge. That&#x27;s where you&#x27;ll find it in Brooklyn. I went to- I chose George Weston House High School because electronic servicing, which is nothing but a big word for, you know, training for electrical repair. That&#x27;s what I had set that I thought that I wanted to do and that I was gonna do. And, um, after I graduated from Western House, I went to New York City Tech for a year right across the street, and I quit because not too long after that I got the job that I felt like I was going to school for. And that is, I got a job with Con Edison, power utility company here in New York. So here I am, I&#x27;m feeling like Mr. Big Man, like, you know, Forget college, I got the job that I was going after, not knowing that college education never ever hurts. To this day, I wish I would have at least stayed for the associate, but somehow from the Con Edison job, I was led to this and this.</p>
+<p id="s392"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=392s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:32 on YouTube (opens in a new tab)">6:32</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I&#x27;m in jail. So I didn&#x27;t,</p>
+<p id="s399"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=399s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:39 on YouTube (opens in a new tab)">6:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I didn&#x27;t fare too bad, right? I, you know, ended up with, with doing that right there. I always loved music. It was inevitable that I was going to be doing something with music, whether it was, um, you know, there was a time when I even had plans to enroll at Kingsborough Community College, which is way on the other end of Brooklyn, like Sheepshead Bay, like Damn near Coney Island, and I was gonna train to be a radio announcer. You know, like the guys who- W-L-I-B- radio announcer. That&#x27;s what I was gonna train to do. That was kind of like a big influence to me too, but the whole thing of being, um, in a building behind a desk tied up, I think I would prefer this. To that. And, uh, it&#x27;s probably opportunity for more money in producing too. My average day, when I wake up, depending on whatever time that is, because I&#x27;m not really on a schedule. Like 2 nights ago, we were on here, we were working on something. I left here 4:30, about 5 in the morning. So like the old Bobby Womack song says, um, There&#x27;s a song called Daylight that he made. He says, um, he says, um, I&#x27;m, I&#x27;m, I&#x27;m- when most people are getting up, I&#x27;m just getting in. Yeah, that was the lyric that he said. And sometimes I feel like that, or sometimes I could just be at home and up working late on something and it caused you to sleep a little later. And then sometimes you gotta jump right back up and come out, but There&#x27;s no schedule to what I do. I kind of like just do it. I&#x27;m there for people when they need me, for artists, for the studio here. My average day, when I wake up, take a shower, get something to eat, you know, if I have some meetings to come out here in the daytime. And usually music pop off like in the nighttime. I don&#x27;t know, something about music in the night, you know, pull out a couple of old albums, some funk, some soul, whatever, listen to that. Next thing you know, a beat comes into play. Like this right here, I did this beat in my drawers. I&#x27;m serious. I was standing up in my house. Of course I was home by myself. I was standing up in my drawers, just woke up, probably about 11 o&#x27;clock in the morning. Start fooling around with the drum machine and, um, came up with that. Last time I got stressed was, um, yesterday, today, and tomorrow.</p>
+<p id="s566"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=566s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:26 on YouTube (opens in a new tab)">9:26</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>You know we gotta do a remix, right?</p>
+<p id="s570"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=570s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:30 on YouTube (opens in a new tab)">9:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Why? Because the business is not always cracked up to be what it always is. There&#x27;s a lot of fun and love in the music, but sometimes it, um, It can be difficult, maybe in the collection of your money, um, maybe most recently the, the change in the business. The business is a little bit shifted, it&#x27;s a little bit juxtaposed right now. Um, the music is different than it was 10 years ago. So when music changes, if you had a certain style, then you&#x27;re not number one anymore, you&#x27;re not so much as in, in, uh, what can I call it, uh, demand as you used to be. That kind of shifts you and juxtaposes you around. Um, kids get older and you get older too. And I&#x27;m very, very, uh, very, very serious about my music. I have a lot of integrity about my music, so I won&#x27;t just do anything. So you can imagine in this day and age right now that, um, that may be the reason why I am not quote-unquote number one. It doesn&#x27;t bother me though. Some of the things that I&#x27;ve done, um, in, in my music life, in my career, are things that had a profound effect and impact on people. people who&#x27;ve heard them. And I&#x27;ve met young producers who walked up to me and they told me, oh, Eazy-Mo-B, thank you, man, nice to meet you. Listen, man, you the reason why I&#x27;m doing it. Things like that is what make me feel good, because I feel like that about, like I said earlier, a DJ Red Alert or a Kool Herc, Afrika Bambaataa, the Cold Crush Brothers, uh, Marley Marl, who is a He was a strong mentor of mine. At one time or another, I aspired to- I wanted to be Marley Marl, you know. So anytime I can have an impact on somebody&#x27;s life and they can tell me something like that, I feel like then I did my job, you know. I&#x27;m doing my job. My last vacation? What is vacation? Vacation is peace. picking up and just going away so you can relax, right? Not always possible the way people pull you from here and there. I, I guess you could say the last time I traveled was vacation. Atlanta, Florida, LA, places like that. Every once in a while you get a break. Um, just being at home and being able to Go through my record collection. Just some time off to myself, being able to listen to my records and not be interrupted by the phone and people constantly, you know, pulling and tugging at you. That&#x27;s vacation to me. What inspires me to do my music is first and foremost probably my record collection. I have a basement full of records, man. A basement full of records. I&#x27;m not vain like that, so I never counted the crates or the actual number of records, but let&#x27;s just say I got like a whole basement full of records that I&#x27;ve been collecting since somewhere around the age of 8 years old. My father bought me my first record in What, like 1975? I think it was Do It Any Way You Wanna by the People&#x27;s Choice. So my record collection is probably like one of the things that influences me the most in terms of how I get from point A to point B in making a track. It&#x27;s usually from something that I heard, and then I&#x27;m motivated From there to do something based on that. People who want you to be something that you&#x27;re not. Not being able to be yourself and just be free, you know, like earlier, like what you said about taking risks. In this day and age right now in the music business, we&#x27;re not too much in a risk-taking age. Everybody&#x27;s kind of basically kind of like real trendy And following each other. Something I ain&#x27;t never really been too good at, you know, I&#x27;ll admit that. I&#x27;ll throw myself into the total state of conviction right now to admit that about myself, but never really been too good at that. So I always like, like to be free-spirited, be able to do what I want to do and how I wanted to do it. To me, hip-hop means something that Beck said in one of his records, 2 turntables and a microphone. That&#x27;s what it all comes back to, right? That&#x27;s what it comes back to, the 2 turntables and the microphone. Um, they are elements of hip-hop. The music is one. Like we said, 2 turntables and a microphone. There&#x27;s DJing. Hip-hop to me is- these are the elements: DJing, um, MCing, which would be rapping on the mic, um, not so much as a, a big included feature of hip-hop anymore, but breakdancing or dancing, just the whole dance moves that come along with it. And graffiti used to be something that was a a strong element of hip-hop too. But more recently, nowadays, after the commercial status of hip-hop and what it&#x27;s rose to, it basically comes down to the rapping and the beats, you know. The DJ is less of a- how could I say- a central focal point of, of hip-hop. The DJ is so much less important. The DJ now kind of looks like this. Nah, there&#x27;s still DJs around, but, um, I don&#x27;t, I don&#x27;t know. I, I just think, um, 30, 35 years later, 40 years later, there&#x27;s some It doesn&#x27;t seem like it. 30, what about 35, something like that? Um, the culture has changed. It&#x27;s changed a lot. I have the Motorola Razr. It&#x27;s the same one that first came out. It&#x27;s not the updated or whatever. I mean, it&#x27;s fine to me. It&#x27;s got a camera phone in it. It&#x27;s got email possibilities in there, features. Look, if it can make a call, if it will save my messages when people call me on the voicemail, I&#x27;m fine. I&#x27;m good. I don&#x27;t be on the internet a lot. I don&#x27;t. Now I do a lot of text messaging. Now that&#x27;s an interesting question that you asked out of all of Which one do you prefer? Which one do I prefer? Um, emailing, texting, you know, speaking by computer, all that stuff is fine and it&#x27;s cool and it makes it more efficient for us to communicate with each other and it&#x27;s faster and all of that. But what has happened over the years is we&#x27;ve created like what I call impersonal relationships between each other. Because people don&#x27;t have to stand. In other words, if I&#x27;m submitting music for somebody&#x27;s album, I don&#x27;t have to get in my car anymore and drive up to the label or to the person. If they got a computer, I could email them the track. You know, I could do the vocals in my house, save it to a disc, and email it to To, um, to Jadakiss. We say any name at random. I could make a record with Jadakiss and we never see each other, never touch each other. That&#x27;s cool. But a lot of these records like this-</p>
+<p id="s1098"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=1098s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:18 on YouTube (opens in a new tab)">18:18</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Niggas frontin&#x27; like they ill. Now bustin&#x27; caps ain&#x27;t got a motherfuckin&#x27; thing to do with showin&#x27; skills. Recognize, nigga, what you frontin&#x27; for. I know you sad, you never hit a buck before.</p>
+<p id="s1110"><a class="wt-at" href="https://www.youtube.com/watch?v=g95zRZiBYzE&amp;t=1110s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:30 on YouTube (opens in a new tab)">18:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Right? I was there for those records, you understand? I watched Cheeks and, and God rest his dad, Freaky Tah, Spig Nice. I watched them go in the booth, you understand, and do those records. And, and comment went back and forth, yo, do that over. Or, and it&#x27;s vice versa, they- Moby, could you turn such and such down? Or we want the beat a certain way. I, I think that the interaction between people in live in the studio makes you always come up with better records. So long story short, email, text messaging, um, communication by, um, computer is fine and it&#x27;s cool and everything, but nothing beats a true meeting of the faces bodies and minds, you know, live in the flesh. For fun, eat, hang out with my girlfriend. Like I said, I don&#x27;t get that much chances from people pulling me here and there, but again, fun to me is just being able to listen to my records. I got records that I bought 6 or 7 years ago. Trust me, I got that much records that I haven&#x27;t even listened to yet. I&#x27;m a constant avid collector. I&#x27;ve been collecting records since 8 years old, and by now it&#x27;s an addiction. So my greatest strength honestly is in God. I feel like, you know, there&#x27;s a lot of people who probably don&#x27;t believe in God. I do. I feel like he&#x27;s brought me thus far, and regardless of the amount of time that has passed, um, my age, which I&#x27;m not going to tell you, I still, after all these years and after many, many days, I feel really, really blessed. You know, I do. I feel blessed. I still get requests. I still get called on. I have my life, my health, my breath, and my strength. Like my mother has been known to say, he woke me up this morning, you know. I&#x27;m here for another day, an opportunity, and for that alone, you know, I thank God for that. I&#x27;m blessed. Women. What was that, um, there was an Eric B. and Rakim remix of Paid in Full when they said Mars needs Women. We could sample the women and just keep hitting that. Women, women. I think that&#x27;s, that&#x27;s like kind of like the weak spot for all men. Um, the thing that I&#x27;m most proud of would be Miles Davis. Um, here&#x27;s a man who, he influenced so many different He influenced so many different, um, stages in his career as far as the, the things that, that he was trying out earlier. Like we said, risk-takers. He&#x27;s done funk, he&#x27;s done straight-up traditional jazz, which we would call bebop, he&#x27;s done contemporary, he&#x27;s done operatic jazz, some of everything. And then way at the end of his career, towards the end of which we wouldn&#x27;t- didn&#x27;t know would be the end of his life, he comes out and he decides that he wants to mess around with hip-hop and ends up working with me. So it kind of was like most appropriate. I hate to say that, but it just seems like that around the time that he died, because after all that he&#x27;s done with hip-hop included Kind of like with Miles, what was left to do? What was else left to do? So he did everything. And right in at the closing time, right at closing time, he allowed me to be a part of that. That right there, I will always, always treasure that and hold that to the highest. That&#x27;s like the greatest thing that I&#x27;ve ever done. You gotta have a little bit of that. You gotta have a little bit of that. Um, what was that old movie? The Good, the Bad, and the Ugly. You, you&#x27;re gonna have that and you gotta have that. That, that&#x27;s, um, that&#x27;s life. Everything is not always a bed of roses, just like it doesn&#x27;t stay sunny for too long before it will rain, and then the sun will shine again. Um, some hate influences me and pushes me into a better place, you know, like when people hate you, sometimes it just makes you work a little harder. So in a sense, like, it&#x27;s necessary. What God allows here on this earth is, is all for a reason. It&#x27;ll make you a better person. The current state of hip-hop, um, it&#x27;s okay. I don&#x27;t really see too many people out there pushing the envelope, but, um, hip-hop is still happening, is still around. There are a lot of people that are doing things. You might not hear about them. They&#x27;re really, really still making a difference as far as, um, genuine hip-hop is concerned. You might not get to see or hear about these people or these things because somehow they just don&#x27;t make their way into the media and in the press. But many people still really love hip-hop, hip-hop out there, and are still DJing. Like I was saying, they are still DJing, they are still true MCing. There are people who are still intrigued by breakdancing and dancing as an art form and, and graffiti, which is risen to a level where it&#x27;s in art galleries by now, and everything is just not about, um, booty shaking in the video, you know, and hot cars. And there&#x27;s a lot of, a lot of us out here that still really, really love the music, and I&#x27;m one of them. The worst thing about hip-hop is, to me, The fact that we have freedom, freedom of speech. By law, we have that anyway, and we have the right to be, say, do, or whatever we want to, but somehow we don&#x27;t always agree with each other, so it keeps battles, you know, going on and a lot of people unhappy, you know. Just like there&#x27;s a lower to a middle to an upper class, you&#x27;re always gonna have, you know, the people in the basement that have a problem with the people upstairs. Um, and one- and, um, the second worst thing to me in hip-hop is when my man Biggie and Tupac, I knew them both. Matter of fact, we recorded Running from the Police. That&#x27;s right, right in this room. We&#x27;re in Unique Studios. They shut the studio down, but they rented it back out to people who wanted to keep the rooms going. I&#x27;m in a room that I recorded many records in before, the Running record included. Yes, Eazy-Mo-B, Biggie, Tupac, Pac&#x27;s crew, Biggie&#x27;s crew, my crew were all in here. That was a better time for Biggie and Tupac. They were friends. I was there. I was a personal witness to that. But now that he&#x27;s gone and now that Pac is gone, I don&#x27;t know, it just seems like it&#x27;s a cloud that just hovers over hip-hop, you know. I don&#x27;t know, just ever since they died, man, it just don&#x27;t feel the same to me. So that to me is like the second worst thing in hip-hop as far as I&#x27;m concerned that&#x27;s ever happened. You have no idea the, uh, the effect and the impact that that one event, or rather those 2 events, had on people&#x27;s lives. Number one, money, because we need money to survive. Don&#x27;t be no fool. That&#x27;s the truth. People can say, I do this for the love, and yeah, we do what we do for the love too, but At the same time, your rent or your mortgage or your bills, all the things that you like to have a monthly bill attached to them, they got to be paid. So we need money to survive, but we&#x27;re constantly weighing the scales back and forth trying to make sure that we keep our respect. So respect is important to me, but by the same token, I need money. to survive. It&#x27;s inevitable. We have to. I still, um, use the SP-1200, which is an ancient machine. It&#x27;s one of the most popular first real sampling drum machines. That, I still use the old Akai rack mount samplers like the 900, 950, 3000. 3000, stuff like that. I had an MPC 3000, but I gave it to LG, to my brother. He got it, he&#x27;s holding it, it&#x27;s at his crib. But the SP-1200 and a lot of the old Akai rack mount samplers, those is my weapons of choice. But when I&#x27;m making a beat, it depends. It- I don&#x27;t know, it doesn&#x27;t really matter. I&#x27;ve started with the drums before. I&#x27;ve started with a loop before. I&#x27;ve started with just one hit. And you never know what&#x27;s gonna get you started on working the beat. All you know is that as time goes along, the whole beat just comes together. Before you know it, you got a track. I&#x27;ve made beats in 10 minutes before. And then I&#x27;ve, um, taken 10 days to complete, complete a, a beat also too. Like, I&#x27;ll start, just lay the drums, the bass, and let&#x27;s say like I&#x27;ll have some samples chopped up and spliced or some keyboard work or something laid to it as a, as a basis. Just leave that, save it, cut the machine off, go to sleep. I get busy, um, I might come back to You can do it later that night, tomorrow, the next day, 3, 4, 5 days later, whatever. There is no limit. There&#x27;s no special timing. There&#x27;s no special process to making the music. Most of everything that you feel comes from inside here, and then only thing you know is that you just start working. That&#x27;s it. That&#x27;s the only thing I can tell you. There&#x27;s something that I&#x27;m dealing with called Platinum Ice Records. Now Platinum Ice Records is me and- people may remember the group Rappin&#x27; Is Fundamental that I used to be in, uh, a brother named AB. Me and him are partners in Platinum Ice, uh, and we have an artist called Miss Quick. She&#x27;s female R&amp;B. Then you have J-Dot. He&#x27;s He&#x27;s the rapper. We was in here working with him the other night. Um, we&#x27;re doing that and seeking out distribution for it. Um, we had a point in a time right now in my career where- well, not just in my career, but, um, major labels, I think people are realizing now, like, they don&#x27;t want to sit around and wait and depend on the machine to do everything for them. People are taking things more into their own hands. You&#x27;re seeing a lot of, um, young people in hip-hop selling records out of their trunk, getting a distribution deal, um, catering to mom-and-pop stores, um, selling mixtapes. So you could say I&#x27;m going the independent route. There&#x27;s better of a chance when I&#x27;m doing something like that, I get the freedom to continue to be me and what I want to do.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="xxgvvs-xvr8.html">How Easy Mo Bee Shaped Hip Hop with Wu-Tang, Biggie &amp; 2Pac On Shade 45 | The Punchline Academy</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="A moderator and three investors at Web3 Lagos Conference discuss how African founders can raise money.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/web3bridge/bb2tyx45d7g">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0 · Web3Bridge · We Them Media">
+    <meta property="og:description" content="A moderator and three investors at Web3 Lagos Conference discuss how African founders can raise money.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/web3bridge/bb2tyx45d7g">
+    <meta property="og:image" content="https://i.ytimg.com/vi/bb2tY_45D7g/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/bb2tY_45D7g/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0">
+    <title>Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0 · Web3Bridge &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Web3Bridge",
+   "item": "https://wethem.xyz/hubs/web3bridge"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Venture Capital & Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-10-26" data-pf-who="Web3Bridge" data-pf-show="Web3Bridge" data-pf-partner="web3bridge">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Web3Bridge</a></li><li aria-current="page">Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0</h1>
+<p class="wt-byline">Web3Bridge &middot; From the Web3Bridge channel</p>
+<button type="button" class="hub-play hub-thumb" data-v="bb2tY_45D7g" data-t="Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0" aria-label="Play the video: Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0"><img src="https://i.ytimg.com/vi/bb2tY_45D7g/hqdefault.jpg" alt="Thumbnail of the video: Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>A moderator and three investors at Web3 Lagos Conference discuss how African founders can raise money. The investors say they look for proof of demand, a different approach to a problem, traction even at the first product stage, and a pitch that communicates clearly. They explain retention, how venture returns depend on a few big winners, and their focus on stablecoins and frontier technology.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Web3Bridge. Published Monday 26 October 2026.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=bb2tY_45D7g" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Web3Bridge. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Hello all, and welcome to our VC and funding session. And with me are great panelists, and we&#x27;ll be dissecting the funding scale landscape and how you could get funded as a founder, as a business, as a startup in Africa. And if you have questions, please do well to write them down while the session is ongoing. so we could take one or two questions at the end of our session. Thank you. Please put your hands together for us. All right, across the African continent, brilliant founders are building incredible technology to solve big real-world challenges. But to take these ideas from dream to reality, builders need the right partners capital and guidance. Today we are keeping things super clear and simple as we chat with 3 amazing investors. So be learning how African founders can get the backing they need to build lasting solutions. All right, to you, sir, with your work at, um, Hash detergent, you are also an investor and research lead. When an African founder wants to build something, this is- what is the most important proof they need to show you that their idea really works for people?</p>
+<p id="s95"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=95s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:35 on YouTube (opens in a new tab)">1:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, um, hello everyone. Uh, thank you so much, Faith, for that question. Um, I think Before I answer your question, I just use 1 minute to introduce myself for 30 seconds. So my name is Uche, um, an associate at Hashed Emergent. So we&#x27;re a Web3 VC fund and we focus on backing founders from emerging markets. So our focus spans across Africa, India, and Southeast Asia. And in Africa, I lead all of the initiatives, including the investments and our portfolios Um, for the fund. So I think, um, having spoken to like a lot of African founders and interacted with them one-on-one and on calls, I think for African early-stage founders, one of the major things that I look out for is a genuine pool of demand. So what I- this is what I call proof of demand for whatever it is you&#x27;re building. So this proof of demand can be, um, can be answered in different ways. Like, it can be in terms of like what the market is demanding. It can be in terms of what the customers or the first-time users are looking out for, right? And these can serve as like a proof of demand for whatever it is that you&#x27;re building in the African space. So it&#x27;s quite very, very difficult because early-stage founders, it&#x27;s very difficult to really, really know who are going to be like the winners, who are going to be the ones that would really, um, at the end of the day be winners in terms of like the investment we&#x27;re going to do. So it&#x27;s also quite difficult to also know for a fact which founder is going to lose at the end of the day, right? And so one of the major things that we focus on, I focus on, is on the demand, the proof of demand for whatever it is you&#x27;re building. And, um, you can, you can build, um, a very, very fantastic deck, right? You can build a very, very fantastic idea, but does that translate translate into like the behavioral demand from people, or does that translate into users, you know, adopting or using your products, is an entirely different matter, right? So for early-stage founders, I know most times we usually hammer on, okay, your deck has to be this, your deck has to be that. Anyone right now can build like a very, very sweet very, very convincing idea using Claude or your AI tools, right? You can easily do that. But in terms of translating that idea into, um, you know, the, the behaviors from users is where that- the, the problem, where the issue lies. And that&#x27;s where the proof of demand really comes. So whenever I speak with, uh, you know, first-time founders, Oidel, second-time founders or any kind of founders from the African space, the major thing that we look out for is the genuine pull or demand for your products, for the problem you&#x27;re solving. I mean, these are amongst other things we look out for, right? Like how you understand the market, how you understand the solution that you&#x27;re trying to solve, if you have like a deep understanding of the market or a different perspective perspective. So another thing is, um, the market&#x27;s problems are not hidden, right? We all know that Nigeria has issues with FX volatility, cross-border payments issues, all of those stuff, right? But how has- how are you as a founder thinking in a different perspective of solving that problem is what really, really, really, really turns attention from investors. I mean, a lot of founders that I&#x27;ve seen over the past few years are really just copying each other&#x27;s solution, right? So what makes you stand out as an African founder is how are you solving a problem differently from other persons? What are you looking at that other founders are not seeing, right? So these are some of the key points that really gets us, um, you know, gets our attention into whatever it is that the founder is building.</p>
+<p id="s374"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=374s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:14 on YouTube (opens in a new tab)">6:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, thank you so much. Um, and that really applies in my work and my talk with founders. We actually, um, advise that you are a category leader and not just chasing trends, right? Because that&#x27;s what sets you apart, and that&#x27;s what shows your unique- whatever it is you&#x27;re solving that makes you unique from what is currently in vogue. And also, demand is very important to investors. As a founder, you need to show that your project or your product has traction even though you are pre-revenue. Like, as simple as a waitlist, I think that is important to show that there is actually demand for this service, there&#x27;s actually demand for this product. It goes a long way in your investment journey. All right, to you, Seun, with your work as a venture partner at Lava VC- I&#x27;m so sorry- when a founder asks for investment, what is the single biggest sign that tells you, yes, this team will not give up? when things get tricky?</p>
+<p id="s450"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=450s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:30 on YouTube (opens in a new tab)">7:30</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>All right, thank you. Yeah, I&#x27;m Shae Young. I&#x27;m the Weibo partner at Lava VC. Nice to meet you, everybody. Um, to answer that question, I just want to say 2 things. One is I actually want founders to quit when needed. I know we have this idea that somehow grit through everything and then things will work out. God will see us suffering. He will rescue us. I just don&#x27;t think that&#x27;s true. I think you have to- grit and knowing when to quit are both sides of the same coin, right? And so it&#x27;s more of like, are you a responsible steward of this? Both on the side of, have I responsibly performed experiments that prove whether whatever I was building for was valid or not? And on the other side, if it wasn&#x27;t valid, will I return my capital to my investors, right? And also kind of adding to what Uche was saying is, at the end of the day, I think as investors, we want to fund great businesses. Yeah. And great businesses start from something as simple as a fruit stand. And I&#x27;m kind of guilty of this as well, which is in my last startup, man, I really should have just done some traditional business to understand how money goes back and forth. And that&#x27;s like a very important piece to build before I try a venture business, which is something a little bit more complicated, right? So I think even when it comes to whether a founder is going to quit or not, I think what I&#x27;m looking for is, do they understand that they&#x27;re building a business at the end of the day? We&#x27;re not investing into products, we&#x27;re not investing into services, we&#x27;re investing into good solid businesses. And that&#x27;s, I think, is the part that makes me want to say either yes or no to a founder.</p>
+<p id="s573"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=573s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:33 on YouTube (opens in a new tab)">9:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Awesome, awesome. Thank you. I think I was listening to a financial modeler talking about a financial model, and he was like, every investor that would invest in your business are investing in your business because they know they are going to make money off you. So if there are returns on your business- if there&#x27;s no- if there&#x27;s no clear line of return on investment in your business, then you are at risk of not getting the investment. investment, right? So yes, that is clear. Everybody, you wouldn&#x27;t want to put your money where you would not make profit, right, as, as a founder. So yes, this makes sense a lot. And to add to that, I&#x27;ll be asking Ryan, as an intelligence analyst, your job is like looking for hidden clues. What clue or sign tells you that an African startup is about to grow really big?</p>
+<p id="s635"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=635s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:35 on YouTube (opens in a new tab)">10:35</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>All right, so I believe the fundamental- the premise with the question is at odds with what a startup is, because the truth is, from the beginning, you can&#x27;t tell because it&#x27;s a bet, right?</p>
+<p id="s654"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=654s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:54 on YouTube (opens in a new tab)">10:54</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>You&#x27;re Trying to build conviction that this startup, this company will be successful. But thus far in our experience, what we have seen and what we would tend to optimize for in our search is, as the business is growing, are the unit economics improving? So adding towards my- Fundamentally, what you&#x27;re looking for is, is this an actual functioning business? As GMV is increasing, are the take rates constant or improving? Is it easier to find new users? Are users leaving or are users staying back? What&#x27;s the retention like? analysis like. And to give an example, you need to make sure there&#x27;s actually strong moats that because of how technical your product is, it&#x27;s hard to replicate. So we use a postcode, for instance. Uh, we have Honeycoin. So with Honeycoin, for instance, we saw Honeycoin reduce the time it would take a transaction to settle from about 6 days to a matter of hours. So we look for those valid signals that just prove that in the long term, this- or more like, there will be something here. Because we don&#x27;t know, but we believe there will be something here.</p>
+<p id="s752"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=752s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:32 on YouTube (opens in a new tab)">12:32</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you so much for that. And that has led me to this question. When you talk about a solid business, if this business, if this founder is just at MVP stage, just entering into the market, are they qualified for funding in your- with your own terms, with your own analysis? Do- what criteria do you look out for? Do you think they can get funded at that stage? stage, or what stage do they need to get to before they can access capital?</p>
+<p id="s790"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=790s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:10 on YouTube (opens in a new tab)">13:10</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yes, so very interesting, which actually- this was actually a topic we discussed in a different conference on how the cost of capital has increased, so it&#x27;s more expensive to raise capital as VCs. So there isn&#x27;t money these days. So to make a case, an investment case, you need to quite frankly see signals. And with MVP, you want traction and a healthy growth rate. And like what, like what I shared, a healthy cohort when you analyze it over time, but there could be exceptions. And exceptions we have picked up thus far are- they tend to be relational exceptions, the individual social capital or just the individual&#x27;s human capital. With social capital, who are they connected with? Do they have healthy relationships with regulators? Does my oga, Mr. Senator, know them by name, by first name? Can he help them with introductions to relevant agencies? Or are there exceptional engineers that have worked at leading companies for a very long time and want to build something? So you&#x27;re betting on that social capital or that human capital. So for us, in the case of AnalogEye here and another company we invested in called Paycrest, so these are the things we tend to think about when we&#x27;re analyzing companies that are super early.</p>
+<p id="s901"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=901s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:01 on YouTube (opens in a new tab)">15:01</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, let me add a little bit to that. Uh, well, I previously mentioned that it&#x27;s about building businesses at the end of the day. And the cost of building a product, obviously with AI, has significantly come down, right? So the starting point is now a lot further ahead than it used to be before, right? Decks don&#x27;t really mean a thing. Even products don&#x27;t really mean anything by itself. It&#x27;s like when you come to ask for funding, I think you need to have a couple customers, in there, right? And the better prepared you are, the better it is. And we talk about this a lot, which is the founders we want to fund are actually those founders that don&#x27;t need us, that are doing perfectly fine without us. And we&#x27;re still rooting for you. I put this on a tweet recently that one of my jobs as a venture capitalist is to convince that they don&#x27;t need venture capital. So I just want to say, yeah, build your business in a permissionless way. Don&#x27;t ask us for permission to give you capital to do XYZ. But one of the- Paul Graham says this a lot. Resourcefulness is a really important feature in founders. So be as resourceful as possible to figure out who your customers are and go as far as you can. And then maybe have a conversation. I actually, I think most founders, they don&#x27;t trust in themselves enough to push themselves to that extent. It&#x27;s different if I&#x27;m founding because I need to feed my family. If I need to feed my family, please go get a job. That&#x27;s the best way to do. It&#x27;s not starting a company. But if it is starting your company, go all the way. test your resourcefulness, trust yourself, trust your process, trust, uh, the organ in between your ears.</p>
+<p id="s1022"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1022s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:02 on YouTube (opens in a new tab)">17:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, thank you very much for that. You have some- all right, so I&#x27;ll direct these questions to you, Mr. Uche. Um, I&#x27;m sure you&#x27;ve reviewed a lot of pitches, a lot of decks when founders apply for investment. and also, what is an example of a great elevator pitch?</p>
+<p id="s1045"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1045s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:25 on YouTube (opens in a new tab)">17:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, yeah, I mean, this question is always- it&#x27;s always been asked like everywhere, uh, whenever we meet founders. And sometimes founders are even the one asking these questions directly What do I need to add to my pitch deck that would, you know, spark the interest from you guys, right? Um, so for me, from my personal experience, I would say that, like I mentioned initially, that founders don&#x27;t necessarily need to overly exert a lot of energy to build up the perfect pitch deck, right? The reason why I&#x27;m saying this is because we&#x27;ve seen founders with great pitch deck but not great businesses, right? We&#x27;ve seen founders with great pitch deck, but of course, in terms of communicating that great idea or great business, they&#x27;ve had like a lot of issues it would even confuse the investors. So my- the, the most important thing for each pitch deck that we look at is how much effectively you&#x27;re able to communicate the vision, the problem you&#x27;re solving, right? How much or how effective you&#x27;re able to do that. And And most of the time, like I mentioned, there are a lot of founders who are- who have great pitches but not great businesses. And they have a very, very, very hard time trying to like convince you that this is really good, this is what we&#x27;re solving, this is the problem, this is the business we&#x27;re trying to build. And it&#x27;s usually just- I would say that out of less- out of 9 pitches we get in a week, most times, maybe just one piques interest, right? Because every other person is also just blabbing, just saying things and not really communicating that vision to us. So I think there are different ways you can be able to come up with pitch decks. Now, now, this is not a pitch deck seminar where I can say, okay, you need to use this, you need to put your team information first, you you need to put your business, you need to explain your market, and you need to do all of that. I mean, you as a founder, you need to know these things, right? But how effective you communicate it actually shows the clarity of your thinking. And for me, that&#x27;s how I see pitch decks, right? I see pitch deck as, um, as an evidence of either clear thinking or a confused, or someone who really doesn&#x27;t have idea of what he&#x27;s doing. And with that way, I think when I speak with founders, one of the things I mentioned to them is clearly articulate what you&#x27;re solving in the pitch deck without overly just, you know, going- sometimes we see pitch decks right? You know, they just keep on talking about things that are not relevant, right? Go straight to the point. Be able to communicate your vision as crisp as possible, and that can pique interest, right? Because what we do is we get a lot of inbounds. We have a lot of inbounds. A lot of people are asking, a lot of people are pitching, a lot of people are sharing decks. And if you don&#x27;t capture that attention with how fast you&#x27;re able to address address or convey your vision, you&#x27;ll be able to lose us at that point. You lose the investor the moment you are not able to clearly articulate the vision your business is trying to solve, or the problem your business is trying to solve, or how effective you are trying to solve the problem from other founders. Because most of the time, your business is trying to effectively solve a problem that other founders are solving, but your pitch deck is much- it&#x27;s just talking about the market, it&#x27;s talking about the problem. You&#x27;re not necessarily emphasizing on how you are solving the problem, you know, from other founders, right? You&#x27;re, you&#x27;re now going deep down into the problem and you&#x27;re not telling us how you&#x27;re solving it apart, you know, differently apart from other founders. founders. So I think back to what I&#x27;m saying, right? It just gives us like a clear picture of where your head is as a founder, if you really understand what you&#x27;re building and you can easily communicate that. I think also at the MVP stage, at this early stage, it&#x27;s very, very, very important that you know this, that this is also something that adds as interest for like investors. Because when they understand that this guy knows what he&#x27;s talking about and how he wants to solve it and can clearly communicate that, then there&#x27;s an interest. Like, okay, I need to hear more from this guy. It&#x27;s interesting how this guy, you know, is conveying this. So I think for me it&#x27;s not about your shape or your colors or your size or whatever, or your text and images and all of that. The most important thing for me is how you convey, um, your business and your vision. Yeah.</p>
+<p id="s1381"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1381s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:01 on YouTube (opens in a new tab)">23:01</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Let me add something, a little something to that. So just opening up our back office, it&#x27;s- I- in an ideal world, I think when you come to pitch, your pitch deck or pitch itself or whatever, I think should be about like 95% ready, and then as you&#x27;re pitching to investors, you&#x27;re optimizing for the final 5%, right? But in a really weird way, sometimes people will come at like 40% ready, 50% ready, and it&#x27;s not very clear. But as they&#x27;re pitching VCs, all of a sudden it becomes clearer as they&#x27;re pitching people, right? So like, let&#x27;s say us 4 are VCs, right? And it was like, 40% here, 60% here. They both passed. 80% here, 90% here. And then all of a sudden this person&#x27;s like, I&#x27;m gonna invest. And then the other 3 VCs that were informed before, right? So this is just reality of how things happen. Sometimes it&#x27;s just 40% here and it ends up at like 42% by the time they come here, so it doesn&#x27;t make a difference. But This is just the power of clear communication. And like I said, in an ideal world, please try to get to like 95%, 80%, whatever it is before you start optimising little by little, but sometimes you&#x27;re just not there, so it just takes you time to get there.</p>
+<p id="s1470"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1470s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:30 on YouTube (opens in a new tab)">24:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you very much for that. Before I say this, do we have any questions? Any questions from the audience? Oh great, we have 2 questions. Um, the- is there- how can we get their questions or mics to them or something? So, um, like I was trying to say, there&#x27;s, um, there&#x27;s a little hack on how your elevator pitch should be positioned. Very simple, 4 steps. The first is explain the problem. Not just explain the problem, quantify it. Like, we have 5 million Nigerians that are suffering from XYZ. The next, your solution. How are you solving this XYZ for this 5 million Nigerians. And then the third thing, you- I explain your traction. What do you have on ground? You have demand for this. If you are not already in revenue, do you have, um, a lot of demand, a lot of traction to accomplish when this business gets invested in? And then finally in your pitch is the raise amount. How much are you looking to raise? And not just stating how much you&#x27;re looking to raise, like breaking it down. How is this amount going to solve this, um, challenge you are solving? So the investor knows they are not over-investing in you, and what they are investing in you, there&#x27;s going to be an ROI on this. So that&#x27;s just a little hack to help your pitches. Thank you. So we&#x27;ll go over to the questions, please.</p>
+<p id="s1590"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1590s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:30 on YouTube (opens in a new tab)">26:30</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Yes, so my name is Clinton. So quick one, you mentioned something important. You said, are users leaving? Are users coming in? What&#x27;s your retention like? So my question is like this, how much do you consider user retention and community growth when investing in a startup? And for B2B startups, what are your retention- what are the retention metrics you look at before you consider them for funding?</p>
+<p id="s1615"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1615s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:55 on YouTube (opens in a new tab)">26:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Did you get that? Can you please take the question again?</p>
+<p id="s1620"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1620s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:00 on YouTube (opens in a new tab)">27:00</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Okay, so how much do you consider users retention and community growth when investing in a startup? And for business-to-business startups, What are the retention metrics that you look at before you consider them for funding?</p>
+<p id="s1636"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1636s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:16 on YouTube (opens in a new tab)">27:16</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, great question. What&#x27;s your name?</p>
+<p id="s1642"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1642s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:22 on YouTube (opens in a new tab)">27:22</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Clinton.</p>
+<p id="s1643"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1643s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:23 on YouTube (opens in a new tab)">27:23</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Clinton, great to meet you, Clinton. So very quick, what would you define as community growth? Just a thinking exercise we&#x27;re doing here.</p>
+<p id="s1653"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1653s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:33 on YouTube (opens in a new tab)">27:33</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Okay, using community projects or companies as example, most of them rely on community hypes, community activities to push their product out there, you get. So they get users, they gather trust and people, followers and everything by growing their community. And most of them also claim that they are able to present these metrics to VC, which sees them and be like, oh, you are gathering traction enough and we with this amount of people rooting for your product development and rooting to use your product better, we would give you the funding needed. And that&#x27;s what I calculate as community growth.</p>
+<p id="s1695"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1695s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:15 on YouTube (opens in a new tab)">28:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Oh, cool. So that&#x27;s very interesting. I just wanted to understand what community growth means. But with your question on retention for B2C and B2B.</p>
+<p id="s1709"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1709s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:29 on YouTube (opens in a new tab)">28:29</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1710"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1710s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:30 on YouTube (opens in a new tab)">28:30</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>I will not say I have a fixed percent that I pay attention to, but when running through the analytics, you&#x27;re essentially making sure this company won&#x27;t die, right? So are they spending money like to acquire customers? So the cost acquired the customer customers, right? Are these customers being acquired at a certain cost, and are they staying long enough, right, paying this company long enough that the payback period is, you know, over? So that&#x27;s one key metric. And what can I look out for, right? So let&#x27;s say a company has a 7, 8, 9, 10, 11, 12, 13, 14, 8-month 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, payback 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, period 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, before the user becomes positive completely, right? Is the customer actually staying that long? So that&#x27;s one way. Then for B2B, but also applies to B2C, you should think about it as- and before retention, right, you have the customer acquisition on one end, right? Then you have the actual conversion and whether or not they&#x27;re using your product. For instance, let&#x27;s say you&#x27;re building a cross-border payment, right? You want to make sure an active user is someone that transacts, say, $20 a month, right? Like $20 at least once a month. If they drop off and they don&#x27;t transact in about 3, 4 months, you cancel them out, right? But to answer your question very clearly, For retention, you want to make sure you&#x27;re retaining enough customers that your company is still having a healthy flow of revenue, right? Again, there is no fixed number. This is something that you need to determine by yourself because as you&#x27;re building at different points, you&#x27;ll be focusing on growth, which is acquiring more customers, more than you&#x27;re focusing on retention, right? So it&#x27;s like you&#x27;re on a ship and you&#x27;re trying to steer to get the correct one. I do hope this answers your question.</p>
+<p id="s1845"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1845s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:45 on YouTube (opens in a new tab)">30:45</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Yeah, that answers my question on retention. But what I do mean by community growth is, um, while you are- why most people base off on users, most people also have pride in the amount of people- user base- they are not user base, sorry, the amount of people that knows about what they are building, in the amount of people that are in their community, and in the amount of people that raise hype for their products. So that&#x27;s what I mean by community.</p>
+<p id="s1875"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1875s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:15 on YouTube (opens in a new tab)">31:15</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, I think it&#x27;s quite simple. So I think there&#x27;s a difference between building a business and then building a startup and building a network. And especially in crypto, because we are used to people building networks, i.e., How many Ethereum holders do you have? How many ZEC holders do you have? Those are the ones that we usually put under the community category. You have contributors, people who are meme lords, etc. Personally, I think community kind of- I think it&#x27;s left over because we&#x27;re thinking of a very token mindset, but again, businesses, equity, startups also have equity. So community, I think in this world that we&#x27;re going into, especially for the continent where there is no token, I think it&#x27;s less relevant.</p>
+<p id="s1925"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1925s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:05 on YouTube (opens in a new tab)">32:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, thank you very much for that. Okay, all right, so that&#x27;ll be the final question for now. So please ask your question.</p>
+<p id="s1942"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1942s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:22 on YouTube (opens in a new tab)">32:22</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>All right, so my name is Musima and this question is for the investors. So my question is, I&#x27;m curious about how the investors are able to protect themselves because he said, Ryan said it was a 50/50, it&#x27;s a 50/50 thing. Sometimes you, you might invest or you can invest and you might not be able to get the return because investors are investing to get a return per se. So my question is, how do investors actually protect themselves from businesses that eventually don&#x27;t generate that return as expected? Okay, who else can I take after? Did you get my question? Is this-</p>
+<p id="s1993"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1993s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:13 on YouTube (opens in a new tab)">33:13</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>yeah, is that a legal question or is that a capital returns question?</p>
+<p id="s1996"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=1996s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:16 on YouTube (opens in a new tab)">33:16</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yes, yes.</p>
+<p id="s2000"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2000s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:20 on YouTube (opens in a new tab)">33:20</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So to just to get your question right, you&#x27;re asking how investors protect themselves from, uh, loss, right? Of like maybe a startup, they invest in startup and then the startup you know, shuts down and they lose the money, right?</p>
+<p id="s2020"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2020s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:40 on YouTube (opens in a new tab)">33:40</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s2020-2"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2020s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:40 on YouTube (opens in a new tab)">33:40</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>You want to answer? Let me just- before he answers, so I think it&#x27;s, it&#x27;s a number game, right, for, um, investments. Ryan said it&#x27;s 50/50.</p>
+<p id="s2033"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2033s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:53 on YouTube (opens in a new tab)">33:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nobody, nobody is going to 100% promise you that their startup is going to return 100% or even 10x the money you invested, right? Because let me, let me just- in plain English, right, when we investors invest, they are looking to make more money than they invested. Simple, right? So I mean, it can come in different forms, but then if that doesn&#x27;t happen, this is where the number games really work in the investment space, right? I&#x27;ll just give you like an example. So you&#x27;re an investor, you have $100,000, and you invest in 10 companies. So you invest, let&#x27;s say, $10,000 each in each of these companies. And then 3 companies shut down, or let&#x27;s say 4 companies, or even 5 companies shut down. And then one company gets brings back, returns back your capital, right? You have what, $10K? And then the next company does 100, uh, sorry, 10x. That&#x27;s what, $100K, right? What happens is you have already covered your capital already with that extra $10K profit on that, right? So think of it as more of a numbers game in the investor- in the investment side, in investors&#x27; eyes, unless of, okay, we&#x27;re investing in this and then we lose money in this. So that&#x27;s why we usually do a lot of due diligence. We usually do a lot of, um, a lot of process before investing to also help us to at least cover up some of the losses that we can get from any startup that we&#x27;re investing. Yeah.</p>
+<p id="s2146"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2146s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:46 on YouTube (opens in a new tab)">35:46</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so this is a venture math question. I&#x27;m not good at math, okay at venture math. So WeCapital, I really look up to WeCapital, and they made a 53x on MoneyPoint. Like, most people don&#x27;t understand what that really means. Okay, so WeCapital had a pool of money, right? We&#x27;re gonna assume, let&#x27;s say they raised like $1 million worth, okay? And then they had 10 shots at investing into 10 different companies, right? One of those companies happened to be MoneyPoint, and they made a 53x return on MoneyPoint, right? That means it returned 4x Or 5x of the entire capital. All the other 9 companies they invested into can go to zero. It doesn&#x27;t matter because they returned 5x of the entire money to the investors. By the way, they did it- did this- so usually funds have a lifetime. So it&#x27;s like a 7-year lifetime, 10-year lifetime. You get like 3 to 4 years to put your money in, and then the other time you&#x27;re waiting, right? They returned Like 4x their fund, however much they raised, before the lifetime was over to investors. So they&#x27;re doing very good right now. But venture math is you invest into something like, you invest into 10 companies, 8 to 9 of them can go to zero. But if one does like 20x, you&#x27;re a good investor. 2 does 20x and above, you&#x27;re a phenomenal investor. But like, if I go to school and I get 10% on an exam, my mom&#x27;s gonna whip my butt, right? If I get 20%, my dad&#x27;s gonna whip my butt. It&#x27;s like, it&#x27;s just a matter of like who&#x27;s gonna beat my butt. But in venture, it&#x27;s a little different. 10 or 20% is enough for your parents to go and buy you a car. Yeah, so that&#x27;s- I hope that answers your question.</p>
+<p id="s2279"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2279s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:59 on YouTube (opens in a new tab)">37:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Awesome, thank you so much. So my final question to anyone who wants to answer it: there&#x27;s this myth that investors right now in this, especially in the Web3 tech ecosystem, are only investing in financial products. So we want- I would like to know, what kinds of startups do you invest in? What sectors and what stages and possibly checks, I see. So anyone would like to go for that? Ryan?</p>
+<p id="s2310"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2310s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:30 on YouTube (opens in a new tab)">38:30</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, so at- okay, at Lava, we very simply, we&#x27;re investing in companies that are solving for trust and simple finance. And thus far, that has manifested as, unfortunately, stereotype finance and, and AI, that&#x27;s artificial intelligence. So at Lava, we invest primarily in frontier technologies, about 100 to 500, very early with traction, that is. And yes, that&#x27;s how think about it.</p>
+<p id="s2352"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2352s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:12 on YouTube (opens in a new tab)">39:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Great, great.</p>
+<p id="s2356"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2356s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:16 on YouTube (opens in a new tab)">39:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Uh, so I mean, for, um, for us at Hashed, um, we-</p>
+<p id="s2365"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2365s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:25 on YouTube (opens in a new tab)">39:25</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>for emerging markets, um, we find out that frontier technologies are like very much not just a necessity, but it&#x27;s something that would leapfrog emerging markets from where they are to where they need to be. So, uh, for on that leapfrog side, we tend to look out for founders who are building stuff that will leapfrog, um, you know, Africa&#x27;s financial system into, of course, the global, um, you financial economy, right?</p>
+<p id="s2406"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2406s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:06 on YouTube (opens in a new tab)">40:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And that&#x27;s what we&#x27;re looking at. So mostly, I would say 90% of our investment has been in the financial sector, in the stablecoin space, whichever form they come in, right?</p>
+<p id="s2420"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2420s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:20 on YouTube (opens in a new tab)">40:20</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>We are interested in that because we realize that stablecoins have found PMF in emerging markets and we also understand that stablecoin is also a leapfrogging tech, right? And that&#x27;s what piques our interest, right?</p>
+<p id="s2439"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2439s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:39 on YouTube (opens in a new tab)">40:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so for average check size, we do as much as $400K per investment, and we&#x27;ve gone above that in the past for some of the investments that we&#x27;ve done. So, but you can also also check our website for like some of like details about the core thesis that backs our investment decision. Thank you.</p>
+<p id="s2463"><a class="wt-at" href="https://www.youtube.com/watch?v=bb2tY_45D7g&amp;t=2463s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:03 on YouTube (opens in a new tab)">41:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you very much. And this brings us to the end of this session. Thank you all for listening.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="onkaxs8krxk.html">Web3Bridge Weekly Update Vlog 3</a></li>
+<li><a href="gqrbjnxz8bu.html">Web3Bridge Weekly Update Vlog 2 1</a></li>
+<li><a href="ylkgxihfta4.html">Web3Bridge Weekly Update Vlog 1</a></li>
+<li><a href="ipy3zutpo0c.html">Web3Bridge Experience  Uche</a></li>
+<li><a href="vdysypdgjs8.html">Web3Bridge Experience Vicentia</a></li>
+<li><a href="kbejrsmjtyy.html">Web3Bridge Experience Tosin</a></li>
+<li><a href="q7qefxeisz0.html">Web3Bridge Student Experience</a></li>
+<li><a href="aixcrobisd8.html">Web3Bridge Experience Mitchell</a></li>
+<li><a href="u1xvg7h12ty.html">Web3Bridge Experience Abiodun</a></li>
+<li><a href="agws9bqhc7o.html">Web3Bridge Live Stream</a></li>
+<li><a href="nsudozjxofq.html">Web3 Lagos Conference 2022</a></li>
+<li><a href="ei6bpwarytu.html">Web3Bridge 3rd anniversary Documentary</a></li>
+<li><a href="u2liewrixvq.html">Meet The Students of Web3bridge Cohort 09 - Part I</a></li>
+<li><a href="bxxxh9jxxkw.html">Meet The Students of Web3bridge Cohort 09 - Part II</a></li>
+<li><a href="ivqm8a802eg.html">Cohort 09 Week 01 Students&#x27; Report</a></li>
+<li><a href="imxbc942qts.html">Cohort 09 Week 02 Students&#x27; Report</a></li>
+<li><a href="x3kgktikmgy.html">Question &amp; Answer Session With Vitalik Buterin</a></li>
+<li><a href="q7u0pkamrk0.html">Pushing the boundaries of Web3 UX - Richa Joshi</a></li>
+<li><a href="pjyfgxpxtmy.html">Implications of the National Policy of Blockchain in Nigeria on the growth of the Web3 ecosystem</a></li>
+<li><a href="xjk5zbw6xg4.html">Cohort 09 Week 03 Students&#x27; Report</a></li>
+<li><a href="morykazere0.html">Cohort 09 Web3bridgers in Class</a></li>
+<li><a href="ebcgaxotwba.html">Understanding Blockchain For Beginners - Hezekiah Suleman</a></li>
+<li><a href="pd7iyxwg4sg.html">Exciting Insights: Students Reflect on Their Week 04 Learnings!</a></li>
+<li><a href="y7wkntzcoj0.html">Taking a Breather: Our Students Stepped Away from Classes for Conference and Workshop Week 05</a></li>
+<li><a href="e5l0nyhmgy4.html">The Students Share Their Eviction Test Experience Week 06</a></li>
+<li><a href="mxeuuo6n5he.html">The Students Spent The Whole Week Building Projects Week 07</a></li>
+<li><a href="bcjsbhcktng.html">An Introduction to Web3 Frontend: Students Sharing Their Experiences Week 08</a></li>
+<li><a href="4bnabrsjppe.html">The Students Talk About The Dapps They Built Week 09</a></li>
+<li><a href="ufqsnwzhxbo.html">Web3bridge Odyssey: Documentary Telling The Story of Web3bridge</a></li>
+<li><a href="0urso2wxtma.html">Exploring Foundry: Students Share Their Learning Journey Week 10</a></li>
+<li><a href="xnyssqijxcs.html">Students Explain Diamond Standard (EIP-2535) | Week 11</a></li>
+<li><a href="tvx94h3abos.html">Smart Contract Code Review: The Students Share Their Experience Week 12</a></li>
+<li><a href="m9uoiqtmld8.html">Students Share Their Experience With Smart Contract Security Class Week 13</a></li>
+<li><a href="lbxc76xwnjq.html">Starting &amp; Building a Career in Blockchain - Michael Jerry</a></li>
+<li><a href="81govib5u5m.html">Web3: Community &amp; Protocol - Ayodele Aransiola</a></li>
+<li><a href="ksaq2ihdm0s.html">Understanding &amp; Contributing to DAOs - Odebunmi Fiyinfoluwa</a></li>
+<li><a href="yxmlg88a1fg.html">Hacking distribution for web3 startups - Olatinwo Barakat Anuoluwa</a></li>
+<li><a href="iao2rqd8qqg.html">How crypto can regenerate the world - Kevin Owocki</a></li>
+<li><a href="cyzhx0vy9ui.html">The Future of Work in a Decentralized World - Emmanuel Tope</a></li>
+<li><a href="7x1dtsxe2dg.html">Blockchain for Africa: Why we should care - Amarachi Amaechi</a></li>
+<li><a href="t626kxvg3lg.html">Web3bridge Cohort X Onsite Arrival Footage</a></li>
+<li><a href="vvae4mxgqng.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part I</a></li>
+<li><a href="uzho9kyqdx4.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part II</a></li>
+<li><a href="xqnhdh8szau.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part III</a></li>
+<li><a href="dauy1tjrwf8.html">Centralized vs Decentralized Networks: Insights from The Msg Senders</a></li>
+<li><a href="2dfgnktfbxu.html">Team ZK Shares Their Knowledge Concerning Smart Contract and It&#x27;s Advantages</a></li>
+<li><a href="mq1xl1r7u0g.html">Happy International Women&#x27;s Day From Web3bridge</a></li>
+<li><a href="sdm2hxhzizk.html">Our Students Share Insight to What Consensus Mechanism is on Blockchain</a></li>
+<li><a href="ziebnes3xbe.html">Utilizing JSON RPC as a Communication Protocol for Blockchain</a></li>
+<li><a href="spwsz0h0x08.html">The Life of a Web3bridger in The Cohort: Abigael Irene Nyangasi from kenya</a></li>
+<li><a href="anibnnveiww.html">The Life of a Web3bridger in The Cohort: Mary Gathoni Wangui from kenya</a></li>
+<li><a href="dimwzxmxdn0.html">Team MsgSender Shares Their Insight on Dapps, What They Learned, and Built</a></li>
+<li><a href="ijxwx5whoqq.html">Team Zero Knowledge Shares Their Insight on Dapps, and What They Learned</a></li>
+<li><a href="pwfjb5wfsc4.html">Team Alpha.Eth || Solidity</a></li>
+<li><a href="6c8vylhepqk.html">Exploring Smart Contracts || Cohort X Shares Insight</a></li>
+<li><a href="emuygehlabq.html">Our Students Break Down Multisig Wallet || Cohort X</a></li>
+<li><a href="7xjh4sjcmfg.html">Our Students Explain Mainnet Forking: Mirroring The Live Blockchain || Cohort X</a></li>
+<li><a href="fth9dvq1hww.html">Exploring Smart Contract Interaction || Cohort X</a></li>
+<li><a href="imalg0rl3qq.html">A Weekly Recap: What Cohort X Learned at Web3Bridge</a></li>
+<li><a href="f3lzxpxtdxe.html">Interacting with Web3: Frontend Development in Cohort X</a></li>
+<li><a href="31plpnt7vtg.html">Project Week: Cohort X Shares Insights and Emotions on Eviction Test</a></li>
+<li><a href="xbg7khe0y6s.html">Watch Our Students Break Down the Diamond Standard in Blockchain || Cohort X</a></li>
+<li><a href="wab8rxf8w8i.html">Starknet Fundamentals</a></li>
+<li><a href="j3j1rt7vyxe.html">Cairo Programming Language I</a></li>
+<li><a href="xkvmucwefco.html">Cairo Programming Language II</a></li>
+<li><a href="uxx8erxv5be.html">Writing Cairo Smart Contract on Starknet I</a></li>
+<li><a href="xkuos2ekbhg.html">Writing Cairo Smart Contract on Starknet II</a></li>
+<li><a href="lhnceixqihc.html">Testing</a></li>
+<li><a href="cpvgticjlxm.html">Check out what our ZK masterclass students said about their experiences in the program.</a></li>
+<li><a href="a6dmidq7ixi.html">Starknet Architecture</a></li>
+<li><a href="udxt0wfcryk.html">Frontend Interaction With Cairo Smart Contract on Starknet</a></li>
+<li><a href="kon5pqcrxzu.html">Quick Review: Understanding Account Abstraction in Blockchain</a></li>
+<li><a href="hx7agiki07o.html">Quick Review: EIP-4844 Proto-Danksharding on Ethereum</a></li>
+<li><a href="b7eytlb9dpc.html">Quick Review: Blockchain Layer Two Solutions Explained</a></li>
+<li><a href="lyrfvn1bais.html">Quick Review: Oracles in Blockchain Technology</a></li>
+<li><a href="m7ytsw481xy.html">Beyond Web3Bridge: Ayomide Adebara’s Success Story</a></li>
+<li><a href="xvtvchxfjm8.html">Beyond Web3Bridge: Casweeney Ojukwu’s Success Story</a></li>
+<li><a href="yppezsez8em.html">Beyond Web3Bridge: Etim Paul’s Success Story</a></li>
+<li><a href="bs1t5rmqepq.html">Beyond Web3Bridge: Faith Robert’s Success Story</a></li>
+<li><a href="waxcvwb4zb0.html">Beyond Web3Bridge: Emmanuel Glory Praise’s Success Story</a></li>
+<li><a href="tlbsntnp6io.html">Beyond Web3Bridge: Chinonso Idogwu’s Success Story</a></li>
+<li><a href="ok4w1yvhxh8.html">Beyond Web3Bridge: Ginika Chinonso’s Success Story</a></li>
+<li><a href="5zlwrawcmiu.html">Beyond Web3Bridge: Mayowa Obisesan&#x27;s Success Story</a></li>
+<li><a href="bjuoovz80wk.html">Beyond Web3Bridge: Mitong Dapal&#x27;s Success Story</a></li>
+<li><a href="wmkni4jakxa.html">Beyond Web3Bridge: Musa Abdulkareem&#x27;s Success Story</a></li>
+<li><a href="sazvqpkp2cw.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part I</a></li>
+<li><a href="fap8uj9a0ym.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part II</a></li>
+<li><a href="t9xfdg5uahi.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part III</a></li>
+<li><a href="wyqokilgumm.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part IV</a></li>
+<li><a href="xmlz4oo2rco.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part V</a></li>
+<li><a href="gtev5dhvsvu.html">Web3 Lagos Conference 2024: Innovation, Networking &amp; Game-Changing Insights - Day 1 &amp; 2 Highlights!</a></li>
+<li><a href="qvqahjmi5xc.html">Web3 Lagos Conference 2024 Recap: Innovation, Hackathons, and Blockchain Breakthroughs!</a></li>
+<li><a href="08vixjhlyrc.html">Supercharging user onboarding; Building with social logins and smart wallet - Ayomitan Pamilerin</a></li>
+<li><a href="09em9ffbx6i.html">Web3bridge Journey; A look into the Future - Ayodeji Awosika</a></li>
+<li><a href="tzqxjiv2gzu.html">Mental Model for Building Smart Contracts on Bitcoin - Abimbola Adebayo</a></li>
+<li><a href="17ijm8gqev0.html">Beyond DX; Building World Class Developer Documentation for Web3 - Owanate Amachree</a></li>
+<li><a href="nxjux4jyvbk.html">DAOs and Onchain Governance - Fiyin Odebunmi</a></li>
+<li><a href="ihxzn4pr4fg.html">Build In Public; The Web3 Advantage - Kevin Chibuoyim</a></li>
+<li><a href="twxqrf4nvws.html">Building Scalable Dapps - Israel Rex</a></li>
+<li><a href="rrqcdrbngxw.html">Web3bridge Students (cohort 11) Share What They’ve Learned: What is blockchain?</a></li>
+<li><a href="cxxgigoxhdc.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Understanding Ethereum</a></li>
+<li><a href="uymutbdjxis.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Nodes and Clients</a></li>
+<li><a href="d0rznneo1h4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Consensus mechanism.</a></li>
+<li><a href="c78o1scxs9q.html">The Future of Data in Web3 - Ivy Elebesunu</a></li>
+<li><a href="rxd4u5mdgde.html">Empowering Underserved Markets Onchain  An Exposition to Real World Assets RWAs - Oluwole Kayode</a></li>
+<li><a href="ycw2qnp0of4.html">Introduction to Blockchain - Hezekiah Suleman</a></li>
+<li><a href="okecbj4zmhm.html">Real World Assets Fluke or For real - Emmanuel Tope</a></li>
+<li><a href="xcbrb1surew.html">Science on the blockchain - Introduction to Decentralized Science - Scott Itepu</a></li>
+<li><a href="nwc1byotsk8.html">Product Roadmaps and Team Management in a Decentralized World - Adedoyinsolami Adeyeye</a></li>
+<li><a href="imii0usp92w.html">The Role of Social Media in Building Web3 Communities  Best Practices and Pitfalls - Amara Achusi</a></li>
+<li><a href="kshfc4q32zc.html">Working as a writer in Web3; How to build their brand - Toluwalope Ajetunmobi</a></li>
+<li><a href="vpweusmroq8.html">A DePIN protocol for unlocking Africa&#x27;s solar energy potential and solving Energ - Ifeanyi Christwin</a></li>
+<li><a href="nizhcs76hok.html">Introduction to Arbitrum - Oluwafemi Samuel</a></li>
+<li><a href="iq4jlomwyks.html">Web3 UX from a Wallet point of view - John Odey</a></li>
+<li><a href="7xnuffovhoc.html">How to write content that connects with Target audience - Victor Fawole</a></li>
+<li><a href="zvxypsoaawq.html">The Role of User Experience in Web3 Adoption - Favour Ohanekwu</a></li>
+<li><a href="atr10pctsxg.html">Building a Career in Web3 - Purity Ogheneochuko</a></li>
+<li><a href="bv7kc1xdxos.html">Scroll Technical Workshop - Wisdom Ogwu</a></li>
+<li><a href="nl1cdg4nvmq.html">Web3 Documentation Best Practices - Lessons from Rootstock - Wisdom Nwokocha</a></li>
+<li><a href="bls6jnylxfa.html">Interchain applications  Cosmos and the IBC - Peter Anyaogu</a></li>
+<li><a href="q6rdgbxg21s.html">Developers guide to building on Solana  - Alex</a></li>
+<li><a href="eeffjnocz1k.html">Future of Wallet and Custody - Peter Olawuyi</a></li>
+<li><a href="p6bbnerswfe.html">Field Notes from the Trenches - Ukeme David Eseme</a></li>
+<li><a href="amfnadroufk.html">Web3bridge Students (cohort 11) Share What They’ve Learned: An Account</a></li>
+<li><a href="fjnyqbjzenq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: The EVM</a></li>
+<li><a href="yqnm3odmyxq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Public and Private Keys</a></li>
+<li><a href="cpue0k3i6eq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Transaction</a></li>
+<li><a href="7adeqcl4t6i.html">Web3bridge at 5 Full Documentary | Ayodeji Awosika on the Web3 Journey and Growth</a></li>
+<li><a href="64thluny5dw.html">Invariants Testing for Smart Contracts in the World of Medusa - Joshua Adesanya</a></li>
+<li><a href="dkcoxsgvmv0.html">Improving web3 User experience through chain abstraction - Collins Enebeli</a></li>
+<li><a href="fy6egklav9w.html">The Future of Technical Communication in Web3 - Victoria Adedayo</a></li>
+<li><a href="clvsvacfcc8.html">CoreDAO workshop</a></li>
+<li><a href="vyjjzvf76gw.html">Build On Bitcoin Leveraging Rootstock - Chekwube Peters</a></li>
+<li><a href="xixto87ww3q.html">Building Scalable Web3 Applications - Amani Kanu</a></li>
+<li><a href="qq9f9maiw3a.html">The Future of Social Media for Blockchain Startups  - Motolani Omotuyi</a></li>
+<li><a href="sfaoab6yqce.html">Buidling Decentralized App quickly - KC Pele</a></li>
+<li><a href="uviolx1lrsu.html">Building the Future  Decentralized Computing Infrastructure for Web 3.0 - Uchechukwu Azubuko</a></li>
+<li><a href="z4xwcncpxxc.html">Understanding the Lisk Protocol  - Lisk Workshop</a></li>
+<li><a href="cxxtbubbwia.html">ZK Workshop - PSE team</a></li>
+<li><a href="7rsrraaosfo.html">From Ancestors to Algorithms  Harmonizing Trust Based Cultures  - Abidemi Adenle</a></li>
+<li><a href="pnnl5wcjdte.html">DeSci  Web3 and the Future of Scientific Collaboration - Daniel Anomfueme</a></li>
+<li><a href="tphrvlhvpng.html">Exploring Career Paths in Web3  An Introductory Guide for Beginners - Glory Praise</a></li>
+<li><a href="vmjs0o4rdmq.html">Building beyond the Hype - Titus Adenugba</a></li>
+<li><a href="djoxzmfzmiy.html">The Future of Digital Trust  Leveraging Ceramic for Global Trust System - Kenechukwu Orjiene</a></li>
+<li><a href="3n71avrjpym.html">Building a Global Web3 Community  - The SuperTeam Case Study</a></li>
+<li><a href="wbhhzb8rxw0.html">Meet Push Notification - Push Ambassador</a></li>
+<li><a href="vgydobryz0o.html">Introduction to DEXPAY</a></li>
+<li><a href="bdlnxg7uecq.html">Understanding the East African Ecosystem - David Lumala</a></li>
+<li><a href="kqfvpi95fcy.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Building Function Modifiers</a></li>
+<li><a href="orzpfasbusm.html">Web3bridge Students (cohort 11) Share What They’ve Learned: EVM Explained</a></li>
+<li><a href="tva5st4zvna.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Account</a></li>
+<li><a href="djlsu4qtxg8.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Wallet</a></li>
+<li><a href="mmr5xv7onfa.html">Web3bridge Students (cohort 11) Share What They’ve Learned :Contract structure</a></li>
+<li><a href="miff3fknxh4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Function Visibility</a></li>
+<li><a href="b7xbf2iz4eo.html">Web3bridge Students (cohort 11) Share What They’ve Learned: DApps</a></li>
+<li><a href="kxecxcuekou.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Deploying  a  Smart-Contract</a></li>
+<li><a href="bty9n7s7eay.html">Cohort 11 Student Shares How Our Training Facility Fuels Success: Meet Akinwunmi Akinrimisi.</a></li>
+<li><a href="txemhhbi5cu.html">OFFICIAL PARTNERSHIP ANNOUNCEMENT</a></li>
+<li><a href="xjw6vtxu3uu.html">Cohort XI - Eviction Week</a></li>
+<li><a href="dtpmmuhx8aa.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Interface, Interaction &amp; Mainnet forking</a></li>
+<li><a href="bb4p6kxsfde.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multisig Wallet</a></li>
+<li><a href="ybjjyliog2o.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="jqumkkec3pk.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="9wtqdnymeiu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: ABI</a></li>
+<li><a href="7oshsy2eqzc.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Intro to REACT</a></li>
+<li><a href="g3kmpxzwf5y.html">Web3Bridge Journey: A Ugandan Student&#x27;s Path to Blockchain Excellence</a></li>
+<li><a href="jv10uzgepcm.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: JSON RPC and Ethereum JSON RPC</a></li>
+<li><a href="pw9wwoazh1w.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Wallet, Providers and Signers</a></li>
+<li><a href="3atnibozyye.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Advanced DApps</a></li>
+<li><a href="8xpxtjqnxnu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: IPFS &amp; IPNS</a></li>
+<li><a href="cjstjndxbs0.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: MetaMask &amp; MetaMask SDK</a></li>
+<li><a href="s2qo9xdm8d8.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multicall</a></li>
+<li><a href="vqxlm3q7fvq.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Subgraph</a></li>
+<li><a href="qzxukakhxri.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Calls</a></li>
+<li><a href="23n8o2l35so.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Diamond Standard</a></li>
+<li><a href="mkvwpmtsk4c.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: EIP 2535 Diamond Standard</a></li>
+<li><a href="zuljweskobu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Upgradeable Smart Contract</a></li>
+<li><a href="zmvhgxgx1em.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part I</a></li>
+<li><a href="gvngnrxlxno.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part II</a></li>
+<li><a href="vxauohxxklq.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part III</a></li>
+<li><a href="vy0ofwdrmse.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part IV</a></li>
+<li><a href="vigjensdrf8.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Cryptography, Ethereum, and Wallets.</a></li>
+<li><a href="ce2wb5tn7l4.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Solidity, Functions, and Data Locations</a></li>
+<li><a href="vfrpwxu42mc.html">Scroll Meets Web3Bridge: Exclusive Talk with the Founder!</a></li>
+<li><a href="udvdkqwle7o.html">The Visit!</a></li>
+<li><a href="xnxpuhspzpy.html">Web3bridge Students Share What They’ve Learned: Blockchain, Distributed Ledger &amp; Consensus Mechanism</a></li>
+<li><a href="vizbotn5lce.html">Lisk &amp; CVVC Labs Visit Web3Bridge: Power Moves in African Web3</a></li>
+<li><a href="2t9uegqnut8.html">Alumni Spotlight: Wilfred, Co-Founder of Audioblocks</a></li>
+<li><a href="wjwx295qfv8.html">Alumni Spotlight: Michael, Co-Founder of Coinsafe</a></li>
+<li><a href="adwm2zucin4.html">This Man&#x27;s Determination Will Leave You Speechless - Alumni Spotlight EP3: Casweeney Ojukwu</a></li>
+<li><a href="qcgeyvxpyz4.html">Breaking Into Tech as a Woman - Alumni Spotlight EP4: Glory Praise Emmanuel</a></li>
+<li><a href="txo1xwnehm8.html">From Machines to Code | Switched Gears into Tech - Alumni Spotlight EP5: Olorunsogo Banwo</a></li>
+<li><a href="rsiafc9xixq.html">Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin</a></li>
+<li><a href="9jqcdfqqwmu.html">Web3  Lagos Conference 4.0 Is Coming! Africa’s Biggest #web3  Event</a></li>
+<li><a href="rm8nmxxcb4s.html">Introducing the Web3Bridge Cohort Xiii students</a></li>
+<li><a href="8gwdde4qzxe.html">DeFi Diaries: Building Wealth Community and Resilience in Web3</a></li>
+<li><a href="atv0ipdpoam.html">The Future of Privacy - Olayinka Oshidipe</a></li>
+<li><a href="kyewf8gq0ws.html">The Future of Payments: From Card Swipes to Stablecoins - Iyanu Faleye</a></li>
+<li><a href="zhyf4xfocum.html">Blockchain-Enabled AI for Smart Grid Optimization in Africa - Nnamdi Onuigbo</a></li>
+<li><a href="xii9xrrdghg.html">Introduction to Arbitrum and the Arbitrum Technologies - Olatunji Samuel</a></li>
+<li><a href="nsmxkqlx724.html">Data-driven Community Building: Metrics that Matter in Web3 - Mfonobong Umondia</a></li>
+<li><a href="wxn29xoiu0y.html">Panel Session VI: How Stablecoins are Powering the New Pan-African Economy.</a></li>
+<li><a href="56zuvmgy5og.html">From ChatGPT to ChainGPT: Shipping Autonomous Agents on Ethereum - Opeyemi Stephen</a></li>
+<li><a href="wa0stv3pymi.html">Understanding and building on Polkadot - Bekka</a></li>
+<li><a href="gxwzs2l09o4.html">Panel Session IV: Onchain data or Community-led Models: Which works Better for Today&#x27;s Market?</a></li>
+<li><a href="yuevixtdjrq.html">Panel Session II: From Grants to Growth Capital: The Evolving Web3 Playbook For Web3 African Founder</a></li>
+<li><a href="pgvcr6o0xjk.html">Designing for Web3: Crafting Useful Products, Beyond DAOs, DeFis, and Wallets - Mercy Kolapo</a></li>
+<li><a href="fo6qyabqmo8.html">Understanding Qubic - Israel Qubic</a></li>
+<li><a href="b7hjlmye0wu.html">Developer Experience Done Right: Proven DX Strategies to Onboard and Retain More Developers - Joshua</a></li>
+<li><a href="1jlybgnn3zu.html">Dexpay Showcase</a></li>
+<li><a href="riouzl3fr8s.html">Bridging Traditional Fintech with Decentralized Finance - Motunrayo Koyejo</a></li>
+<li><a href="pqx70mtzuue.html">Composable Yields - Peter Anyaogu</a></li>
+<li><a href="kifcg8pkjbs.html">A Guide to Crypto Data Analytics. Building Your First Dashboard With Dune - Oladayo Oladipupo</a></li>
+<li><a href="tjfevirlici.html">The Vaults Economy: Supercharging Crypto Market Money with ERC-4626 - Olaoluwa Oluwatunmise</a></li>
+<li><a href="pqnfky3my28.html">Creating Public Goods: The Missing Link in Your Developer Marketing - John Fawole</a></li>
+<li><a href="zqkoqkqqr2o.html">Web3Bridge Turns 6! 🎉</a></li>
+<li><a href="7kowdzaio3q.html">6th Anniversary Appreciation</a></li>
+<li><a href="xsygxothaho.html">RWA Tokenization - Ginger Eke-Daniel</a></li>
+<li><a href="6xjhai0zxu8.html">Stop Yapping, Start Building: Real African Contributions to Web3 - Chukwuemeka Uche</a></li>
+<li><a href="gcwsem8e5m8.html">Starknet: Opportunities and how to get started -  Faith Roberts</a></li>
+<li><a href="ov3z37xshdo.html">Stellar and it&#x27;s Ecosystem - Levai Agbara</a></li>
+<li><a href="vzr8c4e557u.html">Content Marketing For Onchain Products: A playbook for Builders and Marketers. - Joy Joe</a></li>
+<li><a href="xihv8xvkxwq.html">Beyond Audits: Securing Web3 in the Age of Lazarus - Gracious Igwe</a></li>
+<li><a href="dwrfx6jn6wi.html">The State of Onchain UX. Why Crypto Still Feels Broken (How We Fix It) - Nnamdi Ernest</a></li>
+<li><a href="oeoobxqrwwk.html">Inclusive by Design, Compliance by Default. The Blueprint for Web3 Success - Deborah Enyone Oni</a></li>
+<li><a href="shxggjckexo.html">Why Storytelling Matters in Web3 - Gloria Echendu</a></li>
+<li><a href="p6olpcfdnti.html">Harnessing The Ripple Effects as African Creators - The Content Chef</a></li>
+<li><a href="rt5twdkuhuc.html">Panel Session: Finding the right path to protocol development and growth as a Web3 Developer</a></li>
+<li><a href="3zaikr9kv3c.html">Panel session I: The rise of builder hubs in Nigeria, lessons &amp; opportunity</a></li>
+<li><a href="gktflsqhosm.html">The Future of Payments: Spend Crypto like Cash - Amarachi Agwu</a></li>
+<li><a href="thgnldhcwms.html">Pathway to Continuous Growth as a Developer || Mayowa Tudonu  || Alumni Retreat</a></li>
+<li><a href="nrw6vwt1pp0.html">Enterprise Blockchain: What You Should Know and Prepare For || Adebayo Fabamise || Alumni Retreat</a></li>
+<li><a href="pmqmaeuxcom.html">Crypto and Tax in Nigeria: A Practical Guide to the New Rules || Mitong Dapal || Alumni Retreat</a></li>
+<li><a href="zyik0tak5xm.html">What to Expect from Web3bridge in 2026</a></li>
+<li><a href="r9fxpkxlxzy.html">Web3Bridge Cohort XIV Arrival Day Highlight</a></li>
+<li><a href="xw4miuq90ms.html">Web3Bridge: Not a Shortcut, But a Launchpad</a></li>
+<li><a href="eq9hv27c82m.html">Meet the new builders of Web3bridge Cohort XIV || PART 1</a></li>
+<li><a href="7wgibxhdw0q.html">Meet the new builders of Web3bridge Cohort XIV || PART 2</a></li>
+<li><a href="htzhbrvbm84.html">COHORT XIV INTRODUCTION PART 3</a></li>
+<li><a href="3ab1yaavx7q.html">COHORT XIV INTRODUCTION PART 4</a></li>
+<li><a href="0t4jmqf9r8a.html">COHORT XIV INTRODUCTION PART 5</a></li>
+<li><a href="ztszbwknfgk.html">Web3 Lagos Conference 2026  FINALE</a></li>
+<li><a href="kmbqvdylpie.html">Web3 Lagos Conference 2026</a></li>
+<li><a href="l47orwh8hle.html">WAs for African Money Markets and SMEs | Abidemi Ademola @Web3LagosCon</a></li>
+<li><a href="8pvz8pgf5io.html">The Hard Truth: Why Most Nigerian Startups Never Raise Venture Capital | Adeola Adesina</a></li>
+<li><a href="dmtsdxvvyrc.html">Why Every Blockchain Needs an Intelligence Layer | Christian Obi @Web3LagosCon</a></li>
+<li><a href="bpmxtzvyyiu.html">AI-Powered Infrastructure:Building More with Fewer Servers &amp; Nodes | KC Pele @Web3LagosCon</a></li>
+<li><a href="nfelw7v12vc.html">Scaling Your Web3 Startup to Mainstream Adoption | Oluwasanmi Timilehin @Web3LagosCon</a></li>
+<li><a href="rg10nrit6yu.html">Onchain Lending for Productive Assets | Kayode Oluwole @Web3LagosCon</a></li>
+<li><a href="7zvztchbnjo.html">The Trust Layer for a Trillion Agents: Blockchain, AI &amp; the Next Internet | Ukeme David</a></li>
+<li><a href="tuxfp7jxtva.html">Trust Machines: What Crypto Actually Does for Credit in Africa | Favour Aniogor @Web3LagosCon</a></li>
+<li><a href="xhghji1d8u0.html">Stablecoins as a Tool for Financial Inclusion | Ajayi Matthew (OnyxFi) @Web3LagosCon</a></li>
+<li><a href="wrbux9ajkso.html">Tokenization: The Future of Ownership | Solomon Amaechi @Web3LagosCon</a></li>
+<li><a href="csp4lks4j4u.html">DePIN &amp; Decentralised AI | Panel Session @Web3LagosCon</a></li>
+<li><a href="hdlnvdvxs3e.html">The Missing Layer in AI: Incentives, Trust &amp; Accountability | Aishat Suleiman @Web3LagosCon</a></li>
+<li><a href="69p8qxgs270.html">Money in Crypto, Life in Fiat | Francis Codex @Web3LagosCon</a></li>
+<li><a href="chjsxn6x5my.html">Optimizing for AI Agents: Why Founders Must Build for AI, Not Human Eyes | Adugbo Victory</a></li>
+<li><a href="7yljshbh4yc.html">Decentralization Across Borders | Adetola Ogunsanya @Web3LagosCon</a></li>
+<li><a href="cwo07w1kr0o.html">Stablecoins &amp; the Future of Digital Payments in Africa | Panel Session @Web3LagosCon  5.0</a></li>
+<li><a href="ukox0svsemw.html">AI Is Reshaping the Cybersecurity Landscape but How? | Damilola Abiona @Web3LagosCon  5.0</a></li>
+<li><a href="dsitlc8j90e.html">Scaling Web3 in Africa: Growth Strategies &amp; Adoption | Growth Panel @Web3LagosCon  5.0</a></li>
+<li><a href="1lygcpecl9i.html">Building Pan-African Payment Rails with Stablecoins | Suleiman Suleiman @Web3LagosCon  5.0</a></li>
+<li><a href="uvdgxbctyvw.html">The Global Builder Pathway: Where Ethereum&#x27;s Next Applications Come From | Pablo EAG @Web3LagosCon</a></li>
+<li><a href="hpovqyqywpc.html">Why Every Fintech Is Rebuilding the Same Stablecoin Liquidity Stack | Amadi Chibuotu @Web3LagosCon</a></li>
+<li><a href="lme1xmxb1fu.html">Legal &amp; Compliance in Web3: Navigating Blockchain Regulations | Panel Session @Web3LagosCon</a></li>
+<li><a href="gm56ou9ckwa.html">The Creator Economy with Stablecoins | Ike Orizu @Web3LagosCon  5.0</a></li>
+<li><a href="9qlmivxbcbg.html">Stablecoins Beyond the Hype: Building Africa&#x27;s Cross-Border Payment Infrastructure | Mercy Emmanuel</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

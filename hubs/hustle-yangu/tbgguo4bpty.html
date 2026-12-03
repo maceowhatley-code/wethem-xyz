@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Harun Mwenda recalls starting to code in his second year at university, then freelancing, teaching at a college and landing a developer relations role at a fintech.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/tbgguo4bpty">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough) · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="Harun Mwenda recalls starting to code in his second year at university, then freelancing, teaching at a college and landing a developer relations role at a fintech.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/tbgguo4bpty">
+    <meta property="og:image" content="https://i.ytimg.com/vi/TbGguo4bPTY/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/TbGguo4bPTY/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)">
+    <title>FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough) · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2023-11-14" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; People Who Made Their Own Way</p>
+<button type="button" class="hub-play hub-thumb" data-v="TbGguo4bPTY" data-t="FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)" aria-label="Play the video: FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)"><img src="https://i.ytimg.com/vi/TbGguo4bPTY/hqdefault.jpg" alt="Thumbnail of the video: FROM HEARTBREAK TO CODE BREAK: The inspiring story of tech odyssey Harun Mwenda (Tech Breakthrough)" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Harun Mwenda recalls starting to code in his second year at university, then freelancing, teaching at a college and landing a developer relations role at a fintech. He explains why he values tech communities for learning and referrals, gives the pay range he sees among Kenyan developers, and advises beginners to pick a real problem and learn the tools while solving it.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Tuesday 14 November 2023.</p>
+<p>The story of a Kenyan programmer who turned to coding after a heartbreak and went on to work at a tech company in Kenya.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=TbGguo4bPTY" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Harun Mwenda, a respected programmer in Kenya, has a rich professional history including roles in notable companies and his current venture, Ganyi Labs, a Web3 startup.</p>
+<p id="s11"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=11s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:11 on YouTube (opens in a new tab)">0:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, my first introduction with coding was in my second year in campus. So in campus I was doing mathematics, uh, I was enrolled to do mathematics and computer science, which I did. Yeah, uh, the first year I wasn&#x27;t like sure what I would become most of the time. Confused the course that I was doing with Bachelor of Education in Computer Studies and Mathematics. So it was a bit confusing for me. In the second year, we were introduced to web development. I was in a bad state back then. I needed somewhere to channel my pain. So when we were introduced into web development, it was the basic one, earlier campus, CSS and JavaScript and HTML. So I tried to major on it, uh, majorly and focus too much into it. I started developing toy projects. I remember the first, uh, development, uh, web application that I developed, uh, was for a school which I grew to a community that I built later on in my career. So basically I could say 2018 and decided to concentrate and channel my pain into writing code because it was something that was exciting me.</p>
+<p id="s94"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=94s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:34 on YouTube (opens in a new tab)">1:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>While many aspiring programmers consider schools like Moringa or JQuart, Harun believes that determination outweighs the importance of specific educational institutions.</p>
+<p id="s104"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=104s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:44 on YouTube (opens in a new tab)">1:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>The energy- the effort that you put- sorry, not energy- the efforts that you put in yourself is what matters. The campus that you are in, yeah, you&#x27;ll be taught. There are amazing lecturers there, but they won&#x27;t tell you like, this is what you should focus on majorly, or this is what is coming. Sometimes you are reading to pass the units, but other times if you focus really, despite the university that you are called in, college that you are, then you can grow your career. Because, uh, if I would mention this, I&#x27;ve seen people who have not stepped in campus, not even college. After Form 4, they decided to focus on coding or concentrate in coding. Up to now, I can say like they have a successful career. So it doesn&#x27;t matter the background, what matters is the effort that you put in yourself and the consistency in it. Like if you do like You know, I would say like I have seen people doing things, different things in short terms. It don&#x27;t help. If you are able to focus for a long time, then that&#x27;s what brings result and success.</p>
+<p id="s170"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=170s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:50 on YouTube (opens in a new tab)">2:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>After years of study, Harun successfully secured his first job in the tech industry.</p>
+<p id="s176"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=176s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:56 on YouTube (opens in a new tab)">2:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I started by freelancing. I was building a frontend application for a company, Israel-based company, which is also in West Africa. I want to mention because it was a very short-term contract. I was the only front-end engineer who joined them from Kenya. And then later we were supposed to go for the 3.2 in-campus industrial attachment. So I was, uh, absorbed by a company that is in Eastern Province, uh, around Chuka. It is more about tech and money lending. So it&#x27;s a small fintech in a local region, you know, in a local area. So I started There as a software engineer, I was given a chance to also grow as a data scientist. After a short time, I left to come and teach, uh, at Obonifu College, which is based around Ngara. So I was a mathematics- I was a machine learning instructor there for a while. So that was my first 2, which I consider as my first job.</p>
+<p id="s244"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=244s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:04 on YouTube (opens in a new tab)">4:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>His subsequent job represented a significant milestone. considering the substantial financial aspect involved.</p>
+<p id="s251"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=251s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:11 on YouTube (opens in a new tab)">4:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Back when I was a machine learning engineer, I was doing more meetups at, at Obonifo College. Then my community work grew to whatever else I was doing apart. I was growing a community called Lux Academy Data Sciences Africa, which I currently head by DC. She is the person who is leading the community right now. But now my community work and whatever I was doing at Ubuntu led to an opportunity that I got with MFS Africa. It&#x27;s a fintech company that focuses on different, especially cross-border transactions. So I got there as a developer relations engineer. I was still in campus. It was my first- I could consider it my big check, and I was happy to join there. So, uh, being a developer relations engineer At MFS Africa, I can consider it as my first big job.</p>
+<p id="s310"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=310s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:10 on YouTube (opens in a new tab)">5:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Web3 emphasizes communities, and foreign companies actively seek community leaders for product promotion.</p>
+<p id="s317"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=317s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:17 on YouTube (opens in a new tab)">5:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I won&#x27;t only talk about Web3, I&#x27;ll talk about general tech. So if I talk about communities, how they come handy, uh, okay, this is the first thing. It is the easiest way to grow and learn very fast. Why? Because if you are seated here, we are learning both of us, then it will be very simple for me to explain to you a concept. And if I explain for you, uh, to you a concept, it will be very easy for me also to absorb that concept deeper. So I find it as a helpful side or a way of learning and also helping yourself. So you&#x27;re teaching someone, they are learning, and then me myself who is teaching you is understanding the concept that I&#x27;m helping you understand better. The other thing is growing and networking. So on networking, you have the chance, uh, to interact with people. Now I don&#x27;t know today I might have an open opportunity in my organization. When you&#x27;re interacting, you tell me, by the way, I&#x27;m a data scientist and I was, uh, laid off, or I was fired, or something else. I don&#x27;t have a job, I&#x27;m looking for a job. I tell you, there is a data scientist, uh, data science position open in my organization. So being in tech community, like, it gives you that chance to, like, network with people. It doesn&#x27;t have to be, like, instant growth or instant opportunity. So after 2 years, I might remember there was someone who was looking for a job. By now, I think if they are still in data science, I can still offer them the opportunity because you understand and see what that person is doing. The other part is exposure. So it helps you to see, or it helps you to understand what others are doing, and it comes very handy. And again, the other side of exposure is if you&#x27;re the person leading community, you are given a platform to talk about what you do so much. So it opens for you opportunities that you wasn&#x27;t even expecting. So I think community comes handy, especially if you&#x27;re in tech, but not in tech also, like other professions. Like, if you can organize yourself, then I think it&#x27;s our best way to, like, live with others.</p>
+<p id="s445"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=445s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:25 on YouTube (opens in a new tab)">7:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Kenya boasts a high number of developers, and Harun provides insights into the experiences of being a developer in the country.</p>
+<p id="s453"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=453s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:33 on YouTube (opens in a new tab)">7:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>If you&#x27;re focusing on a skill, a certain skill, it can take you a short or a long term depending on how lucky you are. I have seen people who are growing within years, others growing within months. So it depends on the energy that you put and how lucky you are, I would say that. So getting entry-level jobs, especially if the internship- and, uh, I wouldn&#x27;t say underpaid, uh, it becomes easier, especially if you are like speaking out there, you&#x27;re trying to tell people what you built or what you&#x27;re building and what you can do for them. Then it exposes you. That is the first place. There is another part of people who like being silent, like, uh, when interacting with people, they are like silent. They don&#x27;t to show or say what they are doing. So it becomes like, um, they do- most of them, though the silent ones, are very sharp and they can do amazing stuff despite the fact that they can&#x27;t talk about it. Not like they don&#x27;t know stuff they can do. So for those also, it becomes very easy, especially when they are doing interviews. But again, to get that interview now, it might be hard because most of the jobs are for referrals. So I would encourage anyone who is doing right now to try and speak out there. If you are in a position to build in public, just do it. If you&#x27;re not in a position to do, then it&#x27;s okay for you. If it will work, just look for job opportunities, apply, and share what you can do with them. It might open an opportunity for you. The other part that I can address on the same case is the community part you ask about. How is the tech community? So there Hmm. There are different organized tech communities. Like, I&#x27;ll tell you, like, if I&#x27;m in data, I&#x27;ll mainly use Scala, a programming language. I&#x27;ll use SQL, another programming language, and Python, another programming language, and other tools that comes with those languages. So these tools, when I&#x27;m using them, there are people who are in frontend who will use JavaScript and TypeScript, and these This becomes another team of people. Then there is people, there are people who are doing, uh, let&#x27;s say mobile application development. You meet them working mainly with Kotlin, you meet them working with Java, and meet them working with Flutter. So these communities are organized in these languages and there are different communities online. If you go and look at Python Kenya, if you go and look Angular Kenya, or any other community, Flutter, Android, you&#x27;ll just see those communities. So you can join them, you can interact with others there, and you can grow your career. And, uh, something else I can talk about is like even on like, uh, Twitter, there are people sharing amazing content there on Twitter and LinkedIn. So just try not to run alone. I would say that. And again, it&#x27;s the part of getting a job also. I think that another important thing we can address, um, I would say this, like, uh, there in tech you can work like in 2 ways, which applies in other organizations, in other I feel sorry. Let me stop saying this. Uh, I was talking about, um, how you can- how you can work. So we have the part of someone can be a freelancer and try to do gigs, like I do for you a website, I do for the other one a website, and then accumulate that money. So that&#x27;s a way to start if you can&#x27;t get a full-time job. But if you&#x27;re able to get a full-time job, apply for them. time and encourage applying also for like international organizations. You, uh, there are startups in US that are looking for talent, UK looking for talent. So either way you go, make sure that you work hard. It will always pay. Uh, yeah. And talking about tech and other professions, I&#x27;ve seen other countries like, especially the western side, they don&#x27;t, uh, like hype tech the way I put here. So you get a job in Kenya, you&#x27;re being paid in euros or dollars, you get so much money and you&#x27;re like, you I think it&#x27;s standalone. There are countries that tech pays the same with doctors and accountants, so it is a quiet thing. I think we overtalk about it in Kenya, which is because of the money that is in tech. But again, I think there is ways we can do it better.</p>
+<p id="s718"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=718s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:58 on YouTube (opens in a new tab)">11:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The question lingers, are tech professionals, often referred to as tech bros, the highest paid in Kenya?</p>
+<p id="s724"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=724s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:04 on YouTube (opens in a new tab)">12:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I don&#x27;t want to get controversial about it. I would just mention I&#x27;m not a tech bro, but I&#x27;ll talk about maybe other tech bros that So the pay that you get in tech depends with what you do and the nature of the economy and who you&#x27;re working for. You can&#x27;t- like, you can&#x27;t work for me, a community that I lead, and expect me to give you what someone in Safaricom would do. And that- okay, sorry for using Safaricom, any other organization. So the organization that you&#x27;re working for determines what you have. 1, especially if it&#x27;s a startup. We can have a startup that is in Kenya that is underfunded, and we have another one in Silicon Valley that&#x27;s got you. So you can get as much as, um, people get up to 1.8 million per month, and others can get as low as 50, 48. So it always depends with the years of experience, the company that you&#x27;re working for, and how you push It is always open. Like, uh, in tech, if your organization allows you, you can have more than one job. So which is okay if they allow that. And if you combine 2 jobs and you really work very hard, then you get something very nice. I know guys who can make up to 1.4. I also know friends who can make, um, as low as 48. Also, I know people are getting started at 300, 400, so it is a range that can lie in between there. It&#x27;s a good career, honestly, for someone with the, with the interest and passion of it. Then it will pay you if you really work very hard.</p>
+<p id="s834"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=834s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:54 on YouTube (opens in a new tab)">13:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Tech careers in Kenya come with unique challenges that professionals in the field encounter.</p>
+<p id="s838"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=838s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:58 on YouTube (opens in a new tab)">13:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Uh, the other part is landing your first job, it becomes very hard for you to get your first job. But if you get it and deliver, then it will be very smooth for you. You might create- others might wonder, like, how did this happen? How did you get this job? So if you&#x27;re in a position and you have, you have been able to get your first job, then that is a very great starting point because it makes your life easier. If you can deliver your first job, people can refer you, like, people would like to retain you. Things like that. Getting the first job is the hardest part that I have seen, especially for many people in tech.</p>
+<p id="s876"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=876s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:36 on YouTube (opens in a new tab)">14:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Harun shares valuable advice for those aspiring to learn programming, emphasizing determination.</p>
+<p id="s883"><a class="wt-at" href="https://www.youtube.com/watch?v=TbGguo4bPTY&amp;t=883s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:43 on YouTube (opens in a new tab)">14:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Uh, anyone interested in, uh, starting, right? My first advice is anyone who is, uh, let me give to anyone who is interested and haven&#x27;t started already. So I would tell you like, there is nothing like the right time for anything. Uh, someone said it&#x27;s an illusion, like talking about right time is an illusion. So what I would tell someone who is getting or interested in getting started, just start. And a way I could like advise you to get started is look at a problem, try to solve that problem, and come up with the process of solving that problem and the languages and everything. You might look at a problem problem. Like most of the services right now are online, you can get a lot of data online. You try to solve that problem. For example, I would give a very like a business that a lot of people can talk about. Uh, look at, uh, there are a lot of ladies that use, um, what is it called, skincare and makeup and everything. Imagine, uh, all the skin conditions and they get like, I don&#x27;t know if you know the prices the skincare stuff, but I&#x27;ve interacted with a few users and they can get them as at as much as 18K. I won&#x27;t mention figures because I may be wrong, but I- what I know is they are quite expensive. So if you are able to build an application that if it is using computer vision, it&#x27;s a technology in deep learning that can identify images. So if you are able to train that software when it takes the screenshot, it generates like the description of the condition that you might have in your skin and how you can cure it, the best makeup that can work for you depending on your complexion, like depending on what you&#x27;re dressing down here, or the best makeups that you can use. That is a problem, okay? You&#x27;re trying to build a software that can help a lady take a selfie and get the descriptions there. For that, you can use generative AI. why that is a deeper thing that one can go and look at. I just wanted to give the problem. Now you sit down and ask yourself, how can I build this platform? You know you have to build an app. To build an app, you have to come with a programming language. Take Flutter. Let&#x27;s talk about that. Flutter is a hybrid. That is why I took the Kotlin and other- I took Flutter for that case. You build the app, you train your model with Python and integrate it in your app in such a way that it is able to give the description. You can integrate with, uh, generative AI. Like we have Llama and we have OpenAI models, uh, they have their APIs that you can integrate with your app to give you description according to the predictions that the model has made. So you sit down, you have a problem, you have what to solve, you ask yourself- now I talked about Flutter and that, are you going to learn that? I talked about Python for building my models and collecting my data, are you learn Python. So you are learning when you&#x27;re trying to solve the problem. Like, you learn and try to analyze image, you go and learn about image processing with Python, but already you have learned the basics. You go to the other part of building an API endpoint with Python, you go and learn a framework and integrate. So I find it as the best way to learn. So that is the advice for those who are getting started and how to learn. For those who are in tech, just keep exploring new stuff. And I know sometimes time might be tough, not always straight, so just don&#x27;t give up, especially if you&#x27;re starting and you haven&#x27;t gotten your first job. Just don&#x27;t give up. It pays after all. Just give your best that you can. Even if it doesn&#x27;t pay, you say you tried. But I don&#x27;t know anyone who have tried and it failed them. If you really put your energy and you are creative, then it becomes very easy for you. So So just let&#x27;s start with trying to get up, just get started, then try to get a problem and try to solve it. And the last part is don&#x27;t give up, it always pays at the end. And the last one is keep doing it, like, and don&#x27;t like get hesitated. The other one I could add as a bonus, don&#x27;t be driven by people. I might be doing data engineering and telling people like, you can buy the best car you can do from data engineering. But for you, what works for you is mobile application development. Yeah. So don&#x27;t shift to what I&#x27;m doing because I&#x27;m hyping or talking about what I do. Everyone does that because they think their profession is the best. Maybe yours, building web application, is what works for you. So just stick on what you&#x27;re doing and be consistent about it. It pays after the- after a good time, or at the end.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="xwgwvxyvng0.html">A KENYAN TECH GURU; THE STORY OF JUMA ALLAN</a></li>
+<li><a href="sljyo84zhsc.html">From Rags to Riches: Inside Khalif Kairo&#x27;s Rise from Shopkeeper to Car Tycoon</a></li>
+<li><a href="uwx1lhqmgy4.html">Brewing Up a Dream: My Journey to Launch Beer in Africa</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The host marks day 100 of a daily livestream series.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/ohnahji/xv5dewwxfxe">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️) · Ohnahji · We Them Media">
+    <meta property="og:description" content="The host marks day 100 of a daily livestream series.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/ohnahji/xv5dewwxfxe">
+    <meta property="og:image" content="https://i.ytimg.com/vi/-V5DEwWxF-E/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/-V5DEwWxF-E/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)">
+    <title>YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️) · Ohnahji &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Ohnahji",
+   "item": "https://wethem.xyz/hubs/ohnahji"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2025-12-11" data-pf-who="Ohnahji University Network" data-pf-show="Ohnahji" data-pf-partner="ohnahji">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Ohnahji</a></li><li aria-current="page">YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)</h1>
+<p class="wt-byline">Ohnahji &middot; The Show</p>
+<button type="button" class="hub-play hub-thumb" data-v="-V5DEwWxF-E" data-t="YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)" aria-label="Play the video: YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)"><img src="https://i.ytimg.com/vi/-V5DEwWxF-E/hqdefault.jpg" alt="Thumbnail of the video: YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The host marks day 100 of a daily livestream series. They chat with viewers about a falling crypto market, look at a new index token that tracks the top 20 coins, and mention a milestone on an art collection. Most of the stream is a hardcore Minecraft game, followed by plans to keep streaming through 2026.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Ohnahji University Network. Published Thursday 11 December 2025.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=-V5DEwWxF-E" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Ohnahji University Network. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Go, let&#x27;s go! Day 100, we in the building. Let&#x27;s put some- let&#x27;s get something going here, man. Yes, sir. Why I got the wrong title, man? What&#x27;s good, what&#x27;s good? Shahrukh in the building. What&#x27;s going on, family? How you doing? It&#x27;s good to see you. What&#x27;s the word, my G? What&#x27;s the word? W first, W first. Let&#x27;s see. Why is my- There we go, there we go, there we go, there we go. Let me cool off over here. Looking good. All right, for sure. Got my guy- shout out to my guy Metz Music going crazy. So little, little J. Cole type junior. Okay, I feel you. I feel you. Yes, yes. What&#x27;s going on, family? How we doing today? How we doing today? It is Yapping with B, number 100. That&#x27;s crazy. 100 days going crazy. Day 100, Yapping with B 100, triple-digit celebration. How&#x27;s everybody feeling? How are you guys doing out there? What&#x27;s the word? What&#x27;s the vibes? We out here, we out here chilling. It&#x27;s been a, it&#x27;s been a long road. I can&#x27;t believe we&#x27;re already in triple digits. That flew by, that&#x27;s crazy. I&#x27;m Onaje B, this is Yapping with B, Onaje B. I&#x27;m Brian, founder based out in LA, all-around creative, you know, just dabbler in whatever kind of mediums, but I built Onaje and Onaje University, our home team community, you know, Black and brown ally-focused to help learn and grow in emerging technology. So yeah, we started our livestream journey in April, this year. And, um, yeah, I&#x27;ve been on this, uh, live streaming journey going forward. We just hit day 100 out of our second streak. So yeah, shout out to y&#x27;all. Thanks for coming in. Thanks for showing so much love and support. Shout out to my guy Freeze in the building. Shout out to Shaw in the building. What&#x27;s going on, family? Uh, birthday as well too, man. I hope you had an amazing day yesterday. Shout out to you. That&#x27;s what&#x27;s up. That&#x27;s what&#x27;s up. All right, let&#x27;s see, let&#x27;s see what we got going. Got the noties out, all that good stuff. Um, but yeah, let me see. Appreciate it, most definitely, man. I hope you had a really good day. Um, that&#x27;s what&#x27;s up, that&#x27;s what&#x27;s up, man. Yeah, shout out to you. We getting up there, we getting up there, Shaw, but it&#x27;s all good, it&#x27;s all good, man. I hope you had an amazing day. Um, what What do I have? I didn&#x27;t really have anything super crazy planned. I might, I might, um, I don&#x27;t know. They wanted me to do a long stream, so I got some time. We&#x27;ll see, uh, we&#x27;ll see. I might just boot up a little Crafty Craft in a minute. Um, but, uh, yeah, Shaw, how we feeling, man? The market is, the market is, is tanking on us, but, uh, you know, it&#x27;s all good, it&#x27;s all good. What&#x27;s the- what&#x27;s that market looking like? We did, uh, Yapping with B. 99 last night, you know, another little streaker keeper. Um, but yeah, she texted me this morning, I&#x27;m sorry I&#x27;m late. I&#x27;m like, nah, Brandon was the first to text me yesterday, so that counts. That&#x27;s what&#x27;s up. Nah, yes sir, on the wake-up, man, you know, that&#x27;s all good, that&#x27;s all good. I&#x27;m weak, I&#x27;m weak. Yeah, so yesterday was kind of a busy day. Um, I was just chilling with the fam, all that good stuff. Uh, Just kicking it on this first day of, you know, the holiday break or whatever. Um, but yeah, man, it&#x27;s all good, it&#x27;s all good. BTC to $20K, let&#x27;s go! Ah, I don&#x27;t, I don&#x27;t like it, I don&#x27;t like it. But you know, hey, it might be where, it might be where we&#x27;re at. Let me see. Yeah, did the Streaker Keeper last night, you know. What was that? What is like 9:30 last night PST? We went over some charts and all that good stuff. You&#x27;ll love it when it comes back to $100. Yeah, that&#x27;s true. That&#x27;s true. Um, this is interesting. I just booted up CoinMarketCap. They got the- they got the CoinMarketCap 20 Index DTF. So I don&#x27;t know what they cooking up right here. The CMC 20. Interesting. A little DTF. What&#x27;s it- what&#x27;s the D stand for? I&#x27;m interested in this now. Index token powered by Reserve. Well, who is Reserve? What is- what is going on? People launching all kind of stuff left and right. I dig it though. Let&#x27;s see, CoinMarketCap, 20 Index DTF. What&#x27;s in there? Let&#x27;s see. And the weights BTC, ETH, XRP, Binance, Solana, Tron, Doge, Cardano. Got Hyperliquid in there too. Interesting, interesting. Hyperliquid, Bitcoin Cash as well, Chainlink, Stellar, Zcash, Lite, Avalanche, Hedera, SUI, Shiba, TON, and Cronos. That is an interesting 20. Interesting. CoinMarketCap 20 Index ETF&#x27;s liquid index token powered by Reserve tracks the CoinMarketCap 20 Index benchmark designed to measure the performance of the top 20 cryptos- cryptocurrency projects by market capitalization. Exclude stables. I&#x27;m in. Just kidding, just kidding. Uh, Assets with limited investability, i.e., potential litigation risk, limited circulating liquidity. Interesting. Represents the broader crypto market while providing insight into the performance of a diverse set of digital assets. Hmm. Governed by the RSR token. Volokh, their tokens become a governor of the CMC20. Interesting, interesting. I didn&#x27;t see this coming out. Well, let&#x27;s see. That&#x27;s kind of cool. They had to have launched that today because I looked at that or just put that on the, on the top today. Interesting. Well, that&#x27;s cool for people getting started. Let&#x27;s see, share this tab. CMC 20, November 17th, crypto&#x27;s first DeFi-enabled tradable index token. They got crypto index funds now, apparently. Apparently proud to announce the CMC 20 DeFi-native tradable crypto index token. On Binance, huh? Single trade gateway to diversified exposure across the top 20. I mean, that&#x27;s a cool- that&#x27;s a cool little way to, I don&#x27;t know, get involved. That&#x27;s easy if you&#x27;re trying to look into some things besides, I don&#x27;t know, like Bitcoin or Ether. Hmm, interesting. Where was my tab at? I lost it. That&#x27;s okay, we gonna go back in. So yeah, they&#x27;ve got that at the top, 184. Market cap&#x27;s only $5 million in there. That&#x27;s interesting. Oh, I&#x27;m gonna have to keep an eye on that, see how it does. Yeah, whole total market cap down 2, 2.5% again. 2.5% again. 2.97 trillion for the whole- for everything. Bitcoin, number one crypto coin. Bitcoin. This all-time, this all-time percent is nuts. But, uh, yeah, $86,000. He&#x27;s trying to see it go to $20,000. I don&#x27;t know about all that. $20,000 is crazy. That&#x27;s way down there. Not impossible, but I&#x27;m not trying to see it. I&#x27;m not trying to see it. Hopefully only like, I don&#x27;t know, 30. I don&#x27;t know. We&#x27;ll see, we&#x27;ll see. Let&#x27;s see what&#x27;s up with, uh, the 1-year. Sell your car that day, going all in, super sale. I&#x27;m weak. That&#x27;s funny. I&#x27;m weak. Yeah, I don&#x27;t know. I don&#x27;t know. It looks like it was trying to pop back up a little bit from this, from down from this 82 to where we&#x27;re at now, 86. But hey, the car, the bed, couch, games, everything except the camera and the MacBook. I&#x27;m dead. This guy. This guy, I&#x27;m crying. You, you and, uh, Sailor too, right? Sailor and everybody else. Um, 20K is drastic though. You think, you think we get- we don&#x27;t- I don&#x27;t think we get down to 20. I don&#x27;t think we get down to 20. What? Never say never, man. Never say never. I was hoping, I was hoping that this bull run wasn&#x27;t over. 50 or 40 in a winter. Yeah. Yeah, dang, $120, $126 down to $40 is crazy, crazy volatile. But hey, it&#x27;s all good. Shout out to Bitcoin, shout out to Bitcoin, number one crypto coin going crazy. Um, yeah, it&#x27;s all good. What else did this 20 have in it? Had ETH, XRP, Binance, just all the top 20 without stables, huh? Bitcoin, ETH, XRP, Binance. It&#x27;s just like slingshot pulling back for the next high, for sure, for sure, for sure. That DCA and that dollar cost averaging, most def. Doge, Cardano, Hype, the newcomer, Hyperliquid, Bitcoin Cash. So yeah, I guess this Leo wasn&#x27;t in there though. What is this? Something they done left out. Centralized exchange token. Okay. Zcash, Stellar, another stable. Was Monero in there? Monero, Litecoin, HBAR, AVAX, SUI, Shiba. World Limited was definitely not in there. I&#x27;m crying. Chronos, TON. And that was it. That was the 20. 1, 2, 3, 4, 5, 6, 7, 8, maybe 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. No, they left off. I think it was Monero. Let&#x27;s see. Where was that at? Where was that at? How did I find that? Lost it already. Good. Explain with CMC AI. I&#x27;m kind of the AI chatbots for everything. Popular real-world assets. Crazy. Where did I- where did I just see that? I&#x27;m so confused. What the heck? Uh, I clicked this reserve thing. That&#x27;s where we&#x27;re at. Okay, gotcha. I mean, but these weights is like, you might as well just- you might as well just go with these top 5 or something. To be honest, HBAR was in there. Oops. Cronos, Sun, Shiba, Sweet. Oh. Yeah, Monero. Yeah, Monero&#x27;s definitely not in there. I see. Well, interesting. Hmm. Well, what else is up with y&#x27;all? What&#x27;s going on? How are we feeling? How are we living? Um, Recently just hit- let&#x27;s see, recently just hit 3K on, on the Rodeo collection as well too. Been going in, you know, supporting the art and the artists. Mostly generative stuff still, but, um, yeah, just hit some 3K on some, some Sunset palette. You know, I&#x27;ll be cooking up with the Magentas and golds. That was cool. You know, little milestones left and right. Notice these offers and the secondary market has kind of been popping back up a little bit over here on Rodeo as well too, which is a good little sign. Oh, people are starting to pivot back to the art a little bit, especially as the whole market is kind of tanking on us. It&#x27;s all good. It&#x27;s all good. That&#x27;s interesting. Um, yeah, all right, so what we gonna- what we gonna get into? Um, probably, probably play a little Crash for a minute, you know, get some notice and some people coming in, all that good stuff, but Might as well see if we can get a little, little hardcore in one time real fast. Yeah, we&#x27;ll switch it. We&#x27;ll switch it over. Do a little craft real quick. Um, stop. There we go. What you been up to, Shaw? How&#x27;s, how&#x27;s work been, man? Everything going cool? Let me know what&#x27;s up. Share the audio. Hey, Rosie in the building! What&#x27;s going on, family? How you doing? It&#x27;s good to see you. What&#x27;s, what&#x27;s the word, man? Just out here chilling. Day 100, my guy made it to day 100. Yeah, it would be 100. We, we out here, so you know, it&#x27;s a nice little Long little celebration. How you doing today, man? It&#x27;s good to see you. Probably about to boot up a little Minecraft real quick here. Um, yeah, let&#x27;s see, let&#x27;s see how we can get that going real quick. Double check this. Big 100 for sure. Chilling gang, nothing much. I feel that, I feel that. Nice and chill. I&#x27;m working on some videos, trying to post every 1, uh, 1 and 1 to 1 and a half weeks. I dig it, that&#x27;s what&#x27;s up. So I keep killing it, keep going in. Last week of November, no lies, no lies. Just snuck up on us too, it&#x27;s crazy. Snuck up on us. It&#x27;s a good time, man. The end of the year is here, that&#x27;s crazy. Already getting ready to, to hop right in December. That&#x27;s wild. That&#x27;s all good. What is this asking for? Okay, got it. 2025 wrapping up. No lie, man. Crazy year, honestly. Nah, for sure, for sure. I feel that. Super crazy year. Really enjoyed it. Yeah, me too, man. Um, I, you know, yeah, 2025 is a, is one of those, one of those crazy ones. I would have never guessed I&#x27;d be out here, you know, trying to do some live streaming stuff, especially in April, and, and coming through. Big things happen this year. Most definitely. The whole network is just leveling up like crazy. Yeah, it&#x27;s amazing. It&#x27;s amazing to see, um, the homies leveling up left and right. Most definitely, most definitely. All right, let&#x27;s get in. Let&#x27;s get into something. Let&#x27;s see what&#x27;s up. Let&#x27;s try it. Yeah, man, I think, I think &#x27;26 gonna even be- it&#x27;s gonna be even bigger. For the, for the homies, you know, whole network&#x27;s just cooking. All right, what happened? There we go. Why is this- All right, got some sound settings. Cool. There we go. So I hope so. No, for sure, for sure, it&#x27;s gonna, it&#x27;s gonna go crazy. Why can I not- feel like this is gonna look terrible. Let&#x27;s see. Let&#x27;s see. Oh, there we go. Perfect. Just make sure I can- I feel like I got to cut down some of these tabs, man. Dang it. Struggling a little bit. Oh, went to some NBA b-ball game and these kids behind went crazy when they scored 67. I&#x27;m weak. Yeah, those videos are going nuts, especially when, yeah, the score hits like 67 or something too. Yeah, the kids, the whole, whole stadium just going in, you know. Hot mess, hot mess. I love it. Kids wilding out, man, for sure. They&#x27;re having a good time, man. That&#x27;s what&#x27;s- that&#x27;s what it&#x27;s all about. That&#x27;s what it&#x27;s all about. Cool. Let&#x27;s do- let&#x27;s get this out of here. Perfect. Let&#x27;s see. Cool. That works. Make sure I can see. Some chat here. Play Craft on the keyboard. Oh wow, Jam Jam appears! What&#x27;s going on, family? How you doing? What&#x27;s the word? It&#x27;s good to see you, fam. Thanks for coming through. Um, both, Shaw. Um, right now I&#x27;m about to be on the keyboard and mouse, but, um, a lot of times I&#x27;ve been playing like on the Xbox and stuff too with the controller, so I like both of them, you know. I like both of them equally, I guess. Um, it&#x27;s all good, it&#x27;s all good. Jam in the building, always good to be here. Appreciate you, fam. How&#x27;s your- how&#x27;s your week going? How&#x27;s everything going, man? How is, uh, November ending up? What&#x27;s the- what&#x27;s the word? What&#x27;s the vibe, man? It&#x27;s good to see you, it&#x27;s good to see you. Um, all right, let&#x27;s see if I can- boom! Is that gonna work? I mean, that&#x27;s cool, I guess. Well, I guess I could do it like that. Hmm, let&#x27;s- why is it doing that now? Okay, okay, all right. Boom, that&#x27;s better. There we go. We&#x27;re gonna see some Fortnite, man. Uh, I thought about it, not gonna lie. I was about to- I was about to see if I could fire it up today, but, um, I went and I looked and this man really had the Xbox, you know, back in the room. And I was like, first of all, how did you find that? Shaking my head. And yeah, so we got The Simpsons theme right now. I&#x27;m weak. Ready to throw down for some Turkey Day. I hear that, I hear that. That&#x27;s what&#x27;s up, that is what&#x27;s up. Double-check this real quick. All right, cool. Let&#x27;s get into it, let&#x27;s get into it. Might as well. This might be a little too big though. Oh wait, man, messed it up. Oh my God, that&#x27;s not gonna help me. Shaking my head. All right, let&#x27;s go. Trying to make sure I can see chat and everything though. Dang, it&#x27;s a pain in the butt. Cool, that&#x27;ll work, that&#x27;ll work, that&#x27;ll work. That&#x27;ll work. Let&#x27;s just go day 100. We&#x27;ll see, we&#x27;ll see how we do. Let&#x27;s see. Oh, I guess I got to create a new world. Shaking my head. Uh, day 100, why not? What&#x27;s in the experiments tab now? Oh, nothing I need, nothing I need. Yeah, why not? Why not? We might die immediately. We&#x27;ll see. We might not. Ooh, in the snow, huh? Interesting. First, I gotta, I gotta move this chat down, make sure I can see it. Perfect. Okay. Jam, what you got planned for, for this week&#x27;s, you know, family day type vibes? You You cooking at home or you meeting up with the, with the fam and things, or what you doing? What you got going on? Like, for me, kids is getting old and grown and traveling, doing their own stuff, all that good stuff. So you&#x27;re gonna be- we might be going out, going out somewhere. We&#x27;ll see. This seed is already kind of trash. Let&#x27;s go out of this snow though. Can I get a little bit of stone in here? Yeah, let&#x27;s do it. Uh-oh. Oh. Might need to- dude, let&#x27;s see. That&#x27;s not gonna work. Perfect. Interesting. All right. Y&#x27;all be playing Minecraft or not? Really? Not really, not really. So I&#x27;m really waiting, I&#x27;m really waiting for that other game that you were showing me, like that one that&#x27;s like, uh, the open world game. I&#x27;m ready to play that. I was about to try that, um, that Ark Raiders too, but maybe not. Subscription models then got me killing me too, because like, I&#x27;m like, oh, I gotta pay for the game. I need to find Some animals, man. I&#x27;ve been playing some Craft a lot, creating everything on there. So I don&#x27;t know the last time you played. I&#x27;m weak. That&#x27;s what&#x27;s up. Yeah, Craft is cool, man. I like it. Hmm. Yeah, we ain&#x27;t doing that yet. These animals, man. Not them. Not the bear. Not the mama bear. You&#x27;re tripping. Play some COD, mainly some Spider-Man RPGs, Madden. Yeah, I need to, I need to get, um, I need to play some more Spider-Man too. It goes in. Oh, I kind of like this spot with the, with the lava. Is that an egg? I&#x27;m already about to starve to death already. It&#x27;s rough. It is. Got something cool in this thing. I got the- let&#x27;s see. Got the golden apples, some apples. I don&#x27;t think I ever- oh, it&#x27;s got the- it&#x27;s got the potion already in it. I don&#x27;t even know how to do this, not gonna lie. Should we try it? Do you hit him with the weakness first or what? I don&#x27;t know how to do this, y&#x27;all. Yeah, I think it&#x27;s this potion first, right? It&#x27;s got to be, got to be the potion first. If not, oh well. Oh yeah, I need them apples though. Do they- will he climb the ladder? We gonna come back, that&#x27;s fine. We gonna come back. Well, that&#x27;s a cool little find. We might not die immediately. I guess I could take that bed with me. Yeah, let&#x27;s do it. Take that too. Oh snap. That looks crazy. That looks like death. Yeah, it kind of is right now at this point. I need some food. I got the apples, but still. Yeah, you might as well go down there, huh? Might as well, but I need some more wood though. Definitely. How much, how much time do we have? Okay. I should just build a nice little house on this day 100. Oh wait, what&#x27;s that? What&#x27;s that? Oh, just some pumpkins. See what&#x27;s up here. Whole lot of nothing. Let&#x27;s go this way. Why not? Today is 100. Yep, today is 100. Today is 100, not gonna lie. Oh, got the Zombie Doctor. Okay, turn. Should I- oh. Well, I guess we should sleep it off, huh? Sweet dreams. Let&#x27;s do it. Staying alive. We lasted one day. We lasted one day so far. We good. I think I need to do a shield first off though, but I think I&#x27;m in a new snapshot though. I think you can do some stuff with the copper, like, I don&#x27;t know, something. 100 killing, bro, that&#x27;s a big milestone. Yeah, big milestone. I didn&#x27;t really have anything super crazy planned for today though. Maybe I&#x27;ll start to do some more solid planning for the, the triple digits. Oh, we got nothing in here. Okay. But yeah, man, 100 days crazy, flew by. I like that little spot. It looked like, like a spot to build a castle up there or something. That&#x27;s what I should be looking at. Another bear. All right, let&#x27;s- I don&#x27;t know, I don&#x27;t know what I&#x27;m trying to do. Should we just build the villager breeder now that we have that thing? Am I even going the right way? Find out, find out in a second. What was that? What was this? Interesting. Oh wait, death. That&#x27;s right. Um, yeah, okay. Interesting.</p>
+<p id="s2455"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=2455s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:55 on YouTube (opens in a new tab)">40:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Boom!</p>
+<p id="s2455-2"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=2455s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:55 on YouTube (opens in a new tab)">40:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Will they climb up the, uh, should I just keep them down here? But they need like beds and stuff, right? Or something. I don&#x27;t know. Food or something. Plant a farm. The 2-week, get it done. It will not. It will not. Oh wait, no, they need bread. What am I talking about? Should I just let them out? Let&#x27;s just let them out. Will they climb the, um, the ladder? Oh, okay, okay. Turn them into the- I don&#x27;t want the leather worker though, nor the The cleric. Okay, interesting, but, uh,</p>
+<p id="s2502"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=2502s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:42 on YouTube (opens in a new tab)">41:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I</p>
+<p id="s2504"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=2504s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:44 on YouTube (opens in a new tab)">41:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>would rather them be, uh, something else. What&#x27;s the, um, like a stonecutter or something? I don&#x27;t even have- never mind, I don&#x27;t have anything to give them, trade with them. If I should start a farm, probably not. It&#x27;s all good. I need to go caving. Stop being scared. Let&#x27;s just do it. Let&#x27;s just do it. That&#x27;s kind of crazy looking new too over there. Let me just see this. This is the perfect spot with the little With the little lava. Yeah, that&#x27;s a perfect little spot. Hmm, if I should just build a house. No, I gotta keep exploring. Keep exploring. Give me some iron though. Let&#x27;s find some iron. Oh, what&#x27;s up? Okay, it&#x27;s gonna be some cool caves over here or something, maybe. And I&#x27;m running out of food. Nah, this little, this little terrain is kind of sick though, not gonna lie. Now I&#x27;m like, I wish, uh, this wasn&#x27;t a hardcore map now. But oh well. Is it dangerous? Dangerous than a mug. But we gonna do it. What I didn&#x27;t make was a shovel. I know. Interesting. I haven&#x27;t seen like any animals like at all. That&#x27;s all. Okay, okay, okay. Well, first iron. I dig it. Let&#x27;s cook that up real fast. 7 pieces. Up the bears. Um, yeah, let&#x27;s go in there. Let&#x27;s make a little shield first though. Make a little shield. I guess I had some wood already, but oh well. I need more food though, man. We&#x27;re gonna die. Oh man, oh man. Yeah, I&#x27;m not going caving yet. I need to get some food. We need some food. I hate the shield because it takes so much space off the screen, but it&#x27;s all good. Let&#x27;s make- how much we got? Damn, 3. Let&#x27;s make our 2 tools, I guess. That was kind of scary down there. Oh well, we gonna do it. Boom! That&#x27;s a bad idea, but I&#x27;ll eat this out while we&#x27;re right here. I need food first, man. Let&#x27;s try to find some not snow. Oh, there we go. Cows. Sorry, cows, but I need you. This is an interesting little spot. I feel like there&#x27;s about to be- oh, we out of there. That scared the heck out of me. Sorry, buddy. Oh, this is- oh, this is a fire little spot to build right there. I just might. I just might not too. Day 2, friends. Day 2. Uh, day 2. Now this is clean in here. Oh yeah, I was gonna look up that copper thing because that copper is everywhere. No, this is clean. We got some iron up there, isn&#x27;t it? Oh, well, hello, friend, but I think you&#x27;re gonna die from the sun. I thought it was glitching. Do this real quick. Is that it? Just one piece? Maybe. It&#x27;s all good. All right, let&#x27;s see. It&#x27;s kind of dangerous, kind of dangerous. Real quick, can I do something with this? Or not. Can we do something with this or no? We&#x27;ll find out shortly. Hey, Ray in the building! What&#x27;s going on, family? How you doing? Good to see you. Good to see you. Yes, Big 100, didn&#x27;t know you stream games as well. I mean, I really don&#x27;t, but, uh, sometimes I get down a little craft, man. Sometimes I get down a little craft. It&#x27;s good to see you. Thanks for coming through, man. But yeah, the, the homies in chat&#x27;s been trying to get me to get into some, um, some Fortnite and stuff. That&#x27;ll happen pretty soon. That&#x27;ll happen soon. So I don&#x27;t know, because- oh yes, the new update, you can make like copper gear. That&#x27;s kind of cool. Does it- it&#x27;s not as strong as iron, I guess, or something like that. Can you make copper tools? That&#x27;s interesting. You sure can. What this do? 3 point 3.51 attack speed. Oh, is it? Oh, so same as stone, maybe. Should make it- can you make a pick? What? 3 attacks. Okay, so it&#x27;s like the same. It can&#x27;t be the same as stone though. Let&#x27;s see. It&#x27;s kind of, it&#x27;s kind of fast. Yep, it&#x27;s a little faster than the stone. Okay, that&#x27;s cool. I don&#x27;t, I don&#x27;t know why we would need- I mean, that&#x27;s cool. Let&#x27;s get some boots, huh? Staying alive, staying alive, friends. Something like that. That&#x27;s kind of cool. I mean, I guess. Nah, this spot is kind of dope though. I might, I might make this my little house. Maybe not though. I don&#x27;t really need a house in, uh, in hardcore though, I don&#x27;t think. Hmm. Kind of scared I&#x27;m gonna fall off, but I hear that skelly. Where&#x27;s he at? Yeah, no, we out of here. So much for that being the crib. Hey, what&#x27;s going on, boss? How you doing, family? What&#x27;s the word? Yep, yep, 100 is today. Today&#x27;s Tuesday, right? Yeah, yep, for sure. Yep, yep, good to see you, family. Yes, let&#x27;s get it, let&#x27;s get it. So yeah, I just- oh wait, is that a big hole, huh? That&#x27;s where the Skelly&#x27;s at somewhere. Should we go in there? No, we should not go in there. We don&#x27;t have any food. Oh, we do have food, but I don&#x27;t really want that mushroom either. Um, no, we&#x27;re not doing that. That&#x27;ll be the end. If I die in- if I die in Horror Car, I&#x27;m just gonna make a new regular map, not gonna lie. Look at that forest though. No, I need like an actual like big cave. Boss, how&#x27;s the day going? What&#x27;s going on? What&#x27;s the word? What&#x27;s the word? We just vibing. We already, what, almost an hour in? Yep, chilling. Put this back up there. Perfect. No, I&#x27;m scared of everything underground. Nah, this little mountain is cool though. There&#x27;s this- there&#x27;s one of them. Yeah, we ain&#x27;t trying to do any of that right now. This cave is dope. Is that- oh, is that another one? Yeah, that&#x27;s another one. That&#x27;s not ours. A little igloo action. Oh, another one too. This is</p>
+<p id="s3473"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=3473s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 57:53 on YouTube (opens in a new tab)">57:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>dark.</p>
+<p id="s3477"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=3477s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 57:57 on YouTube (opens in a new tab)">57:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Do it all over again. Why not?</p>
+<p id="s3479"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=3479s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 57:59 on YouTube (opens in a new tab)">57:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why not?</p>
+<p id="s3484"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=3484s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 58:04 on YouTube (opens in a new tab)">58:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Why not? Oh, this one. Oh yeah, you do. Gold nuggets. I guess I don&#x27;t really need the wheat like that. Boom! I feel like that&#x27;s hecka loud, but I wonder- nah, whatever. I don&#x27;t know, it&#x27;s all good. Sun&#x27;s going down. We were going this way. Oh, this snow is kind of trash. You know what, let&#x27;s go caving. Let&#x27;s go caving, make it exciting. Let&#x27;s go caving. I guess I should just go caving during the nighttime, less things will spawn, right? Something like that. Oh well, it&#x27;s all good. Can a brother sleep or nah? Day 3. I&#x27;m awake. Kind of scared, not gonna lie. We gonna be all right. Hate these stupid slanted caves now. That generation kind of sucks. I guess I gotta pick up this copper now that it&#x27;s useful. It&#x27;s kind of dangerous. All right, that&#x27;s enough copper. I mean, uh, cobalt. Hmm, the only thing is no brass. That&#x27;s what I got. All right, well, let&#x27;s keep going. Okay. All right. Almost a stack, huh? Yeah, I shouldn&#x27;t do this, but I might. Yeah, no, not today. I need to cook up this, uh, Cook up this copper first and do some- that&#x27;s it. It&#x27;s all on. I don&#x27;t know, kind of want to build something, but I feel like that&#x27;ll be a waste of time if I just, uh, get wrecked. Hey, Z in the building! What&#x27;s going on, family? How you doing? Yes sir. Day 100, for sure. A little crafty craft, a little crafty craft with the- what&#x27;d you call it- experimental, or the, the snapshot, the new snapshot with the little copper items. Now finally making the copper a little useful. Can you make a copper shield? Can you make a copper shield? You cannot. Yep, yep, for sure, it sure does, it sure does. I like that mountain, but I&#x27;m kind of scared of it. Yes, sir. A little category change, same as like the little title joint. Yeah, man. Sorry, that guy. Your boy&#x27;s hungry. Vibing, building up the plan for streaming in &#x27;26. That&#x27;s what&#x27;s up. Yes sir, going in. All right, for sure. All good, all good. And I get- I mean, I guess that gives you half of, um- can you make a bucket out of this? You cannot. Clicked on a chart of all Zhao things. Completed an awesome Things I want to accomplish into a mind map today. Feeling amazing. Hey, that&#x27;s what&#x27;s up. W progress going crazy. Yes sir. All right, let&#x27;s keep moving. I want to get out of the snow. I do need some more food though. Sorry, friends. Sorry there, friend. But I missed. Hype that you&#x27;re using a Spaces clone. This is a ball. Stream community around. Oh, that&#x27;s sick. That&#x27;s, that&#x27;s sick. What, um, what was the, um, the app over there? Fireside. Okay, that&#x27;s what&#x27;s up. I think I saw I had like a notification pop up that said, I think like Mumbo had started a room or something. Also a client of the agency. I dig it. Is it nighttime? Yes, it is. Feeling more nounish by the day. Let&#x27;s see, hold on. Kind of interesting. If you hold tokens, you get bonus on Fireside Leaderboard. Oh, that&#x27;s sick. I was professing about fractal ideas. Okay. Hey, that&#x27;s what&#x27;s up. That&#x27;s lit. Is it? How come it&#x27;s not nighttime? It&#x27;s definitely nighttime. All right, all right, don&#x27;t really need any more of this, but We don&#x27;t get it anyway. Okay, now real lurk for real. All right, fish out, fish out. You all good. Hmm, where am I trying to go? Let&#x27;s get a little bit more of this. All right, cool. Snow&#x27;s melting finally. Golly, snow is going crazy. Oh, and there&#x27;s more. All right, bro. And more snow. Okay. Got any bones? Nope. Man, it&#x27;s kind of weak. I haven&#x27;t seen a single sheep. I&#x27;d be cooked right now. Who&#x27;s making a mess? Oh, a little village action. Okay, cool. Perfect. Doves, nice. Some potatoes, some bread. Take some diorite and dirt. Why not?</p>
+<p id="s4477"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4477s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 74:37 on YouTube (opens in a new tab)">74:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Wait,</p>
+<p id="s4484"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4484s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 74:44 on YouTube (opens in a new tab)">74:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>did I</p>
+<p id="s4485"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4485s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 74:45 on YouTube (opens in a new tab)">74:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>even-</p>
+<p id="s4490"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4490s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 74:50 on YouTube (opens in a new tab)">74:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>we got- okay, what else they got over here? Fire Golem going in. Okay, fall out of nothing. I guess I could use that little baby. No job. Okay, perfect.</p>
+<p id="s4538"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4538s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 75:38 on YouTube (opens in a new tab)">75:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hmm.</p>
+<p id="s4538-2"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4538s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 75:38 on YouTube (opens in a new tab)">75:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>A fletcher. Some sticks, hon. No furnace. Go ahead and steal that one time. For what? I don&#x27;t know. That&#x27;s it, huh? Back, back, back. Over there. One last room. Oh, that little emerald action. Okay, bread for days. I like it. You got any wheat anywhere chilling? A smoker,</p>
+<p id="s4623"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4623s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:03 on YouTube (opens in a new tab)">77:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>huh?</p>
+<p id="s4626"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4626s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:06 on YouTube (opens in a new tab)">77:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Interesting. Hmm. Beetroot soup. Let&#x27;s eat it right now. Thank you, sir. Nothing too crazy.</p>
+<p id="s4664"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4664s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:44 on YouTube (opens in a new tab)">77:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I don&#x27;t</p>
+<p id="s4664-2"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4664s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:44 on YouTube (opens in a new tab)">77:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>know what I want to do. How fast is that?</p>
+<p id="s4670"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4670s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:50 on YouTube (opens in a new tab)">77:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh,</p>
+<p id="s4670-2"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=4670s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 77:50 on YouTube (opens in a new tab)">77:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>not too crazy. Oh, horse. I need a saddle though. Yeah, I don&#x27;t know what else to get into. Looks like nothing. Oh, that looks crazy though. Hmm, that looks like death. And it is Skelly down there. Yeah, nah, yeah, nah, yeah, nah. Wow, there&#x27;s so much snow everywhere. Oops. There we go. Finally some sheep. Should I share them? It&#x27;s nighttime already, huh? Interesting. What? One moment. It&#x27;s March. Definitely need one more for the bed. This whole thing is surrounded by Nice, man. It&#x27;s terrible. It&#x27;s looking at the ice room. I don&#x27;t really need the ground one. Seriously? Uh-oh. What happened? Froze. Not gonna lie, the seed&#x27;s kind of trash. Oh, I like the lava though.</p>
+<p id="s5082"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5082s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 84:42 on YouTube (opens in a new tab)">84:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>No, no.</p>
+<p id="s5096"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5096s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 84:56 on YouTube (opens in a new tab)">84:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I don&#x27;t know what I want to do, friends. Kind of want to go back to that one spot. Bird dirt. Bird dirt. This is where we were here already.</p>
+<p id="s5202"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5202s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 86:42 on YouTube (opens in a new tab)">86:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>No. No.</p>
+<p id="s5202-2"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5202s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 86:42 on YouTube (opens in a new tab)">86:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, because I think that&#x27;s that spot over there. Sure. Well, is it? I think I&#x27;ll see what&#x27;s over here real fast. It&#x27;s literally snow forever. Oh, that looks like a field over there though. Yeah, another village. Oh, was I here already? Is it the same? No, no, I wasn&#x27;t here yet. What the heck? Should we do it? We should. Just a</p>
+<p id="s5390"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5390s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 89:50 on YouTube (opens in a new tab)">89:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>second. This</p>
+<p id="s5399"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5399s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 89:59 on YouTube (opens in a new tab)">89:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>village is huge. Okay. Another village over there too. Hmm. I like the little barrels though. Why not? Uh-oh. It&#x27;s an actual Minecraft terrain. Let&#x27;s say that&#x27;s not weird. Hmm. I don&#x27;t know. Um, I don&#x27;t know. I don&#x27;t know, family. I don&#x27;t know what I want to get into. Let&#x27;s see, I might, I might switch to another game real quick. Let me, let me see, let me see if this man is off the The- It&#x27;s off the Xbox. We gonna steal it, we gonna steal it. See what&#x27;s up, give me 2 seconds real quick. Of course, of course he&#x27;s still on it. Of course. Little craft, little craft craft.</p>
+<p id="s5921"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5921s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 98:41 on YouTube (opens in a new tab)">98:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How is your streaming?</p>
+<p id="s5923"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5923s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 98:43 on YouTube (opens in a new tab)">98:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m still streaming. Oh, let&#x27;s show- been bad. Let me see.</p>
+<p id="s5957"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5957s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 99:17 on YouTube (opens in a new tab)">99:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Can you, um, download it on the regular?</p>
+<p id="s5962"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5962s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 99:22 on YouTube (opens in a new tab)">99:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I don&#x27;t know.</p>
+<p id="s5964"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5964s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 99:24 on YouTube (opens in a new tab)">99:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Or is it only on PC?</p>
+<p id="s5966"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=5966s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 99:26 on YouTube (opens in a new tab)">99:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh no, um, let me check it out and see, see if this Fortnite is only Yeah, pretty bomb.</p>
+<p id="s6000"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=6000s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 100:00 on YouTube (opens in a new tab)">100:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Mine was delicious.</p>
+<p id="s6007"><a class="wt-at" href="https://www.youtube.com/watch?v=-V5DEwWxF-E&amp;t=6007s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 100:07 on YouTube (opens in a new tab)">100:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>What if I- let&#x27;s see. Let&#x27;s change this. Do that for a second. Let&#x27;s see. I was trying to get- I was trying to get Fortnite going, but It&#x27;s looking like- Well, give me, give me 2 seconds. Let me see, let me try it. I&#x27;ll be right back. Hey, Emily in the building. What&#x27;s going on, family? How you doing? It&#x27;s good to see you. Yes, day 100, we out here, we out here vibing. Let&#x27;s show- how&#x27;s everything going with you? What&#x27;s the word? What&#x27;s the word? Playing a little Craft earlier. It was- I put it on hardcore. I probably shouldn&#x27;t have. It&#x27;s probably playing hardcore a little too boring, not gonna lie. Too timid. But, um, how&#x27;s everything going with you? What&#x27;s the word? How&#x27;s the week starting off? All that good stuff. Appreciate you coming through. Most definitely. I was trying to get the- trying to get the Fortnite going, but yeah, I thought you could play it. I thought you could play it on Mac, but I guess not. Finish some studying, about to eat. That&#x27;s what&#x27;s up. That&#x27;s what&#x27;s up. Um, shoot, I&#x27;m starting to get hungry too. Might be, might be about that time. Might be about that time. See where we at. What&#x27;s, what&#x27;s, uh, what&#x27;s on the menu for lunch today? What&#x27;s going on? See, more ways to play. So good. Not gonna lie, it does kind of look nice outside. I might, I might do a continuation part 2 or something. I might head outside. It&#x27;s kind of a beautiful day, not gonna lie. Um, let&#x27;s see if we do- we could do the triple digit part 2. I don&#x27;t know. Take a little lunch break and then It&#x27;s not, it&#x27;s not nice out. It&#x27;s not nice out here. It&#x27;s hell. Dang. Happy 100 days, proud of you, appreciate you. W sub, that&#x27;s love. What&#x27;s going on? Good to see you. It&#x27;s not nice out there. Well, what&#x27;s going on? It&#x27;s, it&#x27;s all bad. What&#x27;s, what&#x27;s the word? What&#x27;s the word? What&#x27;s the word? Let&#x27;s see. Too many people go home or to work. I&#x27;m weak. I&#x27;m weak. I&#x27;m weak. That&#x27;s- well, I mean, yeah, I could see that. I could see that. It&#x27;s a holiday season, people are out shopping. Out shopping with $0. No, I&#x27;m just kidding, just kidding. Acting like it too. I&#x27;m weak. Just chilling, just chilling. Not trying to- trying to- I was trying to get some Fortnite going, but, um, nah, I need to- I need the, um, I need the Xbox. I think. Yeah, so yeah, I&#x27;m probably gonna do like 10 more minutes and then head outside. Yeah, yeah. What else we got going on? Check out this real fast. All right, family, what we gonna do is we gonna- yeah, we gonna pick back up a part 2, probably. Probably go eat real quick. Let&#x27;s see, feed the little man. And yeah, we out here, day 100, going crazy. I love it. Yeah, I&#x27;m hungry. Who&#x27;s up right now? Let&#x27;s see, anybody up in live right now? We can show the love to- oh, Gilly&#x27;s live. Now everybody live, let&#x27;s see. Rosie, Noah, everybody&#x27;s up. Okay, I dig it. Yeah, let&#x27;s do that, let&#x27;s do that. All right, cool. We gonna be back in a little bit, probably for a little IRL one. I mean, yeah, not IRL, but you know, my outdoor desktop type vibes. Let&#x27;s show. Cool. All right, gang, so yeah, day, day 100, we made it triple digits. Gonna be- it&#x27;s gonna be fun, uh, building up to that 365. We&#x27;re gonna keep it, keep the thing going, keep it moving, um, well into the new year and all that. But I appreciate y&#x27;all for, for coming through and supporting, showing so much love. It&#x27;s been, it&#x27;s been a really good time. Um, but yeah, let&#x27;s shoot, uh, let&#x27;s give it the love real quick, and we gonna be back in just a little bit. We&#x27;re gonna be back in just a bit. Perfect. All right, gang, let&#x27;s do it, let&#x27;s do it, let&#x27;s do it. I&#x27;ll be back in a little bit, um, but have a great rest of the day. Don&#x27;t- stay hydrated, take care of yourself, of course, of course, all that good stuff. Yapping with B, 100. Crazy. Yeah, I&#x27;m gonna be 100, triple digits. We&#x27;re gonna be back in a little bit, and then we&#x27;ll be back again for day 101 tomorrow. That&#x27;s crazy. That sounds crazy. Um, I love it. But, uh, all right, family, let&#x27;s get it in. Let&#x27;s do it. We here. Dubs. All right, y&#x27;all, peace.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="jixrfx2lq0y.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 0 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="0yxqnesol3y.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 1 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="vj5zi3dgqjg.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 2 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="uumjg0eogri.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 3 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="tfsrelxysae.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 4 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="pqadxmtdfg0.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 8 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="pptagfscicq.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 9 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="mtxlydmdz0i.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 12 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="cblkmhis2hi.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="jjyyaoxhcf8.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 15 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="cwbho-gs-8g.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 17 w/Ohnahji &amp; EZinCrypto &amp; Zaal and guest GESD1</a></li>
+<li><a href="x8rf8yol4vm.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 17 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal w/guest GESD1</a></li>
+<li><a href="x9np3bbtlri.html">Undivided Attention - Season 2 Episode 11 w/ JamStarX</a></li>
+<li><a href="3hi9soqzc9g.html">Undivided Attention - Season 2 Episode 4 w/ Bur8erry. July 16th, 2025</a></li>
+<li><a href="hzbaxc422p8.html">8/17/24 ONJUSaturday🎓: OhnahjiB&#x27;s thoughts on Rodeo and Elemnts</a></li>
+<li><a href="awd3vtkzlxs.html">THURSDAY TWITCHCON PREP!! 🚗 🧳 WHO WILL WE SEE THERE?? 👀 | NOV 12TH 2026 🍂</a></li>
+<li><a href="vzab8xlvb5o.html">TGIFRIDAY FIELDTRIP! 🌴🌤️ LA OUTDOOR IRL DESKTOP | FIRST FRI IN NOV 🍂</a></li>
+<li><a href="xxabpg94wqu.html">TGIFRIDAY STREAM UPGRADES!! LETS GOOOOO 🏆📸 ! SPOOKY SEASON WEEKEND 🎃 | DAY 439 🗓️</a></li>
+<li><a href="4yxbiixclgw.html">TGIF EPIC WEEKEND BUILDING 🏆⚙️| DAY 432 🗓️</a></li>
+<li><a href="kpjuwofzvlw.html">MOD SQUAD TRYOUTS ON A SILLY SUNDAY FUNDAY 🤪 | DAY 427 🗓️</a></li>
+<li><a href="flvmec3kczu.html">HAPPY INDIGENOUS PEOPLES&#x27; DAY!! 🙌🏾🎊  | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 421 🗓️</a></li>
+<li><a href="onwxputumks.html">TUESDAY VIBIN!! ☀️100 SUBS SOON!! 🫂 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 415 🗓️</a></li>
+<li><a href="zccbdcywmx0.html">ONJUSaturday🎓 ZaoStock by @zaofestivals &amp; @bettercallzaal 🤘🏾🎸| Oct. 3rd 2026 | DAY 412 🗓️</a></li>
+<li><a href="tkxq6hjass0.html">TUESDAY OUTDOOR FIELDTRIPPIN&#x27; COMM CHECKIN 🙌🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 408 🗓️</a></li>
+<li><a href="bxxiijpvjtu.html">POST ITIS TUESDAY 22! BTC FLYING 💰 MUSIC GAMES | NEW ARC? 👀 | DAY 401</a></li>
+<li><a href="tfz88pt5hxo.html">HUMPDAY 🐪 WEDNESDAY VIBIN&#x27; | SWEATER WEATHER IN LA 🌥️ | BTC FALLIN&#x27; ₿ DAY 395</a></li>
+<li><a href="ex9lao4pogm.html">CHILL THURSDAY VIBES, GAMES WITH THE COMM 🎉 DAY 389</a></li>
+<li><a href="ixrxx7hzpna.html">FIRST FRIDAY EVE IN SEPTEMBER!! 🏆 OUTDOOR DESKTOP VIBIN&#x27; ☀️ DAY 382</a></li>
+<li><a href="mnlq1uunzm4.html">THURSDAY VIBIN! HOW DID AUGUST GO? 💎 DAY 375</a></li>
+<li><a href="eieko3ikqxi.html">TGIF FRIDAY!!! INDOOR MILESTONES! 🏆 369 Yappin&#x27; w/ @Ohnahji B Ep. 300</a></li>
+<li><a href="1eap9ti53ii.html">Undivided Attention Ep. 20 Sierra JuuJuuMama! 🎙️  (Day 363/365🗓️)</a></li>
+<li><a href="wtsrbhpnvxg.html">OhnahjiU: ONJUSaturday August 8th  🎓 -  NEWS AND MILESTONES GALORE?! 💎 (Day 356/365🗓️)</a></li>
+<li><a href="ksjwyxofjgg.html">ANOTHER SERIOUS SUNDAY? OR SILLY SUNDAY? YALL CHOOSE! 👀 ☀️- Yappin&#x27; w/ B Ep. 285 (Day 349/365🗓️)</a></li>
+<li><a href="gxx8z8ydivy.html">MONDAY! LAST WEEK OF JULY, MAX PRODUCTIVITY 💪🏾 - Yappin&#x27; w/ @Ohnahji B Ep. 280 (Day 343/365🗓️)</a></li>
+<li><a href="5v914nvqude.html">TACO TUESDAY! w/ NO LETTUCE, NO TOMATO 😭 - Yappin&#x27; w/ @Ohnahji B Ep. 275 (Day 337/365🗓️)</a></li>
+<li><a href="iqroaa8x36y.html">Relax. AI Isn&#x27;t Taking Over Tomorrow.</a></li>
+<li><a href="9uwx0tuihai.html">Why On-Chain Estate Planning is the Most Critical Move You’ll Make This Year w/ Founder Sababa</a></li>
+<li><a href="e3ouunxxw58.html">Orb on Lens Protocol: Prediction Markets, Fundraisers &amp; More… Inside the Feed</a></li>
+<li><a href="walukkiyoyo.html">Vibe Coding: How Small AI Projects Turn Into Real Opportunities</a></li>
+<li><a href="pkwenz2cuka.html">Undivided Attention - Season 2 Episode 6 w/ DryApplePie</a></li>
+<li><a href="cyzyhrsxhce.html">Undivided Attention - Season 2 Episode 9 w/ GoldCiity&#x27;s WParents</a></li>
+<li><a href="zdr3jvx2qxe.html">Undivided Attention - Season 2 Episode 8 w/ NoShameFlash</a></li>
+<li><a href="zxd6bc6ajnk.html">Undivided Attention - Season 2 Episode 7 w/ Rekmo</a></li>
+<li><a href="ojhfncsjjiy.html">Undivided Attention - Season 2 Episode 5 w/ BetterCallZaal</a></li>
+<li><a href="bxc1fjyetfu.html">Undivided Attention - Season 2 Episode 2 w/ Y2KChrome</a></li>
+<li><a href="xxlcfmlz2us.html">Undivided Attention - Season 2 Episode 1 w/ Pops. July 4th, 2025</a></li>
+<li><a href="x8oqzjbkuxo.html">OhnahjiB Wins UVR Scavenger Hunt</a></li>
+<li><a href="ayicccuxwiq.html">Bitcoin&#x27;s History Illustrated: What’s Next in the Cycle?</a></li>
+<li><a href="j7t0jnyxfbc.html">TWITCHCON SUNDAY!! SOCAL VIBIN! WHO WILL WE SEE?? 💡 | NOV 15TH 2026 🍂 | !discord !gift !tip</a></li>
+<li><a href="hpxm1d2bv5g.html">TWITCHCON DAY 1 OF... SOME? 😂😭 | MADE IT SAFE 🚗 NOV TGIFRIDAY THE 13TH 🏆🔥</a></li>
+<li><a href="bvw1zehdgha.html">HAPPY VETERAN&#x27;S DAY HUMPDAY! 🏆 WEEKEND IN THE MIDDLE OF THE WEEK ☀️ | NOV 11TH 2026 🍂</a></li>
+<li><a href="zcpsk2ef3u0.html">NO WAY THEY ARE DATA FARMING US ON A TUESDAY 🫨😲 GET IN HERE! YOU HAVE TO HEAR THIS NOV 10TH 2026</a></li>
+<li><a href="kh1rg2gnnt0.html">GOOD WEEKEND CHAT?? 🪩 MONDAY BACK TO WORK! MON GRIND 💪🏾⚙️ NOV 9TH 2026 🍂</a></li>
+<li><a href="qjzjxfqddzm.html">SERIOUS 🧐 OR SILLY 🤪 SUNDAY? CHAT DECIDES ON NOV 8TH 2026 🍂</a></li>
+<li><a href="0rdmwyftpji.html">THURSDAY DAY OFF VIBES BUT WE ARE INSIDE WORKING OVERTIME!! ⚙️</a></li>
+<li><a href="2bulkf9tkfm.html">HUMPDAY CELEBRATION 🎉🐪 WE DID THAT 🌊 BLUE WAVE 🌊 HISTORY MADE ✊🏾🏆💪🏾🫱🏽‍🫲🏼</a></li>
+<li><a href="zxg6uthqlfm.html">GO VOTE! 🗳️ LAST 6TH OF THE YEAR LETS FINISH STRONG 🍂 BREAKTIME IS OVER 💪🏾🏆</a></li>
+<li><a href="9xxbw5pwaco.html">SERIOUS OR SILLY SUNDAY? 1ST OF THE MONTH 🍂 NOVEMBER IS HERE LET&#x27;S GET IT 💪🏾🏆 | DAY 441 🗓️</a></li>
+<li><a href="whqxhqt3leq.html">OhnahjiU: @JADYNVIOLET IS BACK!! 💜 JV TAKEOVER! 🏆😵 HALLOWEEN FREAKY FRIDAY ON A SAT| DAY 440 🗓️</a></li>
+<li><a href="kxx6hmijmww.html">LAST HUMPDAY OF THE MONTH OF OCT! 🎃🐪 WEDNESDAY VIBIN 🌤️ | DAY 437 🗓️</a></li>
+<li><a href="xxbmbjbkhim.html">TUESDAY VIBIN! THRIVIN! HOW ARE WE FEELING TODAY CHAT 💬 | DAY 436 🗓️</a></li>
+<li><a href="6f1ul7bvjf4.html">BACK TO WORK! ⚙️ LAST OCT MONDAY!! 🏆🎓🎃 | DAY 435 🗓️</a></li>
+<li><a href="aerkbmip9aa.html">OhnahjiU: ONJUSaturday🎓 WEBSITE V5 INCOMING! CONTENT UPGRADES 🏎️ 💨| Oct. 24th 2026 | DAY 433 🗓️</a></li>
+<li><a href="sxhiyw3rrwa.html">FRIDAY EVE RAINY LA DESKTOP VIBIN&#x27; 🎓🏆☔️ HUGE WEEKEND LOADING! 🚀| DAY 431 🗓️</a></li>
+<li><a href="tenelxycxg0.html">B&amp;Z BUILDS💪🏾 w/ @BETTERCALLZAAL | OVERTIME! DAY 430 🗓️</a></li>
+<li><a href="yn9qjfnjnks.html">430 HUMPDAY 🐪 MUSIC GAMES W/ The OHNAHJI COMMUNITY🎓🏆 | DAY 430 🗓️</a></li>
+<li><a href="4xxguv0hway.html">OUTDOOR IRL GREENSCREEN KICKIN&#x27; IT ☀️| MOVEMENT &amp; MILESTONES 🏆 | DAY 429 🗓️</a></li>
+<li><a href="4vntpwuxzhm.html">A @BoSS2POINT0 BDAY PARTY CELEBRATION!!!🎉🏆🎊 MONDAY TURNUP | DAY 428 🗓️</a></li>
+<li><a href="skfahk2ha5e.html">AI LAX SUMMIT HOSTED BY GOOGLE | TGIF AFTERSTREAM 🪩 | MILESTONES!! 🏆 | DAY 425 🗓️</a></li>
+<li><a href="2a4z95h9kia.html">HALFWAY THRU OCT. FRIDAY EVE OUTDOOR DESKTOP CHILLIN | DAY 424 🗓️</a></li>
+<li><a href="chnxadpl8iu.html">OhnahjiU: ONJUSaturday🎓 WILD TECH NEWS OF THE WEEK! | Oct. 10th 2026 | DAY 419 🗓️</a></li>
+<li><a href="wemgexcubvu.html">ONE WEEK DOWN IN OCTOBER! 🎃 MOVEMENT &amp; MILESTONES | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 417 🗓️</a></li>
+<li><a href="6xokubojefw.html">1ST HUMPDAY IN OCTOBER!! 🎃 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 416 🗓️</a></li>
+<li><a href="cysdhismxcg.html">MONDAY BACK TO WORK!👻ADHD | BITCOIN 🪙| YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 414 🗓️</a></li>
+<li><a href="zp5vsqb5chq.html">TGIF! FIRST FRIDAY IN OCTOBER 🎃 HALLOWEEN 👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 411 🗓️</a></li>
+<li><a href="vugagxfxbgq.html">WEDNESDAY IRL OUTDOOR FIELDTRIPPIN&#x27; 🌴⛅| YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 409 🗓️</a></li>
+<li><a href="hghl1aj7imk.html">TGIF INDOOR DESKTOP DESIGN DEEPDIVE 🎨 | COMMUNITY YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 404 😵</a></li>
+<li><a href="kzw1uakbo3c.html">HUMPDAY 🐪 WEDNESDAY IMPROV COMMUNITY YAPPIN&#x27; | MUSIC GAMES, ART, TECH | DAY 402</a></li>
+<li><a href="gcjmpvnm6j4.html">OhnahjiU: ONJUSaturday🎓 WHAT IS YOUR FAVORITE TECH GADGET OF ALL TIME?? Sept. 19th 2026 | DAY 398</a></li>
+<li><a href="6ejcshffsie.html">TGIF!! 👀 CONTROVERSIAL FRIDAY: IS LIVESTREAMING JUST E-DATING?? 🌹 RUINING DATING? 🥀 | DAY 397</a></li>
+<li><a href="7hmscvxwane.html">NOTHING BETTER THAN LOS ANGELES 🏆, THURSDAY OUTDOOR CHILLIN HYBRID DESKTOP 🌥️ LA FALL 🍂 | DAY 396</a></li>
+<li><a href="voor4art8xk.html">TUESDAY CHILLIN! 🌴 HALFWAY THRU SEPTEMBER! 🫪 DAY 394</a></li>
+<li><a href="u3puemjmlzc.html">MONDAY FIELD TRIP! BUILDING w/ SIR FREEZE @freezetheverse 🥶 DAY 393</a></li>
+<li><a href="fvnp2jxtupk.html">SUNDAY CHILLIN! Google Form: WOULD YOU RATHER 🫪 DAY 392</a></li>
+<li><a href="lrn9qxjckru.html">Undivided Attention - Season 2 Episode 3 w/ HeyyyMrsV</a></li>
+<li><a href="qn1t9fyzws8.html">FTDOB🎓 - From the Desk of OhnahjiB</a></li>
+<li><a href="h0x7qdb7g6e.html">AFTER TWITCHCON SD 🚗 MONDAY BACK TO WORK! 💪🏾 | NOV 16TH 2026 🍂</a></li>
+<li><a href="smxrxvchlms.html">TGIFRIDAY THE 13TH 😲 SECOND BONUS HALLOWEEN AT TWITCHCON 🎥 WHO WILL WE SEE? | NOV 13TH 2026 🍂</a></li>
+<li><a href="unooyzjjapo.html">OhnahjiU: ONJUSaturday Nov. 7th 2026 TECH NEWS OF THE WEEK</a></li>
+<li><a href="fom2cpvudem.html">IRL LA MUKBANG FIELDTRIP w/ @23ZYRO 🌯🔥 | DAY 438 🗓️</a></li>
+<li><a href="t59hqkaft2a.html">ONJUSaturday🎓 MoDDA PLACEMENT 🏆 HOP IN, OHNAHJI IS FLYING! 🏎️ 💨| Oct. 17th 2026 | DAY 426 🗓️</a></li>
+<li><a href="zhzuvrrhwck.html">DODGING THE ROAD RAGE AUNTIE 😡 😵 | WED STREAKER KEEPER | DAY 423 🗓️ !campusclimb 🕹️ !gift !tip💰</a></li>
+<li><a href="nxu6hzdjrl8.html">TUESDAY CHILLIN! HOW ARE FEELING CHAT!! 🙌🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 422 🗓️</a></li>
+<li><a href="rsgxl0r5rxo.html">SPOOKY SEASON AMA ASK ME ANYTHING! 👀 1k FOLLOWS SOON!! 🏆 | MUSIC GAMES, ART, TECH | DAY 420 🗓️</a></li>
+<li><a href="zaadxhqnlnm.html">TGIF!! FREESTYLE FRIDAY 🔥| COMMUNITY MILESTONES 🏆 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 418 🗓️</a></li>
+<li><a href="j4doiy9n0jq.html">SUNDAY STREAKER KEEPER! BOOFDAY SHENANIGANS! 🎉🎊👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 413 🗓️</a></li>
+<li><a href="goydbnxx1hu.html">OCTOBER 1st THURSDAY! 🎃 31 DAYS OF HALLOWEEN 👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 410 🗓️</a></li>
+<li><a href="pgspd19ntdy.html">MONDAY BACK TO WORK! ENDING SEPT STRONG 💪🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 407 🗓️</a></li>
+<li><a href="yv6s4om1m00.html">OhnahjiU: ONJUSaturday🎓 BTC PUMPS, MAGIC EDEN NFTS HACKED 🫨  |  Sept. 26th 2026 | DAY 405</a></li>
+<li><a href="hddtoxqfizo.html">OUTDOOR LA THURSDAY DAY OFF VIBES 🌥️ MUSIC GAMES, ART, TECH | DAY 403 !campusclimb !gift !tip</a></li>
+<li><a href="ynovynxcxm8.html">🏆 DAY 400 CELEBRATION! 🎉🎊💎 MUKBANG IRL 🍖  SPECIAL GUESTS 👤 HYPE TRAIN 🚂 | DAY 400🎈</a></li>
+<li><a href="uxrxcprg0oi.html">ITS DAY 399 SUNDAY FUNDAY 🤯🏆🎓 PRE 400 CELEBRATION CHAT! | DAY 399</a></li>
+<li><a href="gd74gqwqxiq.html">OhnahjiU: ONJUSaturday🎓 Sept. 12th 2026 EMERGING TECH NEWS OF THE WEEK | DAY 391</a></li>
+<li><a href="sxp6cx6a9kq.html">TGIF! RELATIONSHIP HOTTAKES 💔 FREESTYLE FRIDAY 🎉 DAY 390</a></li>
+<li><a href="xhd0gjzhyzg.html">BACK HOME DESKTOP! 💪🏾 TUESDAY LETS GET IT 🏆 DAY 387</a></li>
+<li><a href="rsnc3ksopzq.html">IRL ROADTRIPPIN’ STREAKER KEEPER PT. 2 🔥🔥 DAY 386 | !discord !campusclimb 🕹️ !gift !def</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

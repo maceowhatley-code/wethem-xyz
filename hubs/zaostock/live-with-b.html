@@ -1,0 +1,615 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Zaal and B plan a regular Sunday show and talk about how to explain the festivals to people outside crypto: in-person events with their own musicians, sponsors and a live stream.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/zaostock/live-with-b">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Live with B: talking ZAOstock · ZAOstock · We Them Media">
+    <meta property="og:description" content="Zaal and B plan a regular Sunday show and talk about how to explain the festivals to people outside crypto: in-person events with their own musicians, sponsors and a live stream.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/zaostock/live-with-b">
+    <meta property="og:image" content="https://i.ytimg.com/vi/8nyh4VcMw84/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/8nyh4VcMw84/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Live with B: talking ZAOstock">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Live with B: talking ZAOstock">
+    <title>Live with B: talking ZAOstock · ZAOstock &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "ZAOstock",
+   "item": "https://wethem.xyz/hubs/zaostock"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Live with B: talking ZAOstock"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-08-17" data-pf-who="Zaal" data-pf-show="ZAOstock" data-pf-partner="zaostock">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">ZAOstock</a></li><li aria-current="page">Live with B: talking ZAOstock</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Live with B: talking ZAOstock</h1>
+<p class="wt-byline">ZAOstock &middot; The Lead-up</p>
+<button type="button" class="hub-play hub-thumb" data-v="8nyh4VcMw84" data-t="Live with B: talking ZAOstock" aria-label="Play the video: Live with B: talking ZAOstock"><img src="https://i.ytimg.com/vi/8nyh4VcMw84/hqdefault.jpg" alt="Thumbnail of the video: Live with B: talking ZAOstock" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Zaal and B plan a regular Sunday show and talk about how to explain the festivals to people outside crypto: in-person events with their own musicians, sponsors and a live stream. B looks back on a full year of daily streaming and says community kept him going. Zaal describes gathering photos for the ZAOstock designers and argues artists should treat fans like teammates.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Zaal. Published Monday 17 August 2026.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=8nyh4VcMw84" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Zaal. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>is a good time, like Sunday at 1 Eastern. Um, I can easily like make a- not every single week, of course, because I don&#x27;t know, like there&#x27;s gonna be some weeks that it&#x27;s not tenable. But like, I, I think that&#x27;s a reasonable time now that our schedules have both like aligned a little bit more and we&#x27;ve sorted things out. Um, I&#x27;m down to just rock about, like, let&#x27;s talk about Web3. I feel like Web3 includes like AI and live streaming as well because it&#x27;s all content creation, right? So it&#x27;s like, it&#x27;s whatever you take of it, right? Like, of people are like, oh, it&#x27;s like you can&#x27;t be talking about like everything Web3. Web3 is like, you got to be doing Web2. But like the way I talk about Web3 is not that I&#x27;m excluding like Instagram and regular social medias from building in Web3. So like I&#x27;m like trying to think of all the different things that we can pop in and do. So yeah, kind of what I&#x27;m thinking, where I&#x27;m at, kind of.</p>
+<p id="s51"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=51s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:51 on YouTube (opens in a new tab)">0:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s a solid-</p>
+<p id="s51-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=51s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:51 on YouTube (opens in a new tab)">0:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I realize like everyone that is not in like deep into crypto, at least to a portion, or like at least AI building, um, I&#x27;m gonna just give them Zao Festivals as like, that&#x27;s what we&#x27;re doing. Be like, in-person events, like, this is what we&#x27;re doing. We&#x27;re like doing cool activations, different brand sponsors, all of our own IP, our musicians within in-house, uh, relatively, and like support from staff around the world and being able to livestream that. I think that, that like is a very simple, easy explanation for other people. But then people who are a lot deeper, like I talked about earlier this week, uh, the Ethereum developers and Ethereum, uh, blockchain writers, like that academia sense is something that I&#x27;m interested in tapping into and like, uh, being more part of that community. And that requires more specific catered language towards that as opposed to like very- although anyone there will start listening to you if you just bring and onboard people, right? So it&#x27;s like this like weird like world of like both sides where I really like being a subject matter expert and I lean towards that, but I&#x27;m really interested in finding ways that we can also leverage tooling like an in-person music concert to onboard more people to individuals music communities, as well as just overall organizations of like, okay, we&#x27;re this festival organization, but it&#x27;s not just like this brand name that you see once, you hear about their story and mission when you&#x27;re there once and are like, okay, this is cool. It&#x27;s like, oh yeah, here&#x27;s like a $5 coupon to the merch store where like, not only that you can, it&#x27;s a use now and then you get maybe a $10, you know, for a later thing, right? Like something that like keeps you and retains you into the organization as a whole, as opposed to most- festivals, people are usually going for the individual, one or two individuals, or all of the individuals that are going to that festival. So that&#x27;s kind of the space I&#x27;m interested in, like, playing with and, like, sharing to the general audience, if that makes sense. But yeah, we vibing, we thriving.</p>
+<p id="s182"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=182s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:02 on YouTube (opens in a new tab)">3:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s what&#x27;s up. President Z in the building, what&#x27;s going on, family? It&#x27;s good to see you. Connected on the Z side, what&#x27;s going on? Beat Me Jams in the building, man. Good to see you, family. How you doing? W first message. I appreciate, appreciate y&#x27;all coming in for sure. So yeah, we are getting, we are getting prepped for this day 365. Z and chat, I&#x27;ve got, uh, pinned at the top, I got a Google Form. So we&#x27;re doing the Google Form action. Okay. We&#x27;re gonna try that out tomorrow as well too. I, you know, I&#x27;m gonna go slow motion on that because the trolls be coming out, but that&#x27;s okay. So yes, some hot takes, controversial opinions, whatever. Yeah, unpopular opinions, drop them in the Google Form in the pin there. We&#x27;re gonna go through those tomorrow. at noon PST, um, during the 365 celebration for sure. And I am putting, um, putting to- putting a calendar together and all that good stuff for, uh, for that tomorrow as well too. Boss 2.0 in the building, what&#x27;s going on? Come on, light shining, shining. You know what? Yeah, I had to because, uh, boss, my power&#x27;s out. My power&#x27;s out. My power&#x27;s out. So I had to- yeah, I don&#x27;t have the regular, you know, light, so I had to have this light plugged in.</p>
+<p id="s246"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=246s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:06 on YouTube (opens in a new tab)">4:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>What up?</p>
+<p id="s246-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=246s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:06 on YouTube (opens in a new tab)">4:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It is, it is destroying the battery, but, uh, so I don&#x27;t know, we&#x27;re gonna get an hour, hour and a half in. I got the little We gonna see. We, we camping in the house today. It&#x27;s all good. IC3, what&#x27;s going on, family? How we doing? What&#x27;s the word? What&#x27;s up, what&#x27;s up, Z? Yeah, for sure, got Z in the building. He&#x27;s cooking, he&#x27;s killing it. It&#x27;s a good time, it&#x27;s a good time. So what else, Z? What else you been cooking on, man? I seen you in the Discord, in the co-working, uh, in this co-working section going in.</p>
+<p id="s274"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=274s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:34 on YouTube (opens in a new tab)">4:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I&#x27;m writing my hot take right now. But</p>
+<p id="s278"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=278s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:38 on YouTube (opens in a new tab)">4:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>okay, perfect, perfect, perfect.</p>
+<p id="s280"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=280s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:40 on YouTube (opens in a new tab)">4:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, but I want you to throw a couple in there.</p>
+<p id="s283"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=283s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:43 on YouTube (opens in a new tab)">4:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, throw a couple in there.</p>
+<p id="s284"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=284s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:44 on YouTube (opens in a new tab)">4:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I&#x27;ll, I&#x27;ll throw a couple later tonight. But, um, but yeah, that&#x27;s exciting. That&#x27;ll be fun. Um, I&#x27;ll definitely listen in and tap in. But, uh, no, I&#x27;m doing good. Um, I had a crazy opportunity yesterday during my, like, taking a break, like, day. It was, uh, a bunch of friends that I haven&#x27;t seen in 2 years in that exact same, like, place actually. It was a buddy&#x27;s lake house. It&#x27;s only an hour and a half away from where I live. I wasn&#x27;t living here, I think, the previous time I&#x27;d come. But it was crazy because I hadn&#x27;t seen these close friends in so long, and it was just really cool catching up, you know, doing the nostalgia. We played a couple board games, and that was really- board and card games. And like, I just forgot how much I enjoyed doing stuff like that. But also, one of the buddies had a jet ski, and I&#x27;ve never had the opportunity of like just doing what I want. Uh, for- I&#x27;ve only ever ridden on a jet ski once before, but it was like a paid, like, hour type thing. Um, so it was a lot, and it was in San Diego, and it was like around a lot of like- and it was in a city and stuff. So that was an awesome opportunity, and I just had a lot of fun doing that. We, we towed some- uh, got a chance to tow some of my friends, toss them off the couch. So got some videos and stuff of that too, but Definitely excited to like get a good range zoom camera. That&#x27;s kind of like what I&#x27;m excited. One of the things that I&#x27;ve realized that like, I feel as though would be where I live in Acadia, as well as some of the things like that, that I would want to get more capturing attention towards and like just get more into the whole camera thing. So one of my goals by the time that we do ZOW Stock is to acquire that, you know, for the ZOW here locally in Maine. So Yeah, no, excited. Uh, it&#x27;s crazy that you&#x27;re- you power out, but love to see that you&#x27;re cooking. Uh, so you just have a little hotspot action going?</p>
+<p id="s401"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=401s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:41 on YouTube (opens in a new tab)">6:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, a little hotspot action going, which is holding up cool. So yeah, portable chargers, hotspot, got the light. Yeah, so making it work, man, making it work. So I have drones actually.</p>
+<p id="s416"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=416s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:56 on YouTube (opens in a new tab)">6:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I need a- it doesn&#x27;t work on my on my iPhone with the beta. I think it&#x27;s when I got the beta was when it stopped working. So some setting in there. The app quit? No, yeah, it&#x27;s a DJI thing. So I don&#x27;t know if that&#x27;s why. Um, there&#x27;s some setting somewhere that it changed, or- and I don&#x27;t know if I can get to it or not. Uh, but the old iPhone that I have that doesn&#x27;t even update to the new things right now works fine. So currently that&#x27;s what I use. Um, I need to go actually early on a day, um, and go to the spot where it&#x27;s at and use the drone to get some shots. Because I got some shots before the tent was up, uh, but now that the tent is up, I want to go get a bunch more with no people there. And, uh, and I also want to learn how to stream better with the drone. Um, I don&#x27;t know if there&#x27;s-</p>
+<p id="s466"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=466s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:46 on YouTube (opens in a new tab)">7:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How to do it?</p>
+<p id="s466-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=466s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:46 on YouTube (opens in a new tab)">7:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, but yes, but like, yes. going into that. Like, it&#x27;s like, um, I&#x27;m curious. I did- I&#x27;m curious if I can have a conversation with someone who&#x27;s done it before so that, like, that would give me the answers. Then, like, yeah, I could keep doing it and, like, go on, like, spend, like, my next month and a half doing that and, like, preparing for that and, like, planning to, like, make, make that a big part of my day and, like, my goal. But I could also, in the next 40 days, be working on, like, many other things for the event and along that way meet someone for one day, have 90% of my questions answered, and then be like, okay, now I can test these 4 or 5 things with this person watching, right? Like, that&#x27;s like the biggest reason I feel like mentors are useful. It&#x27;s like people spend money on like people all the time to just like send them notebooks and other stuff, but it&#x27;s like, it&#x27;s that one-on-one time. Yeah. That&#x27;s really what you&#x27;re paying for. That&#x27;s what therapy is like. That&#x27;s what like all these other like services are for. So it&#x27;s like, for me, it&#x27;s like I want to do what the other person is good at as a mentor, and I want them to watch me do it. and tell me how to improve. Like, that to me is valuable. That&#x27;s- Oh</p>
+<p id="s534"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:54 on YouTube (opens in a new tab)">8:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah, for sure. So the old- the old-</p>
+<p id="s537"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=537s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:57 on YouTube (opens in a new tab)">8:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But that&#x27;s not always how- like, but that&#x27;s not how, how it always works. So that&#x27;s just my thought. Yeah, I do have one. So it&#x27;s</p>
+<p id="s544"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=544s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:04 on YouTube (opens in a new tab)">9:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>cool. Yeah, boss, you can stream with drones for sure, right?</p>
+<p id="s548"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=548s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:08 on YouTube (opens in a new tab)">9:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, so it&#x27;s like the capacity is like- it depends, right? Like, I&#x27;m- I actually have a nice way around it. Actually, it works out Well, because the drone is cheap and the display itself is my phone. So because the display is my phone, boss, I can just screen share my phone. The only way I&#x27;ve done it recently is done the Twitch because you can do the like play with games thing. And I, I use that stream, stream the phone. Um, but the time I did it, I was in really bad connection. I wasn&#x27;t like in a good like wireless spot and it was super spotty. So I&#x27;m curious if I did have really good bandwidth and all 3G and wireless. But if I could see how that would stream in, whether it&#x27;s doing it straight to Twitch or somehow sharing your screen to Restream and then controlling it from somewhere else so that the actual stream itself isn&#x27;t being using the latency of the phone. Right. And I think that would be really powerful. But again, it&#x27;s like those things are trying things out and that&#x27;s what I need to do. When some of the things I&#x27;m going to probably go do when I go down there, um, again, like Like when I go in the middle of the day, there&#x27;s usually people, so it&#x27;s kind of a little more challenging.</p>
+<p id="s621"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=621s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:21 on YouTube (opens in a new tab)">10:21</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I hear that, I hear that. Got my guy Miles in the building. What&#x27;s going on, Europe? It&#x27;s good to see you, family. How&#x27;s, how&#x27;s the weekend going? And my guy Ooze Town back in the building as well too. It&#x27;s good to see y&#x27;all, man. Hey everybody, everybody, uh, Miles, Ooze, everybody drop your hot takes. Drop your-</p>
+<p id="s640"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=640s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:40 on YouTube (opens in a new tab)">10:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>is that a curiosity?</p>
+<p id="s644"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=644s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:44 on YouTube (opens in a new tab)">10:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, he was, he was way up there though. Oh yeah, I see what</p>
+<p id="s648"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=648s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:48 on YouTube (opens in a new tab)">10:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m</p>
+<p id="s648-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=648s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:48 on YouTube (opens in a new tab)">10:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>doing. I was just saying hi, you know. Yeah, drop your hot takes, uh, in the, in the Google pin, the, the Google Form pin at the top. We going through those tomorrow, 12 noon PST, tomorrow for the 365 celebration. We got some other stuff too. I got the schedule working and I&#x27;ll let y&#x27;all know. Um, I&#x27;ll drop that tomorrow. So you said you people, okay. Oh. But</p>
+<p id="s670"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=670s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:10 on YouTube (opens in a new tab)">11:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>that&#x27;s exciting, bro. 365, one year streaming, huh?</p>
+<p id="s675"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=675s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:15 on YouTube (opens in a new tab)">11:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, it&#x27;s been, it&#x27;s been a journey.</p>
+<p id="s677"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=677s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:17 on YouTube (opens in a new tab)">11:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Give me your like rose, rosebud, thorn of it all. What&#x27;s like something you learned? What&#x27;s something you didn&#x27;t like? What&#x27;s something that you appreciated, right? I don&#x27;t know, I think those are 3 things.</p>
+<p id="s693"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=693s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:33 on YouTube (opens in a new tab)">11:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, I think I most appreciated the community, not gonna lie. The community, it was one of the biggest reasons why I kept going, you know what I&#x27;m saying? Um, both like the actual Twitch community and the Onaji community and, you know, the digital communities, but also like, you know, my immediate fam was like a lot of times like, no, get up, get up, it&#x27;s time to stream, don&#x27;t break your streak, like you this far, keep going. So I think that was a key piece. Um, I think the thorn for me is like The consistency and everything is cool, you know, the daily streaming is cool, but we need breaks. You know, people need breaks. They need days off to regroup. It&#x27;s not really realistic to do live streaming every day. The way that I did it though was like not OD as far as the time. Like, it was like in the beginning, or like for most of it, it was like an hour, 2 hours, maybe 3 hours tops. But a lot of like the late night Streaker Keepers, maybe, you know, I think like a 30, 20, 30, 45 minute, you know what I&#x27;m saying? So, um, I wasn&#x27;t like streaming OD crazy long hours every day, but, um, just doing it every day, you know, sparking up and going live every day. So I don&#x27;t know. I think, I think it&#x27;s, it&#x27;s beneficial to, it&#x27;s more beneficial that I&#x27;ve been finding to have that set time and sticking to that set time. For me personally, I kind of had to get into that habit and that mode and that mindset to where like, this is part of my schedule now. In the beginning it wasn&#x27;t. It was like, okay, I&#x27;m gonna go live when I kind of feel like it or I&#x27;m ready to or whatever. And if I like am an hour late, 2 hours late, or it&#x27;s late in the day, do the late night Streaker Keeper. Like that was cool. But I think I needed to build up to the part where I was like, no, lock in on this set time and then, and do it. I think that&#x27;s a lot of feedback that we&#x27;re seeing from a bunch of my favorite streamers is like, we don&#x27;t know, we wanna watch, But we don&#x27;t know when to catch. We don&#x27;t know when homie&#x27;s going to be live, you know what I&#x27;m saying? And I think that was a lot of the problem for me as well too early on. It&#x27;s just like, you know, people want to tune in. You- every- I think I&#x27;m, I&#x27;m pretty sure I would say that every streamer out there that has like a following- I&#x27;m talking 1, 2, 3, 4, 10 people if that- they have somebody who views them as their favorite. And I don&#x27;t know if that&#x27;s told to enough streamers and people and and artists and designers and musicians or whatever, like, if you have a following, you have a favorite out there. Even if they haven&#x27;t told you, even if they, they don&#x27;t realize it, you are somebody&#x27;s favorite. So I think people need to realize that and take that into account, that no, people are counting on you and they, they are tuned in and they&#x27;re tapped in. Even if it&#x27;s just one or two folks, that&#x27;s enough to keep going, you know what I&#x27;m saying? So yeah, I think that&#x27;s, that&#x27;s enough on that. Yeah, I love it. Late, late nights go ham though. Hard to gauge when people are most active too. Exactly. Well, I mean Paper, it&#x27;s kind of cool too because like a lot of these, a lot of these, um, these platforms, these social media platforms, these, you know, these live streaming platforms, they have a lot of data around when people are on, who&#x27;s on, you know, the demographics behind them and all that good stuff as well too. So it&#x27;s like, it&#x27;s kind of cool to track and it is kind of, it is kind of cool to track, you know. Uh, Paper, we&#x27;ve been, uh, you know, of course we&#x27;ve been diving into AI tooling and all that good stuff as well too, but you know, I got one of the The, the guru data analyst in my circle has really been diving into the data side and utilizing some of these AI tools to analyze, uh, you know, some of the CSVs and stuff like that. And there&#x27;s a lot you can learn. There&#x27;s a lot you can learn. And we&#x27;ve been- we&#x27;ve actually been showing that on stream a couple times, like, you know, what different, uh, dashboards some of these platforms have and all that good stuff as well too. Yeah. Paper said, I need to start streaming, uh, on Twitch or some- do it, do it, get into it, man. For sure. Yeah. How you feeling, Z? What you, what&#x27;d you think about that?</p>
+<p id="s922"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=922s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:22 on YouTube (opens in a new tab)">15:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I like that. I think, um, yeah, I feel the same way. I&#x27;m, uh, I&#x27;m gonna continue trying to do my Monday through Friday, like I said, uh, at 5 PM Eastern, and kind of try and have that consistency as I have these next 48 days leading towards my event, uh, and kind of continue to work with different folks along the way to help support the different things that we&#x27;re attacking. So yeah, I think livestreaming is one of those many different amazing distribution points. And like you said, Twitch and other platforms have a lot of info and data on what your people have, especially like- one of the things I really like, and I think maybe you should do this at some point, is you should request a download of your data archive on X and then toss it to Claude, because I think that can be really valuable. Not only for things like that, but then a lot of more things where you might find a list of people that you forgot about that are still active over on X that you&#x27;re like, oh shoot, let me just hand this to Claude and be like, hey, out of all the people in my past who are still active that are people I could just reach out to by talking to them on the timeline and they definitely reach out, right? Especially if they&#x27;re people that have been in your community in some way, shape, or form before. Yeah,</p>
+<p id="s1001"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1001s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:41 on YouTube (opens in a new tab)">16:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah, yeah, that&#x27;s- yeah, great call out, Z, for sure, for sure. Boss said, yeah, I definitely done that back in the- back in the cut, back in the day, for sure. Yeah, and I think I&#x27;ve, I&#x27;ve downloaded, um, it a couple times. I think mostly for the purposes of like, um, like the trying to, uh, get some of the data around the, the early Twitter Spaces and stuff too. So, um, yeah, I might have to go back in, dive into that, especially since, uh, a lot of this AI tooling is way better. way more advanced from, from when, you know, back in the day. Gonna set up more of the area I&#x27;m in to be, uh, ready for the audio. Ready for the audio? Yeah, okay, okay. Boss 2 with the J-Bomb PFP. If you know, you know. Yeah, the homies love to see it. That&#x27;s what&#x27;s up. Paperhead too, man. How&#x27;s he been? Like, y&#x27;all, y&#x27;all been seeing him? I think I see him every once in a while over on the IG side, but, um I hope he&#x27;s doing well, man, for sure. Millionaire Building, what&#x27;s going on? Good morning, GMGM. What&#x27;s good? What&#x27;s good? Yeah, every time they start threatening to mess it up, I go to download it. Yeah, that, that too, boss. And I think that&#x27;s a key piece, you know, see, with the, with the Twitter, with the Twitter, with the X, uh, you know, changes and different things like that. Yeah, sometimes like, okay, let me go just get a backup of my data just in case, you know, just in case we up out of here or something.</p>
+<p id="s1079"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1079s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:59 on YouTube (opens in a new tab)">17:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Exactly.</p>
+<p id="s1081"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1081s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:01 on YouTube (opens in a new tab)">18:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, what&#x27;s good, Miles? Good to see you, man. How&#x27;s your weekend? How&#x27;s everybody&#x27;s weekend? Chat, you know, sound off in the chat, let us know how your weekend&#x27;s going.</p>
+<p id="s1089"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1089s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:09 on YouTube (opens in a new tab)">18:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Hey, I&#x27;m gonna probably leave here in about a moment, but, uh, but I shared my screen of, uh, something Paper and I have been working on. Uh, this is Paper&#x27;s website of the gallery, essentially, from our most previous event at D. Coop&#x27;s place. And we can kind of see through some of the, uh, some of the photos here. This is me and Prophet chatting, yapping it up, and many more. But, uh, but Paper made this website and it&#x27;s dope. Shows a bunch of, uh, awesome fun photos from the event. And the goal is to kind of use some of these as, uh, as promo for the overall Zelle Festival. So yeah, very excited. There was a really fun video that was also posted that&#x27;s out there. A little picture-in-picture action. Um, but yeah, no, it was an absolute blast. And this is really cool too because you can, uh, go in and like different photos as well. And there&#x27;s different, uh, fun ways we can kind of keep on growing and building different tools like this where community members can be a part of the gallery and more, right? So And here&#x27;s some from the artist. Here&#x27;s a little decoupage. Um, there was some, some fire spinning as well near the end.</p>
+<p id="s1170"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1170s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:30 on YouTube (opens in a new tab)">19:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, that&#x27;s tight.</p>
+<p id="s1173"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1173s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:33 on YouTube (opens in a new tab)">19:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1175"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:35 on YouTube (opens in a new tab)">19:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah, y&#x27;all killing it. That event was- guys, keep going in, man. Love to see it, love to see it, love to see it. My guy 17 in the building, what&#x27;s going on, family? Yeah, a little collab action for sure. Got my guy Better Call Saul in the building. Most definitely. And like I said, if you click on the artist tab, you can, um, you can isolate the specific sets. That&#x27;s fire.</p>
+<p id="s1196"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1196s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:56 on YouTube (opens in a new tab)">19:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Exactly. Yeah, very, very cool. We had Lions Den, who is an absolute beast and is actually going to be out here in Maine as well, uh, vibing out, uh, with us. So that&#x27;s going to be an absolute blast, and, uh, and I&#x27;m really excited to have him. His music set was a real pleasure to to watch. So yeah, just a lot of awesome connections, a lot of awesome content, and just kind of continuing to build on top of learning how to grow and do that, uh, do that much better. So yeah.</p>
+<p id="s1227"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1227s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:27 on YouTube (opens in a new tab)">20:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, so you got tons of footage from it. That&#x27;s lit, that&#x27;s lit. Cool, awesome. You love to see it, man. All right, you out of here? You dipping?</p>
+<p id="s1240"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1240s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:40 on YouTube (opens in a new tab)">20:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I gotta do some work. I got,</p>
+<p id="s1243"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1243s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:43 on YouTube (opens in a new tab)">20:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I</p>
+<p id="s1243-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1243s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:43 on YouTube (opens in a new tab)">20:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>got a lot of coding to do today. Um, I gotta just catch up and get ready for this week because it&#x27;s gonna be a pretty crazy week. I think it&#x27;s gonna be a very work build week. My fiancée has a guest in town, so she&#x27;s taking the week off. So taking the bus for the first time in a while, so that&#x27;ll be nice. It&#x27;ll be good to like be able to like rock on my travel time, be able to like continue working. And, um, and yeah, it&#x27;s gonna be to be a really good week. This is going to be like finalizing Zabal Games and, uh, and, and continuing to do ZaoStock. So today is the ZaoStock pitch deck. So I&#x27;m putting photos from this and then also past events on the website and building out the pitch deck to send to my designers to actually finalize all of the actual designs, because I&#x27;m not the design person. I&#x27;m just gathering all the data together. Trying to grab as many assets as I can and find everything possible, organize it really well, and hand that off to the people who do that work infinitely better than me. And I have pretty much no desire to be unbelievably involved in design things because I&#x27;m not good. I don&#x27;t know. I think my design philosophy is a lot different than what good design is to most people. What do you mean by that? easiest click. And like, a lot of people like it, like to look pretty, so I understand that. So I hand it off to the people, uh, that, that know what that looks like because I don&#x27;t. Um, I just, uh, I&#x27;m cool with like very usable. Um, and, uh, and yeah, that&#x27;s where I&#x27;m at. So the beautiful thing about being able to have those people in your pocket is being able to have the ability to let them shine their talents that, you know, they&#x27;re infinitely better than you at, uh, in some things like that. So my thing&#x27;s organization, so kind of getting those assets together and giving those individuals the capacity to succeed. So yeah, it&#x27;s always a blast. Let&#x27;s play- plan a Sunday, um, maybe next Sunday, um, maybe next Sunday we can, uh, we can get a guest on, or we can just talk about- let&#x27;s talk about Web3 and like catch up on news, um, or a little bit of both. So I like that.</p>
+<p id="s1378"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, cool.</p>
+<p id="s1378-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s, uh, let&#x27;s plan for it. Sundays, Sundays.</p>
+<p id="s1380"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1380s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:00 on YouTube (opens in a new tab)">23:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What is next Sunday? Let&#x27;s see.</p>
+<p id="s1382"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1382s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:02 on YouTube (opens in a new tab)">23:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, I don&#x27;t know.</p>
+<p id="s1383"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1383s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:03 on YouTube (opens in a new tab)">23:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, me either.</p>
+<p id="s1384"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1384s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:04 on YouTube (opens in a new tab)">23:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Let me see what I have in my calendar.</p>
+<p id="s1386"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1386s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:06 on YouTube (opens in a new tab)">23:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Let&#x27;s see. So I know September is going to get busy for me. The 23rd. Yeah. No, I should be cool. Yeah, it should be cool. Should be straight. Show. Big respect for not thinking you have to do everything yourself. Many feel like they have to. Good call out. Most devs-</p>
+<p id="s1407"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1407s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:27 on YouTube (opens in a new tab)">23:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I still feel like I have to do many things, and I&#x27;m handing things off is a challenge. But also, the thing about handing things off is you can&#x27;t just hand things off to people. Like, you need to set them up to succeed to your standards as well. Because it&#x27;s like, when you hand things off and you don&#x27;t set expectations well, and you&#x27;re frustrated, like, that&#x27;s something on you. And like, that&#x27;s something I still am challenged with many days of like giving the actual instructions of like what I actually want to see as the output. Yeah. When I am particular about it. Most of the time with some of these things, I&#x27;m not because I&#x27;m not the- the person I&#x27;m handing it off to is like a better judge of those things. But there&#x27;s other times where like I am handing something to someone to like give a service that I&#x27;m looking for at least a range of outputs in. And if I don&#x27;t kind of give that explanation, I think that is more on me than it is on the person. So like that&#x27;s super important. But, um, yeah.</p>
+<p id="s1463"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1463s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:23 on YouTube (opens in a new tab)">24:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Cool.</p>
+<p id="s1463-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1463s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:23 on YouTube (opens in a new tab)">24:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But yeah, ZaoStock, Zipball Games, those are the 2 things that I&#x27;m working on. I see. Not, not like very specific coding on that. It&#x27;s updates to all both of those brands. It&#x27;s bringing things together, like I said. It&#x27;s, um, cleaning up repos and bots. So yeah, delegation is something like I am really interested in creating like a flat organization. So it&#x27;s like, well, how does delegation really work? And like, how can we instead of delegating fully is like delegate responsibility of roles as opposed to me choosing like what specific things people are going to do to fulfill their roles. Handing off like a full, like, this is your job and you have these responsibilities and it&#x27;s your responsibility to decide what those roles are for delegating like that. Not just task, but like full-on like role, I guess. So that is like something that I&#x27;m unbelievably interested in, like diving deeper into like corporations and how you actually can&#x27;t level up into this next era of technology at that scale with the amount of bloat that&#x27;s been created. You have to just create something anew from the IP that&#x27;s been- and/or goodwill that&#x27;s been created already on your R&amp;D network side, and then really revamp the whole thing from that angle, as opposed to creating a way to completely transform your current business to the next model. It&#x27;s like you have to scrap everything and start fresh because it&#x27;s, um, I, I truly believe the next era of like successes, and someone just said this earlier today, maybe it was even Paper, is like how one interacts with their community and leveraging them to fulfill the explanation of their vision. And it&#x27;s the exact same thing as the delegation that I&#x27;m explaining, is like how can I give- like, is there an Onaji brand kit guide somewhere on the Onaji page where like if I want to make something that&#x27;s like I wanted this purple or pink, sorry, that&#x27;s out there. Where could I get it? Is there a place that I can capture that? And the ability to do that and make that as available for your fans is the most important thing individuals are gonna be able to do as more and more people start building their own software. It&#x27;s like, how can I hand my IP in a way using blockchain where I can monetize it actually? And the person can legally use it and not just spread around and people are copying and pasting it and using it for whatever they want. But it&#x27;s like, okay, like I actually wanna credit these artists. Being able to leverage all that&#x27;s gonna be the best artists are gonna be the ones who can like get their community on board with being on their team with, by rewarding people for like the capacity of sharing and supporting them, not only as like an individual parasocial relationship, but like an actual like- relationship back and forth where you&#x27;re kind of a team member, like an affiliate program that&#x27;s not just like Ponzi scheme, like bring people in to pay money and you get a very small portion of that money. But it&#x27;s like, okay, how can we grow our business together? And like, how can you at any fan level make a comment that&#x27;s actually going to get brought up through the ranks and like actually curated where it&#x27;s not just going to be like, okay, there&#x27;s a bunch of middle managers along the way to like actually get that comment to the person that needs to hear it. But like, okay, like I mean, it all comes down to customer service, I guess, in the end of the day. But I&#x27;m gonna leave on that. And I think that&#x27;s like, how can you do what good customer service for business is for your fans as an artist? And I think that&#x27;s the people that- the musicians, the artists that really leverage that are going to be the ones that are successful in this new age, whatever comes.</p>
+<p id="s1698"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1698s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:18 on YouTube (opens in a new tab)">28:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>1,000%. 1,000%.</p>
+<p id="s1703"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1703s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:23 on YouTube (opens in a new tab)">28:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, you guys can chat about this because I gotta, yeah, I gotta knock some of these things out. I think Push Server, everything that Paperhand is, is doing building-wise is really interesting. And like, I&#x27;m excited to dive in deeper with, with the coding side with him, Quan, some of these other folks. DCL, been talking about like different things we can do over there. So, um, yeah, it&#x27;s gonna be a big building month here before like the, that, that final promo month, uh, of, uh, Zao Stock in, uh, in September. But yeah, kind of building towards that promo, so it&#x27;s building the things for that.</p>
+<p id="s1736"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1736s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:56 on YouTube (opens in a new tab)">28:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Cool. W, man. W, man. I see Wolfie. What&#x27;s going on, family? Good to see you in the building, my guy. Nacho with the roll call. Good to see y&#x27;all, man. I see what we seeing. What we seeing on- that&#x27;s just, uh, Paper Hand.</p>
+<p id="s1749"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:09 on YouTube (opens in a new tab)">29:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;s what he&#x27;s talking about. Yeah, you guys should definitely chat with Paper Hand more about what he&#x27;s building. But with that, I&#x27;m off. Cheers. I can&#x27;t hear that.</p>
+<p id="s1759"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1759s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:19 on YouTube (opens in a new tab)">29:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh yeah, because I didn&#x27;t- I didn&#x27;t, uh, because you- we switched screen shares or whatever. But no, I</p>
+<p id="s1766"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:26 on YouTube (opens in a new tab)">29:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>saw</p>
+<p id="s1766-2"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:26 on YouTube (opens in a new tab)">29:26</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>you guys. Don&#x27;t be sad for it. Now we&#x27;re here, we&#x27;re here. That&#x27;s what that&#x27;s, uh- okay.</p>
+<p id="s1770"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1770s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:30 on YouTube (opens in a new tab)">29:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I see you have to open it up and then hide it.</p>
+<p id="s1773"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1773s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:33 on YouTube (opens in a new tab)">29:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah, a little StreamYard action.</p>
+<p id="s1777"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1777s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:37 on YouTube (opens in a new tab)">29:37</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, I got you. Cheers.</p>
+<p id="s1781"><a class="wt-at" href="https://www.youtube.com/watch?v=8nyh4VcMw84&amp;t=1781s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:41 on YouTube (opens in a new tab)">29:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>All right, G, good to see you. W ends. My guy Z&#x27;s going in. See you, Z, for sure, for sure. I was killing it, killing it. That&#x27;s what&#x27;s up. Icy said, I&#x27;ve been, uh, on a break from my project, but I&#x27;m off this week, so I&#x27;ll be working on it. Let&#x27;s go! Okay, okay. Nacho getting into the Campus Climb, changes to the Red Snake. I love to see it, I love to see it. What is the Campus Climb, family? Let&#x27;s dive in, let&#x27;s dive in. Campus Climb over here. Z, you want me to disconnect these joints? You want me to disconnect these joints, or are you good? You still going in? Campus Climb here, you know, we got some Onajis. Okay, Onajis underneath Campus Climb. To the right side of the screen right there is- Vibe coding game that we cooked up, Paper and Chat. So we built this. Shout out to my guy Nacho for that, for the idea, spread this idea. We got a cool little Twitch interactive game, so you guys get some extra points while you&#x27;re chatting and everything like that. So that&#x27;s a, it&#x27;s a cool little, it&#x27;s a cool little leaderboard action, another little leaderboard. We love some leaderboards over here for sure. I&#x27;m getting lunch, an Italian spot, but my signal&#x27;s terrible in here. That&#x27;s all good, that&#x27;s all good, Nacho Man. I hear you, I hear you with the signal woes. Um, Miles of the Dove, hey, we going in, we going in. So get into the Campus Climb, exclamation climb, and then you can also, uh, You can also update your, your characters, your animals, all that good stuff as well too. So, um, also don&#x27;t, don&#x27;t forget the pin chat. Pin chat at the top. Drop those hot takes in there. Hot takes in the Google Doc. We&#x27;re getting that in tomorrow. We&#x27;re gonna try something new. Yes, we&#x27;re gonna try something new. Google Doc tomorrow. Hot takes, unpopular opinions, all that good stuff. We&#x27;re gonna go through those tomorrow, 12 PM. Uh, PST, 12 noon PST tomorrow. Uh, definitely still starting tomorrow, starting the celebration for 365 tomorrow, 10 AM PST. So it&#x27;s gonna be a good time, it&#x27;s gonna be a good time. There we go, new climbers in the building. Boss, you gonna throw a couple hot takes in there? Let me know. These hot takes should be quite interesting. You are not- you&#x27;re not lying, you&#x27;re not lying. Oh word? Yeah, Nacho. Hey, throw some stuff in there, man. Tomorrow, 10 AM PST, let&#x27;s go. Javi, my guy in the building, it&#x27;s good to see you, family. What&#x27;s the word? What&#x27;s the word? You gonna try? All right, for sure, for sure. I&#x27;ll send- I can send it to you later as well, to the link. But, um, Javi, it&#x27;s good to see you, family. What you been cooking up? What&#x27;s going on? I am a hot take, man. You know, I say, hey, W Method, W Method. We need it on campus too. Uh, I closed the pin by accident. You&#x27;re all good. Let me drop it back in here. Let me see, let me drop it back in here one time. Let me update this title. Bang bang, we good. And I think we good here. Let&#x27;s see, let me text him real quick. Hold on, let me text him real quick. Let me see. Um, let me see. All right, how you said- I mean, it&#x27;s obsessed with icon SVGs and make you an SVG format right now. You know what, um, Hobby, me too. High key, high key, low key, me too. The, the Campus Climb on the side, that thing that&#x27;s moving and scrolling The Campus Climb, all of that, those graphics, you know, I made it, you know, in the pixelated type of vibe on purpose, but all of that is code SVG as well too, except for the actual animal characters. Probably I&#x27;ll use like Nano Banana or whatever to get the characters going. There&#x27;s a whole bunch of animals. I think there&#x27;s like, we like 80 animals or something plus now in there. So, you know, they&#x27;re all, they&#x27;re climbing. SVG so good. Yeah. Javi, that&#x27;s crazy that you say that SVG, um, SVG is going crazy because I, you know, I have a graphic design background. My graphic design background, I&#x27;m heavily, um, I&#x27;m heavily a vector artist, like heavily a vector artist. The, the Onajis that you see right here, they&#x27;re vector design. Um, the outputs for the actual NFTs are, uh, PNGs, but, um, but yeah, it definitely Vector design those, and yeah, I like I like I like math like that. I&#x27;m not gonna hold you. I like the math like that. Let&#x27;s see. All right, let&#x27;s let&#x27;s see. Help my guy out around.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="zaals-first-stream.html">Zaals first stream!</a></li>
+<li><a href="seven-days-til.html">7 Days Til ZAOstock</a></li>
+<li><a href="talking-zaostock-with-ohnahji.html">Talking ZAOstock with Ohnahji</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

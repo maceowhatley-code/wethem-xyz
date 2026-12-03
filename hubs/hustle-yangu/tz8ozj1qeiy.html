@@ -1,0 +1,685 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The host meets the solo founder of Minisend at a Web3 hub in Nairobi.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/tz8ozj1qeiy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="He Built His Own Crypto Payment Network in Africa · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="The host meets the solo founder of Minisend at a Web3 hub in Nairobi.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/tz8ozj1qeiy">
+    <meta property="og:image" content="https://i.ytimg.com/vi/tZ8oZJ1qEiY/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/tZ8oZJ1qEiY/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: He Built His Own Crypto Payment Network in Africa">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: He Built His Own Crypto Payment Network in Africa">
+    <title>He Built His Own Crypto Payment Network in Africa · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "He Built His Own Crypto Payment Network in Africa"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-02-15" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">He Built His Own Crypto Payment Network in Africa</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">He Built His Own Crypto Payment Network in Africa</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Money Moving</p>
+<button type="button" class="hub-play hub-thumb" data-v="tZ8oZJ1qEiY" data-t="He Built His Own Crypto Payment Network in Africa" aria-label="Play the video: He Built His Own Crypto Payment Network in Africa"><img src="https://i.ytimg.com/vi/tZ8oZJ1qEiY/hqdefault.jpg" alt="Thumbnail of the video: He Built His Own Crypto Payment Network in Africa" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The host meets the solo founder of Minisend at a Web3 hub in Nairobi. The founder explains that the mini app runs inside Base App and Farcaster and lets creators cash out USDC to M-Pesa, banks and mobile money in Kenya, Nigeria, Uganda and Ghana, and he shares usage figures, plans for payment links, and advice to build in public.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Sunday 15 February 2026.</p>
+<p>The founder of MiniSend tells how early experiments in tech turned into a startup building crypto payment rails that move money across borders.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>In recent years, Africa has seen a new wave of fintech companies, many of them built on crypto. But behind the headlines are individual builders often working quietly, trying to solve real payment problems. Today we meet a solo founder building on the Base ecosystem, a network that has increasingly supported developers across Africa, builders who start their companies with just a laptop. This is the story of Minisend.</p>
+<p id="s28"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=28s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:28 on YouTube (opens in a new tab)">0:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hey guys, uh, welcome back to Haseyangu Show, and I&#x27;m here at Web3 Clubs. I&#x27;m here to meet, uh, Chris. He&#x27;s building Minisend, so let&#x27;s go. Yo, yo, yo, what&#x27;s up?</p>
+<p id="s38"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=38s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:38 on YouTube (opens in a new tab)">0:38</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yo, my bro, what&#x27;s good?</p>
+<p id="s40"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=40s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:40 on YouTube (opens in a new tab)">0:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I&#x27;m good.</p>
+<p id="s40-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=40s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:40 on YouTube (opens in a new tab)">0:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>It&#x27;s good to see you, man.</p>
+<p id="s41"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=41s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:41 on YouTube (opens in a new tab)">0:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So this is the place?</p>
+<p id="s42"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=42s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:42 on YouTube (opens in a new tab)">0:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, this is the lab. Uh, this is Web3 Clubs. Yeah. Yeah, it&#x27;s great to have you guys today.</p>
+<p id="s47"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=47s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:47 on YouTube (opens in a new tab)">0:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Thank you, man. So what happens here? Because I can see a couple of devs up here. Cameraman, what&#x27;s happening around?</p>
+<p id="s54"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=54s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:54 on YouTube (opens in a new tab)">0:54</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so Uh, here at the Web3 Clubs, uh, it&#x27;s more of, um, mentorship and, uh, builders building in Web3.</p>
+<p id="s62"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=62s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:02 on YouTube (opens in a new tab)">1:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah.</p>
+<p id="s62-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=62s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:02 on YouTube (opens in a new tab)">1:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So this is where you get to learn all the fundamentals that, uh, you need to begin your Web3 journey. So personally, I begin my Web3 development journey here at the lab.</p>
+<p id="s72"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=72s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:12 on YouTube (opens in a new tab)">1:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And how did you start? How did you start? Like, how did you get into crypto, or how did you get into tech?</p>
+<p id="s78"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=78s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:18 on YouTube (opens in a new tab)">1:18</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, my journey has been one one of, uh, one of a row.</p>
+<p id="s83"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=83s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:23 on YouTube (opens in a new tab)">1:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s83-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=83s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:23 on YouTube (opens in a new tab)">1:23</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I can say, uh, because primarily I began in the space as a graphic designer.</p>
+<p id="s89"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=89s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:29 on YouTube (opens in a new tab)">1:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s89-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=89s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:29 on YouTube (opens in a new tab)">1:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I was doing graphic design for various, uh, blockchain ecosystems. Yeah. Began with working with guys from Arbitrum, um, did something with the Lisk guys as well.</p>
+<p id="s101"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=101s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:41 on YouTube (opens in a new tab)">1:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s101-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=101s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:41 on YouTube (opens in a new tab)">1:41</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And then finally did something with Base. So after then, I got curious a little bit.</p>
+<p id="s107"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=107s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:47 on YouTube (opens in a new tab)">1:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s108"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=108s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:48 on YouTube (opens in a new tab)">1:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>uh, decided to attend one of the workshop sessions that Arbitrum was having.</p>
+<p id="s113"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=113s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:53 on YouTube (opens in a new tab)">1:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s114"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=114s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:54 on YouTube (opens in a new tab)">1:54</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And then, um, I got introduced into now blockchain development. Um, after then, I had a few knowledge in terms of, um, Web2.</p>
+<p id="s123"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=123s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:03 on YouTube (opens in a new tab)">2:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s124"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=124s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:04 on YouTube (opens in a new tab)">2:04</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I was primarily a front-end dev by then.</p>
+<p id="s126"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=126s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:06 on YouTube (opens in a new tab)">2:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s127"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=127s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:07 on YouTube (opens in a new tab)">2:07</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Uh, so I leveraged that into now full-stack web development and then, uh, went ahead now to explore blockchain in depth.</p>
+<p id="s136"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=136s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:16 on YouTube (opens in a new tab)">2:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, interesting stuff. Yeah. So can you maybe like, uh, I know right now you&#x27;re building Minisend.</p>
+<p id="s141"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=141s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:21 on YouTube (opens in a new tab)">2:21</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s142"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=142s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:22 on YouTube (opens in a new tab)">2:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So what is Minisend?</p>
+<p id="s143"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:23 on YouTube (opens in a new tab)">2:23</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So Minisend is an off-ramp mini app on decentralized social-fi platforms.</p>
+<p id="s149"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s149-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So by decentralized social-fi platforms, I mean platforms like BaseApp and Farcaster. So it operates primarily as a mini app on those 2 platforms.</p>
+<p id="s159"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=159s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:39 on YouTube (opens in a new tab)">2:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s159-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=159s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:39 on YouTube (opens in a new tab)">2:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So that means it can operate on the web, it can operate as a mini app as well. And guys can access it at any time.</p>
+<p id="s166"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=166s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:46 on YouTube (opens in a new tab)">2:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When did you start like building Miniset, or what was your experience before Miniset? Because I used to see you used to post something called Zenlipa. What was Zenlipa?</p>
+<p id="s175"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:55 on YouTube (opens in a new tab)">2:55</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So, um, I started off my front-end development journey as a front-end lead at Zenlipa.</p>
+<p id="s184"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=184s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:04 on YouTube (opens in a new tab)">3:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s184-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=184s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:04 on YouTube (opens in a new tab)">3:04</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>so by then Zenlipa was still like, uh, still pivoting, like they were still figuring out where they should position their product. So I started off like as a front-end lead there and then ventured now into blockchain development like fully with Coinbase and then landed a few roles with Base as a Base ambassador at Base East Africa.</p>
+<p id="s209"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=209s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:29 on YouTube (opens in a new tab)">3:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s210"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=210s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:30 on YouTube (opens in a new tab)">3:30</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I think it&#x27;s within now that role that I got the opportunity to how Base works, their documentation, how you can explore like the various SDKs with Coinbase as well. Um, so here comes a period where there&#x27;s, um, a buildathon. So we had like a buildathon called Onchain Summer. So Onchain Summer was a buildathon that was tailored towards mini apps.</p>
+<p id="s235"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=235s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:55 on YouTube (opens in a new tab)">3:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When was that?</p>
+<p id="s235-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=235s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:55 on YouTube (opens in a new tab)">3:55</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>That was like last year around August. So being that, you know, I had already like gone through the documentation, documentation. I&#x27;m leading some couple of workshops on X, some broadcast sections. So I said, okay, let me curate something that, you know, I can submit for this hackathon, and then we can see what happens next. So I went ahead and built something that guys would use to easily cash out their USDC earnings, because by then Farcaster was dishing out weekly rewards to creators on Farcaster. who create like good content and then have good impressions. So I said, why not ship something that could easily help these guys cash out their earnings instantly to their banks? Because I was primarily focusing with guys in Nigeria. So here comes now the situation whereby I need to now find a PSP who can help me like do the cashouts in Nigeria and similarly to Kenya. So I reached out to one of my friends in Nigeria called DeFi Devil, that&#x27;s, uh, Elisha. So I got some, uh, some connections with guys in Paytrust. So that&#x27;s Chibi and the whole team, Mike. So they handed me like the APIs and I began building.</p>
+<p id="s312"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=312s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:12 on YouTube (opens in a new tab)">5:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nice.</p>
+<p id="s313"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=313s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:13 on YouTube (opens in a new tab)">5:13</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So that was the time when we had our first, uh, transaction on Minicent. That was around August 22nd. So we did that with Paycrest. Like, our first transaction in Nigeria was, uh, was submitted, or rather like made possible by Paycrest. So majorly, that, that&#x27;s it with regards to building Minicent on the first early days.</p>
+<p id="s335"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=335s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:35 on YouTube (opens in a new tab)">5:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. And right now, how many transactions have you guys handled?</p>
+<p id="s340"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=340s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:40 on YouTube (opens in a new tab)">5:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>We&#x27;ve done over 5K transactions on base.</p>
+<p id="s345"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=345s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:45 on YouTube (opens in a new tab)">5:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>5K transactions. And these 5K transactions, are they like distributed among a lot of people, or just, uh, as you know?</p>
+<p id="s352"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=352s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:52 on YouTube (opens in a new tab)">5:52</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>They&#x27;re distributed amongst guys in Kenya, Nigeria, Uganda, Ghana, and yeah, we are actually live in 4 countries right now. So that&#x27;s Kenya, Uganda, Nigeria, and Ghana.</p>
+<p id="s365"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=365s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:05 on YouTube (opens in a new tab)">6:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, nice. Is it possible I see like, uh, the behind the scenes, like what happens in your laptop? Like what do you see in your laptop? Of course.</p>
+<p id="s374"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=374s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:14 on YouTube (opens in a new tab)">6:14</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So these are, these are one of our orders dashboards. So it largely focuses on the kind of orders that we settle and those that we are able to complete. So you can see these are transactions for the whole of this month, and it&#x27;s a mixture of Kenya, Nigeria, Uganda, and Ghana. Interesting. Yeah.</p>
+<p id="s397"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=397s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:37 on YouTube (opens in a new tab)">6:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so how like does this work? Like, uh, do you have your own like, um, admin app as, uh, as the founder of, uh, of Miniyap, or how does it work? How do you see the transactions?</p>
+<p id="s412"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=412s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:52 on YouTube (opens in a new tab)">6:52</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So just the dashboard that I&#x27;ve just shown you guys is our orders dashboard. So I use that to, um, trace the kind of transactions that are coming in and out. Yeah. For all the, like, any transactions that I&#x27;ve gotten stuck at some point, I use that to track them.</p>
+<p id="s429"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=429s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:09 on YouTube (opens in a new tab)">7:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s430"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=430s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:10 on YouTube (opens in a new tab)">7:10</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>My providers also provide like personalized dashboards for their service providers. They say Paycrest, guys like Pretium.</p>
+<p id="s439"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=439s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:19 on YouTube (opens in a new tab)">7:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s440"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=440s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:20 on YouTube (opens in a new tab)">7:20</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so I&#x27;ve used the 2 for the longest right now, and they&#x27;ve proved to be pretty much, pretty much stable and dependable. Yeah,</p>
+<p id="s449"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=449s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:29 on YouTube (opens in a new tab)">7:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah, interesting, interesting. Actually, let me see how Minisend looks on phone. So let me go to-</p>
+<p id="s456"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=456s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:36 on YouTube (opens in a new tab)">7:36</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>You can just check out app.minisend.xyz.</p>
+<p id="s460"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=460s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:40 on YouTube (opens in a new tab)">7:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, actually- so this is Minisend. So let&#x27;s see Minisend how- so minisend.xyz. X to Z. So let me- oh nice. So this is an Nissan. So there&#x27;s a launch app option here. Yeah, start home from, pay with USB-C.</p>
+<p id="s498"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=498s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:18 on YouTube (opens in a new tab)">8:18</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>But you have to connect your wallet first.</p>
+<p id="s501"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=501s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:21 on YouTube (opens in a new tab)">8:21</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, I have to connect wallet. So let me try</p>
+<p id="s504"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=504s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:24 on YouTube (opens in a new tab)">8:24</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Coinbase wallet, or you can just sign up. Just say sign up.</p>
+<p id="s508"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=508s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:28 on YouTube (opens in a new tab)">8:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, sign up.</p>
+<p id="s508-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=508s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:28 on YouTube (opens in a new tab)">8:28</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, because probably don&#x27;t have a Coinbase account, so it will create for you a smart account with this where you can send your funds and, uh, it will directly reflect your USDC.</p>
+<p id="s519"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=519s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:39 on YouTube (opens in a new tab)">8:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think- can I connect with the Base app?</p>
+<p id="s522"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=522s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:42 on YouTube (opens in a new tab)">8:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, you can. If you have Base app, then you can use our mini app on Base app actually. Just open your base up. Yeah, just open your base up and then go into base mode.</p>
+<p id="s541"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=541s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:01 on YouTube (opens in a new tab)">9:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So this is my base up.</p>
+<p id="s552"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=552s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:12 on YouTube (opens in a new tab)">9:12</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so once it&#x27;s up. Go to the search bar.</p>
+<p id="s555"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=555s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:15 on YouTube (opens in a new tab)">9:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yes, sir.</p>
+<p id="s556"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=556s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:16 on YouTube (opens in a new tab)">9:16</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Then just search, uh, Minisend.</p>
+<p id="s568"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=568s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:28 on YouTube (opens in a new tab)">9:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So this is Minisend, uh, Minisend.</p>
+<p id="s570"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=570s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:30 on YouTube (opens in a new tab)">9:30</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So you say under Apps, let&#x27;s go under Apps, then you click on that. Yeah, so that&#x27;s Minisend on BaseApp. So just say save Minisend.</p>
+<p id="s587"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=587s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:47 on YouTube (opens in a new tab)">9:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Save Minisend.</p>
+<p id="s588"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=588s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:48 on YouTube (opens in a new tab)">9:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, say add. Yeah, and then you can begin now cashing out your stuff.</p>
+<p id="s593"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=593s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:53 on YouTube (opens in a new tab)">9:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So then from here I can be able to cash out from, uh,</p>
+<p id="s597"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=597s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:57 on YouTube (opens in a new tab)">9:57</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>directly from BaseApp to your M-Pesa.</p>
+<p id="s600"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=600s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:00 on YouTube (opens in a new tab)">10:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And also I can connect with- what about apps like Zora?</p>
+<p id="s603"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=603s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:03 on YouTube (opens in a new tab)">10:03</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, for apps like Zora, we they currently don&#x27;t really support mini apps. So Base App in itself is like a clone of Zora because you can easily buy creator coins from other creators&#x27; content. So that&#x27;s one thing that Base is currently, um, really bullish on. So guys can earn, they can trade, they can, um, tip from within the same app. That&#x27;s Base App. So Base App is normally more of like an everything app that you can trade, you you can post, you can earn, you can cash out. Any single thing that you can do in crypto, you can simply do it still on, on BaseUp.</p>
+<p id="s639"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=639s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:39 on YouTube (opens in a new tab)">10:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting, interesting. I want to hear other people&#x27;s opinion about ManySend, and I have my friend Lance here. So please introduce yourself.</p>
+<p id="s647"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=647s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:47 on YouTube (opens in a new tab)">10:47</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Definitely. Hey y&#x27;all, how&#x27;s it going? I&#x27;m Lance, I&#x27;m the CEO of Surreal. I&#x27;ve known Chris for a couple years now, and it&#x27;s crazy how convenient ManySend is. I&#x27;m able to use M-Pesa and I don&#x27;t even need a Safaricom line. Yeah,</p>
+<p id="s661"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=661s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:01 on YouTube (opens in a new tab)">11:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah.</p>
+<p id="s661-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=661s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:01 on YouTube (opens in a new tab)">11:01</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Um, I&#x27;ve used it quite a few times since I&#x27;ve been in Kenya for like paying for food, uh, and things like that, and it&#x27;s fast, it&#x27;s efficient.</p>
+<p id="s670"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=670s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:10 on YouTube (opens in a new tab)">11:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s671"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=671s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:11 on YouTube (opens in a new tab)">11:11</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>doesn&#x27;t give me any issues.</p>
+<p id="s671-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=671s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:11 on YouTube (opens in a new tab)">11:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I also understand you&#x27;re building your own stuff that is serial. Yes. So what&#x27;s your opinion as a, as a builder of serial?</p>
+<p id="s679"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=679s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:19 on YouTube (opens in a new tab)">11:19</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, yeah. So my opinion on Minisend is that it&#x27;s clean. I know that we&#x27;ve talked about new features coming out. So for example, more options for different currencies, different chains. I know that all these things are coming, but just from what I&#x27;ve seen so far, it&#x27;s an amazing start.</p>
+<p id="s697"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=697s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:37 on YouTube (opens in a new tab)">11:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What are other use cases of Minicent?</p>
+<p id="s700"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=700s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:40 on YouTube (opens in a new tab)">11:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so some of the use cases that we are planning to roll out soon in our V2 is Minicent payment links. So with payment links, we&#x27;ll be able to help businesses invoice their customers, pay recurrent subscriptions. If it&#x27;s something to do with, you know, like you want to pay $200 for a platform that charges you monthly, then you can easily do that with our payment links. So that means we&#x27;ll be going B2B.</p>
+<p id="s731"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=731s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:11 on YouTube (opens in a new tab)">12:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s732"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=732s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:12 on YouTube (opens in a new tab)">12:12</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And that will also foster for more traction. on our platform as well. Um, and the cool thing about this would be that we&#x27;ll be introducing also cross-chain stablecoin support. So with cross-chain stablecoin support, guys would- will be able to pay with USDT, USDC on any chain, and we&#x27;ll be able to settle that on Base.</p>
+<p id="s753"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=753s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:33 on YouTube (opens in a new tab)">12:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, uh, tell me about the relationship between Base and Unisend.</p>
+<p id="s758"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=758s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:38 on YouTube (opens in a new tab)">12:38</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so Primarily, we are pivoting with Base because Base has got the distribution, it supports builders. And with regards to, if it matters, builder support, you&#x27;re able to get a mentor who is able to guide you in terms of how you can ship your app to be something that people can use and enter the global market. In terms of grants, so they can support you with retroactive grants that are normally something that happens, it happens like in batches, I can say. So it&#x27;s majorly something that happens to those who consistently build and ship on Base. And if you&#x27;re driving content on-chain, you&#x27;re driving users on-chain, you&#x27;re able to be as part of one of the people who can get the grants here. Yeah, I think something that most guys actually are not aware is that I&#x27;m building Minisend as a solo founder.</p>
+<p id="s821"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=821s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:41 on YouTube (opens in a new tab)">13:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s822"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=822s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:42 on YouTube (opens in a new tab)">13:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I&#x27;ve been building now for 6 months and I can&#x27;t really say that we are depending on Base for financial support all through our building phase, but at least they think about how they can support builders during every single stage that you are with your product. So I think that&#x27;s really awesome. That&#x27;s really something that&#x27;s key with regards to supporting builders in the Web3 ecosystem and generally guys shipping cool mini apps, cool apps on chain. I think largely myself, what I can really count and really give credit to Base is the kind of distribution that they&#x27;ve given us in terms of now us being able to ship our mini app on BaseApp and getting featured as one of the mini apps on BaseApp that&#x27;s really driving people on-chain. So I think with regards to distribution, that&#x27;s the main challenge that most builders face. You can build a really cool dApp today. You can build a really cool platform today. But if you don&#x27;t have access to the first 100 users, the first 20 or 50 users, which can actually give you feedback regarding how your app works, regarding what you should improve on, then I think that&#x27;s a huge challenge. So getting a point where you can start off, get feedback from a community that&#x27;s willing to support a builder is really key. And I think Base has been able to provide that.</p>
+<p id="s906"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=906s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:06 on YouTube (opens in a new tab)">15:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, and also I see like people like Jesse, uh, that is, uh, Jesse is, he, is he the- Yeah,</p>
+<p id="s913"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=913s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:13 on YouTube (opens in a new tab)">15:13</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>he&#x27;s the builder001 at Base. Like, he&#x27;s of course the founder of Base.</p>
+<p id="s918"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=918s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:18 on YouTube (opens in a new tab)">15:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, like he supports, uh, people building on Base a lot. Yeah, and also I noted like, uh, Base is not just supporting MiniSend here in Africa, they are supporting other people who are building mini hubs.</p>
+<p id="s931"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=931s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:31 on YouTube (opens in a new tab)">15:31</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, of course.</p>
+<p id="s932"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=932s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:32 on YouTube (opens in a new tab)">15:32</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And by the way, just to confirm, when you say mini app, what does it mean?</p>
+<p id="s937"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=937s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:37 on YouTube (opens in a new tab)">15:37</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So when I talk about mini apps, think about it as widgets. So the same way you can be having widgets on your phone is the same way you can have like an app that works within another app. So think about it as the early days when we had Opera Mini and you could access Facebook from within, you could access Google, access apps like Betika. So the same way on decentralized social fi platforms like Farcaster and BaseApp, they have a way in which a builder can build a mini app with regards to like their documentation and their SDK. So once you ship that, it gives you that access to the first primary users that can test, give feedback, use it on a daily basis, and you know, you can gain traction from there.</p>
+<p id="s985"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=985s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:25 on YouTube (opens in a new tab)">16:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. And what about now when it comes to a time maybe you get a lot of users and you want to go solo? Maybe you want your app now to be on Play Store.</p>
+<p id="s998"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=998s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:38 on YouTube (opens in a new tab)">16:38</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So it&#x27;s something that we&#x27;re thinking about, but I think we primarily pivoted using BaseApp and Farcaster because that&#x27;s where our user base is. Because I mentioned before that Minisend is built for creators building on-chain. So it&#x27;s built to create this bridge, to bridge the gap between crypto and fiat. That is the gap between crypto and local currency.</p>
+<p id="s1021"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1021s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:01 on YouTube (opens in a new tab)">17:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That is basically off-ramping.</p>
+<p id="s1022"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1022s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:02 on YouTube (opens in a new tab)">17:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, basically off-ramping. So in a layman&#x27;s language, you talk about converting USDC to local fiat, like, you know, Kenyan shilling, GSH, NGN. So all these currencies. So the reason as to why we used Farkast and BaseUp is because this is the platforms where these creators get to create content and they earn and get paid from there. But with regards to guys who just want to use our mini app or our app with regards to Aframping, we&#x27;re thinking of creating like another Android and iOS version of Minicent that guys can also use on the side. Yeah.</p>
+<p id="s1057"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1057s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:37 on YouTube (opens in a new tab)">17:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And also I see that Beez is betting a lot on the creator economy.</p>
+<p id="s1063"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1063s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:43 on YouTube (opens in a new tab)">17:43</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1063-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1063s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:43 on YouTube (opens in a new tab)">17:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Because of course they launched the Beez app and the way I see it working, it&#x27;s more like now you can post anything. And now you can make money out of that post. And that&#x27;s how you guys comes in. Like now this creator&#x27;s money, you can be able to off-ramp it to your M-Pesa or even maybe other, other banks accounts.</p>
+<p id="s1084"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1084s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:04 on YouTube (opens in a new tab)">18:04</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1085"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1085s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:05 on YouTube (opens in a new tab)">18:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting.</p>
+<p id="s1085-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1085s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:05 on YouTube (opens in a new tab)">18:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>True, true. Yeah. So you can, you see the same way we have guys earning on TikTok, earning on Instagram on their posts. We are having that still on Chain, but I think what we&#x27;re having on Chain is really superb. And it&#x27;s a huge game changer because you can&#x27;t really compare what you get to earn on a single post on Base app with what you earn monthly on TikTok. So this is something that it&#x27;s really impactful with regards to the creator economy. And another reason as to why Base is really betting on the creator economy right now is because creators bring that traction on chain. They amplify what you&#x27;re building, they amplify what&#x27;s happening in the ecosystem.</p>
+<p id="s1128"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1128s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:48 on YouTube (opens in a new tab)">18:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1129"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1129s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:49 on YouTube (opens in a new tab)">18:49</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And they help you get that visibility that you need. for your app or for your platform. So this is the reason as to why even us at Minisend, we are so much bullish on the creator economy and how we can help them cash out their earnings. So maybe just to maybe reiterate on that once again is that we are currently doing cashouts in Nigeria. So we are doing this in Nigeria to 30+ banks. So we partnered with various payments providers in Nigeria and we&#x27;re doing this to 30+ banks in Nigeria. Um, same thing happening here in Kenya. We&#x27;re doing it with M-Pesa. We&#x27;re doing it in Ghana with mobile money, um, Airtel Money, I mean, um, Vodafone and MTN. Same thing in Uganda as well. So we are really betting on the creator economy because we&#x27;re seeing the potential that lies there.</p>
+<p id="s1174"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1174s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:34 on YouTube (opens in a new tab)">19:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So what about like, um, why do you think Visa has decided to invest a lot in Africa? Because I&#x27;ve seen them support African builders from all over Africa, from Nigeria, Kenya, South Africa.</p>
+<p id="s1189"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1189s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:49 on YouTube (opens in a new tab)">19:49</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1190"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1190s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:50 on YouTube (opens in a new tab)">19:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why is this?</p>
+<p id="s1190-2"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1190s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:50 on YouTube (opens in a new tab)">19:50</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So majorly what I&#x27;d attribute to this is the kind of traction and the kind of user base that we have currently in Africa. So we have lots and lots of builders. And when I say builders, I also include creators in this because guys who are building on-chain from Nigeria, from Kenya, from Southern Africa, these are guys who have like really cool dApps, really cool ideas that need support. And thinking about what Base&#x27;s mission and vision is, is to create a global on-chain economy that fosters for freedom and traction that can support people globally. So the reason as to why this is happening is because they&#x27;re seeing the potential that lies in Africa and how they can use that to their leverage. And at the end of the day, everyone gets to be supported and get a billion people on-chain.</p>
+<p id="s1245"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1245s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:45 on YouTube (opens in a new tab)">20:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Currently, how many volumes have you guys moved on Minisend?</p>
+<p id="s1250"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1250s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:50 on YouTube (opens in a new tab)">20:50</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, so we&#x27;ve been on beta for like now 6 months and, um, we have a current user base of around 1.2K users. But out of that, we have around 800 of them being active on the platform. And then our retained users that, you know, like they&#x27;re consistently transacting every single day. We have around 600 of them. Um, so with that, we&#x27;ve moved around $155K USD in the 6 months, uh, that we&#x27;ve been on Beta. And, um, I think our growth rate, our growth rate is currently like really doing well. We&#x27;re having 20.3% growth rate every single week. And with this, I&#x27;m seeing Minisend actually going global really soon.</p>
+<p id="s1295"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1295s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:35 on YouTube (opens in a new tab)">21:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So where do you see it in the next 5 years?</p>
+<p id="s1300"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1300s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:40 on YouTube (opens in a new tab)">21:40</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, I think now that we are still pivoting and of course we are using BaseUp and all these decentralized social-fi platforms to at least get our first 2K, 5K users.</p>
+<p id="s1313"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1313s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:53 on YouTube (opens in a new tab)">21:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1314"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1314s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:54 on YouTube (opens in a new tab)">21:54</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I&#x27;m seeing Minicent to be a global, a global platform for creators who are earning on these platforms. So I think in the next 2, 3, 5 years we should be one of the leading creator platforms that, you know, facilitates all these off-ramps globally.</p>
+<p id="s1332"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1332s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:12 on YouTube (opens in a new tab)">22:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, interesting. So what can you say like success looks like to you, like for Minicent?</p>
+<p id="s1339"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1339s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:19 on YouTube (opens in a new tab)">22:19</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, success would be probably having a full team that&#x27;s able to keep the Minicent momentum going, us scaling into other global countries because currently we are working just within Africa. We&#x27;re doing off-ramps just within Africa. And of course, getting some funding soon. We&#x27;ll be raising, um, really soon, probably in the next 6 months. But at the moment, we&#x27;re still bootstrapping using our revenue, and that has been working really perfectly for us. And yeah, I think that would look like success for us.</p>
+<p id="s1378"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1378s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:58 on YouTube (opens in a new tab)">22:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ah, interesting. So what can you tell founders, one is other than now the advice, There are people who are seeing like, you know, there are opportunities in this. Maybe these people are builders. Uh, what can you tell them? Like, what do they need to do like to, to be able to build a mini app like you or to do what you&#x27;re doing to get the support, uh, this is giving out there? What is the puzzle?</p>
+<p id="s1403"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1403s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:23 on YouTube (opens in a new tab)">23:23</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah. And I first of all say that starting off is something that&#x27;s really, really, really impactful. Like just Starting what you have in mind. Like if it&#x27;s an idea that you have, just begin building it and build in public because with building in public, you get direct feedback from users and from your community. And with regards to Base, Base will always get to support you at any point in your product, whether it&#x27;s an MVP, it&#x27;s still an idea, Base will get to support you. And don&#x27;t build for the hype. Don&#x27;t build because right now we have a whole trend of mini apps going on on Base chain. We have probably something going on on Celo, on Lisk, and all these other chains. Build because you want to provide value. Build because you know that this is solving a real pain point for some users out there. And even if you already have an MVP, this is a common mistake that most founders normally make. We go ahead to build a whole infra, a whole product, yet we haven&#x27;t really talked with users to know what really affects them and what&#x27;s the real problem that they face every single day. Because I feel like it&#x27;s not normally an issue to do with what problem is currently there in the society, it&#x27;s how frequently do they face that problem. Because if someone can&#x27;t use your platform on a daily basis, or let&#x27;s say after 3 or 72 hours, then it&#x27;s really not solving anything for them. So just get started, build in public, make sure you build to provide value, and Base will always be there to support you. Yeah.</p>
+<p id="s1503"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1503s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:03 on YouTube (opens in a new tab)">25:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nice. Interesting, man. Thank you for creating the time.</p>
+<p id="s1506"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1506s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:06 on YouTube (opens in a new tab)">25:06</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, of course.</p>
+<p id="s1508"><a class="wt-at" href="https://www.youtube.com/watch?v=tZ8oZJ1qEiY&amp;t=1508s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:08 on YouTube (opens in a new tab)">25:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peace out.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="kddnynmcci0.html">QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD</a></li>
+<li><a href="z5lkxokx0y8.html">He Quit Law School and a 500k job to a startup</a></li>
+<li><a href="01dnjrco1fa.html">Why Your Bank Can&#x27;t Move Money Like This</a></li>
+<li><a href="5qrdnfzrvfk.html">Crypto Revolution in Africa</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

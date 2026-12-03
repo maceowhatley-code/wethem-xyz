@@ -1,0 +1,580 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ben Wepundi explains Payd, a wallet that lets freelancers receive local and international payments in one place and track irregular income.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/kddnynmcci0">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="Ben Wepundi explains Payd, a wallet that lets freelancers receive local and international payments in one place and track irregular income.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/kddnynmcci0">
+    <meta property="og:image" content="https://i.ytimg.com/vi/kDdNyNmcCI0/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/kDdNyNmcCI0/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD">
+    <title>QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-03-21" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Money Moving</p>
+<button type="button" class="hub-play hub-thumb" data-v="kDdNyNmcCI0" data-t="QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD" aria-label="Play the video: QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD"><img src="https://i.ytimg.com/vi/kDdNyNmcCI0/hqdefault.jpg" alt="Thumbnail of the video: QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Ben Wepundi explains Payd, a wallet that lets freelancers receive local and international payments in one place and track irregular income. He recounts 66 rejected funding applications before a Mozilla grant, the lessons from two earlier startups in student housing and farming, why he left a well-paid job, and the licensing and capital hurdles facing a young Kenyan fintech.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Thursday 21 March 2024.</p>
+<p>An interview with the CEO of the Kenyan fintech startup Payd, about leaving a job and 66 rejections before funding.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=kDdNyNmcCI0" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Before we landed Mozilla, I remember Mozilla was like our 67th application. We had done 66 other applications. Talk of grants, angel funding, sending emails to angel investors. Mozilla was our 67th, and even that, that acceptance was not like, good, we&#x27;re giving you money now. It was like, you have to pitch, compete with other, I think, 100 startups, and then from that point compete with other 15 startups, then compete with other 5 startups, and then we&#x27;ll give 3 of you cash.</p>
+<p id="s27"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=27s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:27 on YouTube (opens in a new tab)">0:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Kenya stands at the forefront of Africa&#x27;s leading startup landscape, boasting a wealth of entrepreneurial talent. Today, we delve into the story of Ben Wepundi, a 21-year-old fintech trailblazer who secured funding from Mozilla for his startup, Paid. Don&#x27;t forget to hit the subscribe button and stay tuned for more captivating business narratives from across Africa.</p>
+<p id="s50"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=50s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:50 on YouTube (opens in a new tab)">0:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I always say the best startup ideas or the best, you know, startups are built out of personal experience, and that was the case for us at Paid. Paid. Um, Japheth, Diana, and I, my co-founders, um, have been freelancing for a long time, right? And one of the key challenges we face, one of the things we realized, you know, beyond getting jobs, um, you know, platforms being locked, etc., was the fact that income from freelancing is highly unstructured. You don&#x27;t know when your next gig is coming or your next payment is coming. Now that becomes a problem because if you don&#x27;t know when your next payment is coming, it makes it hard for you to track how much you&#x27;re making, right? Because at the end of the year, at the end of the day, you&#x27;re also receiving payments from multiple channels. So today you&#x27;ll get a client who will pay you by M-Pesa, tomorrow another one will pay you by bank, another one will pay you via PayPal. Now when you have your money all over, again makes it hard for you to track your income. If you can&#x27;t track your income, you don&#x27;t know how much you&#x27;re making. If you don&#x27;t know how much you&#x27;re making, you can&#x27;t save, you can&#x27;t invest, you can&#x27;t budget. Even talk of pension, you decide you want to retire from freelancing, you can&#x27;t, you can&#x27;t make a plan for your money. And so Where Paid comes in is number one, we help gig workers receive payments easily, both locally and internationally. So basically, we&#x27;re building infrastructure to enable gig workers get paid via local payment rails and by international payment rails. So I talk of payment, uh, payment rails like Cash App, you know, from outside the country, um, into one wallet. Um, one wallet because we&#x27;re able to aggregate their income and make them- give them a platform to track how much they&#x27;re making over time and understand their finances better.</p>
+<p id="s144"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=144s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:24 on YouTube (opens in a new tab)">2:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Like many Kenyan entrepreneurs, Ben&#x27;s journey into tech began with a departure from his initial career path.</p>
+<p id="s151"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=151s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:31 on YouTube (opens in a new tab)">2:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I joined Koia to study law. I&#x27;m a student of law. In high school, I was like, I was an avid debater. I love debate. I love history. I loved history. I got an A in history, and I knew law was like the path I wanted to take. But then in Form 3, Form 4, I got introduced into tech, learned, you know, learned HTML and CSS. So when I got into campus and, you know, campus wasn&#x27;t going as I expected, I decided to dive into tech. Went through Moringa School, went through Powerline Project, and I decided that, you know, tech is where I really want to be.</p>
+<p id="s185"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=185s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:05 on YouTube (opens in a new tab)">3:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So when did you join Moringa School?</p>
+<p id="s187"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=187s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:07 on YouTube (opens in a new tab)">3:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I joined Moringa School in 2022.</p>
+<p id="s193"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=193s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:13 on YouTube (opens in a new tab)">3:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Surprisingly, Ben&#x27;s first job experience diverged from the realm of technology.</p>
+<p id="s201"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=201s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:21 on YouTube (opens in a new tab)">3:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I think it- at that point, I wasn&#x27;t necessarily looking for employment. I have never been a fan of employment for some reason. Maybe it&#x27;s because I&#x27;ve been, I&#x27;ve been a startup founder for a while. I, I did a lot of freelancing jobs during and even after my time at Moringa. Um, I think one of the things that helped me, um, sort of just thrive in that direction and just be comfortable with this is the fact that I build in public. Like, everything I do, I put out there. And so that, like, makes it easy for me to get gigs. When you have gigs continuously, you do really need to get a job? Probably not. But then I landed my first job at PLP, um, in December of 2022. It wasn&#x27;t even a tech job. I was- I was- I joined PLP as a social media manager and graphic designer because that is something else I was also doing at, uh, you know, on the side. Um, my next big or formal job was, um, mid of last year, around, around April, May, when I joined a company in the US as an AI engineer. It was a research company called Precision Consulting, so they do statistical analysis and research. So I was basically building tools to sort of make their work easier and just like enable their day-to-day processes. So leveraging AI to just transform, you know, their work, their internal work processes, and also packaging those into tools that can be used externally and like</p>
+<p id="s285"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=285s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:45 on YouTube (opens in a new tab)">4:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Securing funding for Paid was no walk in the park. Ben and his team faced numerous rejections before finally receiving support.</p>
+<p id="s293"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=293s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:53 on YouTube (opens in a new tab)">4:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because you&#x27;re not only solving- besides, so for instance, in the case of Paid, we&#x27;re not only solving payments for freelancers, we&#x27;re also figuring out how to navigate an already sort of hard ecosystem, right? There&#x27;s no free-flowing capital. You can&#x27;t raise cash with an idea. Um, like you can do in the West. So it was, it was, it was hectic before we landed Mozilla. I remember Mozilla was like our 67th application. We had done 66 other applications, talk of grants, angel funding, sending emails to angel investors. Mozilla was our 67th, and even that, that acceptance was not like, good, we&#x27;re giving you money now. It was like, you have to pitch, compete with other, I think, 100 startups and then from that point compete with other 15 startups, then compete with other 5 startups, and then we&#x27;ll give 3 of you cash. Um, so it was, it was hectic. Um, but I think one of the things that helped us is the fact that number one, this is not my first time. This is my third startup. I&#x27;ve built Easy House and Store Fresh before. Both of them didn&#x27;t quite work. I call them learning experiences, not failures. Um, but that the experience you get as, as like you build continuously is it&#x27;s invaluable and it can&#x27;t be taught in any school. So that really helped us, you know, right from how do you package your product, how do you package your value proposition, how do you package, um, you know, how do you package your pitch, how do you present your product out there to, you know, potential investors. And yeah, so, um, we, we did the first round, um, proceeded, second round proceeded, and then we did the final round at the Mozilla Mradi Festival that was held in Karura. Is it in Karura? Aburetum, sorry, in Aburetum. Then we won and we got the cash.</p>
+<p id="s394"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=394s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:34 on YouTube (opens in a new tab)">6:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Prior to Paid, Ben embarked on 2 other startup ventures that did not achieve success.</p>
+<p id="s401"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=401s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:41 on YouTube (opens in a new tab)">6:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>My first startup was Easy House. I started Easy House at 17, just like right after high school. The whole idea was, so when I was joining campus, there was a whole challenge of where do I find accommodation. I was at Kwaia. So your options are, um, you know, you either stay at the few hostels around or you go to Rongai. When you talk of Rongai, how do I go and start looking for a house in Rongai? I&#x27;ve just come from Kakamega. I don&#x27;t know, I don&#x27;t know Nairobi at that time, right? So I decided to get into, like, with a couple of friends, just getting to building a solution for number one, students to book accommodation, to find and book accommodation. Um, as we are building that, we realized that property owners also had like a challenge in terms of managing their properties. So how do I receive rent? How do I keep track of the rent I&#x27;m receiving? How do I just generally manage my properties, right? And so I have always had a thing for fintech. So we got into building that complete package of you can book and you can search and book, you know, for an apartment, and property owners can receive payments for their apartments and manage the apartments on this platform. Why we didn&#x27;t go ahead with Fade- with the- sorry, Easy Easy House is because, and this is I think a lesson that very many founders need to- anyone who&#x27;s getting into the startup space needs to learn- founder-market fit. Um, we were a team of 5 and none of us had like any experience at all in like the real estate market. We all had like very diverse, um, you know, one of us was in fintech. Yes, he had an understanding of how, you know, payment systems work. And the rest of us were just students, like campus students. Now the challenge with that is if you don&#x27;t have domain expertise, or at least you don&#x27;t have anyone in your team with domain expertise in what you&#x27;re building for, is you can&#x27;t understand fully how to, number one, navigate that ecosystem. Number two, you are not the primary customer of the product you&#x27;re building, so you don&#x27;t understand the product from a customer perspective. it is possible to build, you know, against those odds, I agree, but then it becomes 10 times harder because you have to learn- you have to literally learn the ecosystem from ground up. Now for us, that, uh, for Easy House, um, that was- you have to understand, number one, how property management works. You have to understand the relationship between the property owner, the agency, the caretaker, the agent, the property manager. There are just too many people in this ecosystem. And, and you also have to understand how reach these people and speak their language, right? Now that became a challenge because we were doing a lot of learning and, and so little building, to the extent that, you know, the market became flooded, right? We have lots of other players doing the same thing right now. We have the likes of Silku, um, you know, RentEasy, RentHouse, etc. And so we just realized that it was not the right space for us. And again, founder lesson number 2: Just knowing when to give up is- it&#x27;s a thing, right? It&#x27;s a thing on its own. And so we just decided to, you know, pursue our own different paths. Yeah.</p>
+<p id="s582"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=582s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:42 on YouTube (opens in a new tab)">9:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So what about the second one?</p>
+<p id="s583"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:43 on YouTube (opens in a new tab)">9:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So the second one was really interesting. Um, it was called StoreFresh. Uh, so StoreFresh was, uh- I met the founders of StoreFresh, that is Charles and Ivy, at, um, a pitch competition while I was pitching Easy House. And we became friends from that point, friends to this date. Store Fresh was, uh, we did a lot of things, like we tried to do a lot of things, but essentially we&#x27;re just trying to make farming profitable for the smallholder farmer. Um, for Store Fresh, we didn&#x27;t have a problem with, uh, you know, founder market fit because we&#x27;re all children of smallholder farmers. Like, we&#x27;ve been in the farm ourselves, we&#x27;ve seen how produce moves, we understood the market. Um, but then the biggest challenge with Store Fresh was We even got funding. We got funding from Kenya Climate Innovation Center and some other, you know, international grants. The biggest challenge with Store Fresh was that we, we just couldn&#x27;t quite figure out the business model, primarily because we are building for something we&#x27;re passionate about, yes, but it&#x27;s, it&#x27;s, it&#x27;s an industry that requires- trying to find the right words- it&#x27;s an industry that requires a different set of solutions, right? You can just build software for farmers. It doesn&#x27;t work like that because how are these farmers going to interact with this software? If you talk about USSD and, and, you know, shortcodes, they are expensive. The farmers don&#x27;t have the purchasing power to, you know, access these services. So what it requires to build such a solution for farmers, you know, say a solution for farmers to be able to sell their produce, a solution for farmers to be able to aggregate their produce, a solution for farmers to be able to, you know, get paid and get BNPL services. It&#x27;s massive, right? And it&#x27;s- it requires- it requires- it requires a lot of resources and just a different understanding and a different kind of patience in terms of, like, you know, understanding the ecosystem. We&#x27;ve seen other people try and we&#x27;ve seen how it&#x27;s going. seen people raise millions, millions of dollars and try to build for that space, and it&#x27;s, it&#x27;s a very hard space. And so again, we just realized that we were beyond our reach. Beauty- the beauty of SoFresh is for most of us it was our second time, uh, you know, building a startup. And so we already sort of built that building maturity, the best way I can put it. And, and I think the 3 of us have all gone to like build successful startups Um, I consider Paid a successful startup. So there&#x27;s me running Paid, there&#x27;s my friend Charles. Charles is running Rethread Africa. They&#x27;ve won, they&#x27;ve won like lots of grants out of competition. They&#x27;re building, they&#x27;re building sustainable materials, so like material that is sustainable, that is not- it&#x27;s climate friendly. Um, Ivy is in, is in, is in the social capital space. She&#x27;s doing very well as well. So yeah, um, that was, that was StoreFresh. I call them learning experiences because I think what we&#x27;ve been able to do in 1 year at Paid is what we were not able to do in like 3 years at, um, at 3+ years at EasyHouse and in like 2 years at StoreFresh. And, and that is simply because we like carried the lessons that we, you know, we got from the other 2 startups into Paid and we used that to make it work.</p>
+<p id="s774"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=774s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:54 on YouTube (opens in a new tab)">12:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>With an increasing number of startups in Kenya focusing on financial technology, Questions arise about market saturation versus demand for innovation.</p>
+<p id="s785"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=785s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:05 on YouTube (opens in a new tab)">13:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>For starters, I think we don&#x27;t have enough fintechs in Africa. Like, if we had enough fintechs in Africa- if just you, after this, just take a survey, go on Twitter and ask how many people here have a challenge receiving payments from the US- that will just show you how big, how huge, how huge a gap we still have. Africa&#x27;s problems are not, um, and this just, this goes for, you know, most of the industries. Africa&#x27;s problems are not problems that are to be solved by one person. They&#x27;re not problems that are to be solved by one startup. Um, I&#x27;ll give the example of just matatus, right? When you go to Rongai, for instance, you don&#x27;t find one matatu or one circle that just ferries people across, right? There are several. And why are there several? Because there&#x27;s demand for several, right? When you look at the fintech space in Africa, when you look at the amount of money that is- I think around 70% of our transactions are- not even 70%, close to 90% of our transactions are still in cash, right? Cash has its own demerits because moving cash is hectic, moving cash is time-consuming, moving cash is stressful, cash can be lost, and etc. Um, still a majority of our business transactions in Africa are in cash, right? A majority of, um, you know, we have 54 different currencies in Africa. It&#x27;s still very, very hard for me to send money from Kenya to another African country. That just shows you how huge a gap there is that cannot be filled by one single person. And that is why I keep telling people that when you see someone building a solution, there&#x27;s something they&#x27;ve seen that you&#x27;ve probably not seen. And I agree that we have players who are just building for the money, and it&#x27;s totally fine, it&#x27;s business, but when you look at it from the perspective of a problem-solution angle, Africa&#x27;s problems are too big to be solved by one single person. Now, what makes Paid unique? Um, number one, I think, is the fact that Paid, at the heart or at the core, we are not focused on just building a payments platform, not focused on you just receiving money. Like, for us, it&#x27;s all about your income is unstructured. We want to help you make your income income unstructured and build your financial- like, build financial wellness out of your income, right? So our long-term goal is, you know, beyond just payments. I, I was- I was- I had a meeting with my team, I think, um, yesterday, and we&#x27;re discussing how at 60 I probably don&#x27;t want to be a freelancer anymore. And at 60, there are too many other freelancers for me to compete with, right? I want to retire. But then as a freelancer, I don&#x27;t have pension. Now what&#x27;s next? am I supposed to do as a freelancer? I didn&#x27;t make any investments, I don&#x27;t have any savings. What&#x27;s next for me? And I think that is the gap that Paid is trying to fill. The gap that Paid is trying to fill is gig work is unstructured, and somebody needs to come in and provide solutions that enable gig workers to build financial wellness out of, you know, their gigs. And once again, it&#x27;s not a problem that Paid can solve alone. I would be very happy and very ecstatic when we see another startup in the South Africa spring up. Even here in Kenya, another startup here in Kenya spring up doing the same thing because payments in Africa, as Benji Fernandez of Nala says, payments in Africa are 1% built. There&#x27;s still a huge gap to be filled.</p>
+<p id="s973"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=973s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:13 on YouTube (opens in a new tab)">16:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Just a week before this interview, Ben took a leap of faith resigning from a job that paid him a steady $3,000 a month.</p>
+<p id="s982"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=982s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:22 on YouTube (opens in a new tab)">16:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, so it&#x27;s the same, uh, the same research company that I was working with. So, um, within the period that I worked there, I was promoted to CTO, um, in, in the startup and CEO of an AI subsidiary in the startup, um, making around 500K a month. Why did I, why did I quit? Um, I think, uh, there is, there is a level of satisfaction that comes with building, number one, your own thing, and number two building a solution to a problem you faced and a solution you deeply care about, right? And I think the drive, or what got me- what, what like got me into building Paid is what got me into resigning from the other job. Because I have, I have such a belief in the potential of Paid to transform the lives of like 100 million freelancers across Africa. The, the, the, the, the potential of Paid to grow into, you know, Stripe released their numbers yesterday. They did $1 In transactions, that&#x27;s like 1% of the global GDP. I believe in the ability or in the potential of Payoneer to grow to that level. And so what better to do than just like invest my time fully in Payoneer and just, you know, build the future of payments in Africa.</p>
+<p id="s1057"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1057s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:37 on YouTube (opens in a new tab)">17:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>The primary hurdles confronting Kenyan fintech startups revolve around governmental regulations and securing adequate funding.</p>
+<p id="s1067"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1067s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:47 on YouTube (opens in a new tab)">17:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, Paid is just like 1 year old, and Paid has to come to the same standard in terms of regulation as M-Pesa is. M-Pesa has like years of experience, you know, capital and everything they need. Um, so it&#x27;s, it&#x27;s, it&#x27;s really, it&#x27;s really challenging to like navigate, um, in terms of regulation because you&#x27;re always working on eggshells. You don&#x27;t know when CBK will give you a call in the like, hey, where&#x27;s your license? And even getting that license in itself is, is a whole, is a whole thing. Um, looking at it from the perspective of we&#x27;re building for Africa, the fact that we have 54 different countries with 54 different regulations and 54 different licenses is a thing on its own. When you start thinking about we&#x27;re building remittance, meaning we have- we&#x27;re receiving payments from like 100 and something countries all over the globe with 100 and something, you know, different licenses, 100 and something different regulations, you can even go mad. Because we&#x27;ve been- we are currently working on integrating more payment options in the US, right? Um, and just like the number of hoops we have to jump through before we can just get Cash App APIs and integrate Cash App as a payment method on Paid, it&#x27;s just- it&#x27;s stressful. will, um, just to mention the list, just even, even here in Kenya, we need like 3 licenses right now. We need a payment license, a PSP license, we need a remittance license, we need, I think, a wallet as a service license. Those are 3 licenses for a 1-year-old startup being run by a 21-year-old. That&#x27;s just- it&#x27;s hectic. So I think regulation is one of the biggest challenges. I&#x27;ll say capital as well. I know, I know we&#x27;ve like raised cash from Mozilla and, and a couple of angel investors in the country. But then again, um, and I keep telling people this, building fintech looks easy. People make jokes about how fintechs are just, you know, making API calls to banks and M-Pesa and all these other providers. But they don&#x27;t tell you that the margins in fintech are very, very small. Before a fintech startup can break even, you will have built for a while, you will have grown your volume teams. Because if you&#x27;re charging 1%, if you, if you receive 1 million in transactions, 1% of that is like 10K. So you can imagine you&#x27;re making 10K from a million in transactions. The amount of resources that you need to grow and scale this, this product or this solution is just massive. But then access to capital, on the other hand, especially here in Africa, in Kenya, is not- we don&#x27;t have free-flowing capital as is in the US. In the US, you&#x27;d hear someone has raised $1 million with just an idea. In Africa, it&#x27;s entirely different. Um, and then of course there&#x27;s the whole skills gap because Paid can&#x27;t afford to hire a 10x engineer. Paid can&#x27;t afford Jumalan, for instance. So, um, you know, we have to- it takes, it takes 10 times more energy to just bring on board one person, um, to build, to build, you know, to build with you than you would, you know, if, if it was Safaricom or some bigwig who has the resources. Um, but I think on that front, I, I am, I am like confident and comfortable with the team that we have. What we did is we went out and just looked for freelancers. We got freelancers so that they can build solutions for themselves, like they can build solutions that would work for people like them. And, and the team is doing a pretty amazing job. Um, we have a team of about 9 at the moment. Um, another big challenge of course is, is like, um getting the right partners. So especially for a fintech, when you&#x27;re early on, getting the audience of banks and, and, you know, all these other partners is just like- it&#x27;s crazy because they&#x27;re asking you, how much are you processing? You&#x27;re like, you&#x27;re processing $40K USD, um, at the moment. They&#x27;re like, not big enough for us, come when you&#x27;re bigger. So it&#x27;s, it&#x27;s, it&#x27;s, it&#x27;s like generally building a startup in Africa is- there&#x27;s a chicken and egg problem. You need money get money, but you don&#x27;t have that money. To get the money that you need, you need money. You need, you need customers to get- you need customers to get funding to get customers, but then you don&#x27;t have customers and you don&#x27;t have money. So it&#x27;s like, yeah, so it&#x27;s- there&#x27;s a lot of figuring it out that just has to be done.</p>
+<p id="s1315"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1315s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:55 on YouTube (opens in a new tab)">21:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Adaptability is key in the startup landscape. Paydendo went iterations to align its design with user experience.</p>
+<p id="s1324"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1324s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:04 on YouTube (opens in a new tab)">22:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, there is one time I even tweeted about this. Um, this is one freelancer here in Kenya, um, who had a client in France, uh, so what they&#x27;re basically doing is transcribing for them. So the client is, I think, a podcast, a podcaster. So they would send the audio clips and then they would- this freelancer would sort of write the captions or like transcribe the podcast for them. Um, so what this client, what this user did, um, is she taught us how to use paid. Like, we built a product and we didn&#x27;t think think about using it in that way. So how that was working is, um, what we thought is the only way a user can receive payments is they send out their payments page and then someone in the US would use their card, check out on the payments page, the user receives cash here in Kenya. What this user was doing is she got the, the client in the US to create- in the- in France to create a paid wallet. And so basically what the client was doing is they would top up They would top up their paid wallet via card and then send them cash via paid-to-paid, which is free at the moment. So they would save like 75% of the cost they were to use. And I think when you get to the point where users are exploring your platform and exploring your solution to the extent that they&#x27;re teaching you how to use it, they&#x27;re showing you this is where the solution lies, right? That it&#x27;s pretty exciting. shows you how much this platform or this solution is dear to them because it makes their life easier. And so I think that was, that was the moment when I was like, we&#x27;re really on to something here.</p>
+<p id="s1418"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1418s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:38 on YouTube (opens in a new tab)">23:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ben&#x27;s advice is quite simple.</p>
+<p id="s1421"><a class="wt-at" href="https://www.youtube.com/watch?v=kDdNyNmcCI0&amp;t=1421s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:41 on YouTube (opens in a new tab)">23:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Just build, man. Like, there&#x27;s a lot of, there&#x27;s a lot of noise on Twitter, there&#x27;s a lot of noise in the ecosystem, there&#x27;s a lot of noise on TechCrunch. Every single day there&#x27;s a fintech building for gig workers that is raising a million USD. Like, I think in, in last 1 month, there&#x27;s one in South Africa that has raised, I think, $1.3 million. There&#x27;s another one in Nigeria, Clever, that raised, I think, $3 million USD or $1 million USD. So like, there&#x27;s a lot of noise, there are a lot of, there are a lot of things happening around you. But if you&#x27;ve identified a problem, you&#x27;ve identified a solution, you&#x27;ve identified a target market, just build. Just go out and build. Talk to your users and build. Um, another thing, another, another sort of like mistake I see a lot of startup founders do is You wait for the point when you have like a really perfect product for you to launch. And now people get this wrong. I&#x27;m not saying launch a substandard product. If you launch a substandard product, people will run away from you. What I&#x27;m saying is the best person to give you feedback on your product is not your dev team, not your engineering team, it&#x27;s not yourself, it&#x27;s your customers. So build, ship, get feedback, iterate on that. And I think of course most importantly is just Learn early and learn often. Um, there&#x27;s a building- like, the thing with startups is there&#x27;s no school you&#x27;ll go to that will teach you how to run a startup, how to build a startup. There&#x27;s no school that you&#x27;ll go to that will tell you this is how you should iterate on product, this is how you should talk to users. It&#x27;s just you make mistakes, you fail fast and fail forward. So if you&#x27;re not- if you&#x27;re not learning, if you realize that at some point you&#x27;re building and you&#x27;re not learning from it, there&#x27;s nothing new for you to learn, or there&#x27;s nothing- there&#x27;s no value you&#x27;re getting as you grow, then it&#x27;s- you&#x27;re doing it in vain. So learn early, learn often. It&#x27;s the best way to, to like keep going.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="z5lkxokx0y8.html">He Quit Law School and a 500k job to a startup</a></li>
+<li><a href="tz8ozj1qeiy.html">He Built His Own Crypto Payment Network in Africa</a></li>
+<li><a href="01dnjrco1fa.html">Why Your Bank Can&#x27;t Move Money Like This</a></li>
+<li><a href="5qrdnfzrvfk.html">Crypto Revolution in Africa</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

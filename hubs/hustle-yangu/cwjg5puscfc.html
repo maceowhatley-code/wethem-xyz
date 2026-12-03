@@ -1,0 +1,659 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The man who manages Azziad Nasenya is also an actor and director.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/cwjg5puscfc">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS. · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="The man who manages Azziad Nasenya is also an actor and director.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/cwjg5puscfc">
+    <meta property="og:image" content="https://i.ytimg.com/vi/CwJG5PUscfc/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/CwJG5PUscfc/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.">
+    <title>ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS. · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS."
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2023-07-21" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="CwJG5PUscfc" data-t="ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS." aria-label="Play the video: ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS."><img src="https://i.ytimg.com/vi/CwJG5PUscfc/hqdefault.jpg" alt="Thumbnail of the video: ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS." width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The man who manages Azziad Nasenya is also an actor and director. He recalls starting in travelling theater in 2005 and why he enjoys playing villains, then explains how his talent management company works with actors, handles brand requests by email, and plans the work of its clients. He discusses a film he directed and advises new filmmakers to start small and keep studying.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Friday 21 July 2023.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=CwJG5PUscfc" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And I had directed some stage plays, and I&#x27;m very good with act working with actors because I have a background in acting. So someone told me, &quot;Come and help me direct this pilot,&quot; which I did. First day, I&#x27;m telling this DOP who is very experienced, &quot;Meet a shot, frame it like this.&quot; Akanivumiliya, ask ya kwanza, ask ya pilali ni takanda kana ni bebo. Nonah we leave it to Mingi about camera work, na framing. I sat back and I was like, yo, this guy has given me an opportunity to go and learn more about this directing for TV thing.</p>
+<p id="s39"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=39s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:39 on YouTube (opens in a new tab)">0:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peter Kawa&#x27;s impact has been felt in the Kenyan film industry. As an actor, he has been in County 49, Escape from Mogadishu. He has also produced and directed Lost in Time and Christmas Love featuring Abel Mutua. He has gone ahead and started a talent management company that now manages the likes of Melissa Kiplagat and Azied Naisenya.</p>
+<p id="s83"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=83s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:23 on YouTube (opens in a new tab)">1:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I I just loved movies, watching movies, reenacting what the actors would do. But I never really thought that this is what I wanted to do. If anything, I wanted to be a lawyer. But somewhere along the way, you know, you just grow into it. I tried it back in high school. I, I kind of excelled at it, and I was like, why not give it a try? And since that time, I&#x27;ve never regretted the decision. That was 17 years ago, 2005. Um, how did I get it? I went for an audition. I just heard of someone who would have been interested in actors. I tried out and, um, he loved what I presented. However, he felt like I- he did not have an, uh, you know, an opportunity by then, like a slot. But then after a couple of weeks, he got a slot and they called me in for the job. Yes, it&#x27;s been a journey. It&#x27;s been a journey of trying things out. You start off from the very basic stage being a theater actor- I mean, traveling theater- but then you continue growing, going to do stage plays, which is for public performances. Then you get extras for TV shows. And yeah, then you start, you know, you ask for opportunities where you can become more of a featured actor. So it&#x27;s, it&#x27;s usually a step-by-step kind of process.</p>
+<p id="s168"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=168s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:48 on YouTube (opens in a new tab)">2:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Filmmakers say villains are what drive a story since the hero reacts to the villain&#x27;s actions. Having played the villain turned hero in County 49, Peter Kawa has a unique perspective about the TV series.</p>
+<p id="s179"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=179s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:59 on YouTube (opens in a new tab)">2:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Ah, the story was nice. I love the fact that the story was very relatable to the Kenyan audience. Um, it was a political thriller. Action thriller. And for me, I think playing the main character, I really enjoyed it because the character I played was a very grounded human being with emotions who was flawed, wanted redemption. And much of what he was trying to do is just to find a way of appeasing his inner demons and also just trying to change perceptions even in the community and even to his family members.</p>
+<p id="s217"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=217s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:37 on YouTube (opens in a new tab)">3:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peter Kawa almost plays a similar role in County 49 as he played in Escape from Mogadishu.</p>
+<p id="s222"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=222s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:42 on YouTube (opens in a new tab)">3:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The characters were not- the roles were not really that similar because for Escape from Mogadishu, this was an outright villain. But for County 49, this is a man who had done bad things, but he needed to find a way to redeem himself. So Mogadishu, he didn&#x27;t really look for redemption. But for County 49, there was a man who was looking to clear his name. So why villains? I guess villains are colorful. You get to try very many things as a villain. But for a good guy, there is only so much you can do. You can only be the hero, you know. And, um, it&#x27;s fun playing the villain, I guess.</p>
+<p id="s263"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=263s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:23 on YouTube (opens in a new tab)">4:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Playing a villain in Escape from Mogadishu was a highlight to his career.</p>
+<p id="s268"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=268s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:28 on YouTube (opens in a new tab)">4:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We went for auditions, we tried out. Many people had tried out for these different roles. I was privileged to have been picked for, you know, the director kind of loved my first audition. I was called in for, for a second call, and I was given something different to try out, and I excelled at it, and I got the opportunity to play the role. I traveled to Morocco to, you know, to film the whatever, the whole thing. And the experience was beautiful considering that it was an international set. I got to see how differently people do their production, the way unlike how we do it in Kenya. Not that in Kenya we do it badly, only that, you know, those guys have budgets. They&#x27;ve done it so many times in such a big scale, and you could tell it could be better back at home.</p>
+<p id="s316"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=316s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:16 on YouTube (opens in a new tab)">5:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peter Kawa&#x27;s management company manages one of the most successful talents in the country. the likes of Melissa Kitlagat and Azib Nesanya.</p>
+<p id="s324"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=324s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:24 on YouTube (opens in a new tab)">5:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I have always been passionate about mentorship. I&#x27;ve always loved working with my fellow creators, and we talk about how best can we challenge ourselves or improve ourselves. And you realize you are on TV and many young people want to be like you, but they don&#x27;t understand the process, the procedures of being what I&#x27;ve had to go through to become who I am. So you meet very many of them, but they don&#x27;t know how. Yeah. So you start imparting a bit of the information that you&#x27;ve had, the experience, into them. And pole pole, you know, you start growing it into an enterprise. You realize you&#x27;re putting in alto into them, and then now it becomes a business where now you input, there is output, you garner the output, you invest a bit of the output into each other again. It becomes a bit bigger, and here we are.</p>
+<p id="s375"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=375s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:15 on YouTube (opens in a new tab)">6:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Most people came to know of Melissa Kiplagat when she played a role of an ambitious businesswoman torn between the city and the village in Country Queen.</p>
+<p id="s383"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=383s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:23 on YouTube (opens in a new tab)">6:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, I managed her. I started managing her way after she had got the role for Country Queen. But, uh, Melissa is an interesting person to work with because she&#x27;s an actor who wants to improve herself. So working with her is pretty straightforward. Um, you do not have to remind her to go through a monologue, read a script like 50 times, or even if she&#x27;s not shooting, she&#x27;s always preparing. And I love her because she also shares the same, same software that I run with, and that is mentorship. She handles workshops for artists. Yeah. So that is why me and her, we agree well. So much of what we do together, even as, um, as a management, is kujipanga. Sometimes she can get a bit overwhelmed, so we agree that, you know, I can cover her in terms of negotiating for our contracts. You know, when she&#x27;s going for an event somewhere, she needs some backup. That is how we work together. Yes.</p>
+<p id="s443"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=443s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:23 on YouTube (opens in a new tab)">7:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Azinai Sanya came to fame during the COVID-19 lockdown, but before this, she was already signed up by Peter Kawa&#x27;s talent management company.</p>
+<p id="s452"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=452s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:32 on YouTube (opens in a new tab)">7:32</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, she&#x27;s a perfect example of what we usually call opportunity meeting preparedness, and that is what becomes success. And we always encourage everyone out there, uh, whatever you do, make sure whatever dreams you have, keep preparing, because you never know, that opportunity will present itself. And when it does, make sure that you are equipped Enough to handle the fame, to handle the success that comes your way. And for her, that&#x27;s what she&#x27;s been doing. Um, she&#x27;s also a media, a media student. So that means even when you see her, you know, expressing herself or doing whatever it is that she&#x27;s doing, it&#x27;s because she has been on this journey for quite a while. It&#x27;s not something that just happened like this, but it&#x27;s been a journey for her.</p>
+<p id="s499"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=499s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:19 on YouTube (opens in a new tab)">8:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, since going viral Azied has been able to create a personal brand that companies want to work with. This success has been credited to her management company.</p>
+<p id="s508"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=508s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:28 on YouTube (opens in a new tab)">8:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We manage everything about Azied. Yeah, um, we are grateful to have her trust us with her entire brand and most of the decisions she makes even as a businesswoman. So we always work together to ensure- because at the end of the day, it&#x27;s not making some of the decisions, but it&#x27;s a collaborative, uh, process between us and her just to ensure that she becomes the person that she is today. So yeah, all of it. And when you talk about even her being on TV as an actor, you remember she was on Selena. She&#x27;s done a couple more which you will be seeing very soon. Yeah. Uh, she- there&#x27;s a new show on Showmax right now called Faithless. She&#x27;s in the first episode. Which again, you don&#x27;t get to see her, but she&#x27;s there. But very soon you&#x27;ll be seeing a bit more of her, and there are many, many other opportunities coming. We won&#x27;t say them, but we are also just- apart from her being a brand ambassador, we want to show the world her different facets as a businesswoman, as an influencer, as a brand ambassador, as a spokesperson, and also even as an actor. Yeah.</p>
+<p id="s580"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=580s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:40 on YouTube (opens in a new tab)">9:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When Azied went viral, her DM was flooded with thousands and thousands of texts. To this point, her management tries its best to handle such situations.</p>
+<p id="s589"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=589s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:49 on YouTube (opens in a new tab)">9:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We try our best to keep things formal through email. If you have any, um, requests or anything that you need from her, we usually propose that we can talk on phone, definitely. But once we are done, you put across your proposal. You want to work with her because of 1, 2, 3. We always ask that you send everything via email, and then we see, we go and discuss now as a team if this is a viable gig too. And some of them, we can see right through them that they are not okay, and we just tell you, uh, I&#x27;m sorry, unfortunately we&#x27;d be interested- we are not interested at the moment, but thank you for the opportunity. Yes. So it&#x27;s how, how is how we circumvent the whole Uh, the whole conversation. Yes.</p>
+<p id="s635"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=635s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:35 on YouTube (opens in a new tab)">10:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peter Kawa&#x27;s relationship with Azziad is more of father and daughter, built on trust and friendship.</p>
+<p id="s641"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=641s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:41 on YouTube (opens in a new tab)">10:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Above everything, before the business aspect of it, we&#x27;re friends. We were friends way before we started managing each other. I started managing her. She was an actor. I am an actor. So even as we grow, one of the things we always keep constant is the friendship between us. And apart from just friendship, we&#x27;ve known So much about each other. We spend so much time together and we&#x27;ve created a family. You know, my wife, her spouse, we- yes, she knows my mother, I know her mother. So she&#x27;s my small sister. At some point, we usually call her our firstborn, me and my wife, but she&#x27;s my small sister.</p>
+<p id="s683"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=683s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:23 on YouTube (opens in a new tab)">11:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yes. Peter Kawa went ahead to direct a thriller film called Lost in Time.</p>
+<p id="s688"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:28 on YouTube (opens in a new tab)">11:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, Lost in Time is, like I said, it&#x27;s a feature film done by Kenyans for Kenyans in the world over. Uh, it&#x27;s a very simple story of a man who lives a fearful life for his daughter. Uh, he&#x27;s had his past demons and he doesn&#x27;t want to transfer the same, you know, to his daughter. So he wants to be a better father. Yeah. He has his past relationship with his father, which is not good. So he wants to be better. Unfortunately, stuff goes wrong somewhere, and he has to go on a journey of learning to forgive himself and to cut ties with, you know, generational curses of insecurities and stuff like that. Yeah, so it&#x27;s- let&#x27;s just call it, um, it also has a very heavy theme of mental health. Yeah. Yeah, we- the company that did this film is called Film Lab Kenya. I am a part of director who- we are 5 of us that run the company Film Lab Kenya. So I was the director, uh, stroke producer. We have Eddie Joe who was also the producer and writer. We have Jimmy Gore who was the executive producer, then Emmanuel and Liz who are the production managers. So we shot in 2019. The experience was good, challenging definitely. We didn&#x27;t have money, we didn&#x27;t have budgets. to run everything that we needed, but we got a lot of goodwill.</p>
+<p id="s770"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=770s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:50 on YouTube (opens in a new tab)">12:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When you see a movie with a budget of 5 million shillings, what really makes the budget so high?</p>
+<p id="s775"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=775s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:55 on YouTube (opens in a new tab)">12:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Technical. Technical, because cameras don&#x27;t come cheap, sound equipment doesn&#x27;t come cheap, and even logistics. I mean, feeding people, feeding over 15 people on a daily basis for 19 days is not easy. Feeding them and transporting them, and you&#x27;re not just Feeding them, you know, it&#x27;s breakfast, lunch, then sometimes even dinner. So I mean, you can&#x27;t really put a finger on what exactly is cheap, but let&#x27;s just say logistics and technical.</p>
+<p id="s805"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=805s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:25 on YouTube (opens in a new tab)">13:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Christmas Love, another film directed by Peter Kawa starring Abel Mutua, tells the story of a dad torn between work and family.</p>
+<p id="s814"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=814s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:34 on YouTube (opens in a new tab)">13:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Personal stories, personal stories. Uh, I like, you know, Our film lab, what we do mostly is we tell stories from our own experiences. You know, uh, 3 of the directors in Film Lab Kenya are fathers and parents, actually. And so we draw our experiences on how we raise our kids, how we interact with our family, and we put them into our films. So Christmas Love was drawn out of that, how even us as men trying to balance Work, family, and faith- how we try to balance all these aspects of our lives.</p>
+<p id="s850"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=850s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:10 on YouTube (opens in a new tab)">14:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>We have seen intimate scenes in Hollywood movies and very few in Kenyan films. Peter Kawa shares his take on this.</p>
+<p id="s857"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=857s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:17 on YouTube (opens in a new tab)">14:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>There are those who have no problem, and there are those who would actually be given permission by their spouses, and there are those who would not be given permission, and there are those who just, whether they&#x27;re given permission or not, It is their principle never to. And I&#x27;m among those people who have never- I&#x27;ve never done any intimate scenes all my entire career, and for good reason. I, I&#x27;ve always felt like, uh, there are some lines I don&#x27;t want to cross. Yeah. Yeah. Not that I would judge anyone who&#x27;s done it, because again, like I said, people have different capacities of temperament. But if you&#x27;re telling a story and you need to show people eating People making love, if it serves your story, then by all means you cannot discredit it. Unfortunately, I feel like I have seen projects where it is just thrown in there for the wow factor, you know. So again, it depends on the director, but I&#x27;ve always felt like there&#x27;s different ways of telling story. You do not necessarily have to cross some limits to tell your story, especially if it is not needed. Yes.</p>
+<p id="s924"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=924s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:24 on YouTube (opens in a new tab)">15:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hollywood movies are cultural. They have a mad following. People use their favorite characters as their wallpapers, and they create YouTube channels to analyze these movies. Can the Kenyan industry ever get there?</p>
+<p id="s936"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=936s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:36 on YouTube (opens in a new tab)">15:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>As I grow older, I am trying to learn not to compare. Yeah, Hollywood is more than 100 years old. Hollywood is in an economy that supports their arts. And not just arts, they use the arts even for propaganda. So the government will even pump money, the military will pump money into the film industry. Kenya, we are toddlers, so we cannot really compare ourselves. And sometimes I try my best. I was was in Berlin, was it in February? And for the Berlin Film Festival, these guys have been there for 70-something years as a festival. And I stopped even judging what we do as an industry. I was like, one day at a time. So when you ask me what it is that we need to do, I&#x27;d say we need experience, and we need over 50 years plus of experience to get to start even seeing with the likes of Supermans and the likes. But you see, for them it has become a culture. But for us, we are still even trying to understand some of the basic things. So I will never take away the experience that we have as an industry. We are headed somewhere, that much I know. When you look at the likes of Akina Film, Phil Karanja, we look at Akina Ruben Odanga, look at Akina Jennifer Agatero, people are doing stuff. When you look at Akina Zammaradi, who are doing TV and Showmax, who are literally supporting the entire industry. Showmax, Netflix is coming. There is something happening. There is something happening. And, um, we have actors who are investing in themselves. We have directors who are now going out there and learning extra. We- I can never take it away from our industry as it grows. So me, what I can say is, what do we need? Experience and growth, one day at a time.</p>
+<p id="s1049"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1049s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:29 on YouTube (opens in a new tab)">17:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Peter Kawa&#x27;s journey started in the early 2000s. He has grown from an actor to a talent manager. From his experience, he has some nuggets for upcoming filmmakers.</p>
+<p id="s1058"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1058s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:38 on YouTube (opens in a new tab)">17:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know, people take for granted this statement that says, just one step. The Steven Spielbergs that we celebrate here for these years, that these guys, they started with, um, I have a story, it&#x27;s good. How do I start? By writing it down.</p>
+<p id="s1078"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1078s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:58 on YouTube (opens in a new tab)">17:58</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1079"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1079s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:59 on YouTube (opens in a new tab)">17:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>you write it down and then you&#x27;re like, um, I don&#x27;t have the ready camera but there&#x27;s a camcorder somewhere. You take- you even borrow that camcorder from your parents, you know, and you come up with friends and you stand there, you record it. And once you cut this thing together, you put it up, you put it out as a film, you become a director. And when you&#x27;re actually doing the credits, directed by That is a director. Written by- however flimsy it looks, you have started the journey. And don&#x27;t stop, because people will come and criticize your work, people will come and celebrate your work, people will come and tear your work down. But do you sit back and say, or do you learn too? I&#x27;ll give you an example. In 2013, I directed my first TV show.</p>
+<p id="s1126"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1126s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:46 on YouTube (opens in a new tab)">18:46</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1127"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1127s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:47 on YouTube (opens in a new tab)">18:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Which was a pilot. I didn&#x27;t know anything about- but I&#x27;d watched films, I&#x27;d watched YouTube tutorials, but I&#x27;d never really done anything to do with TV or film.</p>
+<p id="s1137"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1137s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:57 on YouTube (opens in a new tab)">18:57</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1137-2"><a class="wt-at" href="https://www.youtube.com/watch?v=CwJG5PUscfc&amp;t=1137s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:57 on YouTube (opens in a new tab)">18:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I was just a theater director, and I had directed some stage plays, and I&#x27;m very good with act- working with actors because I have a background in acting. So someone told me, come and help me direct this pilot, which I did. First day, I&#x27;m telling this DOP who is very experienced, frame is like this. I sat back and I was like, yo, this guy has given me an opportunity to go and learn more about this directing for TV thing. That was in 2013. 10 years down the line, I have over 7 hard disks full of material about how to frame, how to direct movies, and all these things. 7 hard disks. I invested a lot of time in just studying. Okay, so even as a director, people will tear down your work, but don&#x27;t give up. Keep learning with time, one day at a time, and you&#x27;ll become these directors that you want to be celebrated for. I won&#x27;t lie, I don&#x27;t want to pretend that I usually get busy. Yeah. But I usually get very busy. Yeah.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="eti8ggxux8c.html">Why African Writers Were Never Paid: Until This App</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="ja3rvdc6hco.html">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="4gy9jos65mq.html">Why This Startup Lost $1.5 Million in 2022</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="qaqchvq4ocg.html">FROM LAW TO TECH INNOVATION</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="3ogxum8d70i.html">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

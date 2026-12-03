@@ -1,0 +1,737 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ohnahji, EZinCrypto and BetterCallZaal start with gratitude, then talk about staying safe: slow down, distrust anyone rushing you in a message, and know that wallet drainers work by getting you to.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/ohnahji/cblkmhis2hi">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal · Ohnahji · We Them Media">
+    <meta property="og:description" content="Ohnahji, EZinCrypto and BetterCallZaal start with gratitude, then talk about staying safe: slow down, distrust anyone rushing you in a message, and know that wallet drainers work by getting you to.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/ohnahji/cblkmhis2hi">
+    <meta property="og:image" content="https://i.ytimg.com/vi/CbLKmhiS2hI/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/CbLKmhiS2hI/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal">
+    <title>The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal · Ohnahji &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Ohnahji",
+   "item": "https://wethem.xyz/hubs/ohnahji"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "The ZAO Presents: Let's Talk About Web 3 Ep 13 w/Ohnahji & EZinCrypto & BetterCallZaal"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2025-09-03" data-pf-who="The ZAO" data-pf-show="Ohnahji" data-pf-partner="ohnahji">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Ohnahji</a></li><li aria-current="page">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</h1>
+<p class="wt-byline">Ohnahji &middot; The Show</p>
+<button type="button" class="hub-play hub-thumb" data-v="CbLKmhiS2hI" data-t="The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal" aria-label="Play the video: The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal"><img src="https://i.ytimg.com/vi/CbLKmhiS2hI/hqdefault.jpg" alt="Thumbnail of the video: The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 13 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Ohnahji, EZinCrypto and BetterCallZaal start with gratitude, then talk about staying safe: slow down, distrust anyone rushing you in a message, and know that wallet drainers work by getting you to sign away access. They compare decentralized social networks, Zaal shows how the show sends tokenized episodes to listeners, and he describes a new trading card pack service from a game retailer.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: The ZAO. Published Wednesday 3 September 2025.</p>
+<p>The hosts share road trip stories, then cover a Farcaster mini app scam, phishing and airdrop scams, creator coins and the Base App.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=CbLKmhiS2hI" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to The ZAO. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s5"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=5s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:05 on YouTube (opens in a new tab)">0:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Let&#x27;s</p>
+<p id="s7"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=7s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:07 on YouTube (opens in a new tab)">0:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>go. We are live with Let&#x27;s Talk About Web3, episode 13. I&#x27;m here with Onaji B and EZ. How we doing today, folks?</p>
+<p id="s16"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=16s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:16 on YouTube (opens in a new tab)">0:16</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Good, good, good, man. How are you guys?</p>
+<p id="s20"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=20s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:20 on YouTube (opens in a new tab)">0:20</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Doing pretty good. Hot. It&#x27;s hot. I am coming in live. Just pulled off the freeway in Bakersfield, California. It&#x27;s kind of like, I mean, no offense to Bakersfieldians, it&#x27;s kind of like the armpit of California. Yeah. I mean, I&#x27;ve been to Bakersfield before when I was like a teenager. I had a girlfriend that lived down here and we&#x27;d come down and visit her mom. And yeah, there&#x27;s nothing really going on. I&#x27;m like in a shady spot outside the Arby&#x27;s and just glad that there was good service and I could jump in. Just left LA this morning and on our way to some camping up by Yosemite. But yeah, always, always got to make time to talk about Web3.</p>
+<p id="s57"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=57s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:57 on YouTube (opens in a new tab)">0:57</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Nice, that&#x27;s what I&#x27;m talking about.</p>
+<p id="s59"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=59s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:59 on YouTube (opens in a new tab)">0:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Awesome, well, let&#x27;s start out with our gratitudes of the week. I&#x27;m gonna shoot it over to Onaje B to start us off. How we doing this week?</p>
+<p id="s66"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=66s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:06 on YouTube (opens in a new tab)">1:06</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I&#x27;m doing good, I&#x27;m doing good. You know, LA is on tsunami tidal wave watch, all kind of craziness. So yeah, so, you know, I don&#x27;t know, I&#x27;m just grateful for, you know, community. I&#x27;m grateful for You know, I think the LA community, we don&#x27;t really take too many disasters super seriously like we should, you know, but once it&#x27;s like, you know, time to kind of bunker down and help other people and, you know, share resources, help people out, like the community really bands together when it&#x27;s time to- when it&#x27;s go time. So yeah, I&#x27;m thankful for community, especially out here on the West Coast for sure.</p>
+<p id="s108"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=108s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:48 on YouTube (opens in a new tab)">1:48</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Nice. Um, dang, I should have tried to link up. We were only in LA for like a day and a half. Um, I am super grateful to be able to like be on this road trip, and the main reason we came down to LA was so that Jose could play at Campus Jacks, where, uh, Tim from Jacks Jazz has been piping in the most amazing jazz into the metaverse, into the TokenSmart Discord for years. I had come down a few times to help host the digital end of the first Crypto Jazz Fest and then the second Crypto Jazz Fest. Hopefully, there&#x27;ll be another one at some point. These were &#x27;21 and &#x27;22, so it wasn&#x27;t easy to pack a place with people in crypto that are into jazz, but I think it&#x27;s got some legs. It&#x27;s just kind of ripening. But yeah, it was amazing to have that possibility for him to come and play at such a prestigious place. The sound was epic, other great musicians. And, uh, so yeah, just grateful to be able to kind of be on this adventure. And we&#x27;re heading up to Yosemite, uh, so that&#x27;s going to be another really, really awesome, uh, couple days. Yeah.</p>
+<p id="s179"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=179s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:59 on YouTube (opens in a new tab)">2:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That sounds amazing. I love that. Um, this week I&#x27;m grateful to be here with the two of you guys, with everyone that&#x27;s here in the chat. I see everyone, um, chat- chatting in over on Onaji&#x27;s stream. Thank you all for joining in. I&#x27;m happy that EZ is back in town with us, with 2 of his amazing friends. Seeing his journey, their journey in person together has been a blast. So, yeah, I&#x27;m just grateful to have been able to experience that. Yeah, I think it&#x27;s good to be here. Good to be here with the 3 of us. A little more of a casual episode this week as we get ready for our guest next week, someone who&#x27;s been hosting Farcaster Spaces, super deep into the Farcaster ecosystem. So kind of a real deep conversation about some of these conversations we&#x27;ve had about this new social network. So I don&#x27;t know, what do you guys want to chat about this week? I feel like there&#x27;s a bunch of things coming out in the news, this, that, and the third. There&#x27;s like something personal to me that I think is huge for the collectible world that I&#x27;ll share, but it&#x27;s like maybe less so with the crypto space at this current exact moment. But yeah, no, I think there&#x27;s a lot of cool things going on. I don&#x27;t know who wants to hit it first.</p>
+<p id="s250"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=250s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:10 on YouTube (opens in a new tab)">4:10</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Well, there was something interesting, like not so great, but it actually turned out pretty well yesterday on Farcaster. Uh, the QR mini app basically got hacked. It was only their, uh, like their, their messaging key. So somebody was able to get their messaging key and send a DM, like your alert DMs that you get, or alert messages that you get. And they- you, when you click on it, it actually took you to like a fake duplicate version of the QR Mini app. And it was for an airdrop of like 10 million QR or something. I was literally running out the door of the hotel when that came in. And I&#x27;m like, QR airdrop? Oh, heck yeah. So I wasn&#x27;t in like my right state of mind to like take my time. And I was just like, oh, QR airdrop. Yeah, I want this. Boom, boom. Didn&#x27;t even really look at the transaction closely. So super bad move on my part. I&#x27;m lucky that it was only like a $3 charge. And, um, but, uh, the team was just incredible, super fast. Uh, uh, they got together with the Farcaster team, figured out what had happened, uh, I guess refunded everybody the transaction fee that they had paid for those fake tokens. The tokens were sucked out of your wallet. And they were able to patch that. And then there&#x27;s been some talk and some great posts. Actually, Peachy had some great info and insights on that to be able to make sure that people that are building their own mini apps are securing their communications. I guess if you&#x27;re using the NAYNAR kit, then it&#x27;s built in. And so there&#x27;s like an extra couple layers of security there, but a lot of people do their own. So that was just interesting to learn about, interesting to sort of go through. I&#x27;m really glad, like I said, like usually I&#x27;m really careful. I read everything in the transaction. That&#x27;s how they get you when it&#x27;s from a trusted source and it all looks legit and it&#x27;s coming from the right place, but then there&#x27;s something a little missed. Like if I had been paying attention, I would have been like, wait, that&#x27;s weird. And I wouldn&#x27;t have just done it right away. I would have like tried to check up on it a little. And that&#x27;s the advice I would give anybody. If something kind of sounds too good to be true or it&#x27;s out of the ordinary for like an app that you interact with, don&#x27;t just go ahead and grab that AirDrop. Go over to the main page, make sure there&#x27;s either, you know, if there&#x27;s a pinned cast about it, then you can make a comment and be like, oh, this, like, you know, is this legit? Um, or talk to a friend, you know, ask somebody if you&#x27;re newer, ask one of your friends that maybe is, you know, a little bit more seasoned. Um, so yeah, that was, that was super interesting. And then the guy tried to turn it around and he&#x27;s like, oh, I was doing everybody a favor. I just want my bug bounty. And I&#x27;m like, no, that&#x27;s not how it works, man. Um, but yeah, so, uh, interesting little turn of events there yesterday in the Farcaster mini app ecosystem.</p>
+<p id="s425"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=425s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:05 on YouTube (opens in a new tab)">7:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Interesting, man. Yeah, the scams and the phishing schemes and all those different things, they&#x27;re ramping up like crazy. You know, in my email I&#x27;m seeing a bunch of stuff from, you know, um, Unstoppable Domains and OpenSea. And of course you click, you know, you click the, the actual address, the sender address and it&#x27;s nothing near, you know, close to what the actual company is, you know, Coinbase emails. So definitely slow down. That&#x27;s one of the huge tactics, especially when, you know, the market starts ramping up and energy starts ramping up. You know, people get you going at one of the taxes, just get you going fast, and it&#x27;s airdrop season, you get in or you&#x27;re gonna miss out. And then, you know, you&#x27;ll see your whole wallet&#x27;s wrecked, right? And</p>
+<p id="s469"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=469s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:49 on YouTube (opens in a new tab)">7:49</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>another, another warning that that I saw today, just, just like an hour ago, was that there are DMs going around for a fake invite to the Base app. So that&#x27;s another one to like have a heads up on. If someone&#x27;s like, oh, I have an invite, click this link and you&#x27;re gonna get on the Base app, I&#x27;m not exactly sure what the link does, but it&#x27;s something bad. So, uh, you know, double, triple check there&#x27;s not like people giving out willy-nilly freaking invites to the new Base app. Uh, I signed up on the waitlist. I&#x27;m still waiting for my email, my legitimate email to come in and be like, okay, it&#x27;s your turn. So yeah, that&#x27;s another thing definitely to keep an eye out for.</p>
+<p id="s509"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=509s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:29 on YouTube (opens in a new tab)">8:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, that just those extra seconds that it takes to go in, dive in, and do a little bit of extra research, you know, will save you, you know, that much headache in the long run for sure. So I know it&#x27;s sometimes, you know, it&#x27;s a hassle, right? Sometimes we&#x27;ll miss out on some amazing 10x, 100x plays because we&#x27;re slowing down, but That one time you don&#x27;t do those due diligence, take those due diligence steps, you get wrecked. It&#x27;s like all of it was for naught, you know? So yeah, 1,000%.</p>
+<p id="s540"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=540s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:00 on YouTube (opens in a new tab)">9:00</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>And most of the time, although we dream, those 100x&#x27;s are like, you know, one in a million. Like, it happens, but like, it ain&#x27;t worth risking everything else that you&#x27;ve built up. Um, so yeah, it&#x27;s always better just to be super like slow. There&#x27;s no, like, if someone&#x27;s pressuring you, like, you got to do this now in the DM, and they&#x27;re like, it&#x27;s going to be gone in like 30 seconds. Like, that&#x27;s not legit. Things don&#x27;t work like that.</p>
+<p id="s568"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=568s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:28 on YouTube (opens in a new tab)">9:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>100%. 100%. I think that&#x27;s like the biggest thing in the space is understanding that, like B said, slow down. That&#x27;s the first step. And then the second thing is if like anyone&#x27;s pushing you to do something urgently, to like take a second look, right, with someone else. I think those are 2 amazing pieces of advice for general internet security and safety and hygiene, right?</p>
+<p id="s592"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=592s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:52 on YouTube (opens in a new tab)">9:52</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>It&#x27;s just unfortunate also that we&#x27;re starting to see those kind of tactics and things like end up over on the Farcaster ecosystem. It&#x27;s like, you know, we- yeah, it&#x27;s just, it&#x27;s unfortunate, but-</p>
+<p id="s606"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=606s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:06 on YouTube (opens in a new tab)">10:06</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Bound to happen. Yeah, with the growth, it&#x27;s like bound to happen. And then When, you know, Bitcoin and Ethereum and like BNB and SOL, when all these things are sort of going up and you&#x27;ve got like a positive market, that&#x27;s when- and then you have mini app craze on top of that in Farcaster. So, and then you have base app dropping. So like there&#x27;s all these, it&#x27;s like a trifecta of like, you know, good things. And that brings out the tidal wave of, of scammers. And, and, and so yeah, you gotta be extra careful.</p>
+<p id="s637"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=637s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:37 on YouTube (opens in a new tab)">10:37</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I&#x27;m sick of all these tidal waves. Easy. I&#x27;m</p>
+<p id="s641"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=641s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:41 on YouTube (opens in a new tab)">10:41</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>just kidding. I know, I just want a nice slow ride up.</p>
+<p id="s644"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=644s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:44 on YouTube (opens in a new tab)">10:44</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Uh, too funny, too funny. I mean, the only other thing on my radar, guys, you know, that was taking all of the attention on my timeline was all this Zora stuff and the Creator Coins, and it seems to be like the massive wave of people, you know, found that. So yeah,</p>
+<p id="s662"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=662s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:02 on YouTube (opens in a new tab)">11:02</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>I, uh I bought some Degen. It was only like $10 worth of Degen and another $10 worth of Zora. Just, you know, I&#x27;m, I&#x27;m looking, I&#x27;m watching. I&#x27;m gonna be buying little bits here and there because with all this action from BaseApp as well as Farcaster using Zora token, there was like- I just minted my second Zora post coin, whatever, because there was a contest running. So I&#x27;m like, oh yeah, I&#x27;ll jump into this. You know, maybe Gitelo&#x27;s like, they have a bunch of OP to give away to people. Like, the more interactions your post gets, like the more part of those rewards you&#x27;ll get. Um, I actually hadn&#x27;t barely looked at my Zora, and then I got on the other day to make this, and it&#x27;s like, like the easy in crypto, my like creator coin market cap said like $50,000 or something. And I&#x27;m like, what the fuck is that? I had one token that I listed. Like, this has got to be something kind of like- that&#x27;s not the liquidity, it&#x27;s not actually- I can&#x27;t like get $50K from that or something. But it&#x27;s interesting just to see people are speculating and people are buying and trading and selling all these new coins, different opportunities. So, it is exciting, it&#x27;s super interesting, and it can be sort of overwhelming at times. You see numbers like that and you&#x27;re like, wait, am I worth that? Or like, what is this? And so, yeah, you got to always kind of, I think, take a breath and be like, okay, don&#x27;t freak out. kind of keep doing what you&#x27;re doing, keep creating, keep, you know, branching out and meeting people that you can collaborate with or just have a good conversation with. And you slowly, you know, organically grow it without like, you know, falling too far into the hype cycle. That&#x27;s when you get got.</p>
+<p id="s762"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=762s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:42 on YouTube (opens in a new tab)">12:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>1,000%. What are you doing over there, EZ? Mine&#x27;s only at like 18,000.</p>
+<p id="s770"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=770s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:50 on YouTube (opens in a new tab)">12:50</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, I did one, one post. It was called EZ Money. It was a nice little token looking thing. I don&#x27;t know. I have no idea. I was shocked when I saw that. I was like, wait, what?</p>
+<p id="s779"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=779s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:59 on YouTube (opens in a new tab)">12:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&#x27;s funny. Yeah, Zora has been definitely the talk of the town in the Wave Wars spaces over the last few days. Mumbo&#x27;s been going really crazy on the collecting side and been actually pushing a completely different, like, aspect of this space that in Zora that I haven&#x27;t seen in a little bit because I&#x27;ve been around a lot of creators. So it&#x27;s been like creators complaining about it for, for one reason or another, but I think Consumers actually can really like this because just like Farcaster liking and sending money and tipping through a like, this is very similar to that where when you- I</p>
+<p id="s819"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=819s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:39 on YouTube (opens in a new tab)">13:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>think I lost him.</p>
+<p id="s820"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=820s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:40 on YouTube (opens in a new tab)">13:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh,</p>
+<p id="s821"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=821s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:41 on YouTube (opens in a new tab)">13:41</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>there you go.</p>
+<p id="s821-2"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=821s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:41 on YouTube (opens in a new tab)">13:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay. There we go. When you&#x27;re on the feed and you double-click on it, like you like it, you&#x27;re buying it actually, and you&#x27;re paying 25 cents. And it&#x27;s very like set up that way, as opposed to Farcaster where you&#x27;re like opting in. The whole ecosystem for Zora is like Instagram, but likes are buys. And I think it&#x27;s cool because then, you know, once you buy, you can comment. Um, you know, the highest person on the coin might, might be able to have that, that pinned comment, which is pretty cool as well that I know we talked about a while ago. Um, B, um, I think there&#x27;s a lot of challenges. I mean, I&#x27;ve seen on the timeline a couple different people who didn&#x27;t mean to have tokens that just because they logged in, they automatically had Creator Coin created. So there are definitely challenges with it. And then like going back to that Farcaster conversation, one or two of the first people that I was trying to onboard onto Farcaster were like, okay, but like what about hacks and scams in like the ecosystem? And I didn&#x27;t really have a good answer for like anything other than like, okay, like the team will look into it and like censor it, but on like a client level and not a protocol level. And that&#x27;s like a whole different conversation, right? But like even on this, just like Farcaster app, client, it&#x27;s like, okay, how am I supposed to know that anything out there is legit? Like, right, is the, is the app trying to verify that? No, right? Because it&#x27;s, it&#x27;s an on your own, do, do, do your own research kind of mentality. So really understanding, you know, just because we are on this social media app doesn&#x27;t then automatically remove all of that. So, um, I&#x27;m actually working on the backend here to get this, uh, Pods episode ready and airdropped. And I think I can test that when we are ready to show and share that. Awesome. when we&#x27;re off the news a little bit and more into let&#x27;s talk about Web3 stuff. So I just wanted to put that out there as well. So</p>
+<p id="s923"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=923s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:23 on YouTube (opens in a new tab)">15:23</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>nice. One thing that I will say, um, is that the Farcaster team does have something in place so you can&#x27;t do an exploit that would take like all the coins. And that&#x27;s partially why probably this QR hack was only able to do, you know, a single token and a small amount, because if you are trying to do some sort of large across-the-board wallet drain, they have things in place so that transactions like that won&#x27;t go through. And they do have, like, you&#x27;ll see sometimes you interact with a newer mini app, or maybe it&#x27;s on a chain that hasn&#x27;t been around as long. Celo, for example, still has the warning that&#x27;s like, our security services can&#x27;t work with this. Like, only do this if you trust the app. which always makes me basically stop, even if I like really want to do it and I do trust the app. I&#x27;m like, yeah, I just don&#x27;t feel comfortable after reading that. So there are, there are some protections in place over there which are good, um, but there&#x27;s definitely still plenty of risk. So yeah, I think, you know, for people that are newer and they want to, uh, you know, get involved but are worried about that, there&#x27;s definitely, um, you know, channels that you can go into- Web3 security, uh, what&#x27;s like police or scams. There&#x27;s a couple of these channels that you could join, and that way you can kind of be up to date. And anybody in those channels, I&#x27;m sure, is more than willing to like hop on a call and talk about, you know, how to, how to navigate securely. And that mostly means just not doing a bunch of crazy stuff and, you know, focusing on like your creating of content and maybe using some of the well-known established mini apps for games, or, you know, if you want to Um, I don&#x27;t know, uh, do some kind of, um, swapping and staking and stuff. There, there, there&#x27;s a lot of legit stuff out there.</p>
+<p id="s1037"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1037s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:17 on YouTube (opens in a new tab)">17:17</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, that&#x27;s cool to hear that, that, you know, Farncaster has that in place. I didn&#x27;t know that. Um, but it makes sense, and that&#x27;s an easy thing to pretty much, you know, implement. Like all the, the wallet drainers and stuff, all the, you know, token siphon things out there, all it is is like, you know, you signing, um, a contract that&#x27;s saying, you know, this- I&#x27;m giving you the ability to take all of the coins out of this, this, this, this, this, this different contract. It&#x27;s like there&#x27;s no real, like, actual use case for that to be implemented, you know. So yeah, that&#x27;s, that&#x27;s a cool, that&#x27;s a cool thing that, you know, Farcaster can just be like, no, we don&#x27;t need that. There&#x27;s no, there&#x27;s no need for that. That&#x27;s only used for draining people&#x27;s wallets. That&#x27;s, that&#x27;s cool. I didn&#x27;t know that. Shout out to you, Eazy. That&#x27;s dope.</p>
+<p id="s1082"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1082s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:02 on YouTube (opens in a new tab)">18:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, that is really interesting. Huh. I like that. I like that. That, that gives me a good answer now to come back to an individual like that where I can answer at least, um, an answer and a place to learn more. So I love it. Uh, I think, uh, yeah, it&#x27;s a really interesting conversation. What&#x27;d you say?</p>
+<p id="s1104"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1104s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:24 on YouTube (opens in a new tab)">18:24</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>It gives some peace of mind.</p>
+<p id="s1106"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1106s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:26 on YouTube (opens in a new tab)">18:26</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Kind of peace of mind. That even if you did mess up, it&#x27;s like, whatever, you know, if you&#x27;re spending SOL and you interact with something that is, is, you know, nefarious, maybe they can get your SOL, but they can&#x27;t get your ETH and your USDC. Yeah. So there, yeah, there&#x27;s no real legitimate reason to give somebody access to a bunch of coins in one transaction. So yeah, they&#x27;ve, they&#x27;ve been able to basically make a cross-the-board, like, stop for any type of- Uh, contractor would try and, and do that.</p>
+<p id="s1137"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1137s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:57 on YouTube (opens in a new tab)">18:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>100%. 100%. I think, uh, it&#x27;s cool to see slowly, um, I found other people I saw on a podcast, someone today was saying, um, you know, 3, 4 months ago to onboard someone, a creator, a new creator into the space, it was a challenge because of this, that, and the third. And now, um, onboarding creator right into the base app on the Farcaster ecosystem can leverage that creator into using all of these tools all in one place. So that I think is a huge plus point that we didn&#x27;t even have 3 months ago, right? That we actually do potentially have a place that, I mean, right now the 3 of us don&#x27;t have invite codes to the base app, but in general, right? Like that is, a place where people can be onboarded and see the power of, you know, Zora, Base, um, Forecaster, all of these things all in one in, in the, in the Base app, right? So I think it&#x27;s, it&#x27;s gonna be a cool place to be able to showcase like the beginning of the Web3 journey for people. Um, and I think that&#x27;ll, that&#x27;ll really help people get a little bit more of an understanding of like the broader, um, ecosystem and things that connect. just naturally in different hierarchies, right?</p>
+<p id="s1218"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1218s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:18 on YouTube (opens in a new tab)">20:18</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, it feels really powerful to have a protocol that is used across different social media. I know we&#x27;ve had Lens and other things, but it was a different time in the cycle, less maturity. Like now we&#x27;re to a place where there could be, you know, right now you can kind of like double up if you&#x27;re on the Base app, everything is going on to both platforms. They have the tokenized or coined casts over there, or coin posts over there, which anybody, you know, a million people could buy part of that through the coin. And then on Farcaster, you&#x27;ve got the one-of-one NFT-style cast. But there could be some other, you know, there could be another social media platform that&#x27;s built using the protocol and they could have a limited edition and there&#x27;s only 10 of the posts available. So like there&#x27;s a lot of cool uh, you know, um, stability but also like fluidity in having this protocol.</p>
+<p id="s1277"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1277s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:17 on YouTube (opens in a new tab)">21:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s actually a good idea, um, of just like doing something that&#x27;s, um, more of a limited time thing. So it&#x27;s like the first people to the content can get to it, as opposed to like auction most people with the most money. Um, you know, could be, could be a cool, cool thing to implement. So, um, no, I&#x27;m excited just like seeing more people develop more of these tools and mini apps and just more places for creators to leverage their skills. Right. And I think that is why we&#x27;re all here, is to help support creators leverage their skills and help build tools to get them there. So I think Pods, pods.media, what we&#x27;re now leveraging for tokenizing our podcast is a really good form of that. For us 3 here being content creators right now, we&#x27;re able to put this podcast up as a token as we&#x27;re talking about all these things, and anyone across the world can buy it for $2. And a portion of that goes to Pods and a portion of that goes to our wallets right there instantly. So that is something that wasn&#x27;t able to be even around a year ago. So shout out to Pods. Super excited for everything we&#x27;re going to be able to continue growing over there and keep on cooking up. I&#x27;m excited to see how we start to leverage Let&#x27;s Talk About Web3 in a couple different ways. I would love to bring a workshop into Let&#x27;s Talk About Web3 so we can put it just the workshop portion on the website for a tutorial for the future. So something like that as a portion of the podcast would be really cool. And I think maybe one of those being creating your first wallet, right? Or even just onboarding yourself into Farcaster might be a good one, right? joining like from the start, like joining with your X account to make it free, and, and then like seeing starter packs that are out there showcasing, um, some of these initial tools that you can check out when you&#x27;re first on the app could be another cool, um, tutorial. And honestly, it might even not- might be best for, for us to bring someone in for that too. So I think some of these like workshop style things could be really cool, um, especially if we like market and promote towards that since we&#x27;ll have a little bit more planning, um, ahead. So Now it&#x27;s starting to move stuff to the Charmverse, getting, you know, caught up on these pods episodes. Now, you know, we got 13 out, um, and, and we&#x27;ll, we&#x27;ll get caught up hopefully. I&#x27;m gonna just spam them all up this week and then, and then hopefully that means we can get Peachy&#x27;s out the next day, um, for next week. So that&#x27;s the goal. That&#x27;s where we&#x27;re at for Let&#x27;s Talk About Web3. Um, I don&#x27;t know if you guys, are you guys down for us to showcase some of this tech, uh, and share screen?</p>
+<p id="s1444"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1444s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:04 on YouTube (opens in a new tab)">24:04</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Oh yeah, for sure. You know, something that popped into my head when you&#x27;re talking about getting the website going is if that, you know, once that&#x27;s kind of, uh, uh, developed, boom, mini app and Farcaster. Let&#x27;s talk about Web3 mini app. And then from inside that mini app, you could access this stuff. You could go boom, right in mini app and purchase a pod episode. Like, that&#x27;s the cool thing about how people are working together. Pods has it set up so that you could use in mini-app without having to even leave, you could purchase an episode. You know, of course, that needs to be included into the build, but they have that basically set up. I know a couple of other mini-apps. I think Jamf Arcaster does that, or they&#x27;re adding it, and maybe Betterment, or a couple people are using those tools that are available. But yeah, Unaji, go.</p>
+<p id="s1500"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1500s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:00 on YouTube (opens in a new tab)">25:00</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I was gonna say, yeah, it&#x27;s, it&#x27;s, it&#x27;s pretty impressive, like, how big this, this Base ecosystem is getting, right? And the Base chain. And, you know, you have mentioned, you have mentioned one of my faves. Um, I was really rocking heavy with LensChain and, um, you know, uh, Orb and Hay and that whole ecosystem, right? I loved it. I loved it just because, you know, they were, they&#x27;re pioneering the social decentralized social as well. I think they just had a hard- they had a hard competition in, in Farcaster for one, and being built on Base, and all the other apps just being built on Base along with them, like Rodeo. It&#x27;s like they had to compete with, you know, the marketing and market share of all of those different conglomerates together. It&#x27;s like, dang, you know. But, and then having the switchover from Polygon to their own Lens chain That, you know, rendered everything, you know, in limbo for a long time. So it&#x27;s just like, but they had some really cool tooling over there too. It&#x27;s like-</p>
+<p id="s1559"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1559s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:59 on YouTube (opens in a new tab)">25:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think that goes to show you though, right? Like that exact definition of like the first to do it and innovate usually isn&#x27;t the one to succeed, right? Because they get through all the R&amp;D challenges and everyone else gets the benefit from that, right? Um, so I, I think that&#x27;s really cool. Um, to, to, to, yeah, to hear that. I, I remember Lens, uh, my first and only hack so far, knock knock, in the space was for a free Lens protocol profile back when that was like a hot commodity. So, um, I totally understand it. And, uh, it was interesting over there checking it out. Um, and it&#x27;s been cool to see how other now decentralized socials have brought it out. Um, but I saw Louie in the chat, so it&#x27;s good to see you in here. First time chatter. Um, and yeah, I think, uh, I would love to showcase how easy it is to just like drop some of these episodes to someone that could be halfway across the world. I think that&#x27;d be maybe a cool, like little mini workshop right now. If you guys are down, cause you might not even know this because you guys don&#x27;t run the pods. So here we</p>
+<p id="s1625"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1625s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:05 on YouTube (opens in a new tab)">27:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>go. Put us on, get us on game.</p>
+<p id="s1627"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1627s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:07 on YouTube (opens in a new tab)">27:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>This is our pods dashboard here, um, where we can check out all of our different episodes. So you can see we&#x27;re on episode 13. We got episode 7 out now. So you can see I&#x27;m, I&#x27;m, I&#x27;m 5 or so behind, which we&#x27;ll get done this week. But what&#x27;s really cool is we have this episode here, episode 7, that we did with Will T. Um, he was a phenomenal guest and it was an absolute blast. So one of the things I want to do for Will T is give him an opportunity to share this in his network. So one of the things I can do is I can go over here and I can click airdrop episode. And I&#x27;m just gonna send him 20 of our episode. So I preloaded actually a CSV with the account for Will T and added 20 tokens to that. And it says here, 1 address, 20 tokens. And let&#x27;s see, I haven&#x27;t actually done this part yet, but we&#x27;ll see how easy it is.</p>
+<p id="s1682"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1682s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:02 on YouTube (opens in a new tab)">28:02</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Loving it. Loving it.</p>
+<p id="s1686"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1686s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:06 on YouTube (opens in a new tab)">28:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>There we go.</p>
+<p id="s1687"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1687s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:07 on YouTube (opens in a new tab)">28:07</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>This</p>
+<p id="s1687-2"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1687s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:07 on YouTube (opens in a new tab)">28:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>is a transaction.</p>
+<p id="s1688"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:08 on YouTube (opens in a new tab)">28:08</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>This is pods.media. Um, that&#x27;s all built on the Base blockchain. Um, and these, these tokens are- you&#x27;re attaching our YouTube episodes, right, to these, uh, to the blockchain, which is pretty cool. So people can collect up the different episodes and, and hold those as, you know, some, some tokens, some mementos, and all kinds of things. And as we grow, hopefully we&#x27;ll grow too.</p>
+<p id="s1714"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1714s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:34 on YouTube (opens in a new tab)">28:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s there. Um, let me share again. Sorry, I didn&#x27;t- wasn&#x27;t sure.</p>
+<p id="s1719"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1719s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:39 on YouTube (opens in a new tab)">28:39</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>It&#x27;s super cool to have.</p>
+<p id="s1721"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1721s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:41 on YouTube (opens in a new tab)">28:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So yeah, you can see right there it went from 2 to 22. We just sent 20 right over to Will T for him to share with his community. So it&#x27;s that easy. Um, and it&#x27;s really cool because now, um, if we go in here, I wonder- okay, yeah, I mean, that makes sense. Um, but yeah, so it&#x27;ll be Uh, it&#x27;ll be a really good way of being able to give something from the episode as a, like, okay, most of the time during a live interview, there&#x27;s not much that can be done after the fact. Okay. People can listen to the recording. People can do this. People can do that. But we don&#x27;t know that data, right? Like, we don&#x27;t know who&#x27;s listened back to like this or that, or most of the time. That data is not shown. So if someone&#x27;s listening back to something on pods and they&#x27;re like, oh, I like this so much, I want to collect it. That&#x27;s a really cool additional distribution lever for after, like post content, right? So it&#x27;s been really cool to leverage pods. I&#x27;m really excited to continue using it. Like that was a one-click thing. I think we- Awesome. I think I also tried out in this last week HyperSub. I guess I can show you that. It&#x27;s still a little glitchy on my screen, so like I&#x27;m not 100% sure, but maybe it&#x27;s better on Onaji&#x27;s. My dashboard doesn&#x27;t work, but my profile does, so I guess I can show that. So I created a little hyper sub this week, zal.eth, a little Better Call Zal subs here. And it&#x27;s very simple, very easy. Oh, maybe not. Okay, that&#x27;s what I thought.</p>
+<p id="s1828"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1828s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:28 on YouTube (opens in a new tab)">30:28</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And essentially, FurChat, this is like a blockchain or crypto-related subscription model, right? Because we&#x27;re all on Twitch, we know how the subscription stuff work over here.</p>
+<p id="s1842"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1842s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:42 on YouTube (opens in a new tab)">30:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Exactly, well said. Yeah, so it doesn&#x27;t look like it&#x27;s been fixed yet. I&#x27;ve reached out to the team and they&#x27;re working on it. But it will be really cool to be able to create a Let&#x27;s Talk About Web3 subscription that we can do that is potentially less than purchasing all of these podcasts in a month and be able to airdrop just like we showed you guys there to all of the subscribers. So I think ways like that where we can use these new rails to monetize that community in a different way for me is like the really cool part about this ecosystem because that I feel like is what makes us a little bit more unique than the average podcast. So like, that&#x27;s, that&#x27;s one of the things where I&#x27;m going for personally. Um, I&#x27;m a big- and I know these two are as well- like, uh, experiment, break things, and, and move quickly kind of, kind of people. So we&#x27;re just excited to try things out. Um, we&#x27;re excited to now try out this new method of like sharing these, uh, podcasts with our guests. Um, and it&#x27;s awesome to see all the amazing folks, uh, popping in. Maybe we&#x27;ll do, uh, a couple specific workshops geared towards, uh, new folks in the space. But yeah, I see Shaw popping in as well, um, at the end here. So yeah, it&#x27;s- yeah, yeah.</p>
+<p id="s1916"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1916s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:56 on YouTube (opens in a new tab)">31:56</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Something, something else really cool about Pods is because it&#x27;s on the blockchain, you can see everybody that&#x27;s holding those. And, you know, obviously on the Pods site, it shows like the first purchaser, the second and the third, and the highest holder. If someone like buys a bunch because they just want to support or they want to give them to some friends because there was something in that episode, they&#x27;re like, oh, I know so-and-so would really like this, I&#x27;m just going to grab one and send it over. Well, we can then see that. And like, I have collected pods before, you know, pretty regularly, and had, you know, like everybody who had collected more than 3 of- I think it was the Mars, the Matthew and Rizzo Show- they sent like, you know, an NFT, or you could do a token drop and different things to the people that have been watching and collecting. So it does Give you sort of a database of your hardcore listeners, which is really dope. So there&#x27;s a lot of different things you can do with that versus YouTube. Maybe it shows you your peak views and how many people tuned in, but it&#x27;s not like so-and-so was really into this. If you&#x27;re buying the pod, we know like, oh, you really liked this episode, or you missed one and you purchased it because you&#x27;ve liked other episodes. So there&#x27;s, you know, possibilities to, to, you know, connect with those people further or reward them for collecting. So yeah, it&#x27;s really dope to be getting all this set up.</p>
+<p id="s1999"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=1999s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:19 on YouTube (opens in a new tab)">33:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Amazing. And then, uh, hopefully we&#x27;ll start integrating it into the greater Zao ecosystem as well with some of these other tools like the Hats Protocol and Charmverse and, uh, and all of these amazing platforms that are out there. Um, but the really cool thing is finding the way to build your own platform. Excuse me. And, um, and that&#x27;s what we&#x27;re working on in all of our different ways. I know us at the ZOW, we&#x27;re working on Wave Wars. Um, Hurricane&#x27;s really continuously pushing that. They&#x27;re going really hard with the media game right now, absolutely freaking killing it. Um, I&#x27;m upset because I didn&#x27;t bring the merch today, but I do have a piece of merch, so I will, uh, bring it next week to show off, um, with Peachy as well. Um, and yeah, it&#x27;ll be a blast. Uh, I&#x27;m stoked, like there&#x27;s a lot of cool things that I think are coming and it&#x27;ll be really cool to have a place to have that conversation, I think, and also to lead folks that are interested into this. Okay, like if I see someone on the street and they&#x27;re interested but they don&#x27;t know where, I&#x27;ll be like, okay, hey, tune in on Wednesday to our Let&#x27;s Talk About Web3 show and get acquainted there, right? So I think there&#x27;s a lot of cool places that we&#x27;re going and It&#x27;ll be interesting to see where this takes us in the upcoming months.</p>
+<p id="s2080"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2080s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:40 on YouTube (opens in a new tab)">34:40</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah. And for having Peachy on next week, like, you know, bring your notebooks because like massive amounts of information from like the Dune queries that you want to know about, how to check like which, um, people that subscribe to you have like interacted with a post in the last week or the last 30 days. Like there&#x27;s just all this data. That people have created around this protocol. And Peachy knows it like inside and out, uh, as well as, you know, very up to date on the news of what kind of new features and things are coming. Um, and, you know, Exploit is just like super tapped in. Um, you know, she hosts the State of the Union on Mondays in Farhouse, and that&#x27;s where I&#x27;ve probably learned the most about everything from, you know, the leaderboard to like, you know, mini apps to how to use these Dune queries and find out information about your own account or about your followers, the people you follow. So that&#x27;s going to be a really, really dope episode.</p>
+<p id="s2140"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2140s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:40 on YouTube (opens in a new tab)">35:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Million percent. Are you guys ready for my collectibles?</p>
+<p id="s2146"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2146s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:46 on YouTube (opens in a new tab)">35:46</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Absolutely.</p>
+<p id="s2148"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2148s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:48 on YouTube (opens in a new tab)">35:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s2148-2"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2148s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:48 on YouTube (opens in a new tab)">35:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Always, you know me, collectibles guy.</p>
+<p id="s2150"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2150s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:50 on YouTube (opens in a new tab)">35:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, my favourite retailer just announced that they are officially going live with this It&#x27;s called Push Start Arcade, and it is by the GameStop company, and they&#x27;ve created this unbelievably good flywheel of creating- I don&#x27;t have access to this beta right now, and I&#x27;m really upset. I&#x27;ve been spamming the, uh, the, the ethernet right now, um, to try and get it, but, uh, they&#x27;ve created this place where you can join in and essentially buy different power packs just like trading card packs. I believe right now they have Pokémon and football. So you get these cards and these cards are stored in a vault. So they&#x27;re digital cards but they have an actual physical card that&#x27;s there. So people can actually trade these cards. Okay, here we go. So this is what it looks like. So you have multiple different types of packs that you can buy all the way up to $1,000, and you can choose Pokémon or football. And in that pack, you&#x27;re guaranteed to get different cards, and you can potentially immediately sell them as well. They take a 10% fee if you immediately sell it back, and I believe if you sell it on secondary after immediately, it&#x27;s like a 6% fee instead of 10%. So you can pull like some of these cards and immediately be able to sell it back. And as a company for this, for them, it&#x27;s really profitable and they&#x27;re able to do all of this because of the fact that these are all digital assets of physical assets. So they can be shared essentially just like a digital asset, but can also be redeemed for a physical asset if that individual wants it. It can also be sold on eBay but not have to worry about shipping and all of these other like things that come along with like physical in real life hardware of anything. So like to me, this is like a huge level up for collectibles. Um, is it- they&#x27;re partnering with PSA, so like this can- these can be graded as well. Um, they have like a lot of cool things coming, it seems like, uh, but I don&#x27;t want to talk about too many things that I&#x27;m not 100% sure even I haven&#x27;t done enough research, um, into. But this is definitely something that I wanted to mention because it&#x27;s something that I&#x27;ve been invested in for the last 5+ years. Um, maybe not 5+ years, 4+ years. And it&#x27;s definitely like one of the few places that I truly believe that there is good business happening. Um, and mostly because the CEO of this company is taking $0 in compensation. So he&#x27;s not taking these, you know, multiple billion, multiple million, multiple-figure million, you know, um, compensations while the company is barely profitable, right? So, um, that is really cool to see. And he&#x27;s put a lot of his own money into it and like sees, sees the turnaround in going from a dying brick-and-mortar store to a digital assets retailer. And it&#x27;s absolutely insane to see like the growth and everything, um, that&#x27;s coming. And this is also with $6 billion- $9 billion in cash and Bitcoin. So, um, yeah, that&#x27;s like my- I mean, it&#x27;s gonna be always my bull case of, of the week. So like my bull case of the year, my book is my life personally. Um, but yeah, that&#x27;s my like I can finally confidently say like people are ripping open packs as of yesterday. Like this was announced 2 days ago. It&#x27;s been tinfoil for like a year and a half in like the subreddits and stuff. So for me to like now be able to say all this on a podcast with confidence, like, is really exciting. And to just like be able to continue to showcase more of the juggernaut, the digital asset juggernaut that GameStop is going to become, is going to be exciting. And, uh, yeah, not a lot of people in Web3 really know about the whole story. So, um, whenever I meet folks that, that do, it&#x27;s really interesting. So, uh, my whole X feed now is GameStop stuff. Um, yeah, I just liked a couple things and the algorithm completely changed. Plus, like, so many more people are posting about it too. So, um, yeah, it&#x27;s interesting. I don&#x27;t know if you guys have thoughts on that. Yeah. I know we&#x27;ve talked a lot about it, but, um, but this is like, like you can see tangibly Like, this isn&#x27;t just like some, you know, uh, some hype thing that, that doesn&#x27;t have precedence. It&#x27;s like people just spent however much money yesterday, and that&#x27;s like- the profit margin on that is insane because it&#x27;s digital collectibles.</p>
+<p id="s2442"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2442s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:42 on YouTube (opens in a new tab)">40:42</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And that&#x27;s, and that&#x27;s the perfect- like, when people say like, oh, we&#x27;re early, we&#x27;re super early, you know what I mean? This is the perfect, um dive into, um, real-world, real-world assets, you know, um, even if it&#x27;s just starting with like something that makes sense as collectibles, right? We&#x27;ve already had, you know, collectibles that were just purely in the digital realm, but now, you know, backing it up with assets that actually exist out there, that&#x27;s the next play in real-world, real-world assets. And people have been, you know, dabbling in it and talking about it for a long time. it&#x27;s pretty cool to see, you know, a juggernaut like GameStop to kind of, you know, reinvent themselves and, and step into this, you know, this emerging tech space. Especially because we know how the, you know, the, the quote-unquote real, uh, retailers, they die off, they don&#x27;t innovate. It&#x27;s like, it&#x27;s cool to see this one was almost at the verge, but they&#x27;re like, nah, let&#x27;s, let&#x27;s, you know, let&#x27;s play, let&#x27;s innovate. It&#x27;s, it&#x27;s exciting to see.</p>
+<p id="s2501"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2501s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:41 on YouTube (opens in a new tab)">41:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I mean, like, it&#x27;s really hard once you get to corporate to become like agile enough to transform with trends, right? Like once you get to a certain scale, it becomes impossible to change because you have to change the whole organization to do that. So like finding ways, I think this is like one of the most important skills for like a Web3 founders, but also Web3 startups is like the ability to have an agile team of like Okay, these three people are working on the core product, and then now we have like these miscellaneous people that work on different things. But if on a whim there&#x27;s an opportunity that arises, these people excuse me can mobilize and immediately start attacking that right that vector. And hopefully because it&#x27;s so new, attacking it at a faster pace than other people are right. So the ability to be agile is so important, and. I think that&#x27;s like what you said right there is like, how do we- or one of my biggest questions has always been like with like business is how do you scale an organization but also keep that like inner culture that creates the organization, right? Because at a certain point, once you scale to a corporate level, you can&#x27;t just have this like, ah man, I&#x27;m gonna kick it to the man type attitude because like you become that, right? So it&#x27;s like if you come into it with that like attitude, what&#x27;s your endgame if it&#x27;s not this like corporate juggernaut? How do you splinter that off? And I think it&#x27;s really cool how every single one of us, of the 3 of us, do that differently, right, in this space. So yeah.</p>
+<p id="s2604"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2604s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:24 on YouTube (opens in a new tab)">43:24</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>What&#x27;s- it&#x27;s- I mean, I think that GameStop has an interesting story, and they have learned to kind of take a hit and keep going and be agile. And I think especially in Web3, you&#x27;ve got to be able to pivot because the markets move so fast. Tools are created, platforms go down. You&#x27;ve got to be really flexible and fluid and be able to also react to your community quickly and change things up. It&#x27;s like when you&#x27;re talking about how Once you scale up, it&#x27;s hard to change. Like, that&#x27;s the same thing, uh, uh, I think with DAOs is once they get really big, how do you hold that core vision from the beginning? So there&#x27;s interesting kind of overlaps there. That looks sick. That, um, that little promo you played, my God, that was dope. The arcade game opening up, right?</p>
+<p id="s2655"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2655s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:15 on YouTube (opens in a new tab)">44:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2655-2"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2655s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:15 on YouTube (opens in a new tab)">44:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Like, dude, that had me already. I want-</p>
+<p id="s2659"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2659s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:19 on YouTube (opens in a new tab)">44:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>and I stopped it because I was like, I want to stream this. And then he was like, Yeah, bro, I like tried to get a beta key and I didn&#x27;t. I don&#x27;t even have it. So it&#x27;s like, what are you waiting like? So I was like, ah, damn, like I can&#x27;t even like do this, right? Um, so I&#x27;m like, I&#x27;m foaming at the mouth right now.</p>
+<p id="s2674"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2674s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:34 on YouTube (opens in a new tab)">44:34</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Real-world assets, that&#x27;s gonna be a huge thing. And it makes a lot of sense to start with trading cards. Those were the OG collectibles. So then, you know, we have all- we have a pretty good run now, 5, 6 years of digital, digital collectibles on the blockchain. I mean, I wouldn&#x27;t be surprised if they&#x27;re using a blockchain on the backend just for their own management to be able to know, okay, where and what warehouse is this card? Because that&#x27;s the other dope thing is that you can buy and sell trade cards without having to like deal with, like you said, the shipping or damage or anything. But the buyer can always then say, okay, I want this on my wall, get it straight, it&#x27;s fresh, like it hasn&#x27;t been sent around and Trucks and a UPS and a, you know, super interesting business model. And, uh, I think there could be huge success there. Yeah, there&#x27;s a, there&#x27;s a market.</p>
+<p id="s2728"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2728s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:28 on YouTube (opens in a new tab)">45:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. And it&#x27;s like, okay, this is like the perfect, um, they&#x27;ve now executed really well on blockchain vision where There&#x27;s not blockchain infrastructure in the front at all. I don&#x27;t even know if they are NFTs technically. I think they are in some form, but I think they&#x27;re more centralized, right? They&#x27;re not like just like on any chain. Um, but like, it&#x27;s cool to see how they&#x27;ve executed like that, everything that people want to do with Web3 products, but without the tech, right? And it&#x27;s like, if you can create and cultivate that, That&#x27;s the hard part, right? Where it&#x27;s like creating this, like, the experience, the UI, everyone&#x27;s having fun gambling on the timeline. Like, that&#x27;s crazy. People are like really excited about this because it&#x27;s like a lot of people are getting valuable cards that they&#x27;re keeping. A lot of people are getting valuable cards that they&#x27;re selling and then immediately buying more packs, right? Like, you know, it&#x27;s really dopamine-inducing, not gonna lie, right? But like, I mean, it isn&#x27;t gambling in, in and of itself. Right. But it&#x27;s really cool to see like this next level of value being formed of like, okay, what can we do now with digital assets of like this ability to like, okay, I bought something. It&#x27;s not like now I bought it on eBay. I need to wait 3 weeks for it to be sent to me. Now I need to list it. I need to wait a week for someone to buy it. Say less than a week if I sell it for a little bit cheaper, you know, then I&#x27;d send it to them, wait for them to like get it for like the funds to actually come to my account. Right. And like, that whole process is cumbersome because of like that physical element. So changing that to have the physical element be always redeemable, but it doesn&#x27;t need to transact through the physical realm to move owners, is insane. And I&#x27;m just excited that GameStop is like- no one- like, they did- like, I was onboarded through the GameStop wallet and the GameStop NFT marketplace, which both- like, we&#x27;ve said this a bunch- both closed due to regulatory situations at the time. That was 3 and a half years ago now. Like, anyone could have leveraged themselves. Like, I think Courtyard&#x27;s probably doing the best at this, like, real-world assets for cards. Um, but no one leveraged themselves well enough for- it&#x27;s like, to be honest with you, I already feel like GameStop in one day has a good market share of that specific category. Like, and that to me is what&#x27;s nuts. It&#x27;s like no one capitalized in 3 and a half years on like that space to the degree. And now GameStop, a juggernaut with a lot of money, with like its whole business surrounded by it, being able to jump in that space and basically kind of like be a big fish in really small waters and just like eat it up, in my opinion, market share-wise. So That&#x27;s also why I&#x27;m really excited because like it feels like no one&#x27;s successfully figured out that space yet and I feel confident that GameStop could do it. So yeah.</p>
+<p id="s2921"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2921s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 48:41 on YouTube (opens in a new tab)">48:41</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I think a lot of companies are going to be watching them and seeing how this goes when it comes to like the supply chains and, you know, just the storing and transferring of goods and things like that. So it&#x27;s exciting, it&#x27;s exciting. I think for me it&#x27;s like It goes back to the whole, like, um, dang, what was the- on the Flowchain, the basketball cards, what was the-</p>
+<p id="s2944"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2944s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 49:04 on YouTube (opens in a new tab)">49:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Top Shot.</p>
+<p id="s2945"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2945s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 49:05 on YouTube (opens in a new tab)">49:05</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yes, it&#x27;s like right back to that, but with the physical goods attached. It&#x27;s like, yeah, yeah, it&#x27;s very cool.</p>
+<p id="s2952"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2952s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 49:12 on YouTube (opens in a new tab)">49:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I also think Top Shot was a little ahead of its time, right? Like, yeah, if Top Shot came out right now, the stuff that would be around that would be really exciting because there&#x27;s other infrastructure for that, right? Like, but, but when it came out, it was an innovative enough idea that there wasn&#x27;t stuff for it to be interoperable with yet, right? And then yeah, it&#x27;s exciting. Like, we&#x27;re at a time where like stuff is working like it&#x27;s supposed to have intended to for the last 10 years. So now it&#x27;s time to really build. Like, everything is there for anyone to build now. It&#x27;s like, what are you waiting for? Um, let&#x27;s go build. So yeah, with that, I want to leave us off with our last thoughts. Uh, I think, Eazy, do you want to just, uh, rock it out first?</p>
+<p id="s2997"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=2997s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 49:57 on YouTube (opens in a new tab)">49:57</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, I mean, just to, to wrap up on that, this could lend a huge amount of credence to the digital collectible marketplaces, uh, as well as the, the physical. So this is, this is a massive move, um, and, and just stoked to see it. Uh, we&#x27;ve been talking about this kind of stuff for years. years, even if they&#x27;re possibly using blockchain on the backend, which I would probably argue in some manner, um, and being able to have, you know, it sounds like a really successful launch. So yeah, just, uh, really join in from the car today and be with you boys because, uh, it&#x27;s always a, a great part of the week to, to get together and have these discussions and just Thanks to anybody that was out listening and jumping in the chat. And next week is going to be a banger. So watch out for that.</p>
+<p id="s3048"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3048s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 50:48 on YouTube (opens in a new tab)">50:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, I like it a lot. I think if we can set ourselves up well next week, I think we might be able to offer folks the ability to get a Pods episode just for chatting. So that could be fun too. Maybe we&#x27;ll do something like that. So for all you folks in there chatting, check out pods.media. check out that QR code in the top right. I don&#x27;t know where I am. I don&#x27;t think I was pointing at it initially. Um, but yeah, we&#x27;re, we&#x27;re super excited to just like leverage this tech and, and play around with it. So, um, we&#x27;re able to buy our, our domain, um, just through those Pods episodes. So shout out to Pods. And, uh, yeah, I don&#x27;t know, uh, V, if you, you wanted to close this off as well.</p>
+<p id="s3093"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3093s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 51:33 on YouTube (opens in a new tab)">51:33</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>For sure. I think, um, you know, along those lines, it&#x27;s like, it&#x27;s, it&#x27;s cool to see the biggest, you know, juggernauts in this space, like a GameStop, come in and, you know, take advantage of, you know, the technology and things. But, and by utilizing one of the biggest IPs in the world with Pokémon and etc., right? But it is very cool to have, you know, the, the smaller creators to get started in the space too, right? Like, we, we are taking our podcast and we&#x27;re, we&#x27;re uploading the episodes in on, on-chain. You know, people are collecting them. We&#x27;re able to take those, those proceeds and profits and you know, further invest into what we&#x27;re doing, right? Um, so it&#x27;s like all of the, all of the small creators- doesn&#x27;t have to be the GameStops out there. You don&#x27;t have to be the GameStop to, to take advantage of blockchain tech. You can be, you know, any creators out there. Anything that you, that you do, you make, you know, if you&#x27;re a singer-songwriter, whatever, writer, producer, any kind of, you know, artist, any kind of creator out there should be dabbling into blockchain. I&#x27;ve been screaming that since, you know, for the last 3 years. You know what I&#x27;m saying? So yeah, if you need help, you know, getting in touch with the tech and, you know, finding different places to upload your work and things like that, just tap in with us for sure.</p>
+<p id="s3165"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3165s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 52:45 on YouTube (opens in a new tab)">52:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>1,000,000%. I couldn&#x27;t have said it better myself. I think we were all nodding vigorously when you said that. So yeah, just reach out, ask for help, and like, don&#x27;t be afraid to ask dumb questions because we were all at a place where we were asking dumb questions. I still ask dumb questions every single day. So, you know, not being afraid to ask dumb questions is what leads to growth and knowledge. And I&#x27;m excited to take that journey with you guys and, and continue to grow and learn with, with all the amazing folks in here. We had an awesome, amazing group of chatters today. I saw Yoni chatting in there. I saw a bunch of other folks. Hale in there. We saw Shah in there. So shout out to all you guys. Um, let me see.</p>
+<p id="s3211"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3211s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 53:31 on YouTube (opens in a new tab)">53:31</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>2 Shots, Louie popped in.</p>
+<p id="s3213"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3213s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 53:33 on YouTube (opens in a new tab)">53:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Louie popped in as well. That was awesome. Let me see, let me see, let me see. We had someone else at the beginning, I feel like. Um, but yeah, shout out to all you guys. Oh yeah, Candy popped in on, on the Better Calls All stream as well. Um, I need to figure out a way to like combine the chats because there is a way to do it. Um, but I don&#x27;t know how, so we&#x27;ll get there.</p>
+<p id="s3235"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3235s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 53:55 on YouTube (opens in a new tab)">53:55</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>And Young Gray too. Young Gray, first one.</p>
+<p id="s3239"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3239s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 53:59 on YouTube (opens in a new tab)">53:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>But, uh, for, for now, I think that&#x27;s all, folks. Episode 13 in the books. Um, we&#x27;ll see y&#x27;all next week with, uh, with our guest. Peace.</p>
+<p id="s3250"><a class="wt-at" href="https://www.youtube.com/watch?v=CbLKmhiS2hI&amp;t=3250s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 54:10 on YouTube (opens in a new tab)">54:10</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>All right, y&#x27;all.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="jixrfx2lq0y.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 0 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="0yxqnesol3y.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 1 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="vj5zi3dgqjg.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 2 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="uumjg0eogri.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 3 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="tfsrelxysae.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 4 w/OHNAHJI B, EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="pqadxmtdfg0.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 8 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="pptagfscicq.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep. 9 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="mtxlydmdz0i.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 12 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="jjyyaoxhcf8.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 15 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal</a></li>
+<li><a href="cwbho-gs-8g.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 17 w/Ohnahji &amp; EZinCrypto &amp; Zaal and guest GESD1</a></li>
+<li><a href="x8rf8yol4vm.html">The ZAO Presents: Let&#x27;s Talk About Web 3 Ep 17 w/Ohnahji &amp; EZinCrypto &amp; BetterCallZaal w/guest GESD1</a></li>
+<li><a href="x9np3bbtlri.html">Undivided Attention - Season 2 Episode 11 w/ JamStarX</a></li>
+<li><a href="3hi9soqzc9g.html">Undivided Attention - Season 2 Episode 4 w/ Bur8erry. July 16th, 2025</a></li>
+<li><a href="hzbaxc422p8.html">8/17/24 ONJUSaturday🎓: OhnahjiB&#x27;s thoughts on Rodeo and Elemnts</a></li>
+<li><a href="awd3vtkzlxs.html">THURSDAY TWITCHCON PREP!! 🚗 🧳 WHO WILL WE SEE THERE?? 👀 | NOV 12TH 2026 🍂</a></li>
+<li><a href="vzab8xlvb5o.html">TGIFRIDAY FIELDTRIP! 🌴🌤️ LA OUTDOOR IRL DESKTOP | FIRST FRI IN NOV 🍂</a></li>
+<li><a href="xxabpg94wqu.html">TGIFRIDAY STREAM UPGRADES!! LETS GOOOOO 🏆📸 ! SPOOKY SEASON WEEKEND 🎃 | DAY 439 🗓️</a></li>
+<li><a href="4yxbiixclgw.html">TGIF EPIC WEEKEND BUILDING 🏆⚙️| DAY 432 🗓️</a></li>
+<li><a href="kpjuwofzvlw.html">MOD SQUAD TRYOUTS ON A SILLY SUNDAY FUNDAY 🤪 | DAY 427 🗓️</a></li>
+<li><a href="flvmec3kczu.html">HAPPY INDIGENOUS PEOPLES&#x27; DAY!! 🙌🏾🎊  | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 421 🗓️</a></li>
+<li><a href="onwxputumks.html">TUESDAY VIBIN!! ☀️100 SUBS SOON!! 🫂 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 415 🗓️</a></li>
+<li><a href="zccbdcywmx0.html">ONJUSaturday🎓 ZaoStock by @zaofestivals &amp; @bettercallzaal 🤘🏾🎸| Oct. 3rd 2026 | DAY 412 🗓️</a></li>
+<li><a href="tkxq6hjass0.html">TUESDAY OUTDOOR FIELDTRIPPIN&#x27; COMM CHECKIN 🙌🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 408 🗓️</a></li>
+<li><a href="bxxiijpvjtu.html">POST ITIS TUESDAY 22! BTC FLYING 💰 MUSIC GAMES | NEW ARC? 👀 | DAY 401</a></li>
+<li><a href="tfz88pt5hxo.html">HUMPDAY 🐪 WEDNESDAY VIBIN&#x27; | SWEATER WEATHER IN LA 🌥️ | BTC FALLIN&#x27; ₿ DAY 395</a></li>
+<li><a href="ex9lao4pogm.html">CHILL THURSDAY VIBES, GAMES WITH THE COMM 🎉 DAY 389</a></li>
+<li><a href="ixrxx7hzpna.html">FIRST FRIDAY EVE IN SEPTEMBER!! 🏆 OUTDOOR DESKTOP VIBIN&#x27; ☀️ DAY 382</a></li>
+<li><a href="mnlq1uunzm4.html">THURSDAY VIBIN! HOW DID AUGUST GO? 💎 DAY 375</a></li>
+<li><a href="eieko3ikqxi.html">TGIF FRIDAY!!! INDOOR MILESTONES! 🏆 369 Yappin&#x27; w/ @Ohnahji B Ep. 300</a></li>
+<li><a href="1eap9ti53ii.html">Undivided Attention Ep. 20 Sierra JuuJuuMama! 🎙️  (Day 363/365🗓️)</a></li>
+<li><a href="wtsrbhpnvxg.html">OhnahjiU: ONJUSaturday August 8th  🎓 -  NEWS AND MILESTONES GALORE?! 💎 (Day 356/365🗓️)</a></li>
+<li><a href="ksjwyxofjgg.html">ANOTHER SERIOUS SUNDAY? OR SILLY SUNDAY? YALL CHOOSE! 👀 ☀️- Yappin&#x27; w/ B Ep. 285 (Day 349/365🗓️)</a></li>
+<li><a href="gxx8z8ydivy.html">MONDAY! LAST WEEK OF JULY, MAX PRODUCTIVITY 💪🏾 - Yappin&#x27; w/ @Ohnahji B Ep. 280 (Day 343/365🗓️)</a></li>
+<li><a href="5v914nvqude.html">TACO TUESDAY! w/ NO LETTUCE, NO TOMATO 😭 - Yappin&#x27; w/ @Ohnahji B Ep. 275 (Day 337/365🗓️)</a></li>
+<li><a href="iqroaa8x36y.html">Relax. AI Isn&#x27;t Taking Over Tomorrow.</a></li>
+<li><a href="9uwx0tuihai.html">Why On-Chain Estate Planning is the Most Critical Move You’ll Make This Year w/ Founder Sababa</a></li>
+<li><a href="e3ouunxxw58.html">Orb on Lens Protocol: Prediction Markets, Fundraisers &amp; More… Inside the Feed</a></li>
+<li><a href="walukkiyoyo.html">Vibe Coding: How Small AI Projects Turn Into Real Opportunities</a></li>
+<li><a href="xv5dewwxfxe.html">YwB100: Yappin’ w/ @Ohnahji B Episode 100 - MILESTONES (Day 100/365🗓️)</a></li>
+<li><a href="pkwenz2cuka.html">Undivided Attention - Season 2 Episode 6 w/ DryApplePie</a></li>
+<li><a href="cyzyhrsxhce.html">Undivided Attention - Season 2 Episode 9 w/ GoldCiity&#x27;s WParents</a></li>
+<li><a href="zdr3jvx2qxe.html">Undivided Attention - Season 2 Episode 8 w/ NoShameFlash</a></li>
+<li><a href="zxd6bc6ajnk.html">Undivided Attention - Season 2 Episode 7 w/ Rekmo</a></li>
+<li><a href="ojhfncsjjiy.html">Undivided Attention - Season 2 Episode 5 w/ BetterCallZaal</a></li>
+<li><a href="bxc1fjyetfu.html">Undivided Attention - Season 2 Episode 2 w/ Y2KChrome</a></li>
+<li><a href="xxlcfmlz2us.html">Undivided Attention - Season 2 Episode 1 w/ Pops. July 4th, 2025</a></li>
+<li><a href="x8oqzjbkuxo.html">OhnahjiB Wins UVR Scavenger Hunt</a></li>
+<li><a href="ayicccuxwiq.html">Bitcoin&#x27;s History Illustrated: What’s Next in the Cycle?</a></li>
+<li><a href="j7t0jnyxfbc.html">TWITCHCON SUNDAY!! SOCAL VIBIN! WHO WILL WE SEE?? 💡 | NOV 15TH 2026 🍂 | !discord !gift !tip</a></li>
+<li><a href="hpxm1d2bv5g.html">TWITCHCON DAY 1 OF... SOME? 😂😭 | MADE IT SAFE 🚗 NOV TGIFRIDAY THE 13TH 🏆🔥</a></li>
+<li><a href="bvw1zehdgha.html">HAPPY VETERAN&#x27;S DAY HUMPDAY! 🏆 WEEKEND IN THE MIDDLE OF THE WEEK ☀️ | NOV 11TH 2026 🍂</a></li>
+<li><a href="zcpsk2ef3u0.html">NO WAY THEY ARE DATA FARMING US ON A TUESDAY 🫨😲 GET IN HERE! YOU HAVE TO HEAR THIS NOV 10TH 2026</a></li>
+<li><a href="kh1rg2gnnt0.html">GOOD WEEKEND CHAT?? 🪩 MONDAY BACK TO WORK! MON GRIND 💪🏾⚙️ NOV 9TH 2026 🍂</a></li>
+<li><a href="qjzjxfqddzm.html">SERIOUS 🧐 OR SILLY 🤪 SUNDAY? CHAT DECIDES ON NOV 8TH 2026 🍂</a></li>
+<li><a href="0rdmwyftpji.html">THURSDAY DAY OFF VIBES BUT WE ARE INSIDE WORKING OVERTIME!! ⚙️</a></li>
+<li><a href="2bulkf9tkfm.html">HUMPDAY CELEBRATION 🎉🐪 WE DID THAT 🌊 BLUE WAVE 🌊 HISTORY MADE ✊🏾🏆💪🏾🫱🏽‍🫲🏼</a></li>
+<li><a href="zxg6uthqlfm.html">GO VOTE! 🗳️ LAST 6TH OF THE YEAR LETS FINISH STRONG 🍂 BREAKTIME IS OVER 💪🏾🏆</a></li>
+<li><a href="9xxbw5pwaco.html">SERIOUS OR SILLY SUNDAY? 1ST OF THE MONTH 🍂 NOVEMBER IS HERE LET&#x27;S GET IT 💪🏾🏆 | DAY 441 🗓️</a></li>
+<li><a href="whqxhqt3leq.html">OhnahjiU: @JADYNVIOLET IS BACK!! 💜 JV TAKEOVER! 🏆😵 HALLOWEEN FREAKY FRIDAY ON A SAT| DAY 440 🗓️</a></li>
+<li><a href="kxx6hmijmww.html">LAST HUMPDAY OF THE MONTH OF OCT! 🎃🐪 WEDNESDAY VIBIN 🌤️ | DAY 437 🗓️</a></li>
+<li><a href="xxbmbjbkhim.html">TUESDAY VIBIN! THRIVIN! HOW ARE WE FEELING TODAY CHAT 💬 | DAY 436 🗓️</a></li>
+<li><a href="6f1ul7bvjf4.html">BACK TO WORK! ⚙️ LAST OCT MONDAY!! 🏆🎓🎃 | DAY 435 🗓️</a></li>
+<li><a href="aerkbmip9aa.html">OhnahjiU: ONJUSaturday🎓 WEBSITE V5 INCOMING! CONTENT UPGRADES 🏎️ 💨| Oct. 24th 2026 | DAY 433 🗓️</a></li>
+<li><a href="sxhiyw3rrwa.html">FRIDAY EVE RAINY LA DESKTOP VIBIN&#x27; 🎓🏆☔️ HUGE WEEKEND LOADING! 🚀| DAY 431 🗓️</a></li>
+<li><a href="tenelxycxg0.html">B&amp;Z BUILDS💪🏾 w/ @BETTERCALLZAAL | OVERTIME! DAY 430 🗓️</a></li>
+<li><a href="yn9qjfnjnks.html">430 HUMPDAY 🐪 MUSIC GAMES W/ The OHNAHJI COMMUNITY🎓🏆 | DAY 430 🗓️</a></li>
+<li><a href="4xxguv0hway.html">OUTDOOR IRL GREENSCREEN KICKIN&#x27; IT ☀️| MOVEMENT &amp; MILESTONES 🏆 | DAY 429 🗓️</a></li>
+<li><a href="4vntpwuxzhm.html">A @BoSS2POINT0 BDAY PARTY CELEBRATION!!!🎉🏆🎊 MONDAY TURNUP | DAY 428 🗓️</a></li>
+<li><a href="skfahk2ha5e.html">AI LAX SUMMIT HOSTED BY GOOGLE | TGIF AFTERSTREAM 🪩 | MILESTONES!! 🏆 | DAY 425 🗓️</a></li>
+<li><a href="2a4z95h9kia.html">HALFWAY THRU OCT. FRIDAY EVE OUTDOOR DESKTOP CHILLIN | DAY 424 🗓️</a></li>
+<li><a href="chnxadpl8iu.html">OhnahjiU: ONJUSaturday🎓 WILD TECH NEWS OF THE WEEK! | Oct. 10th 2026 | DAY 419 🗓️</a></li>
+<li><a href="wemgexcubvu.html">ONE WEEK DOWN IN OCTOBER! 🎃 MOVEMENT &amp; MILESTONES | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 417 🗓️</a></li>
+<li><a href="6xokubojefw.html">1ST HUMPDAY IN OCTOBER!! 🎃 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 416 🗓️</a></li>
+<li><a href="cysdhismxcg.html">MONDAY BACK TO WORK!👻ADHD | BITCOIN 🪙| YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 414 🗓️</a></li>
+<li><a href="zp5vsqb5chq.html">TGIF! FIRST FRIDAY IN OCTOBER 🎃 HALLOWEEN 👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 411 🗓️</a></li>
+<li><a href="vugagxfxbgq.html">WEDNESDAY IRL OUTDOOR FIELDTRIPPIN&#x27; 🌴⛅| YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 409 🗓️</a></li>
+<li><a href="hghl1aj7imk.html">TGIF INDOOR DESKTOP DESIGN DEEPDIVE 🎨 | COMMUNITY YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 404 😵</a></li>
+<li><a href="kzw1uakbo3c.html">HUMPDAY 🐪 WEDNESDAY IMPROV COMMUNITY YAPPIN&#x27; | MUSIC GAMES, ART, TECH | DAY 402</a></li>
+<li><a href="gcjmpvnm6j4.html">OhnahjiU: ONJUSaturday🎓 WHAT IS YOUR FAVORITE TECH GADGET OF ALL TIME?? Sept. 19th 2026 | DAY 398</a></li>
+<li><a href="6ejcshffsie.html">TGIF!! 👀 CONTROVERSIAL FRIDAY: IS LIVESTREAMING JUST E-DATING?? 🌹 RUINING DATING? 🥀 | DAY 397</a></li>
+<li><a href="7hmscvxwane.html">NOTHING BETTER THAN LOS ANGELES 🏆, THURSDAY OUTDOOR CHILLIN HYBRID DESKTOP 🌥️ LA FALL 🍂 | DAY 396</a></li>
+<li><a href="voor4art8xk.html">TUESDAY CHILLIN! 🌴 HALFWAY THRU SEPTEMBER! 🫪 DAY 394</a></li>
+<li><a href="u3puemjmlzc.html">MONDAY FIELD TRIP! BUILDING w/ SIR FREEZE @freezetheverse 🥶 DAY 393</a></li>
+<li><a href="fvnp2jxtupk.html">SUNDAY CHILLIN! Google Form: WOULD YOU RATHER 🫪 DAY 392</a></li>
+<li><a href="lrn9qxjckru.html">Undivided Attention - Season 2 Episode 3 w/ HeyyyMrsV</a></li>
+<li><a href="qn1t9fyzws8.html">FTDOB🎓 - From the Desk of OhnahjiB</a></li>
+<li><a href="h0x7qdb7g6e.html">AFTER TWITCHCON SD 🚗 MONDAY BACK TO WORK! 💪🏾 | NOV 16TH 2026 🍂</a></li>
+<li><a href="smxrxvchlms.html">TGIFRIDAY THE 13TH 😲 SECOND BONUS HALLOWEEN AT TWITCHCON 🎥 WHO WILL WE SEE? | NOV 13TH 2026 🍂</a></li>
+<li><a href="unooyzjjapo.html">OhnahjiU: ONJUSaturday Nov. 7th 2026 TECH NEWS OF THE WEEK</a></li>
+<li><a href="fom2cpvudem.html">IRL LA MUKBANG FIELDTRIP w/ @23ZYRO 🌯🔥 | DAY 438 🗓️</a></li>
+<li><a href="t59hqkaft2a.html">ONJUSaturday🎓 MoDDA PLACEMENT 🏆 HOP IN, OHNAHJI IS FLYING! 🏎️ 💨| Oct. 17th 2026 | DAY 426 🗓️</a></li>
+<li><a href="zhzuvrrhwck.html">DODGING THE ROAD RAGE AUNTIE 😡 😵 | WED STREAKER KEEPER | DAY 423 🗓️ !campusclimb 🕹️ !gift !tip💰</a></li>
+<li><a href="nxu6hzdjrl8.html">TUESDAY CHILLIN! HOW ARE FEELING CHAT!! 🙌🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 422 🗓️</a></li>
+<li><a href="rsgxl0r5rxo.html">SPOOKY SEASON AMA ASK ME ANYTHING! 👀 1k FOLLOWS SOON!! 🏆 | MUSIC GAMES, ART, TECH | DAY 420 🗓️</a></li>
+<li><a href="zaadxhqnlnm.html">TGIF!! FREESTYLE FRIDAY 🔥| COMMUNITY MILESTONES 🏆 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 418 🗓️</a></li>
+<li><a href="j4doiy9n0jq.html">SUNDAY STREAKER KEEPER! BOOFDAY SHENANIGANS! 🎉🎊👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 413 🗓️</a></li>
+<li><a href="goydbnxx1hu.html">OCTOBER 1st THURSDAY! 🎃 31 DAYS OF HALLOWEEN 👻 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 410 🗓️</a></li>
+<li><a href="pgspd19ntdy.html">MONDAY BACK TO WORK! ENDING SEPT STRONG 💪🏾 | YAPPIN&#x27; MUSIC GAMES, ART, TECH | DAY 407 🗓️</a></li>
+<li><a href="yv6s4om1m00.html">OhnahjiU: ONJUSaturday🎓 BTC PUMPS, MAGIC EDEN NFTS HACKED 🫨  |  Sept. 26th 2026 | DAY 405</a></li>
+<li><a href="hddtoxqfizo.html">OUTDOOR LA THURSDAY DAY OFF VIBES 🌥️ MUSIC GAMES, ART, TECH | DAY 403 !campusclimb !gift !tip</a></li>
+<li><a href="ynovynxcxm8.html">🏆 DAY 400 CELEBRATION! 🎉🎊💎 MUKBANG IRL 🍖  SPECIAL GUESTS 👤 HYPE TRAIN 🚂 | DAY 400🎈</a></li>
+<li><a href="uxrxcprg0oi.html">ITS DAY 399 SUNDAY FUNDAY 🤯🏆🎓 PRE 400 CELEBRATION CHAT! | DAY 399</a></li>
+<li><a href="gd74gqwqxiq.html">OhnahjiU: ONJUSaturday🎓 Sept. 12th 2026 EMERGING TECH NEWS OF THE WEEK | DAY 391</a></li>
+<li><a href="sxp6cx6a9kq.html">TGIF! RELATIONSHIP HOTTAKES 💔 FREESTYLE FRIDAY 🎉 DAY 390</a></li>
+<li><a href="xhd0gjzhyzg.html">BACK HOME DESKTOP! 💪🏾 TUESDAY LETS GET IT 🏆 DAY 387</a></li>
+<li><a href="rsnc3ksopzq.html">IRL ROADTRIPPIN’ STREAKER KEEPER PT. 2 🔥🔥 DAY 386 | !discord !campusclimb 🕹️ !gift !def</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

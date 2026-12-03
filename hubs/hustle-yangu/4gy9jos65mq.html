@@ -1,0 +1,713 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Enoch, co-founder and CTO of Jobzy, tells the host how he and co-founder Matt built a jobs platform and won accelerator funding, then spent months with a first engineering team that delivered nothing.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/4gy9jos65mq">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Why This Startup Lost $1.5 Million in 2022 · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="Enoch, co-founder and CTO of Jobzy, tells the host how he and co-founder Matt built a jobs platform and won accelerator funding, then spent months with a first engineering team that delivered nothing.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/4gy9jos65mq">
+    <meta property="og:image" content="https://i.ytimg.com/vi/4GY9joS65MQ/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/4GY9joS65MQ/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Why This Startup Lost $1.5 Million in 2022">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Why This Startup Lost $1.5 Million in 2022">
+    <title>Why This Startup Lost $1.5 Million in 2022 · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Why This Startup Lost $1.5 Million in 2022"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-08-22" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">Why This Startup Lost $1.5 Million in 2022</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Why This Startup Lost $1.5 Million in 2022</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="4GY9joS65MQ" data-t="Why This Startup Lost $1.5 Million in 2022" aria-label="Play the video: Why This Startup Lost $1.5 Million in 2022"><img src="https://i.ytimg.com/vi/4GY9joS65MQ/hqdefault.jpg" alt="Thumbnail of the video: Why This Startup Lost $1.5 Million in 2022" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Enoch, co-founder and CTO of Jobzy, tells the host how he and co-founder Matt built a jobs platform and won accelerator funding, then spent months with a first engineering team that delivered nothing usable. He describes the Talent job app he built himself, its AI resume tools, a background check product, and his advice to start and accept failure.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Thursday 22 August 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=4GY9joS65MQ" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So we got into the 2022 cohort for Adenia Labs. First, that&#x27;s 300K like every month.</p>
+<p id="s7"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=7s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:07 on YouTube (opens in a new tab)">0:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, 300K every month?</p>
+<p id="s9"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=9s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:09 on YouTube (opens in a new tab)">0:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. When my mom came and told me that she had been diagnosed with cancer, you know, you just trust them and you think like, you know, this is actually something, they are building something. You see this code and you, and you think it works, but The code was never tested.</p>
+<p id="s30"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=30s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:30 on YouTube (opens in a new tab)">0:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Welcome back to another episode of Asiwangu Show where we tell you African business stories. And today I&#x27;m with a young founder. His name is Enoch. He&#x27;s building a platform called, uh, Jobzy. Uh, this product is somewhere you can go and find a gig or any other form of employment. So, Enoch, kalibu sana to the show.</p>
+<p id="s49"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=49s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:49 on YouTube (opens in a new tab)">0:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you for having me.</p>
+<p id="s51"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=51s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:51 on YouTube (opens in a new tab)">0:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So what do you do at Jobzy?</p>
+<p id="s52"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=52s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:52 on YouTube (opens in a new tab)">0:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m a software engineer. I co-founded Jobzy and I&#x27;m currently the CTO. So essentially just build everything, uh, and I, I mostly code. That&#x27;s what I do.</p>
+<p id="s63"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=63s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:03 on YouTube (opens in a new tab)">1:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So when did you meet with your co-founder, that is, uh, Matt?</p>
+<p id="s66"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=66s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:06 on YouTube (opens in a new tab)">1:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I met Matt in Form 1 when I joined. I joined, I joined Mango High School, and then in Form 1, the day that I, I came, I went to the school, I sort of, I didn&#x27;t know my way around the school. And so I noticed a light-skinned boy, and the first thing I noticed about him was that he had a big head. And so I asked for directions to the washroom, and then he told me, here&#x27;s where the washrooms are. And he told me that his name is Matthew. So that&#x27;s how I met Matt. And then later on, I discovered that he was also my deca mate in the dorm. We were in the same class, and also at some point we were desk mates. And so we started being really close, and our friendship kicked on from there.</p>
+<p id="s107"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=107s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:47 on YouTube (opens in a new tab)">1:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, um, when did you guys get the idea, like, you know, building Jobzy, or who came up with the idea and how did you start it, uh, that is together as a team?</p>
+<p id="s117"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=117s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:57 on YouTube (opens in a new tab)">1:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, while we were 15, Matt came to me and told me that he was having conversations with someone about the concept of having an online platform where someone would be able to order a service, let&#x27;s say from an electrician, to come fix your TV or your lighting in your house, or a plumber.</p>
+<p id="s136"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=136s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:16 on YouTube (opens in a new tab)">2:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What can you say is like the future of Jobzy, or what is your vision with what you guys are building?</p>
+<p id="s143"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:23 on YouTube (opens in a new tab)">2:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Currently, the vision for Jobzy, like I&#x27;ve said, is mostly around this job lifecycle. There are so many stages and there are so many details in that whole process, from the time you apply for the job, the things you need to do at the application level, and till the time when you leave that job. And for the recruiter, there are so many things that you need to do from actually finding the people that you need to hire, the people that you need to- I mean, vetting these people and managing them until you&#x27;re done with them. So currently, our main focus on JobGee, that is the future, the thing that we want to achieve is to be able to fill these gaps and to provide adequate solutions and efficient solutions for- to make this, this cycle as, uh, as easy as possible so that it will be very seamless for you as a person applying for a job. Or if you are- if you want to recruit anyone, it&#x27;s going to be so seamless and easy for you to do it.</p>
+<p id="s208"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=208s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:28 on YouTube (opens in a new tab)">3:28</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What do you think sets you apart from other platforms like Fiverr or even LinkedIn?</p>
+<p id="s214"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=214s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:34 on YouTube (opens in a new tab)">3:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, one, on the mobile app, we have more jobs compared to LinkedIn because essentially the mobile app combines all jobs from LinkedIn, Indeed, Glassdoor, BB, Google Jobs, and so many other platforms. So we have a very large pool of jobs on our app, and we also provide generative AI tools to generate resumes, generate cover letters, introduction emails. And so we have very specific features that you normally wouldn&#x27;t find on these platforms. And, uh, also on top of that, we&#x27;re not just catering for, for people applying for jobs. We&#x27;re also providing software, uh, for recruiters to, to vet and run background checks on the people they&#x27;re hiring. And so we are covering both ends of, of this, uh, of this spectrum. It&#x27;s not just about catering for people applying for jobs. We want to ensure that they The entire cycle is covered. Matt was able to raise investment from Adenia Labs while I was still in school.</p>
+<p id="s281"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=281s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:41 on YouTube (opens in a new tab)">4:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So like, how did he go about getting the investment? Like, you know, how did he apply for it? Or how did he get the idea about it?</p>
+<p id="s291"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=291s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:51 on YouTube (opens in a new tab)">4:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>He went to a live pitch and he was pitching to sort of a panel. There was the CEO of Adenia Labs and a few other guys. So he was pitching at the time. I think he was still 17, but he told them he was 18. And so I remember there was a video actually of the pitch he did, and the guys were so shocked when he said he was 18. And so it was mostly just a live pitch. He was talking in front of a panel of investors, and so we were able to get funding from Adenia Labs after the pitch.</p>
+<p id="s325"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=325s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:25 on YouTube (opens in a new tab)">5:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how much was the funding, or how much funding did you guys get?</p>
+<p id="s328"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=328s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:28 on YouTube (opens in a new tab)">5:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I prefer not to say the number.</p>
+<p id="s330"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=330s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:30 on YouTube (opens in a new tab)">5:30</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Was it above like, you know, 1 million?</p>
+<p id="s333"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=333s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:33 on YouTube (opens in a new tab)">5:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, it was above 1 million.</p>
+<p id="s335"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=335s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:35 on YouTube (opens in a new tab)">5:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Was it above 2?</p>
+<p id="s336"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=336s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:36 on YouTube (opens in a new tab)">5:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Around there.</p>
+<p id="s337"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=337s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:37 on YouTube (opens in a new tab)">5:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, so it was around 2?</p>
+<p id="s339"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=339s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:39 on YouTube (opens in a new tab)">5:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. Well, I finished, I finished high school in April 2022, and then at that time we, we had an office, we had office space at Adenya Labs. we had, uh, a team.</p>
+<p id="s352"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=352s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:52 on YouTube (opens in a new tab)">5:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So let&#x27;s go back a little bit. So when you guys, like, you know, after you go- that is after he did the pitch in Konyalukwana, he&#x27;s 18. What happened after that? Like, you know, through that, uh, process?</p>
+<p id="s366"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=366s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:06 on YouTube (opens in a new tab)">6:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, we- okay, Adenia Labs works with cohorts, so we got into the 2022 cohort for Adenia Labs. And so it was us and several other startups for that particular cohort. And so when you get to Adenia Labs, you, you, you are- you get the ability to use their office space. They had 2 locations, so you get office space, you get the investment that you are here to get, and you also get like technical support, people who assist you with the support and oversight as well to be able to run your, your business. And then after you get to a particular point, after you&#x27;ve already received all the funding you&#x27;re supposed supposed to receive and you&#x27;ve reached a particular point, then you&#x27;re required to raise another round. Then you graduate from Adenia Labs. So that was how Adenia Labs worked. So when I left high school in 2022, I found that we had an office, we had a team of engineers, and so now things were kicking off. Jobzy was- we finally registered the company and now we were feeling like we are now here. We, we really need to start to get, uh, we need, we really need to start work and build the company. So at the time, I was mostly working on the, on the front-end side of things. I was a front-end engineer back then, just front-end. I still wasn&#x27;t doing any back-end development. And so I was working on the registration portals and the payment system that you wanted to use, the front-end aspects, that is. And then we had another engineer that was working on the backend, we had an AI engineer, and we also had a UI designer. So it was a good team, or at least that&#x27;s what we believed. And so in that time, we had, like I&#x27;ve said, Adenilabs gave us technical support. So there were 2 guys who were assisting us in managing these developers and in code reviews and things like that. things like that. And so,</p>
+<p id="s485"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=485s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:05 on YouTube (opens in a new tab)">8:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>so let me just, uh, so for these developers, so how much were you guys, that is, uh, paying them?</p>
+<p id="s490"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=490s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:10 on YouTube (opens in a new tab)">8:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We were spending, uh, around 300K every month paying all of them.</p>
+<p id="s497"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=497s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:17 on YouTube (opens in a new tab)">8:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How many were they?</p>
+<p id="s498"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=498s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:18 on YouTube (opens in a new tab)">8:18</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, 3 or 4, plus ourselves. Yeah, I think there was, there was a backend engineer, there was an AI engineer, there was a UI designer. And then, uh, there was me and there was Matt. So yeah, that was the team, the 5 of us. Yes. So that was the, like, roughly the amount that, that, uh, that we could spend paying these guys every month. And so that went on for a few months up to around November 2020. That was 2022.</p>
+<p id="s532"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=532s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:52 on YouTube (opens in a new tab)">8:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, so,</p>
+<p id="s534"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:54 on YouTube (opens in a new tab)">8:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>so</p>
+<p id="s534-2"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:54 on YouTube (opens in a new tab)">8:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>around 4 months. Or 3?</p>
+<p id="s536"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=536s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:56 on YouTube (opens in a new tab)">8:56</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Since April.</p>
+<p id="s538"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=538s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:58 on YouTube (opens in a new tab)">8:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, since April.</p>
+<p id="s539"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=539s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:59 on YouTube (opens in a new tab)">8:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s539-2"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=539s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:59 on YouTube (opens in a new tab)">8:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how many months are those?</p>
+<p id="s540"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=540s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:00 on YouTube (opens in a new tab)">9:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So that&#x27;s like 7 months. 6.</p>
+<p id="s543"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=543s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:03 on YouTube (opens in a new tab)">9:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>6.</p>
+<p id="s544"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=544s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:04 on YouTube (opens in a new tab)">9:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>May, June, till around November.</p>
+<p id="s546"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=546s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:06 on YouTube (opens in a new tab)">9:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s546-2"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=546s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:06 on YouTube (opens in a new tab)">9:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah. So this is around 6 months of, of building. But at that time, we, we realized that, uh, we, we had nothing there.</p>
+<p id="s557"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=557s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:17 on YouTube (opens in a new tab)">9:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why is that?</p>
+<p id="s557-2"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=557s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:17 on YouTube (opens in a new tab)">9:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>There was no products.</p>
+<p id="s558"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=558s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:18 on YouTube (opens in a new tab)">9:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Were there not like, you know, milestones?</p>
+<p id="s560"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=560s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:20 on YouTube (opens in a new tab)">9:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>There were milestones. So we would have these online meetings where the code reviews would take place and we would see things happening. We would see like technical jargon being thrown around and we were really optimistic that something was being built. And so because also the support guys were people that were older than us, they were software engineers more experienced than us, At the time, I was just 18, so it was just easy for us to trust them and believe that they knew what they were doing and that nothing bad would happen while they were there. But around November, December, we realized that we have nothing. We&#x27;ve been spending money on these guys and they have not delivered anything.</p>
+<p id="s608"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=608s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:08 on YouTube (opens in a new tab)">10:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how did you come to this realization that, like, you know, that we don&#x27;t have anything? Even though over 300K</p>
+<p id="s616"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=616s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:16 on YouTube (opens in a new tab)">10:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>first, and that&#x27;s 300K like every month.</p>
+<p id="s619"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:19 on YouTube (opens in a new tab)">10:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, 300K every month? Yes. Yes. So, you</p>
+<p id="s622"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=622s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:22 on YouTube (opens in a new tab)">10:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>know, okay, you know, at that time, uh, as time, as time was going by, I&#x27;m also improving my technical skills. So I remember I&#x27;m, I&#x27;m getting to understand more and more about how things work. And so I started realizing that some things were not adding up, some things were not making sense. And also, um, in terms of how these developers were responding to us, for example, we would agree that, uh, we need something done by this time, and then when that time came, we weren&#x27;t really getting the response we were expecting. We would get some feedback, yes, but it wasn&#x27;t really what we were expecting.</p>
+<p id="s659"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=659s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:59 on YouTube (opens in a new tab)">10:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So bad communication?</p>
+<p id="s660"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=660s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:00 on YouTube (opens in a new tab)">11:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, bad communication. And so like they were sort of hiding things from us, so we started feeling like some things are being hidden from us. I know at that time you can&#x27;t- it&#x27;s not like you can just pull up the code base and, you know, even if there&#x27;s some code there has- there&#x27;s some code that&#x27;s been written at that, at that point, and you&#x27;re not, you&#x27;re not like that good of a programmer, um, uh, as, as you thought they were, you know, you just trust them and you think like, you know, this is actually something, they are building something. You see this code and you, and you think it works, but the code was never tested. It was, you know, they were just presenting code, but this code was never run to determine whether it was- things were working. And so we had nothing. We just had repositories of code. Nothing was working. And there was plenty of bad communication and signs like things were being hidden from us. And so things were not feeling right.</p>
+<p id="s719"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=719s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:59 on YouTube (opens in a new tab)">11:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. So, so this November, that is when you realize that you guys have been paying over at least 300K per month.</p>
+<p id="s729"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=729s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:09 on YouTube (opens in a new tab)">12:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s730"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=730s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:10 on YouTube (opens in a new tab)">12:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And now it&#x27;s been 6 to 7 months and you have nothing.</p>
+<p id="s733"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=733s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:13 on YouTube (opens in a new tab)">12:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s734"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=734s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:14 on YouTube (opens in a new tab)">12:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So what was your next step?</p>
+<p id="s736"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=736s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:16 on YouTube (opens in a new tab)">12:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We just had to fire the, the entire team. We had to fire everyone and, uh, took it back to Apple with our lots of code that does nothing. And so it was a period of, okay, we feel like we&#x27;ve wasted a lot of money, we have nothing. And so now we don&#x27;t- we&#x27;re like confused. We don&#x27;t know. Like, it&#x27;s painful. You&#x27;re confused. You don&#x27;t know. You don&#x27;t really understand because at that point you just feel played. And also you wonder, like, you had like support people to help you with this thing and still this has happened. And so you really don&#x27;t understand what&#x27;s going on. You&#x27;re just left there shocked. And then, so it was bad for us because we felt like the company was quite literally collapsing. So around that time when Jobzy was collapsing, it was around that time, around December, when my mom came and told me that she had been diagnosed with cancer and it was in the later stages. And so at that time, life wasn&#x27;t nice from the business side of things, from my personal life. And so, well, my mom tried to downplay it. You know, my mom was always someone that would downplay things that were going on in her life or in our family so that I wouldn&#x27;t get too stressed up about it, so that I would like focus on my education or business and things like that. And so she had surgery in December, and I thought things would be fine after that. And so after that, I like, I chilled a bit and I stopped the cancer thing was not bothering me so much. And so the next year, this is 2023, from January, for the most part of the first half of the year, or in January, we got a new team. We hired a fresh set of developers.</p>
+<p id="s854"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=854s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:14 on YouTube (opens in a new tab)">14:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, so that is from the same funding that is you guys</p>
+<p id="s859"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=859s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:19 on YouTube (opens in a new tab)">14:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, yes, we still had some more, some more funding to get from Adenia Labs. And so we got a fresh, a fresh set of developers, and we thought that these guys would now help us deliver what the, the other team could not deliver. And so these, these new devs were, were better. We were, we were starting to see some things, you know, we would get- we would see some prototypes and we would see like the app is being built, we&#x27;ll start seeing the actual apps that you wanted to.</p>
+<p id="s888"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=888s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:48 on YouTube (opens in a new tab)">14:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Let me just ask, uh, so that is after the old devs when you were talking about.</p>
+<p id="s894"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=894s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:54 on YouTube (opens in a new tab)">14:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s894-2"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=894s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:54 on YouTube (opens in a new tab)">14:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What were the, like, you know, new strategies that you guys came up with to make sure whoever that is you guys hire now will, like, you know, deliver what you&#x27;re paying them to deliver?</p>
+<p id="s905"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=905s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:05 on YouTube (opens in a new tab)">15:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Well, at the time, first, my skills had significantly improved. And so I was in a better position to judge someone&#x27;s skill set and judge whether they really know what they&#x27;re doing or not. Because initially, I wouldn&#x27;t say I was in that position. You know, you just trust somebody because you hear they&#x27;re an engineer, they can throw some technical jargon around, and they sound smart. You just hire them. But at that time, I was in a better position to determine what this person can really do. And the interview process was a bit more involving. And so we were much more careful and we were not just bringing in people because they sound smart or because they seem smart. So we brought this new set of developers. There were good signs that we would actually get the products ready and we would ship. But then our funding sort of went dry and we were no longer receiving funding at that point.</p>
+<p id="s966"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=966s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:06 on YouTube (opens in a new tab)">16:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So did you like Did you run out of funding or what happened?</p>
+<p id="s970"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=970s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:10 on YouTube (opens in a new tab)">16:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, we, we had- we hadn&#x27;t run out of funding. It&#x27;s just that there was some, uh, some internal drama going on at Adenia Labs that led to that dry spell. Yeah, so we hadn&#x27;t gotten the full amount.</p>
+<p id="s984"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=984s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:24 on YouTube (opens in a new tab)">16:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, so far, what percentage?</p>
+<p id="s986"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=986s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:26 on YouTube (opens in a new tab)">16:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Let&#x27;s say around 3/4 of, of the amount that you are to get. And so at that point, you have a team of developers They&#x27;re expecting you to pay them and money is not coming. It&#x27;s not like you have money of your own, you&#x27;re not rich. And so you- it&#x27;s tough. It was really tough because now you don&#x27;t know what to tell these guys. You know, when, when, uh, when you fail to pay these guys or when you&#x27;re delaying their salaries, you know, they won&#x27;t go complain to Adenia Labs. They&#x27;ll come complain to you and like you are the problem. But it wasn&#x27;t our- it wasn&#x27;t our problem. Adenian Labs weren&#x27;t providing funding like they used to at that time. And so</p>
+<p id="s1030"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1030s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:10 on YouTube (opens in a new tab)">17:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Adenian Labs, so when they are giving you the funding,</p>
+<p id="s1033"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1033s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:13 on YouTube (opens in a new tab)">17:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s1034"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1034s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:14 on YouTube (opens in a new tab)">17:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>is it the funding from- are they like a VC firm? That is, they are giving funding by investors to invest in certain startups, or</p>
+<p id="s1045"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1045s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:25 on YouTube (opens in a new tab)">17:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>the money comes from abroad to to Adenya Labs, and then it trickles down. So you have a fixed amount that you&#x27;re supposed to get, and you get it in installments. And so by a certain time, you&#x27;re supposed to have received all of your funding. And so at that time, that&#x27;s what I&#x27;m saying, we had received about 3/4 of what we were to get. And so we were still to receive more installments, which we did not receive. And so at that time, We now sort of had to- we just left things off with Adenia Labs. We didn&#x27;t get all the money we were to get from Adenia Labs. And we also had to kind of let the team go, but we still had to figure out a way on how we would pay those devs because we still had debt.</p>
+<p id="s1092"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1092s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:12 on YouTube (opens in a new tab)">18:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So you- okay, sir.</p>
+<p id="s1093"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1093s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:13 on YouTube (opens in a new tab)">18:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>We still had debt because we haven&#x27;t paid them and we weren&#x27;t paid by Adenia Labs. So at this point, we started looking for- Martin and I started looking for jobs or things we could do to generate a bit of income for ourselves to pay the debts and just to keep ourselves going. And so it was a period of confusion for both of us. We really didn&#x27;t know what the next steps for us were. So I remember I built just a simple version of Jobzy. It was just a website that listed all the service providers, and then someone would just come and make a booking on the platform. and then we would receive it, and then it was like, it was very manual. And so that was the, that was the, the platform that was live. Which year is this? That was Jobzy. This is 2023, early 2023. And so that was the platform I built just to, uh, you know, so that we say we have a product at Jobzy. So that was the product we had at Jobzy, but, uh, it wasn&#x27;t really what we wanted. And we didn&#x27;t feel like we could achieve the dreams we wanted to achieve with whatever we had at that time. And so we were just trying new things. Much was like looking for jobs. On my end, I was just mostly building my technical skills and building projects here and there. And then it was in April. Okay. In April, I started developing some some issues with my kidney and my urinary tract. And so I had some symptoms at the beginning. I think it was mid-April, around there. So I got some treatment for about a week, and I didn&#x27;t think it was anything serious. And so I just moved on. And also at that time, my mom&#x27;s condition, despite her having undergone surgery, her condition was sort of getting worse, but I didn&#x27;t want to focus on that. I was trying to- I was actively distracting myself from the fact that my mom&#x27;s situation was getting worse, and I was sort of trying to- I was sort of developing health problems myself. And so with coding and with development and building things, this was the way that I would sort of distract myself from all that was going on in my life at that time. And so in this process of trying new things out and much was looking for jobs, I ended up- I built a mobile app that would aggregate job postings from platforms like LinkedIn, Indeed, Glassdoor. So you see, you usually have job postings scattered across all these platforms. You have job postings that you will find on LinkedIn, job postings you&#x27;ll find on Indeed, Glassdoor. And so I built a mobile app That would aggregate all of them and provide them for you in one app.</p>
+<p id="s1269"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1269s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:09 on YouTube (opens in a new tab)">21:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So this was, uh, under Jobs? No,</p>
+<p id="s1272"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1272s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:12 on YouTube (opens in a new tab)">21:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>no, no, this was just my, my personal project. It was just a pet project. I just built it for- I built it for fun, and then I called it Job Finder, and then I put it on GitHub. It was just a public, a public repository, just wanted it to be open source. I didn&#x27;t really take it seriously. And then Matt saw the app And then he thought it was interesting, and then he thought that it would be nice to have it under Jobzy. And so we- he came up with the name Talent, and then so that&#x27;s how Talent was born. So we rebranded the app from Job Finder to Talent, and we launched the app officially as a product of Jobzy.</p>
+<p id="s1315"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1315s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:55 on YouTube (opens in a new tab)">21:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Adenia loves her job at TEA. That is all the money. So how did you get the funding that is, uh, to do now? That is, uh, Talent.</p>
+<p id="s1324"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1324s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:04 on YouTube (opens in a new tab)">22:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, that one didn&#x27;t require- I just built it myself from scratch. I built the whole thing by myself. So that one didn&#x27;t require funding, it didn&#x27;t require engineers. At that time, I was technically good enough to build a mobile app. And so I just built it and we just launched it. And it was mostly advertising by word of mouth, just DMing people, let&#x27;s try this app out. or just, uh, posting it on our social media platforms. So that was what it was, just purely- it was mainly- it was mostly organic. There was no money being spent on marketing or anything like that because we didn&#x27;t have money at that time. And then, so the app picked up, uh, the reception was good. We got like 500 users in the first week, and since then the app has really been growing. We&#x27;re now approaching 20,000 users for the app. And so The app was a success. I didn&#x27;t expect it would be, it would be that successful, but people ended up liking it. And so, uh, so I- and so in that time, we- in, in that time, we met- and in that time, as you are, we are now building on talent, we were able to meet a new investor, uh, who now invested in the company and is our current investor. So at this time We were trying to think about the things that maybe we learned while building Jobzy, and the thing- one of the things that came up was that for these people that were ordering services from service providers, like let&#x27;s say you bring an electrician or a cleaner or a plumber into your house, you really didn&#x27;t have a way of properly vetting them or doing any background checks on them. You don&#x27;t- you like, you don&#x27;t know who you&#x27;re bringing into your house. You don&#x27;t know whether you can trust this person, you don&#x27;t know if they&#x27;ll steal from you, you don&#x27;t know who you&#x27;re dealing with. And so we realized that this was a problem that we could solve. And also the current- we realized that the methods of doing background checks at the time were mostly slow. You would need several days to be able to run background checks on someone, and it was expensive, and it wasn&#x27;t very efficient. And so Martin and I started talking about building background checking software that clients would use to run comprehensive background checks on their clients, people you want to work with, someone you want to employ, and so on. So this was the time around late 2023. This was the time when I started actively Now building the background checking software.</p>
+<p id="s1481"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1481s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:41 on YouTube (opens in a new tab)">24:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>While you&#x27;re doing this, how is your, how is your health going on? And that is your mom&#x27;s.</p>
+<p id="s1486"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1486s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:46 on YouTube (opens in a new tab)">24:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Things were bad, but I didn&#x27;t feel it. Like, I, I was trying to stay optimistic, and I was, I was trying to just focus on jobs and believe that things would get better with my mom and with myself. You know, I&#x27;ve never been someone who really focuses on like bad things in my life, and so It was- I was never really feeling it. And then in October, October 9th, in the evening, that&#x27;s when I got a call from my cousin. And then he said he wanted to talk to me about something. Then he came to my place and he told me that my mom&#x27;s situation had deteriorated and she was in too much pain and she passed away. At that time, as my emotional state and my mental state was getting worse, my kidney issues were also deteriorating. This was around November. Around November, the end of November, the pain was intensifying. I was vomiting at night. I couldn&#x27;t sleep at night. The pain was so bad. You just don&#x27;t know. You just don&#x27;t know. whether to sleep, you don&#x27;t know whether to sit. Like, it is just so uncomfortable.</p>
+<p id="s1562"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1562s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:02 on YouTube (opens in a new tab)">26:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Were you still building? That is, while still at this accommodation?</p>
+<p id="s1565"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1565s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:05 on YouTube (opens in a new tab)">26:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, I was still building at that time. And building jobs, building talent at this time. Now we were mostly focusing on the brand talent. So building talent at this time was sort of like the only thing that would take me away from my painful life. in that time. And so as the pain intensified, I decided to go for some scans, and I went and did a CT scan, and then it was discovered that I had a kidney stone. But now the kidney stone had- okay, it was at an advanced- my situation was pretty advanced because essentially I had been having the stone for about a year. But all I was being told was that you have an infection, you have an infection. And so my situation was worsening. And so by the time the stone was discovered, my situation was pretty advanced. At that time, I was starting to have blood infections, kidney infections, and blood infections can actually be- they can actually kill you. So things were bad, and sometimes I would think that that maybe I would have died. But on some days, I would try to be optimistic. It was a mix of emotions. On some days, you feel optimistic. On some days, you feel depressed and you don&#x27;t know what&#x27;s going to happen. Yeah. On some other weird days, when you get- when you&#x27;re doing tests with the doctor and you get very negative results, On some weird days, the negative results are exciting, were exciting to me because I thought that if I was going to die, then all the problems would just go away. So that concept of me being in a position where I would actually die was enticing to me. I&#x27;ve never been suicidal. I wasn&#x27;t suicidal. Because I&#x27;ve never had the thought of taking my own life, but I was wishing that I would be in a situation where that would happen, but not me doing it myself. And so it was a pretty dark time for me in December, especially that time December. I didn&#x27;t go home. Usually I go home for Christmas. By that time, it&#x27;s the first Christmas that&#x27;s happening. I can&#x27;t say I was celebrating. So it&#x27;s the first Christmas that&#x27;s happening. without my mom being around. So it was very new. And then I wasn&#x27;t with my parents because I was so much in pain, I couldn&#x27;t travel back home to go be with my dad and my sister. And so January, Kafika, 2024, January. And then, so at that time, after the kidney stone was discovered, the doctor had recommended surgery. And the surgery was pretty expensive. And so there was like some time between that time and the time I actually got the surgery because, you know, it was like something very heavy that came down upon us because we had just finished dealing with my mom, dealing with her treatment for almost a year, and then her death and all that. So things were really heavy for family. And then so I eventually got surgery in, uh, so my surgery was eventually scheduled for March. And so between January and March, I was just in pain waiting for the surgery, waiting for the surgery. And at this time, I&#x27;m also continuing to build the background checking software. So because I wasn&#x27;t able to sleep at night because of the pain, this was the time where I would actually code.</p>
+<p id="s1793"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1793s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:53 on YouTube (opens in a new tab)">29:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1794"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1794s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:54 on YouTube (opens in a new tab)">29:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because I thought like, uh, you know, it&#x27;s not like you can sleep, you can&#x27;t do anything, so, you know, just sit and code through the pain. So that&#x27;s- that was, uh, the time that I would build the background checking software, and I&#x27;ve built most of the background checking software in this period where I would be in pain. Sometimes I would be bleeding, uh, because the internal situation wasn&#x27;t really good, so sometimes I would bleed as well.</p>
+<p id="s1820"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1820s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:20 on YouTube (opens in a new tab)">30:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So did you finish, that is, building the software before or after the surgery?</p>
+<p id="s1824"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1824s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:24 on YouTube (opens in a new tab)">30:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, I finished building the software after the surgery. So I had my first surgery. After my first surgery, there was something that was placed inside me. It&#x27;s called a stent that was placed inside me in my tract, and then I stayed with it for about a month. And so in that month, it was a very painful month because I was bleeding. And at that time, because of whatever I had inside, sitting was much difficult, was more difficult compared to previously before the surgery. And so at this time, I couldn&#x27;t code at all because I couldn&#x27;t sit down and code. And so in this month, I sort of took a break from coding for a while. Then I had my second surgery where now the the thing was actually removed. And then after that, I still had further complications because after that I developed another infection. And at that point, because I had used so much antibiotics, I was resistant to all drugs. And so there was no drug that, that would cure me except only this one drug that was pretty much not being used in the medical industry. And so it was difficult to find it, and when I found it, it was very expensive. So after I got the medication, that&#x27;s when I got slightly better, and then that&#x27;s when I finished building the background checking software. And then we launched it at the beginning of June. At the beginning of June, I launched the background checking software.</p>
+<p id="s1915"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1915s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:55 on YouTube (opens in a new tab)">31:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So that is during the launch of the- when you are launching the product. So other than that, I know you are like, you know, you&#x27;re going for the- you had for the surgeries, like, you know, so bad, some medical issues, you&#x27;re still building Jobzy. What are the source of income that is where you relying on?</p>
+<p id="s1935"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=1935s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:15 on YouTube (opens in a new tab)">32:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, at that- at the time it was mostly doing like freelance work, uh, where when, uh, when I- when, uh, Jobzy wasn&#x27;t actively bringing any income, I was mostly doing freelance work. I was also doing some trading on Binance. Martin Doyle used to both of us used to be active traders on Binance. We had this stint where we were really deep into trading. Even I, even personally, I took trading courses. And so I&#x27;d say at that time it was mostly trading. I was trading Bitcoin. Just, we didn&#x27;t want our full focus to be on these side quests that we were engaging in. And so our focus was still primarily on Jobzi. These other things that we were doing was just to like keep us, keep us afloat. Yeah, so at that time when I- we finally launched the background checking software, I was really happy about it. I think I&#x27;d say out of everything I&#x27;ve built at Jobzy, the background checking software is, uh, is the thing that feels most personal to me because I&#x27;ve built it, I&#x27;ve built it through a very, a very tough period. And so like it really means a lot to me when I finally like memorialize it here. It really meant a lot to me. And then after the background checking software, we- at the time, the app was- the mobile app was growing very fast, and we were also getting user feedback. And also on top of user feedback, we were doing our own research and our own observations, and we realized that on top of providing people with a platform where they can get job postings from multiple places in one interface. A lot of people don&#x27;t know how to create resumes. A lot of people don&#x27;t know how to write cover letters. They don&#x27;t know how to write proper job application emails. And we realized that there are plenty of gaps in that whole process. And so we decided to leverage generative AI. And so we started working on integrating generative AI into the app, which we did. And so now on the app, you&#x27;re able to, to use AI to generate resumes for you, uh, cover letters and job application emails using the- using your career details, the information you provide in the app, and any relevant documents such as your previous CV that you may have had or your certificates. And you&#x27;re able to do this for every job application that you do. Because I&#x27;d say, like, for my industry, for what I know, especially in tech, and I believe it&#x27;s the same in other industries, in most cases, you&#x27;re likely going to need a different resume for every job application tailored to whatever job you&#x27;re trying to apply for. And so we enable guys to generate a resume tailored to this particular job that they want to apply for. generate a cover letter or email tailored to this particular job they&#x27;re applying for. And these are the features that we added on to the app. And then we also built- I also built a recruitment platform now where recruiters could now post jobs on Talent through us. Yeah. So mostly what we&#x27;ve been doing in Talent is just trying to fill all the gaps that are there in the whole lifecycle of the job process. Both for the person applying for the job and the people that are posting these jobs, the people that are hiring, the people that are, that are applying for these jobs. So that&#x27;s mostly been our focus at Talent as, uh, as of now.</p>
+<p id="s2152"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=2152s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:52 on YouTube (opens in a new tab)">35:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So from what you&#x27;ve gone through, that is, uh, from like, you know, starting this, uh, startup, that is while you&#x27;re in high school, you guys getting funding and then, you know, talking to developers and then not receiving the full funding, and then your mom passing away, and also your condition. Like, what advice can you give to people who want to start startups, that is, especially in Africa?</p>
+<p id="s2182"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=2182s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:22 on YouTube (opens in a new tab)">36:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>If you want to start a company or a startup, you should just start. Uh, don&#x27;t spend too much time thinking about how you&#x27;re going to do it in the most perfect way possible, or think about, or needing to figure out every, every little thing from the beginning. You have to be ready to embark on a journey where you just, you&#x27;ll have to accept failure as a normal thing. You&#x27;re going to fail so many times, and you might build something that you really love and it will fail. And sometimes you may feel personally offended by the market because you feel that- you ask yourself, why don&#x27;t they like what I&#x27;ve built? Don&#x27;t they understand what I&#x27;m trying to do here? But you have to remember that the product is not really about you. It doesn&#x27;t really matter whether you like it or you don&#x27;t like it. What matters is you being able to solve something that the market wants you to solve. So if it&#x27;s a problem that the market wants you to solve for them and they will be willing to pay for that, for that, for that solution, that&#x27;s when you, you, you&#x27;ll be able to now start making your way into succeeding as a company. So you have to be willing to fail a lot in the startup world.</p>
+<p id="s2254"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=2254s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:34 on YouTube (opens in a new tab)">37:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And thank you for creating the time for this episode, and I wish you the best, that is, in building your company.</p>
+<p id="s2263"><a class="wt-at" href="https://www.youtube.com/watch?v=4GY9joS65MQ&amp;t=2263s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:43 on YouTube (opens in a new tab)">37:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you. So if you want to know more about us, go to jobzy.africa. Africa. We have several products. The background checking software is that you see, Verify Identities and Documents. That&#x27;s the link to the background checking software. If you want to download the Talent mobile app, click on Apply for Jobs. And also, I&#x27;m wearing a very nice t-shirt here. If you want to buy this t-shirt, go to Buy Our Merch, and you&#x27;ll also be able to get this t-shirt and the famous green t-shirts that a lot of people have been criticizing me about. So check us out.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="eti8ggxux8c.html">Why African Writers Were Never Paid: Until This App</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="ja3rvdc6hco.html">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="qaqchvq4ocg.html">FROM LAW TO TECH INNOVATION</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="3ogxum8d70i.html">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="cwjg5puscfc.html">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

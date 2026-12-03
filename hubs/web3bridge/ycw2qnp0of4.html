@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Hezekiah Suleman gives an introduction to blockchain using a school notebook as the comparison, where each page is a block and the pages are linked.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/web3bridge/ycw2qnp0of4">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Introduction to Blockchain - Hezekiah Suleman · Web3Bridge · We Them Media">
+    <meta property="og:description" content="Hezekiah Suleman gives an introduction to blockchain using a school notebook as the comparison, where each page is a block and the pages are linked.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/web3bridge/ycw2qnp0of4">
+    <meta property="og:image" content="https://i.ytimg.com/vi/Ycw2qnP0of4/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/Ycw2qnP0of4/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Introduction to Blockchain - Hezekiah Suleman">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Introduction to Blockchain - Hezekiah Suleman">
+    <title>Introduction to Blockchain - Hezekiah Suleman · Web3Bridge &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Web3Bridge",
+   "item": "https://wethem.xyz/hubs/web3bridge"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Introduction to Blockchain - Hezekiah Suleman"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-09-30" data-pf-who="Web3Bridge" data-pf-show="Web3Bridge" data-pf-partner="web3bridge">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Web3Bridge</a></li><li aria-current="page">Introduction to Blockchain - Hezekiah Suleman</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Introduction to Blockchain - Hezekiah Suleman</h1>
+<p class="wt-byline">Web3Bridge &middot; From the Web3Bridge channel</p>
+<button type="button" class="hub-play hub-thumb" data-v="Ycw2qnP0of4" data-t="Introduction to Blockchain - Hezekiah Suleman" aria-label="Play the video: Introduction to Blockchain - Hezekiah Suleman"><img src="https://i.ytimg.com/vi/Ycw2qnP0of4/hqdefault.jpg" alt="Thumbnail of the video: Introduction to Blockchain - Hezekiah Suleman" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Hezekiah Suleman gives an introduction to blockchain using a school notebook as the comparison, where each page is a block and the pages are linked. They cover transparency, immutability, decentralization, transaction hashes, transactions per second, scalability, use cases and challenges, then answer audience questions on why some chains are faster than others.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Web3Bridge. Published Monday 30 September 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=Ycw2qnP0of4" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Web3Bridge. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>If your hands are not too busy, please give a round of applause as Ezekiah Solomon comes up to talk about introduction to blockchain. Thank you.</p>
+<p id="s8"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=8s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:08 on YouTube (opens in a new tab)">0:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Um, so today, very quickly, we&#x27;ll be talking on an introduction to blockchain. Before we start, can we make it a bit lively? So when I say Web3, you say Lagos. Is that fine? All right, are we, are we, are we together? All right, Web3, Web3, Lagos. Web3. Hope it&#x27;s not looking like a political campaign. All right, so, um, we&#x27;ll quickly talk about, um, introduction to blockchain. Now, one, um, this is a very interesting topic whether you are a newbie or you have spent quite some time in the, in the Web3 ecosystem already. It&#x27;s always, it always comes, even while I was working on the slides, I mean it came to me as something new. Not really new, I mean, I&#x27;ve been in the space since 2017, and, um, but it, it just gets interesting when you&#x27;re learning about, um, the technology called blockchain. So we&#x27;ll just decipher what the blockchain is all about. This is a foundational, um, topic, and it will help you, um, you know, improve on other aspects while you are doing the course of the conference. So So let&#x27;s have the next slide, please. Thank you. All right, now the term blockchain is basically- is a compound word. I&#x27;m trying to give us a background of what or how the word blockchain came about. It is a compound word stemming from 2 words, block and chain. Now when you talk about blocks, just take- think of it as anything. Um, it could even be a building block, any material. Just think of it that way. In this case, for the purpose of this, um, teaching, we&#x27;ll be having a block as a notebook. Are we together? A blockchain as a notebook. Is that fine? All right. Now, um, the blockchain is a compound word, right? Yes. So, um, the blockchain is a word, is a compound word derived from block and chain. Now let&#x27;s talk about what a block is. How many of us- I believe, I don&#x27;t want to use, I don&#x27;t want to mention that, but I believe everybody attended a secondary school here, right? Are we together? Great. Now in secondary school, there is something that a teacher does and there&#x27;s something that the students do. a teacher may come up stage to either dictate a note or, um, copy it on the board, and then everybody copies it into their notebooks. Am I right? Am I right? Yes. That process is very similar to what happens on the blockchain. Why did I say it is what? Very similar to what happens on the blockchain. Now, this illustration which I made here just shows each of these blocks. You can see each of these colored blocks represent a block, and the link in between them represents the chain. So this is what technically happens, you know, on the blockchain. A block is connected by a link of chains to another block. Block 1 is connected to block 2, block 2 is connected to block 3, block 3 is connected to block 4, to 5, and like that, you know, infinitesimally, right, until Maybe the blockchain gets, you know, filled up or something. I don&#x27;t know. So, um, that&#x27;s basically just what happens on the blockchain. Is that clear? All right, so let&#x27;s have, um, the next slide. All right, now a blockchain is like a digital notebook. Remember I was trying to give an example of you have a notebook in secondary school, the teacher writes on the board. Or dictate a note and then you copy it into your notes. That&#x27;s just how the blockchain works. Now it is a digital notebook that is shared with everyone. In this case now, how does it work? Um, can I have a note? Does anybody have a note close by so I can quickly use to illustrate? Is there any book? Yeah, I think that works. Please. Thank you. All right, thank you very much. Now, can we all see this? Can we all see this? All right, this is a book. Take this as a blockchain. Each page in this book is a block. What did I say? Each page in this book is what? A block. Remember, all the pages in this book are interconnected. Am I right? When you&#x27;re done with page 1, you move on to what? When you&#x27;re done with page 2, you move on to what? Page 3. until the whole note is what? Exhausted. So take the blockchain as a digital notebook. The blockchain is actually a digital notebook. What do you write in a notebook? You could write anything. That&#x27;s the same way it works on the blockchain too. So on the blockchain, you can write anything, but most times, and what&#x27;s most familiar with every one of us, is transactions, right? So transactions are basically what are entered into every page or every note of the blockchain. It&#x27;s not noted All right, so the pages contained in that book are called what? Are we following? So the pages contained in that notebook are called what? The blocks. It&#x27;s very simple as that. So the combination of those blocks linked, all linked together, is what is known as a blockchain. I believe that&#x27;s very, very much, um, simple enough. Another thing you need to know about the blockchain is that once any data is entered into it, once any record is entered into it, it cannot be altered. That is what makes it a blockchain. Remember, it&#x27;s not only a blockchain that makes use of what? A ledger. Some of you might have come across this, um, definition that a blockchain is a distributed and decentralized ledger, because those 2 features are categorically what makes a ledger a blockchain. There are different kinds of ledgers. For time, we might not be able to expatiate on each of them, but I&#x27;ll just mention them. You know, there are different kinds of ledger. There are centralized ledgers. For instance, the ones- in fact, when you start the classification from digital and non-digital, for digital ledgers we have ledgers like blockchain, right? For non-digital ledgers, when you walk into a bank, like it used to be a thing back in the days that when you walk into a bank after you&#x27;ve made a transaction, maybe you made a deposit to somebody or transferred money to somebody, that&#x27;s manually, they give you a deposit slip. Am I right? Yes. they give you that check to confirm that their transaction actually went through. And then when you get that check- I&#x27;m sorry, that, um, piece of paper- you now enter the records: the date you made the transaction, the amount you made, then you sign at the end, something like that. How many of us have witnessed something like that? All right, great. So that is a non-digital ledger. However, in the case of a blockchain, the blockchain is a digital ledger, meaning everything you do has to be you know, digital, right? Great. So, um, now the- what makes it categorically a blockchain must be- it must be that here it has the feature of being distributed, meaning that&#x27;s what I, um, explained here. First, it is shared with everyone. That means not one person has a single control over it. So when you make a transaction on the Ethereum blockchain, for instance, It is visible to anybody all across the globe. It even makes it easier if I have an ENS name, if I have an ENS domain name. For instance, if I am having hk.eth, once you go on the blockchain explorer, you just search hk.eth, you&#x27;re going to see a list of probably all the transactions I made in the last 24 hours, or, you know, as fast you want to check, right? So everybody has some form of equal access to view whatever is being done on the chain. Is that correct? Great. So that is one of the characteristics- that distributed part of it is one of the characteristics of what makes it a blockchain. And it has to be decentralized, meaning it&#x27;s not under the singular control of any central authority. For instance, um, the government. If it&#x27;s under the control of a central authority, it cannot be called- sometimes people may call it a blockchain, but it&#x27;s actually not a blockchain. It could be just a ledger. There are different kinds of ledgers. In fact, the term blockchain is derived from a technology which is a general, you know, broad-term technology which is known as distributed ledger technology, DLT. Are we together? Hope this is not confusing. All right, so it&#x27;s gotten from the general broad term which is known as distributed ledger technology. So for that, we have different kinds. For instance, CBDCs. How many of us have heard of central bank digital currencies? Yes, quite a sizable number of us. Nigeria has what, a CBDC? Even though I don&#x27;t know, I&#x27;m not so sure if it&#x27;s in use, right? But, and different other countries all around the world have CBDCs. Now, um, CBDCs too are built on a ledger, right? They are built on a ledger, different kinds of- like I said, there are different kinds of ledger. They are actually built using a technology very similar to blockchain technology, but the difference you know, that it makes is that most CBDCs are not decentralized. Are we together? They&#x27;re under the control of a central authority, which is the central bank of that country. Is that noted? Is that- is that clear? Great. But for you to term or to name something, you know, that technology blockchain, it has to be decentralized and distributed. So basically, that&#x27;s just what we are trying to explain on that slide. So, um, Now the next slide. What is a block? Remember I told you there are basically 2, um, terms or 2 words which form that compound term blockchain: a block and a chain. Now on a page, you may see- if, if you are probably very detailed enough to maybe want to count or something like that, you may just count, okay, that there are maybe 10 lines on a page, right, that you can write on. 10 different lines, something like that, right? So each of those lines can take- let&#x27;s say each in on that page, let&#x27;s assume there are 20 lines, so it can only take 20 lines of word. Are we together? That&#x27;s the same thing that happens too on the blockchain. Every block, which I&#x27;m referring to now as a page, every block has a maximum number of transactions it can accept. What is contained in a block? Transactions. What is contained in a block? What is contained in a block? As simple as that. And every block has a maximum number of transactions it can accept. For some blockchains, it could be 8 number of transactions. So once 8 number of transactions are exceeded, a new block is created. Do you understand what I&#x27;m saying? So let me explain it. Now, this block 1, just as this illustration says, block 1, block 2, and block 3, block 4. Now, once these are the constituents of a block- transactions. So let&#x27;s assume transaction 1, Ade made a transfer of $100 to Nifemi. That&#x27;s transaction 1. Transaction 2, somebody made a transaction to another person. You know, it could be a financial transaction. Mind you, not, um, on the blockchain, any kind of transaction could be made. As far as it&#x27;s a transaction, it can be made. on the blockchain, not just financial transactions alone. However, financial transactions were the first, um, practical application of the usage of blockchain technology, so that&#x27;s why it&#x27;s like the most popular. Are we together? Great. So transaction 3, transaction 4, transaction 5, transaction 6, transaction 7. So in this case, we are assuming that this block can only take a maximum of 7 transactions. Are we still together? Great. We are assuming that this block, this particular block, can only take a maximum of 7 transactions. So once this is exceeded, once we&#x27;ve gotten to 7 transactions, what happens, um, next is that a new block is created. So on block 1, when we have 7 transactions, it moves to block 2. A new block is created. Once we have 7 transactions here, a new block is created. Once we have 7 transactions here, a new block is created, and it continues that way. Are we still together? All right, hope this is not boring. All right, so it continues that way and the blockchain what keeps running. Are we still together? Now the first, um, block on a blockchain is known as genesis block. So whenever you see genesis block, you don&#x27;t have to be confused, it&#x27;s still referring to the first, you know, block which was created on that chain. It&#x27;s known as a genesis block. And then we had the next block, the next block, the next block, and it keeps running that way. Are we still together? Now, like I also mentioned in this slide, um, a block could hold information. It holds information basically like transactions. It could be records. On top of records, it could be any kind of records really. It could be health records, it could be logistics, it could be really anything as far as the record it can get on the blockchain or data. Right now, each block connects to the previous one. That&#x27;s just basically what I explained now, forming a chain. All the blocks in a, in a blockchain are all interconnected. The first one is connected to the second, the second is connected to the third, and like that they are all what? Interconnected. And this is actually what makes it a chain, because that chain cannot, you know, be broken. Every transaction is always linked to another. You can track um, a particular transaction from the preceding transaction, and you can track a particular transaction from the transaction after it. Are we together? As far as a block has been created for it. So this way, why is this necessary? Why is it necessary that each of those transactions are linked to one another? Why is this necessary? That&#x27;s what, that&#x27;s what it answers here. That this way no one can do what? Can change a page without changing all the data in the previous entry. So a blockchain cannot be manipulated. That&#x27;s what, you know, brings it to that feature. We would also talk about the features of the blockchain known as immutability. You cannot change what has been imputed on the blockchain since they are all linked together. Now I also wanted to give an example of traditional ways of recording data, you know, in a centralized system, for instance. Now let&#x27;s take a university, for instance. Let&#x27;s assume University of Lagos. Now, University of Lagos actually has a way through which they- in fact, they have, you know, centralized servers where they store records of all students. So even if somebody graduated in 1978, for instance, the person can still come back to the university, the admissions and records office, or, you know, the records office to say, I want to, um, get this data, I want to get my- even if you forgot your matric number, you can ask them and they are going to provide it. So how do they do that? They actually store data So data has been, you know, in existence for ages. Data has been stored in different forms for ages, right? The only thing is that a blockchain makes it easier. It makes it simplified, right? It&#x27;s just a simplified way of storing data, and in that way, nobody can manipulate it. Nobody can tamper with it because it remains safe, you know, as long as that blockchain exists. So, um, Um, no one can change a page and like that, right? Now, um, let&#x27;s talk about, let&#x27;s talk about the key features of a blockchain. I already mentioned immutability, so let&#x27;s talk- let&#x27;s first talk about transparency. Now, transparency- everyone can see what&#x27;s happening on blockchain, am I right? How many of us have used the blockchain explorer? Okay, great, quite a sizable number of us. So on a blockchain explorer, let&#x27;s take Etherscan for instance, etherscan.org. .io, right? When you go to Etherscan, you&#x27;re going to see a list of all the transactions that have ever occurred on the Ethereum blockchain from its inception since 2014, right? You&#x27;re going to see the genesis block if you have the time to keep scrolling and scrolling and scrolling and scrolling until you get to the genesis block. So you&#x27;re going to see all the transactions that have ever been recorded on the Ethereum blockchain from its inception till date. build the transaction that is made right at this second while we are talking. Do you understand? Now, every block I told you has a numbering, right? I think on the Ethereum blockchain, the current block number- I have not checked recently, to be honest- but the current block number should be over 8 million. That means over 8 million blocks have been created starting from the genesis block, you know, 1, block 1, block 2, block 3, block 4, block 5, block 6. And we are almost- since 2014, we&#x27;re almost at It should be well more than 8 million already, if I&#x27;m not mistaken, right? So it keeps counting it that way. Are we together? So it&#x27;s transparent. Everybody can see, okay, block 1 has, has been executed. We are now at block 2. We are now at block 3. We are now at block 4, until you know where you are. So everything, every single process on the blockchain is completely transparent. Like I said, you can even check somebody else&#x27;s transaction, right? If you probably know the person&#x27;s ENS name or something, you can check the transaction the person made. So it&#x27;s transparent. You don&#x27;t need to probably go through any third party to be able to find out any detail you wanna do, right? So everything is transparent. And that&#x27;s why we even have smart contract auditors that, I mean, you could just wake up and say you wanna be a smart contract auditor, you know, try to check out things, you know, do your own research and, um, find out information about maybe a particular transaction. Maybe a particular transaction was malicious and they are trying to find out the root cause. It&#x27;s, it&#x27;s, it&#x27;s something anybody can do, right? You just have to probably have the skill set and you get on it and it&#x27;s done that way. Now, immutability- once something is written, it cannot be changed. That&#x27;s simply what immutability means. So once a record has been entered into the blockchain, even if it was a mistaken record, it cannot be, um, it cannot be altered. That&#x27;s why you must have heard by now that if you send, um, a transaction- let&#x27;s say it could be a monetary transaction- let&#x27;s say you sent $100 to somebody and you don&#x27;t know the person, maybe you made a mistake in the person&#x27;s address. If you don&#x27;t know the person, it&#x27;s almost impossible to retrieve, um, that, that money back, right? Or if you send, um, that money into a contract address Right. A contract address is basically the, you know, a special kind of address created that is not an EOA, is not an externally owned address. So it&#x27;s a special kind of address that is attached to a token to identify that token. Sometimes it looks like a wallet address, so some people might mistake it for a wallet address. But if you mistakenly send your funds there, they are there, except probably that address had a clause maybe while the programmer was writing the code to maybe send out any token that was sent in there, or else that token is gone, right? So that&#x27;s one advantage. It&#x27;s an advantage, and sometimes too it could be a disadvantage, but it has- it&#x27;s more advantageous because once something has been entered into the blockchain, it cannot be altered. Is that great? Is that clear? All right, now no single person- decentralization- no single person or entity controls the blockchain. For instance, Ethereum blockchain. Who owns Ethereum blockchain? We all own Ethereum blockchain. Are you surprised? Are you surprised? Everybody here owns, and everybody by extension in the whole world- the whole world owns. Nobody owns Ethereum blockchain. People only built it. Ethereum is completely open source. That means anybody- you, you, if you are here today, if you have the skill set, you can just wake up, go to ethereum.org, contribute some, you know, could be whatever you want to contribute. Contribute to their code. Maybe you are a protocol engineer or something like that, you can contribute, right? It&#x27;s completely open source. Completely open source. Ethereum is completely open source. So everybody owns Ethereum. Everybody owns a piece of Ethereum, right? Are we still together? Great. So no single person controls And the blockchain, for it to be termed as a blockchain. If you term that technology as blockchain, that means it has to have that feature of no single person being able to control it. Are we still together? All right. Now, why is the use of a blockchain necessary? To everything that happens, there has to be a why. Why is the use of the blockchain necessary? Number one is trust. The first thing that led to the emergence of blockchain technology was basically trust. Now, um, I shared this example at Web3 Lagos last year because I was privileged to also, um, speak on the, on, on the similar topic, um, introduction to blockchain. Now, um, how many of us have used, let&#x27;s say, Western Union to send money? Is anybody like that? Anybody? Or probably you&#x27;ve received money through Western Union. You notice that there are 2 major issues with Western Union. You know, except they&#x27;ve improved recently. Number one is that your transactions will not get to you in time. Are we together? It may take maybe 3 days to process, or sometimes up to a week. And, um, apart from that, the fees charged are super, super high. So maybe on a transaction of $100, you may end up paying maybe $15 as transaction fee. So those, that, you know, those, um, pre-existing systems which are even still existing till date was part of what prompted, you know, people to go into research on how we can create an alternative means for transactions, for payments, hence the, um, the emergence of blockchain technology. So now you just get on any blockchain of your choice, let&#x27;s say Binance Smart Chain or Ethereum or any of them, and you just make a transaction and you are charged probably less than $100 transaction fee- and, um, sorry, less than $1 as a transaction fee. And, um, what else? Again, it, it gets to the recipient almost instantly. At least there are- in fact, most, most blockchains are super, super fast. It&#x27;s just very, um, it&#x27;s just a few of them that are not as fast. and we&#x27;ll still talk about some of those issues, you know, which is- which number one of them is scalability. Are we still together? Great. So, um, yeah, so now on the blockchain, people can trust. I mean, once I have your address, I can just send you a transaction. I don&#x27;t have to bother because I know it gets to you. There&#x27;s no intermediary to say, okay, somebody, um, was supposed to deliver it to this person and it didn&#x27;t get to the person. There&#x27;s nothing like that. I mean, once I have your address, is just P2P, peer-to-peer, right? That&#x27;s what Bitcoin was originally designed for, right? To serve as a P2P payment system, a peer-to-peer, just from me to you. There&#x27;s no intermediary, there&#x27;s no Western Union, there&#x27;s no MoneyGram, you know, and such. So, um, now security. Now the security part of the blockchain is one of the key, um, features of the blockchain. The blockchain is super, super secured, meaning if I want to send a transaction from myself to a person, for instance, there is no fear that the transaction is going to be going to get hooked somewhere. I mean, the transaction gets to the person for which it is intended, except you made a mistake on your part of copying the wrong address. Do we understand what I&#x27;m saying? Are we still here? All right, so the security is since everyone has a copy of the blockchain, it&#x27;s very hard for hackers to. alter the information. Whatever information has been imputed on the blockchain, it&#x27;s almost impossible for any hacker to penetrate it, right? You can&#x27;t alter the information. You cannot change it. If you wrote ABCD, even if you use this particular kind of font to write it, you know, that&#x27;s still what remains. Nobody can alter that particular information which you have imputed, um, on the blockchain as far as it is confirmed. I would also talk a bit about that too. Now let me quickly just diverge a bit before coming here. Now, um, on the blockchain, remember I told you the constituent of every block is what? Transactions. Great, transactions. So I&#x27;m, I&#x27;m happy a few people, you know, I, I mean, maybe everybody is following, so I&#x27;m happy. Now every block, what is called, what is contained in every block are what? Transactions. Right now Every transaction has a kind of unique identification. What did I say? A unique identification, which is basically known as a transaction hash. No 2 transaction hashes are the same. Now, have you ever seen, um, some form of alphanumeric characters? Let&#x27;s say you interacted with Ethereum blockchain, for instance, and you see some form of alphanumeric, you know, string of characters. Let&#x27;s say a- let&#x27;s say 0x, um, YM blah blah blah blah blah, maybe about 32 in number or something like that. So now that is generated once every- any transaction is carried out on the blockchain, and it is unique. No 2 transaction hashes are the same. It is unique. So whenever you search that, the particular transaction attached to that transaction hash pops out. And when it pops out, what are the details attached to it? Number one, you have what&#x27;s called a timestamp. What did I say? A timestamp. So you have a timestamp attached to it, meaning the exact day, time, minute, second, millisecond in which a transaction, you know, was approved, or in which that transaction was sent. So sometimes you can even have 2 or 5 transactions within a second, within a particular second, sent within a second. Are we together? Sometimes you may see a transaction- this transaction was sent, um, maybe 3:00, that&#x27;s 3 o&#x27;clock now, 3:00:54, meaning it was sent at 3 o&#x27;clock 54 seconds. Are we together? You may see a transaction, maybe like 5 transactions like that But there would still, there would still be, you know, some form of difference, maybe in milliseconds or nanoseconds between each of those transactions. However, um, on the blockchain, how a transaction is counted is basically in seconds. A transaction is counted in seconds. So we have what is known as TPS, transactions per second. Are we still together? Transactions per second. So every system of processing actually has a TPS. Whether it&#x27;s a blockchain, as far as it&#x27;s processing transactions, every system of processing actually has a transaction. It has to read, it has to- it&#x27;s like, um, like an SI value or SI units of measuring the transactions which are made on the chain or whatever. Even Visa has, um, I think Visa currently is probably the fastest payment processor in the whole world, whether, whether it&#x27;s centralized or decentralized. I think followed by TON blockchain. Right? Even though recently Ton blockchain has been, you know, much more congested because of the number of transactions. We are still going to talk about that, you know, congestion on the blockchain. So, um, so Visa is super fast. I think- I really can&#x27;t remember, but they have a very high TPS. So every processing system could have maybe a TPS of 8 transactions per second, which is actually very low. Some could have as much as 100 transactions per second. That means every second, in every second, 100 transactions will be processed. Do you understand? So the lower a TPS, the lower the transactions per second for a blockchain, the slower the transaction, the slower the blockchain is going to be, right? So the, um, TPS on Ethereum is not the same TPS with Bitcoin, for instance, or it&#x27;s not the same with, um, Solana, or it&#x27;s not the same with Zcash, right? The slower, uh, or the higher the number of transactions that blockchain can process per second the faster it&#x27;s going to be. Are we still together? All right, now that leads us to scalability. I&#x27;ll talk about scalability before going back to my slide. Now, what do you mean by scalability? When you say something is scalable, it means it is efficient. When you say something is scalable, it means it is efficient. That means- and when you talk about efficiency, you are talking about work rate. That means what can you do in within a specified period of time. So So if in, um, let&#x27;s, let&#x27;s use myself as an example. If in, let&#x27;s say, 1 hour I can stack all the chairs here, in 1 hour, and somebody in 50 minutes can stack, can also stack all the chairs here- are we, are we following? The person is said to be more efficient than I am. Are we together? Yes. So that&#x27;s also what is known as what? Scalability. The person is doing the work at a more scalable rate than I am. Are we together? Now, what leads to scalability? Scalability is one of the most widely discussed topics in blockchain and within the Web3 ecosystem, so it&#x27;s good that you understand it because you&#x27;re going to be talking about it in, you know, subsequent talks from now. Now, what is scalability? Scalability, um, is simply how efficient a blockchain is. So for instance, um, Um, and what leads to scalability issues is basically- it basically comes from congestion on the blockchain. Remember I mentioned that more recently the Tron blockchain has been kind of, you know, getting- you know, sometimes transactions are processed slower than it used to be initially. Are we together? Right, great. So, um, what led to that, or what leads to that, is basically the number of users on the blockchain. If Let&#x27;s say, um, 1 million people are trying to make a transaction in 1 second, and that particular blockchain is designed to only handle 500,000, um, transactions in 1 second. What do you think we do? Can anybody answer that? Can anybody? I have a prize for the person. If- let me go over the question again. Um, if a blockchain is designed, you know, by design you have to specify what your blockchain can handle. Maybe on the kind of capabilities you want to equip it with, right? Like I said, not all blockchains have the same, um, TPS. That means they can&#x27;t all handle the same number of transactions per second. So if a blockchain can handle- is designed to handle 500,000 transactions in a second, and in that particular second 1 million transactions were sent, what do you think will happen to- yeah? It will crash. Yeah, please celebrate him as he comes forward.</p>
+<p id="s1903"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=1903s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:43 on YouTube (opens in a new tab)">31:43</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I, I think he- it should, uh, handle the ones with higher tasks.</p>
+<p id="s1914"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=1914s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:54 on YouTube (opens in a new tab)">31:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Celebrate him once again. He&#x27;s on the way. But the, the answer is actually very simple. Okay, somebody wants to answer. Yes, I just want a particular word, just a word. Yeah, please. I mean, I appreciate him. All right.</p>
+<p id="s1938"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=1938s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:18 on YouTube (opens in a new tab)">32:18</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>If the blockchain is science-based, I think the network will be congested when 500 doctors access.</p>
+<p id="s1954"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=1954s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:34 on YouTube (opens in a new tab)">32:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, so let me reiterate what he said. He said- the word I just wanted to get was that the rest of transactions will be pending. Have you ever seen pending on a particular blockchain? You see that maybe you sent a transaction and the person told you did not receive it, then you just took the transaction hash to, let&#x27;s say, Etherscan for instance, and you just search it and then you see pending, right? That&#x27;s just what happens. That means the- at that instance, there were, there were too many transactions which made the blockchain congested. So it was the transactions at that instance were beyond the number of transactions that that blockchain could handle per second. So what he said was, um, if you- if the blockchain is designed for 500,000 transactions and 1 million was- that&#x27;s 500,000 transactions per second, and 1 million were sent in that second, what happens is that 500 would- 500,000 will actually be processed. Are we together? And they&#x27;ll be confirmed successful on blockchain. However, the leftover 500,000 will be what? Pending. Are we together? So basically, that&#x27;s just what happens on the blockchain. So, so, so some- so this makes it easier. So sometimes when you see a transaction pending and you are wondering, I mean, you&#x27;ve already gotten the answer that at that moment the blockchain could not handle more than the specified, um, TPS. That&#x27;s what makes, um, transactions to pend. Now, um, let me go back to my slide. I believe I&#x27;ve talked about that. So please, I would like to meet with you please after the, uh, after my session for your gift. So, um, another use of blockchain is security. Okay, I think I talked about that. And efficiency, which is also known as scalability. Now, real-life use cases of blockchain. We- the most obvious use case is cryptocurrency, with Bitcoin being the first cryptocurrency. Um, so basically they just help you send and receive digital assets or currencies, right? In a, in a cryptographic form. Because sometimes too, I&#x27;d have loved to talk about cryptography a bit, and but for time. But, um, the entire- the blockchain, or the most especially in the use of cryptocurrencies, you know, the blockchain makes use of- even the entire blockchain actually makes use of the technology known as cryptography. You cannot talk about blockchain without cryptography. Cryptography is simply the art of encrypting and decrypting information. As simple as that. So when you encrypt an information so that another person does not know what is contained in that information, you are, um, you are encrypting it. And decrypting it means trying to reveal what is contained in that information. That&#x27;s why all transactions on the blockchain are encrypted. All transactions. In fact, all data on the blockchain are encrypted. A transaction hash is encrypted because you cannot just- if you make a transaction, it has to have a link, a unique ID. That unique ID is an encrypt- is in an encrypted format, right? It&#x27;s in an encrypted- if you just see a transaction hash, you cannot know what it is except you go to search it on the blockchain explorer. So it is encrypted. Um, blockchains are also used in supply chain, trying to track, um, products. Maybe you sent something through, um, Amazon or, um, DHL, for instance. You can actually make use of it, uh, of the blockchain to track the products to ensure they are probably well sealed, well packaged, or something like that, right? Then voting- I think that&#x27;s very clear. You can make use of the blockchain in voting, you know, trying to maybe during an election- could be whatever form of election, you know, could be any kind, political or not, right? So you can use it to vote because it&#x27;s going to be transparent. Now, challenges of blockchain: energy use, running a blockchain network can use a lot of electricity. Are we together? And that was very much popular with, um, the proof-of-work algorithm, the proof-of-work consensus algorithm. Now, um, proof-of-stake does not consume as much electricity. It&#x27;s not- see, sometimes people make a mistake of thinking that the proof-of-stake, um, consensus mechanism does not consume electricity. It does. It consumes energy because you are making use of, um, machines. You are making use of, you know, CPUs, right? So it consumes electricity. However, it does not consume as much electricity as, um, the proof-of-work model, right? So running a blockchain actually consumes a lot of, a lot of electricity. Um, now scalability, I also talked about that. As more transactions or as more, you know, users are onboarded onto a blockchain, the slower it becomes. That is why, you know, one of the things through which we use, um, within the Web3 ecosystem to solve the issue of scalability is the introduction of Layer 2s. So Layer 2s are basically sidechains, they are parachains, right, that are created outside the main chain itself. For instance, Optimism, Arbitrum, and the likes, they are created outside the main chain itself, so they help to process the transactions right, to take away, you know, traffic from the main chain so there will not be much congestion, you know, on the blockchain. So as a blockchain grows, the slower it becomes. So you can&#x27;t compare the way, you know, how fast Ethereum was, let&#x27;s say, in 2014 when it was created with now. It was way faster then. If you sent a transaction, let&#x27;s say, in 2014, you got it instantly, like instantly. And when new blockchain is created, that&#x27;s the same way it works. Once you send the transaction, the recipient gets immediately, right? But as people get on blockchain, it gets slower. So complexity, um, it, it still is relatively a new technology. At least it has not been, um, up to 20 years. Research work has been going on on blockchain technology for over 25 years, you know, since in the &#x27;90s people have been researching what blockchain, you know, was all about and like that. However, the, the first practical application of blockchain was in 2008, 2009 with the introduction of Bitcoin. So it&#x27;s, um, it&#x27;s relatively a new technology, and that&#x27;s why this event has been organized, so that you can come to learn about the possibilities and of blockchain technology and how we can assess this, most especially as Africans, you know, in building real-world solutions. Let&#x27;s not build- um, it&#x27;s a challenge to us- let&#x27;s not build things that we don&#x27;t need. Are we together? Are we together? Yes. Let&#x27;s not build what we don&#x27;t need. There are problems particular to the African ecosystem. There are problems particular that we see in day-to-day, you know, in our data on blockchain technology for over 25 years, you know, since in the &#x27;90s people have been researching what blockchain, you know, was all about and like that. However, the first practical application of blockchain was 2008, 2009 with the introduction of Bitcoin. So it&#x27;s, um, it&#x27;s relatively a new technology, and that&#x27;s why this event has been organized, so that you can come to learn about the possibilities, um, of blockchain technology and how we can assess this, most especially as Africans, you know, in building real-world solutions. Let&#x27;s not build- um, it&#x27;s a challenge to us- let&#x27;s not build things that we don&#x27;t need. Are we together? Are we together? Yes. Let&#x27;s not build what we don&#x27;t need. There are problems particular to the African ecosystem. There are problems particular that we see in day-to-day, you know, in our data on blockchain technology for over 25 years, you know, since in the &#x27;90s people have been researching what blockchain, you know, was all about and like that. However, the first practical application of blockchain was 2008, 2009 with the introduction of Bitcoin. So it&#x27;s, um, it&#x27;s relatively a new technology, and that&#x27;s why this event has been organized, so that you can come to learn about the possibilities and of blockchain technology and how we can assess this, most especially as Africans, you know, in building real-world solutions. Let&#x27;s not build- um, it&#x27;s a challenge to us- let&#x27;s not build things that we don&#x27;t need. Are we together? Are we together? Yes. Let&#x27;s not build what we don&#x27;t need. There are problems particular to the African ecosystem. In a blockchain, just a database, you can enter any form of data, whether it&#x27;s a health record, you can enter records of, um, of students in a university. A university can actually make use of a blockchain. Do you get it? So any record apart from financial records can be entered on the blockchain. So that&#x27;s just it.</p>
+<p id="s2482"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=2482s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:22 on YouTube (opens in a new tab)">41:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you. Um, okay, okay, let&#x27;s give one more question. Please come, and your question should not be longer than a sentence, a short sentence. Thank you very much. Uh,</p>
+<p id="s2495"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=2495s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:35 on YouTube (opens in a new tab)">41:35</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>please, I want to ask, um, this question. It&#x27;s a bit practical. Um, you talked about CPS, and, um, from what you said, um, what I understood is, uh, you know, the more transactions in the blockchain, the more it becomes slower. But let&#x27;s, let&#x27;s go practical now. Um, Solana is actually 6,500 per second and TON is 107,000 per second. Now, um, we all know the volume on Solana and the volume on TON. What if we, apart from the conjecture, like when it&#x27;s okay, if I send Solana now, it&#x27;s more faster than TON? Can you explain that?</p>
+<p id="s2528"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=2528s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:08 on YouTube (opens in a new tab)">42:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, just hold on please. Um, do you also have data? Because for you to ask this, that means it&#x27;s possible you have data. Do you have data on the transactions that are happening right now. And the only way to track that metric is if you have data of the number of persons that are trying to send a transaction at this second on the Solana blockchain, and the number of persons that are trying to send a transaction at this second on the Solana blockchain. Again, um, it has to be for- if you still- there could be different things that could make that transaction not to go through immediately. For instance, if there were previous pending transactions. I don&#x27;t know if you get me. Let&#x27;s assume a particular block has been pending, um, let&#x27;s say for the last- for the past 1 hour. If you send a transaction now, your transaction will not be processed except you are ready to pay very, very high, significant amount of gas fee. Do you understand? What makes transactions get processed very fast is even if other- if I send a transaction now and my transaction is pending, right? Let&#x27;s use one blockchain, let&#x27;s say TON. TON blockchain is currently congested, am I right? Great. Now I have an EOA, that is an externally owned address, with normal Trust Wallet, MetaMask, and co., right? I send a transaction on that address, right, maybe to somebody, and you also send a transaction. If my transaction was pending, right, and you try to send a transaction, we are still using the same TON and the same blockchain, same- in fact, same wallet, everything. we are trying to send the transaction. Do you know if you pay a higher gas fee, your transaction will get processed before mine, even if there were previously other pending transactions? So that&#x27;s what basically makes a transaction pending. It&#x27;s not- it&#x27;s not more like- it&#x27;s not more or less like a comparison between the 2 blockchains. I don&#x27;t know if you get what I&#x27;m saying. Oh, you want to add some more questions? Yes. Okay, okay. So it&#x27;s basically based on the priority fee that you send. If you send a higher fee, your transaction will be processed. Almost immediately. Do you understand? Okay, like the gap in timing, the gap in timing. Okay, yeah, yeah, yes, yes. Okay, okay. So please, just a minute. So, um, what could also lead to that is you have- there are several factors apart from the TPS, right? There are several other factors like the number of validators on the blockchain. Do you understand? In as much as Solana has 6,500 TPS and, um, TON blockchain has 100,000-something blockchain, the Solana blockchain might sometimes be faster than the TON. Number one, I already mentioned one, if there are no previous pending transactions Number 2, the amount of fees that you used. Then number 3, the number of validators. And if the Solana blockchain, which has a TPS of 6,500, has a higher number of validators- let&#x27;s assume there are 100,000 validators on Solana, right? And there are just 1,000 validators on, um, on what&#x27;s it called, on TON. In as much as TON has the capability to be faster than Solana, since there are more validators on Solana, Solana is still going to be faster than Tonji. So there are several factors that actually lead to that.</p>
+<p id="s2726"><a class="wt-at" href="https://www.youtube.com/watch?v=Ycw2qnP0of4&amp;t=2726s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:26 on YouTube (opens in a new tab)">45:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>All right, thank you very much. Please, a round of applause for, um, Mr.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="onkaxs8krxk.html">Web3Bridge Weekly Update Vlog 3</a></li>
+<li><a href="gqrbjnxz8bu.html">Web3Bridge Weekly Update Vlog 2 1</a></li>
+<li><a href="ylkgxihfta4.html">Web3Bridge Weekly Update Vlog 1</a></li>
+<li><a href="ipy3zutpo0c.html">Web3Bridge Experience  Uche</a></li>
+<li><a href="vdysypdgjs8.html">Web3Bridge Experience Vicentia</a></li>
+<li><a href="kbejrsmjtyy.html">Web3Bridge Experience Tosin</a></li>
+<li><a href="q7qefxeisz0.html">Web3Bridge Student Experience</a></li>
+<li><a href="aixcrobisd8.html">Web3Bridge Experience Mitchell</a></li>
+<li><a href="u1xvg7h12ty.html">Web3Bridge Experience Abiodun</a></li>
+<li><a href="agws9bqhc7o.html">Web3Bridge Live Stream</a></li>
+<li><a href="nsudozjxofq.html">Web3 Lagos Conference 2022</a></li>
+<li><a href="ei6bpwarytu.html">Web3Bridge 3rd anniversary Documentary</a></li>
+<li><a href="u2liewrixvq.html">Meet The Students of Web3bridge Cohort 09 - Part I</a></li>
+<li><a href="bxxxh9jxxkw.html">Meet The Students of Web3bridge Cohort 09 - Part II</a></li>
+<li><a href="ivqm8a802eg.html">Cohort 09 Week 01 Students&#x27; Report</a></li>
+<li><a href="imxbc942qts.html">Cohort 09 Week 02 Students&#x27; Report</a></li>
+<li><a href="x3kgktikmgy.html">Question &amp; Answer Session With Vitalik Buterin</a></li>
+<li><a href="q7u0pkamrk0.html">Pushing the boundaries of Web3 UX - Richa Joshi</a></li>
+<li><a href="pjyfgxpxtmy.html">Implications of the National Policy of Blockchain in Nigeria on the growth of the Web3 ecosystem</a></li>
+<li><a href="xjk5zbw6xg4.html">Cohort 09 Week 03 Students&#x27; Report</a></li>
+<li><a href="morykazere0.html">Cohort 09 Web3bridgers in Class</a></li>
+<li><a href="ebcgaxotwba.html">Understanding Blockchain For Beginners - Hezekiah Suleman</a></li>
+<li><a href="pd7iyxwg4sg.html">Exciting Insights: Students Reflect on Their Week 04 Learnings!</a></li>
+<li><a href="y7wkntzcoj0.html">Taking a Breather: Our Students Stepped Away from Classes for Conference and Workshop Week 05</a></li>
+<li><a href="e5l0nyhmgy4.html">The Students Share Their Eviction Test Experience Week 06</a></li>
+<li><a href="mxeuuo6n5he.html">The Students Spent The Whole Week Building Projects Week 07</a></li>
+<li><a href="bcjsbhcktng.html">An Introduction to Web3 Frontend: Students Sharing Their Experiences Week 08</a></li>
+<li><a href="4bnabrsjppe.html">The Students Talk About The Dapps They Built Week 09</a></li>
+<li><a href="ufqsnwzhxbo.html">Web3bridge Odyssey: Documentary Telling The Story of Web3bridge</a></li>
+<li><a href="0urso2wxtma.html">Exploring Foundry: Students Share Their Learning Journey Week 10</a></li>
+<li><a href="xnyssqijxcs.html">Students Explain Diamond Standard (EIP-2535) | Week 11</a></li>
+<li><a href="tvx94h3abos.html">Smart Contract Code Review: The Students Share Their Experience Week 12</a></li>
+<li><a href="m9uoiqtmld8.html">Students Share Their Experience With Smart Contract Security Class Week 13</a></li>
+<li><a href="lbxc76xwnjq.html">Starting &amp; Building a Career in Blockchain - Michael Jerry</a></li>
+<li><a href="81govib5u5m.html">Web3: Community &amp; Protocol - Ayodele Aransiola</a></li>
+<li><a href="ksaq2ihdm0s.html">Understanding &amp; Contributing to DAOs - Odebunmi Fiyinfoluwa</a></li>
+<li><a href="yxmlg88a1fg.html">Hacking distribution for web3 startups - Olatinwo Barakat Anuoluwa</a></li>
+<li><a href="iao2rqd8qqg.html">How crypto can regenerate the world - Kevin Owocki</a></li>
+<li><a href="cyzhx0vy9ui.html">The Future of Work in a Decentralized World - Emmanuel Tope</a></li>
+<li><a href="7x1dtsxe2dg.html">Blockchain for Africa: Why we should care - Amarachi Amaechi</a></li>
+<li><a href="t626kxvg3lg.html">Web3bridge Cohort X Onsite Arrival Footage</a></li>
+<li><a href="vvae4mxgqng.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part I</a></li>
+<li><a href="uzho9kyqdx4.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part II</a></li>
+<li><a href="xqnhdh8szau.html">Meet The Faces of Cohort X: Introducing The Students of Cohort X - Part III</a></li>
+<li><a href="dauy1tjrwf8.html">Centralized vs Decentralized Networks: Insights from The Msg Senders</a></li>
+<li><a href="2dfgnktfbxu.html">Team ZK Shares Their Knowledge Concerning Smart Contract and It&#x27;s Advantages</a></li>
+<li><a href="mq1xl1r7u0g.html">Happy International Women&#x27;s Day From Web3bridge</a></li>
+<li><a href="sdm2hxhzizk.html">Our Students Share Insight to What Consensus Mechanism is on Blockchain</a></li>
+<li><a href="ziebnes3xbe.html">Utilizing JSON RPC as a Communication Protocol for Blockchain</a></li>
+<li><a href="spwsz0h0x08.html">The Life of a Web3bridger in The Cohort: Abigael Irene Nyangasi from kenya</a></li>
+<li><a href="anibnnveiww.html">The Life of a Web3bridger in The Cohort: Mary Gathoni Wangui from kenya</a></li>
+<li><a href="dimwzxmxdn0.html">Team MsgSender Shares Their Insight on Dapps, What They Learned, and Built</a></li>
+<li><a href="ijxwx5whoqq.html">Team Zero Knowledge Shares Their Insight on Dapps, and What They Learned</a></li>
+<li><a href="pwfjb5wfsc4.html">Team Alpha.Eth || Solidity</a></li>
+<li><a href="6c8vylhepqk.html">Exploring Smart Contracts || Cohort X Shares Insight</a></li>
+<li><a href="emuygehlabq.html">Our Students Break Down Multisig Wallet || Cohort X</a></li>
+<li><a href="7xjh4sjcmfg.html">Our Students Explain Mainnet Forking: Mirroring The Live Blockchain || Cohort X</a></li>
+<li><a href="fth9dvq1hww.html">Exploring Smart Contract Interaction || Cohort X</a></li>
+<li><a href="imalg0rl3qq.html">A Weekly Recap: What Cohort X Learned at Web3Bridge</a></li>
+<li><a href="f3lzxpxtdxe.html">Interacting with Web3: Frontend Development in Cohort X</a></li>
+<li><a href="31plpnt7vtg.html">Project Week: Cohort X Shares Insights and Emotions on Eviction Test</a></li>
+<li><a href="xbg7khe0y6s.html">Watch Our Students Break Down the Diamond Standard in Blockchain || Cohort X</a></li>
+<li><a href="wab8rxf8w8i.html">Starknet Fundamentals</a></li>
+<li><a href="j3j1rt7vyxe.html">Cairo Programming Language I</a></li>
+<li><a href="xkvmucwefco.html">Cairo Programming Language II</a></li>
+<li><a href="uxx8erxv5be.html">Writing Cairo Smart Contract on Starknet I</a></li>
+<li><a href="xkuos2ekbhg.html">Writing Cairo Smart Contract on Starknet II</a></li>
+<li><a href="lhnceixqihc.html">Testing</a></li>
+<li><a href="cpvgticjlxm.html">Check out what our ZK masterclass students said about their experiences in the program.</a></li>
+<li><a href="a6dmidq7ixi.html">Starknet Architecture</a></li>
+<li><a href="udxt0wfcryk.html">Frontend Interaction With Cairo Smart Contract on Starknet</a></li>
+<li><a href="kon5pqcrxzu.html">Quick Review: Understanding Account Abstraction in Blockchain</a></li>
+<li><a href="hx7agiki07o.html">Quick Review: EIP-4844 Proto-Danksharding on Ethereum</a></li>
+<li><a href="b7eytlb9dpc.html">Quick Review: Blockchain Layer Two Solutions Explained</a></li>
+<li><a href="lyrfvn1bais.html">Quick Review: Oracles in Blockchain Technology</a></li>
+<li><a href="m7ytsw481xy.html">Beyond Web3Bridge: Ayomide Adebara’s Success Story</a></li>
+<li><a href="xvtvchxfjm8.html">Beyond Web3Bridge: Casweeney Ojukwu’s Success Story</a></li>
+<li><a href="yppezsez8em.html">Beyond Web3Bridge: Etim Paul’s Success Story</a></li>
+<li><a href="bs1t5rmqepq.html">Beyond Web3Bridge: Faith Robert’s Success Story</a></li>
+<li><a href="waxcvwb4zb0.html">Beyond Web3Bridge: Emmanuel Glory Praise’s Success Story</a></li>
+<li><a href="tlbsntnp6io.html">Beyond Web3Bridge: Chinonso Idogwu’s Success Story</a></li>
+<li><a href="ok4w1yvhxh8.html">Beyond Web3Bridge: Ginika Chinonso’s Success Story</a></li>
+<li><a href="5zlwrawcmiu.html">Beyond Web3Bridge: Mayowa Obisesan&#x27;s Success Story</a></li>
+<li><a href="bjuoovz80wk.html">Beyond Web3Bridge: Mitong Dapal&#x27;s Success Story</a></li>
+<li><a href="wmkni4jakxa.html">Beyond Web3Bridge: Musa Abdulkareem&#x27;s Success Story</a></li>
+<li><a href="sazvqpkp2cw.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part I</a></li>
+<li><a href="fap8uj9a0ym.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part II</a></li>
+<li><a href="t9xfdg5uahi.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part III</a></li>
+<li><a href="wyqokilgumm.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part IV</a></li>
+<li><a href="xmlz4oo2rco.html">Meet The Faces of Cohort XI: Introducing The Students of Cohort XI - Part V</a></li>
+<li><a href="gtev5dhvsvu.html">Web3 Lagos Conference 2024: Innovation, Networking &amp; Game-Changing Insights - Day 1 &amp; 2 Highlights!</a></li>
+<li><a href="qvqahjmi5xc.html">Web3 Lagos Conference 2024 Recap: Innovation, Hackathons, and Blockchain Breakthroughs!</a></li>
+<li><a href="08vixjhlyrc.html">Supercharging user onboarding; Building with social logins and smart wallet - Ayomitan Pamilerin</a></li>
+<li><a href="09em9ffbx6i.html">Web3bridge Journey; A look into the Future - Ayodeji Awosika</a></li>
+<li><a href="tzqxjiv2gzu.html">Mental Model for Building Smart Contracts on Bitcoin - Abimbola Adebayo</a></li>
+<li><a href="17ijm8gqev0.html">Beyond DX; Building World Class Developer Documentation for Web3 - Owanate Amachree</a></li>
+<li><a href="nxjux4jyvbk.html">DAOs and Onchain Governance - Fiyin Odebunmi</a></li>
+<li><a href="ihxzn4pr4fg.html">Build In Public; The Web3 Advantage - Kevin Chibuoyim</a></li>
+<li><a href="twxqrf4nvws.html">Building Scalable Dapps - Israel Rex</a></li>
+<li><a href="rrqcdrbngxw.html">Web3bridge Students (cohort 11) Share What They’ve Learned: What is blockchain?</a></li>
+<li><a href="cxxgigoxhdc.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Understanding Ethereum</a></li>
+<li><a href="uymutbdjxis.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Nodes and Clients</a></li>
+<li><a href="d0rznneo1h4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Consensus mechanism.</a></li>
+<li><a href="c78o1scxs9q.html">The Future of Data in Web3 - Ivy Elebesunu</a></li>
+<li><a href="rxd4u5mdgde.html">Empowering Underserved Markets Onchain  An Exposition to Real World Assets RWAs - Oluwole Kayode</a></li>
+<li><a href="okecbj4zmhm.html">Real World Assets Fluke or For real - Emmanuel Tope</a></li>
+<li><a href="xcbrb1surew.html">Science on the blockchain - Introduction to Decentralized Science - Scott Itepu</a></li>
+<li><a href="nwc1byotsk8.html">Product Roadmaps and Team Management in a Decentralized World - Adedoyinsolami Adeyeye</a></li>
+<li><a href="imii0usp92w.html">The Role of Social Media in Building Web3 Communities  Best Practices and Pitfalls - Amara Achusi</a></li>
+<li><a href="kshfc4q32zc.html">Working as a writer in Web3; How to build their brand - Toluwalope Ajetunmobi</a></li>
+<li><a href="vpweusmroq8.html">A DePIN protocol for unlocking Africa&#x27;s solar energy potential and solving Energ - Ifeanyi Christwin</a></li>
+<li><a href="nizhcs76hok.html">Introduction to Arbitrum - Oluwafemi Samuel</a></li>
+<li><a href="iq4jlomwyks.html">Web3 UX from a Wallet point of view - John Odey</a></li>
+<li><a href="7xnuffovhoc.html">How to write content that connects with Target audience - Victor Fawole</a></li>
+<li><a href="zvxypsoaawq.html">The Role of User Experience in Web3 Adoption - Favour Ohanekwu</a></li>
+<li><a href="atr10pctsxg.html">Building a Career in Web3 - Purity Ogheneochuko</a></li>
+<li><a href="bv7kc1xdxos.html">Scroll Technical Workshop - Wisdom Ogwu</a></li>
+<li><a href="nl1cdg4nvmq.html">Web3 Documentation Best Practices - Lessons from Rootstock - Wisdom Nwokocha</a></li>
+<li><a href="bls6jnylxfa.html">Interchain applications  Cosmos and the IBC - Peter Anyaogu</a></li>
+<li><a href="q6rdgbxg21s.html">Developers guide to building on Solana  - Alex</a></li>
+<li><a href="eeffjnocz1k.html">Future of Wallet and Custody - Peter Olawuyi</a></li>
+<li><a href="p6bbnerswfe.html">Field Notes from the Trenches - Ukeme David Eseme</a></li>
+<li><a href="amfnadroufk.html">Web3bridge Students (cohort 11) Share What They’ve Learned: An Account</a></li>
+<li><a href="fjnyqbjzenq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: The EVM</a></li>
+<li><a href="yqnm3odmyxq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Public and Private Keys</a></li>
+<li><a href="cpue0k3i6eq.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Transaction</a></li>
+<li><a href="7adeqcl4t6i.html">Web3bridge at 5 Full Documentary | Ayodeji Awosika on the Web3 Journey and Growth</a></li>
+<li><a href="64thluny5dw.html">Invariants Testing for Smart Contracts in the World of Medusa - Joshua Adesanya</a></li>
+<li><a href="dkcoxsgvmv0.html">Improving web3 User experience through chain abstraction - Collins Enebeli</a></li>
+<li><a href="fy6egklav9w.html">The Future of Technical Communication in Web3 - Victoria Adedayo</a></li>
+<li><a href="clvsvacfcc8.html">CoreDAO workshop</a></li>
+<li><a href="vyjjzvf76gw.html">Build On Bitcoin Leveraging Rootstock - Chekwube Peters</a></li>
+<li><a href="xixto87ww3q.html">Building Scalable Web3 Applications - Amani Kanu</a></li>
+<li><a href="qq9f9maiw3a.html">The Future of Social Media for Blockchain Startups  - Motolani Omotuyi</a></li>
+<li><a href="sfaoab6yqce.html">Buidling Decentralized App quickly - KC Pele</a></li>
+<li><a href="uviolx1lrsu.html">Building the Future  Decentralized Computing Infrastructure for Web 3.0 - Uchechukwu Azubuko</a></li>
+<li><a href="z4xwcncpxxc.html">Understanding the Lisk Protocol  - Lisk Workshop</a></li>
+<li><a href="cxxtbubbwia.html">ZK Workshop - PSE team</a></li>
+<li><a href="7rsrraaosfo.html">From Ancestors to Algorithms  Harmonizing Trust Based Cultures  - Abidemi Adenle</a></li>
+<li><a href="pnnl5wcjdte.html">DeSci  Web3 and the Future of Scientific Collaboration - Daniel Anomfueme</a></li>
+<li><a href="tphrvlhvpng.html">Exploring Career Paths in Web3  An Introductory Guide for Beginners - Glory Praise</a></li>
+<li><a href="vmjs0o4rdmq.html">Building beyond the Hype - Titus Adenugba</a></li>
+<li><a href="djoxzmfzmiy.html">The Future of Digital Trust  Leveraging Ceramic for Global Trust System - Kenechukwu Orjiene</a></li>
+<li><a href="3n71avrjpym.html">Building a Global Web3 Community  - The SuperTeam Case Study</a></li>
+<li><a href="wbhhzb8rxw0.html">Meet Push Notification - Push Ambassador</a></li>
+<li><a href="vgydobryz0o.html">Introduction to DEXPAY</a></li>
+<li><a href="bdlnxg7uecq.html">Understanding the East African Ecosystem - David Lumala</a></li>
+<li><a href="kqfvpi95fcy.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Building Function Modifiers</a></li>
+<li><a href="orzpfasbusm.html">Web3bridge Students (cohort 11) Share What They’ve Learned: EVM Explained</a></li>
+<li><a href="tva5st4zvna.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Account</a></li>
+<li><a href="djlsu4qtxg8.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Wallet</a></li>
+<li><a href="mmr5xv7onfa.html">Web3bridge Students (cohort 11) Share What They’ve Learned :Contract structure</a></li>
+<li><a href="miff3fknxh4.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Function Visibility</a></li>
+<li><a href="b7xbf2iz4eo.html">Web3bridge Students (cohort 11) Share What They’ve Learned: DApps</a></li>
+<li><a href="kxecxcuekou.html">Web3bridge Students (cohort 11) Share What They’ve Learned: Deploying  a  Smart-Contract</a></li>
+<li><a href="bty9n7s7eay.html">Cohort 11 Student Shares How Our Training Facility Fuels Success: Meet Akinwunmi Akinrimisi.</a></li>
+<li><a href="txemhhbi5cu.html">OFFICIAL PARTNERSHIP ANNOUNCEMENT</a></li>
+<li><a href="xjw6vtxu3uu.html">Cohort XI - Eviction Week</a></li>
+<li><a href="dtpmmuhx8aa.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Interface, Interaction &amp; Mainnet forking</a></li>
+<li><a href="bb4p6kxsfde.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multisig Wallet</a></li>
+<li><a href="ybjjyliog2o.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="jqumkkec3pk.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: NFT Gated Event Contract</a></li>
+<li><a href="9wtqdnymeiu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: ABI</a></li>
+<li><a href="7oshsy2eqzc.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Intro to REACT</a></li>
+<li><a href="g3kmpxzwf5y.html">Web3Bridge Journey: A Ugandan Student&#x27;s Path to Blockchain Excellence</a></li>
+<li><a href="jv10uzgepcm.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: JSON RPC and Ethereum JSON RPC</a></li>
+<li><a href="pw9wwoazh1w.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Wallet, Providers and Signers</a></li>
+<li><a href="3atnibozyye.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Advanced DApps</a></li>
+<li><a href="8xpxtjqnxnu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: IPFS &amp; IPNS</a></li>
+<li><a href="cjstjndxbs0.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: MetaMask &amp; MetaMask SDK</a></li>
+<li><a href="s2qo9xdm8d8.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Multicall</a></li>
+<li><a href="vqxlm3q7fvq.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Subgraph</a></li>
+<li><a href="qzxukakhxri.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Calls</a></li>
+<li><a href="23n8o2l35so.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Diamond Standard</a></li>
+<li><a href="mkvwpmtsk4c.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: EIP 2535 Diamond Standard</a></li>
+<li><a href="zuljweskobu.html">Web3bridge Students (Cohort XI) Share What They’ve Learned: Upgradeable Smart Contract</a></li>
+<li><a href="zmvhgxgx1em.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part I</a></li>
+<li><a href="gvngnrxlxno.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part II</a></li>
+<li><a href="vxauohxxklq.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part III</a></li>
+<li><a href="vy0ofwdrmse.html">Meet The Faces of Cohort XII: Introducing The Students of Cohort XII - Part IV</a></li>
+<li><a href="vigjensdrf8.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Cryptography, Ethereum, and Wallets.</a></li>
+<li><a href="ce2wb5tn7l4.html">Web3bridge Students (Cohort XII) Share What They’ve Learned: Solidity, Functions, and Data Locations</a></li>
+<li><a href="vfrpwxu42mc.html">Scroll Meets Web3Bridge: Exclusive Talk with the Founder!</a></li>
+<li><a href="udvdkqwle7o.html">The Visit!</a></li>
+<li><a href="xnxpuhspzpy.html">Web3bridge Students Share What They’ve Learned: Blockchain, Distributed Ledger &amp; Consensus Mechanism</a></li>
+<li><a href="vizbotn5lce.html">Lisk &amp; CVVC Labs Visit Web3Bridge: Power Moves in African Web3</a></li>
+<li><a href="2t9uegqnut8.html">Alumni Spotlight: Wilfred, Co-Founder of Audioblocks</a></li>
+<li><a href="wjwx295qfv8.html">Alumni Spotlight: Michael, Co-Founder of Coinsafe</a></li>
+<li><a href="adwm2zucin4.html">This Man&#x27;s Determination Will Leave You Speechless - Alumni Spotlight EP3: Casweeney Ojukwu</a></li>
+<li><a href="qcgeyvxpyz4.html">Breaking Into Tech as a Woman - Alumni Spotlight EP4: Glory Praise Emmanuel</a></li>
+<li><a href="txo1xwnehm8.html">From Machines to Code | Switched Gears into Tech - Alumni Spotlight EP5: Olorunsogo Banwo</a></li>
+<li><a href="rsiafc9xixq.html">Web3: Get Rich Quick or Game Changer? – Alumni Spotlight EP6: Ayomitan Pamilerin</a></li>
+<li><a href="9jqcdfqqwmu.html">Web3  Lagos Conference 4.0 Is Coming! Africa’s Biggest #web3  Event</a></li>
+<li><a href="rm8nmxxcb4s.html">Introducing the Web3Bridge Cohort Xiii students</a></li>
+<li><a href="8gwdde4qzxe.html">DeFi Diaries: Building Wealth Community and Resilience in Web3</a></li>
+<li><a href="atv0ipdpoam.html">The Future of Privacy - Olayinka Oshidipe</a></li>
+<li><a href="kyewf8gq0ws.html">The Future of Payments: From Card Swipes to Stablecoins - Iyanu Faleye</a></li>
+<li><a href="zhyf4xfocum.html">Blockchain-Enabled AI for Smart Grid Optimization in Africa - Nnamdi Onuigbo</a></li>
+<li><a href="xii9xrrdghg.html">Introduction to Arbitrum and the Arbitrum Technologies - Olatunji Samuel</a></li>
+<li><a href="nsmxkqlx724.html">Data-driven Community Building: Metrics that Matter in Web3 - Mfonobong Umondia</a></li>
+<li><a href="wxn29xoiu0y.html">Panel Session VI: How Stablecoins are Powering the New Pan-African Economy.</a></li>
+<li><a href="56zuvmgy5og.html">From ChatGPT to ChainGPT: Shipping Autonomous Agents on Ethereum - Opeyemi Stephen</a></li>
+<li><a href="wa0stv3pymi.html">Understanding and building on Polkadot - Bekka</a></li>
+<li><a href="gxwzs2l09o4.html">Panel Session IV: Onchain data or Community-led Models: Which works Better for Today&#x27;s Market?</a></li>
+<li><a href="yuevixtdjrq.html">Panel Session II: From Grants to Growth Capital: The Evolving Web3 Playbook For Web3 African Founder</a></li>
+<li><a href="pgvcr6o0xjk.html">Designing for Web3: Crafting Useful Products, Beyond DAOs, DeFis, and Wallets - Mercy Kolapo</a></li>
+<li><a href="fo6qyabqmo8.html">Understanding Qubic - Israel Qubic</a></li>
+<li><a href="b7hjlmye0wu.html">Developer Experience Done Right: Proven DX Strategies to Onboard and Retain More Developers - Joshua</a></li>
+<li><a href="1jlybgnn3zu.html">Dexpay Showcase</a></li>
+<li><a href="riouzl3fr8s.html">Bridging Traditional Fintech with Decentralized Finance - Motunrayo Koyejo</a></li>
+<li><a href="pqx70mtzuue.html">Composable Yields - Peter Anyaogu</a></li>
+<li><a href="kifcg8pkjbs.html">A Guide to Crypto Data Analytics. Building Your First Dashboard With Dune - Oladayo Oladipupo</a></li>
+<li><a href="tjfevirlici.html">The Vaults Economy: Supercharging Crypto Market Money with ERC-4626 - Olaoluwa Oluwatunmise</a></li>
+<li><a href="pqnfky3my28.html">Creating Public Goods: The Missing Link in Your Developer Marketing - John Fawole</a></li>
+<li><a href="zqkoqkqqr2o.html">Web3Bridge Turns 6! 🎉</a></li>
+<li><a href="7kowdzaio3q.html">6th Anniversary Appreciation</a></li>
+<li><a href="xsygxothaho.html">RWA Tokenization - Ginger Eke-Daniel</a></li>
+<li><a href="6xjhai0zxu8.html">Stop Yapping, Start Building: Real African Contributions to Web3 - Chukwuemeka Uche</a></li>
+<li><a href="gcwsem8e5m8.html">Starknet: Opportunities and how to get started -  Faith Roberts</a></li>
+<li><a href="ov3z37xshdo.html">Stellar and it&#x27;s Ecosystem - Levai Agbara</a></li>
+<li><a href="vzr8c4e557u.html">Content Marketing For Onchain Products: A playbook for Builders and Marketers. - Joy Joe</a></li>
+<li><a href="xihv8xvkxwq.html">Beyond Audits: Securing Web3 in the Age of Lazarus - Gracious Igwe</a></li>
+<li><a href="dwrfx6jn6wi.html">The State of Onchain UX. Why Crypto Still Feels Broken (How We Fix It) - Nnamdi Ernest</a></li>
+<li><a href="oeoobxqrwwk.html">Inclusive by Design, Compliance by Default. The Blueprint for Web3 Success - Deborah Enyone Oni</a></li>
+<li><a href="shxggjckexo.html">Why Storytelling Matters in Web3 - Gloria Echendu</a></li>
+<li><a href="p6olpcfdnti.html">Harnessing The Ripple Effects as African Creators - The Content Chef</a></li>
+<li><a href="rt5twdkuhuc.html">Panel Session: Finding the right path to protocol development and growth as a Web3 Developer</a></li>
+<li><a href="3zaikr9kv3c.html">Panel session I: The rise of builder hubs in Nigeria, lessons &amp; opportunity</a></li>
+<li><a href="gktflsqhosm.html">The Future of Payments: Spend Crypto like Cash - Amarachi Agwu</a></li>
+<li><a href="thgnldhcwms.html">Pathway to Continuous Growth as a Developer || Mayowa Tudonu  || Alumni Retreat</a></li>
+<li><a href="nrw6vwt1pp0.html">Enterprise Blockchain: What You Should Know and Prepare For || Adebayo Fabamise || Alumni Retreat</a></li>
+<li><a href="pmqmaeuxcom.html">Crypto and Tax in Nigeria: A Practical Guide to the New Rules || Mitong Dapal || Alumni Retreat</a></li>
+<li><a href="zyik0tak5xm.html">What to Expect from Web3bridge in 2026</a></li>
+<li><a href="r9fxpkxlxzy.html">Web3Bridge Cohort XIV Arrival Day Highlight</a></li>
+<li><a href="xw4miuq90ms.html">Web3Bridge: Not a Shortcut, But a Launchpad</a></li>
+<li><a href="eq9hv27c82m.html">Meet the new builders of Web3bridge Cohort XIV || PART 1</a></li>
+<li><a href="7wgibxhdw0q.html">Meet the new builders of Web3bridge Cohort XIV || PART 2</a></li>
+<li><a href="htzhbrvbm84.html">COHORT XIV INTRODUCTION PART 3</a></li>
+<li><a href="3ab1yaavx7q.html">COHORT XIV INTRODUCTION PART 4</a></li>
+<li><a href="0t4jmqf9r8a.html">COHORT XIV INTRODUCTION PART 5</a></li>
+<li><a href="ztszbwknfgk.html">Web3 Lagos Conference 2026  FINALE</a></li>
+<li><a href="kmbqvdylpie.html">Web3 Lagos Conference 2026</a></li>
+<li><a href="l47orwh8hle.html">WAs for African Money Markets and SMEs | Abidemi Ademola @Web3LagosCon</a></li>
+<li><a href="8pvz8pgf5io.html">The Hard Truth: Why Most Nigerian Startups Never Raise Venture Capital | Adeola Adesina</a></li>
+<li><a href="dmtsdxvvyrc.html">Why Every Blockchain Needs an Intelligence Layer | Christian Obi @Web3LagosCon</a></li>
+<li><a href="bpmxtzvyyiu.html">AI-Powered Infrastructure:Building More with Fewer Servers &amp; Nodes | KC Pele @Web3LagosCon</a></li>
+<li><a href="nfelw7v12vc.html">Scaling Your Web3 Startup to Mainstream Adoption | Oluwasanmi Timilehin @Web3LagosCon</a></li>
+<li><a href="rg10nrit6yu.html">Onchain Lending for Productive Assets | Kayode Oluwole @Web3LagosCon</a></li>
+<li><a href="7zvztchbnjo.html">The Trust Layer for a Trillion Agents: Blockchain, AI &amp; the Next Internet | Ukeme David</a></li>
+<li><a href="tuxfp7jxtva.html">Trust Machines: What Crypto Actually Does for Credit in Africa | Favour Aniogor @Web3LagosCon</a></li>
+<li><a href="xhghji1d8u0.html">Stablecoins as a Tool for Financial Inclusion | Ajayi Matthew (OnyxFi) @Web3LagosCon</a></li>
+<li><a href="wrbux9ajkso.html">Tokenization: The Future of Ownership | Solomon Amaechi @Web3LagosCon</a></li>
+<li><a href="csp4lks4j4u.html">DePIN &amp; Decentralised AI | Panel Session @Web3LagosCon</a></li>
+<li><a href="hdlnvdvxs3e.html">The Missing Layer in AI: Incentives, Trust &amp; Accountability | Aishat Suleiman @Web3LagosCon</a></li>
+<li><a href="69p8qxgs270.html">Money in Crypto, Life in Fiat | Francis Codex @Web3LagosCon</a></li>
+<li><a href="chjsxn6x5my.html">Optimizing for AI Agents: Why Founders Must Build for AI, Not Human Eyes | Adugbo Victory</a></li>
+<li><a href="7yljshbh4yc.html">Decentralization Across Borders | Adetola Ogunsanya @Web3LagosCon</a></li>
+<li><a href="cwo07w1kr0o.html">Stablecoins &amp; the Future of Digital Payments in Africa | Panel Session @Web3LagosCon  5.0</a></li>
+<li><a href="ukox0svsemw.html">AI Is Reshaping the Cybersecurity Landscape but How? | Damilola Abiona @Web3LagosCon  5.0</a></li>
+<li><a href="dsitlc8j90e.html">Scaling Web3 in Africa: Growth Strategies &amp; Adoption | Growth Panel @Web3LagosCon  5.0</a></li>
+<li><a href="1lygcpecl9i.html">Building Pan-African Payment Rails with Stablecoins | Suleiman Suleiman @Web3LagosCon  5.0</a></li>
+<li><a href="uvdgxbctyvw.html">The Global Builder Pathway: Where Ethereum&#x27;s Next Applications Come From | Pablo EAG @Web3LagosCon</a></li>
+<li><a href="hpovqyqywpc.html">Why Every Fintech Is Rebuilding the Same Stablecoin Liquidity Stack | Amadi Chibuotu @Web3LagosCon</a></li>
+<li><a href="lme1xmxb1fu.html">Legal &amp; Compliance in Web3: Navigating Blockchain Regulations | Panel Session @Web3LagosCon</a></li>
+<li><a href="gm56ou9ckwa.html">The Creator Economy with Stablecoins | Ike Orizu @Web3LagosCon  5.0</a></li>
+<li><a href="9qlmivxbcbg.html">Stablecoins Beyond the Hype: Building Africa&#x27;s Cross-Border Payment Infrastructure | Mercy Emmanuel</a></li>
+<li><a href="bb2tyx45d7g.html">Venture Capital &amp; Startup Funding in Africa | VC/Funding Panel @Web3LagosCon  5.0</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

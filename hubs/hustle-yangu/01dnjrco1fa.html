@@ -1,0 +1,703 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The host talks with the founder of Paycrest, who describes moving from building phone forums and freelance projects to payment infrastructure.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/01dnjrco1fa">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Why Your Bank Can&#x27;t Move Money Like This · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="The host talks with the founder of Paycrest, who describes moving from building phone forums and freelance projects to payment infrastructure.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/01dnjrco1fa">
+    <meta property="og:image" content="https://i.ytimg.com/vi/01dnJRco1FA/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/01dnJRco1FA/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Why Your Bank Can&#x27;t Move Money Like This">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Why Your Bank Can&#x27;t Move Money Like This">
+    <title>Why Your Bank Can&#x27;t Move Money Like This · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Why Your Bank Can't Move Money Like This"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-02-22" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">Why Your Bank Can&#x27;t Move Money Like This</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Why Your Bank Can&#x27;t Move Money Like This</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Money Moving</p>
+<button type="button" class="hub-play hub-thumb" data-v="01dnJRco1FA" data-t="Why Your Bank Can&#x27;t Move Money Like This" aria-label="Play the video: Why Your Bank Can&#x27;t Move Money Like This"><img src="https://i.ytimg.com/vi/01dnJRco1FA/hqdefault.jpg" alt="Thumbnail of the video: Why Your Bank Can&#x27;t Move Money Like This" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The host talks with the founder of Paycrest, who describes moving from building phone forums and freelance projects to payment infrastructure. He explains that Paycrest holds no customer money and matches senders with local liquidity providers so stablecoin and local currency payments settle in seconds. He also covers raising money from friends, a founder residency and grants.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Sunday 22 February 2026.</p>
+<p>An episode on Paycrest, which matches liquidity across markets like Kenya and Nigeria to settle cross-border payments, and its $400K raise.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=01dnJRco1FA" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Most startups raise money to build an app. This one raised about $400,000 to build something you will probably never see. Paycrest is not a bank, it&#x27;s not a remittance company, and it&#x27;s not another crypto wallet. It&#x27;s payment infrastructure.</p>
+<p id="s18"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=18s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:18 on YouTube (opens in a new tab)">0:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hey guys, welcome back to another episode of Asiyang Show, and right now I&#x27;m meeting the founder of Paycrest. So here he is.</p>
+<p id="s27"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=27s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:27 on YouTube (opens in a new tab)">0:27</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Hey, what&#x27;s up, man? What&#x27;s up?</p>
+<p id="s29"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=29s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:29 on YouTube (opens in a new tab)">0:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I&#x27;m good, I&#x27;m good. How is Kenya? How are you finding Kenya?</p>
+<p id="s31"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=31s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:31 on YouTube (opens in a new tab)">0:31</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Kenya is nice, my second home at this point. Yeah, thank God they sponsored me.</p>
+<p id="s36"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=36s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:36 on YouTube (opens in a new tab)">0:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How was the Africa Tech Summit?</p>
+<p id="s39"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=39s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:39 on YouTube (opens in a new tab)">0:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Ah, it was- I, I didn&#x27;t even attend any session basically. I was networking with prospects, businesses, have to do some business development work for- apart from we found out Nigeria, but yeah, for patrons. connect with our existing businesses building on the protocol.</p>
+<p id="s55"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=55s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:55 on YouTube (opens in a new tab)">0:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s56"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=56s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:56 on YouTube (opens in a new tab)">0:56</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, liquidity providers, sender businesses, just BD stuff. Yeah.</p>
+<p id="s60"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=60s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:00 on YouTube (opens in a new tab)">1:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So who can you say are the most important people you want to connect with?</p>
+<p id="s64"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=64s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:04 on YouTube (opens in a new tab)">1:04</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I, I think on both sides.</p>
+<p id="s67"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=67s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:07 on YouTube (opens in a new tab)">1:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s67-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=67s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:07 on YouTube (opens in a new tab)">1:07</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Senders.</p>
+<p id="s68"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=68s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:08 on YouTube (opens in a new tab)">1:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s68-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=68s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:08 on YouTube (opens in a new tab)">1:08</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Liquidity providers. Oh,</p>
+<p id="s70"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=70s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:10 on YouTube (opens in a new tab)">1:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>liquidity providers.</p>
+<p id="s70-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=70s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:10 on YouTube (opens in a new tab)">1:10</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah. And then also, also in some instances, the PSPs, like the banks. Yeah. Um, those doing the last mile.</p>
+<p id="s78"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=78s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:18 on YouTube (opens in a new tab)">1:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And just to ask, when you mean like liquidity providers, what do you mean by</p>
+<p id="s83"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=83s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:23 on YouTube (opens in a new tab)">1:23</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>that? Um, those are in the case of maybe you&#x27;re doing stablecoins to fiat. Yeah, liquidity providers would be those with fiat.</p>
+<p id="s91"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=91s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:31 on YouTube (opens in a new tab)">1:31</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay,</p>
+<p id="s91-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=91s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:31 on YouTube (opens in a new tab)">1:31</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>right. If you&#x27;re doing fiat to stablecoin, liquidity providers would be those with stablecoins. So basically the local entities that pay out to the recipient.</p>
+<p id="s102"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=102s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:42 on YouTube (opens in a new tab)">1:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. Does this type of job make you like, uh, travel a lot? Like, do you need to travel a lot maybe to close deals? To meet different people, especially in Africa.</p>
+<p id="s111"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=111s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:51 on YouTube (opens in a new tab)">1:51</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, you need to travel. Yeah, but I, I hope not to be the one doing the travel.</p>
+<p id="s116"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=116s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:56 on YouTube (opens in a new tab)">1:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s116-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=116s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:56 on YouTube (opens in a new tab)">1:56</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, but you need to.</p>
+<p id="s117"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=117s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:57 on YouTube (opens in a new tab)">1:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You don&#x27;t like traveling?</p>
+<p id="s118"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=118s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:58 on YouTube (opens in a new tab)">1:58</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, when you travel for business, you just spend 2 days, 3 days, and you&#x27;re out, and you, you&#x27;ve actually visited that country, but you&#x27;ve not really experienced the country.</p>
+<p id="s128"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=128s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:08 on YouTube (opens in a new tab)">2:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Before Paycrest, the founder wasn&#x27;t a payments executive. He freelanced, worked inside startups, built and shut down projects, and one pattern kept repeating: Africans could work globally but couldn&#x27;t get paid globally.</p>
+<p id="s143"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:23 on YouTube (opens in a new tab)">2:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Tell me a little bit about your tech background. Where did you start? Where did you begin? Like, what was like the first step?</p>
+<p id="s149"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, looking back, I can say where I started was learning. Do we know there was a time where we&#x27;re having-</p>
+<p id="s162"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=162s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:42 on YouTube (opens in a new tab)">2:42</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>it&#x27;s kind of like a hack, right? Yeah. Where we&#x27;re playing around Java phones and creating websites for like creating forums for exchanging like phone tricks. You get what I mean? So I had a forum of mine. I built a website like that, HTML, CSS, like a forum where people can interact to share phone tricks, like free browsing hacks and all that. stuff far back. And then after that, I got to understand what programming actually meant beyond just websites. And yeah, so at that point I started like building desktop applications. Yeah, and I remember building an application rather for my school. The school never got to use it because my laptop got stolen, and I didn&#x27;t know GitHub at the time, but I know I built like a desktop application that would help students get hostel allocations, accommodation in school, get it, make it more efficient and digitized, right? And so it was around that, and I got introduced to web technologies, backend programming, did a lot of freelance, tried a couple or two startups, launched my bulk SMS business like 2014, did that for a while, and then went on after that, did more freelancing, and then I started working as an employee with different companies. So it went from hobby Yeah. to freelance to startups here and there, then actually working a job. Yeah, that&#x27;s how my journey has been.</p>
+<p id="s273"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=273s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:33 on YouTube (opens in a new tab)">4:33</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Which was like your first job to do in tech?</p>
+<p id="s277"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=277s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:37 on YouTube (opens in a new tab)">4:37</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>First paid job? Would that be freelance or as an employee?</p>
+<p id="s281"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=281s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:41 on YouTube (opens in a new tab)">4:41</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>As an employee.</p>
+<p id="s282"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=282s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:42 on YouTube (opens in a new tab)">4:42</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, that was, I think it&#x27;s 2019.</p>
+<p id="s286"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=286s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:46 on YouTube (opens in a new tab)">4:46</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s287"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=287s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:47 on YouTube (opens in a new tab)">4:47</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>yeah, that was 2019. Was an Indian company. They were building they were determining creditworthiness of individuals. So if you wanted to get a loan from a bank or a company, like a lending company, they would need to prove your creditworthiness. And so you can upload your bank statements and it automatically analyzes your bank statements and then determines your credit score to show to that organization. Yeah. to prove that you&#x27;re worthy to get this loan. Yeah, so that was quite interesting because they were like, they had clients with like some United States banks. And yeah, so that was the first paid job. But I think a lot of my experience didn&#x27;t even come from being an employee. It came from hacking around like-</p>
+<p id="s340"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=340s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:40 on YouTube (opens in a new tab)">5:40</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Hacker banks?</p>
+<p id="s341"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=341s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:41 on YouTube (opens in a new tab)">5:41</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>No, I mean hacking around like freelancing. Because when I freelanced for a couple years, I worked on different projects. And so either they&#x27;re finance-based or they&#x27;re in marketing or the applications for like just different kind of applications. And that was, I think that&#x27;s what gave me vast experiences. Some of them was also, I did some projects even in blockchain space as a freelancer.</p>
+<p id="s366"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=366s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:06 on YouTube (opens in a new tab)">6:06</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s366-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=366s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:06 on YouTube (opens in a new tab)">6:06</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Like doing cryptocurrency wallets as a freelancer or building ICO platforms as a freelancer. So I think that was more fun. You get what I mean? I was just doing different things. Yeah. So I think I- yeah.</p>
+<p id="s380"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=380s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:20 on YouTube (opens in a new tab)">6:20</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So from, uh, like from this period working as a freelancer, now before you start Paycrest, what can you say is one thing maybe you learned that, uh, inspired you to now say like, I want to start my own, my own company?</p>
+<p id="s394"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=394s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:34 on YouTube (opens in a new tab)">6:34</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Oh, I&#x27;ve, I&#x27;ve always wanted to build my own companies, right? And I&#x27;ve- I told you, like in 2014 I launched a bulk SMS business And what it meant, people could purchase bulk SMS units using their card and then use it for like sending political messages or broadcast or sending maybe for religious organizations using it to send. Yeah, so scheduled bulk SMS. And then I think that beyond that, I also tried doing a startup where it was like taking health records on-chain.</p>
+<p id="s436"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=436s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:16 on YouTube (opens in a new tab)">7:16</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s437"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=437s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:17 on YouTube (opens in a new tab)">7:17</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, that was, that was still around 2018 into- yeah, so for me it&#x27;s not, it wasn&#x27;t necessarily like well of experience from being an employee. I think even being an employee was an escape from the suffering and the hustle of doing your own thing. Like, you know, when you&#x27;ve seen enough, you know what that means? suffered a lot and you&#x27;re like, so you know what, I need some stability. Yeah, so let me just get a job so I have predictable income, you know what I mean? So that was like an escape. And but that also taught me a lot of stuff because I got opportunity to work with ConsenSys. Yeah. That was in 2020. Worked with ConsenSys with the Gitcoin team. Went beyond that too. Even when Gitcoin left ConsenSys, I worked with the Gitcoin team for about 3 years. And so that gave me a lot of experience in the whole blockchain space, in the whole ideology, going diving deep into the ideology and the regen part of it. I don&#x27;t know if I would say that regen is like when you&#x27;re coming into blockchain, you&#x27;re thinking about speculation as a degen, right? Yeah. You&#x27;re building platforms that extract value. You want to get rich. You want to trade, it&#x27;s just speculation, which is okay. But working at Gizcoin gave me the- gave me a different perspective that crypto can be used to better coordinate industries, economies, or people, like for public good.</p>
+<p id="s525"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=525s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:45 on YouTube (opens in a new tab)">8:45</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Traditional fintechs move money. Paycrest coordinates settlement. Instead of holding customer funds like a bank, it connects liquidity providers across countries and and routes transactions so payments actually complete. That difference changes everything, including licensing, custody, and regulation. They&#x27;re not trying to be the financial service you use. They&#x27;re trying to be the layer your financial service depends on.</p>
+<p id="s553"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=553s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:13 on YouTube (opens in a new tab)">9:13</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Uber doesn&#x27;t own cars. It doesn&#x27;t own, um, like, it doesn&#x27;t own cars. The drivers sometimes, most times use their cars, and it just matches you with a driver. There&#x27;s that transparency and you have options. Yeah, so Uber- so think of Payquery as like Uber but for money liquidity.</p>
+<p id="s573"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=573s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:33 on YouTube (opens in a new tab)">9:33</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Money liquidity.</p>
+<p id="s574"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=574s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:34 on YouTube (opens in a new tab)">9:34</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>You get what I mean? So people, institutions and people already have this money. So if you said you wanted to move value to another location, there&#x27;s somebody at that location that already has the other part and they can deliver on that part and Payquery just handles that verifiability and ensures that that settles in seconds. So when it comes to licensing, back to your question, those entities are already licensed. They&#x27;re already operating in their corridors. If I&#x27;m moving money from Nigeria to Kenya, for example, there are already Kenyan banks, there are already Kenyan market makers or financiers that have shillings. On the other side, if I&#x27;m originating that payment in naira or stablecoins. There&#x27;s already institutions doing that, but then it could take long because of the manual clearing, batch processing approvals. But if you can build a protocol that ensures the settlement between those institutions are final in seconds and this is predictable and is fast. So if you&#x27;re doing that, then you&#x27;re a coordination layer, not necessarily taking liability for crypto custody or fiat custody. I hope that makes sense.</p>
+<p id="s649"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=649s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:49 on YouTube (opens in a new tab)">10:49</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>That&#x27;s an interesting niche. Yeah. So, uh, who can you say like uses Paycrest? Is it like maybe a normal person like me? Is it a business?</p>
+<p id="s658"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=658s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:58 on YouTube (opens in a new tab)">10:58</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>It&#x27;s fundamentally B2B. We&#x27;re actually B2B.</p>
+<p id="s663"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=663s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:03 on YouTube (opens in a new tab)">11:03</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>B2B.</p>
+<p id="s663-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=663s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:03 on YouTube (opens in a new tab)">11:03</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>But we are B2B in this particular sense.</p>
+<p id="s666"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=666s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:06 on YouTube (opens in a new tab)">11:06</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s667"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=667s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:07 on YouTube (opens in a new tab)">11:07</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So it&#x27;s businesses that will use Paycrest, like on the sender side, on we have on both ends the way in Uber you have the passenger, you have the driver. So we have the senders and we have the liquidity providers. So the senders could be fintechs, could be wallets, crypto wallet platforms, could be remittance apps, could be neobanks.</p>
+<p id="s688"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:28 on YouTube (opens in a new tab)">11:28</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s688-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:28 on YouTube (opens in a new tab)">11:28</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>While the liquidity providers could run from like banks to high net worth individuals, like anybody that market makes. that wants value for that local MPR they&#x27;re doing. So when it comes to who uses Paycrest, it&#x27;s those applications. So they are businesses. But I wouldn&#x27;t just want to say businesses, I want to say applications on the sender side because those are products. So those are businesses. On the other end, those are also businesses. So we are B2B, but not a B2B platform.</p>
+<p id="s722"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=722s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:02 on YouTube (opens in a new tab)">12:02</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s722-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=722s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:02 on YouTube (opens in a new tab)">12:02</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>But like a protocol that coordinates B2B money flows. Yeah.</p>
+<p id="s727"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=727s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:07 on YouTube (opens in a new tab)">12:07</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>And so far, like, um, how much traffic do you move, uh, let&#x27;s say per day, like, or maybe per month?</p>
+<p id="s735"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=735s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:15 on YouTube (opens in a new tab)">12:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>I, I&#x27;ll say like, I think we do over 2,000 settled payments.</p>
+<p id="s744"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=744s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:24 on YouTube (opens in a new tab)">12:24</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s745"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=745s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:25 on YouTube (opens in a new tab)">12:25</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>because we are still early. So in a day we can settle over 100, 200 payments. Yeah. Right? And so it depends, $2K, $3K payments. I remember in 3 months, I remember the last Q4 of last year, we were able to settle over $15,000, you know, either $12,000 to $15,000 settled payments in 3 months. That would mean in a month that&#x27;ll be probably $5K, right? 5K settled payment. And for every of those payments, it means a lot because for every settlement we coordinate, it&#x27;s somebody, it&#x27;s an application whose customer needed to pay for medical bills or needed to, or was stuck at a club and needed to pay bills urgently, or was cash-strapped in a particular location and had only stablecoins. Yeah. Needed to get out of that mess. So yeah, so I like to think of them as 5,000 moments where you helped people or helped businesses move money for their customers.</p>
+<p id="s812"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=812s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:32 on YouTube (opens in a new tab)">13:32</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>How does building Paycrest from Africa for the global world change and affect you?</p>
+<p id="s818"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=818s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:38 on YouTube (opens in a new tab)">13:38</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yes, I think why Africa is really important to shaping the ideology about Paycrest is there&#x27;s a lot of liquidity or local currency Africa and other emerging markets, but they are fragmented. Those- that money lives in a lot of, um, um, is just disjointed and it&#x27;s complex. And so businesses abroad or the West trying to interact with Africa has to do- they have to deal with how the complexity, the delays, the lack of trust You get what I mean? Yeah. But with Paycrest, we are building all those fragmentation into a streamlined protocol that makes it predictable, fast, and reliable, and also verifiable. So you can interact with emerging markets without fear, without second-guessing, and being sure that liquidity meets value timely.</p>
+<p id="s880"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=880s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:40 on YouTube (opens in a new tab)">14:40</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>I have Paycrest here. I&#x27;m at their website. What can you say, like, differentiates Paycrest to other payment platforms, or why should I use Paycrest, or why should a business use Paycrest?</p>
+<p id="s892"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=892s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:52 on YouTube (opens in a new tab)">14:52</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay, so let&#x27;s use fintechs, for example. A lot of fintechs- fintechs are companies. Yeah, like Paycrest is infrastructure, as we said earlier, right? So a payment platform tells you, trust me, I&#x27;ll move your money. But Paycrest is saying we are going to design a system. All right, saying here&#x27;s the liquidity, here&#x27;s the proof. You don&#x27;t need to trust anyone. Yeah. You know what I mean? So instead of saying, oh, trust a company, trust that the founders of that company are honest enough in their dealings, Yeah. You don&#x27;t need to do that. We have- we build a transparent system where the proof, the liquidity coordination, everything is transparent, is verifiable, the settlement is final, and then that helps coordinate money. So we never hold funds and require you to trust us. Instead, we coordinate that money flow. So that&#x27;s the main major difference here. So Paycrest doesn&#x27;t sit at the B2C layer, the application layer. It also doesn&#x27;t sit on the platform layer. Yeah. We are the protocol layer. So all the rules are enforced by the protocol. So you don&#x27;t need to trust people. Yeah. Right. So, so it&#x27;s a system we&#x27;ve designed. You get what I mean? Yeah. So that difference is really important. Really important because now with the, This wasn&#x27;t possible before, right? With the advent of stablecoins, both value can move faster. But where the issue had always been is in the last mile, making stablecoins into reward, bringing stablecoins into reward usability where you can use stablecoins. Because in last mile in Kenya, in the streets, you don&#x27;t use stablecoins, right? So that bridge that would ensure value moves without compromising on the values that the blockchain brings. Yes, yes. So that&#x27;s one, that&#x27;s the major difference there. We don&#x27;t hold money, we coordinate how it moves. And a lot of, almost every other platform will try to hold those money. And then also, if you wanted to look at platforms that don&#x27;t necessarily hold money, maybe like SWIFT, network, it uses like correspondent banks, correspondent banking. They&#x27;re not built for the way money moves today. Yes. The stablecoin blockchain era, right? And so they are legacy systems. They have to use banking like a consortium. So it&#x27;s correspondent banking and all that approval queuing that I explained earlier, batching must happen. And Paycrest is doing this coordination in real time. is enforcing these rules without depending on when someone wakes up.</p>
+<p id="s1065"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1065s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:45 on YouTube (opens in a new tab)">17:45</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1066"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1066s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:46 on YouTube (opens in a new tab)">17:46</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Because some payments you want to move internationally, you&#x27;d be told, oh, the bank isn&#x27;t awake.</p>
+<p id="s1072"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1072s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:52 on YouTube (opens in a new tab)">17:52</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1072-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1072s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:52 on YouTube (opens in a new tab)">17:52</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>The time zone, they are asleep. And so you have to wait till the next day. You have to start that payment before a certain time. If you don&#x27;t, it&#x27;s the next day settlement. But with PayGrabs, no, the coordination of liquidity, the access to value, movement of that value is real time. And yeah, so that&#x27;s the huge difference. Okay.</p>
+<p id="s1093"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1093s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:13 on YouTube (opens in a new tab)">18:13</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>How can I use Paycrest or how do you use Paycrest?</p>
+<p id="s1097"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1097s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:17 on YouTube (opens in a new tab)">18:17</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Okay. As a business or app developer? Yes. We have 2 ways to interact with the protocol. Number one, you can use API. We have a very simple API for Web2 businesses, fintechs that just want the existing REST API that everyone uses. So you go to our website, you go to docs.paycrest.io. We have clear documentation beyond just integration. We also document our philosophy. We document the architecture design, the protocol participants. Everything is on the documentation, docs.paycrest.io. So if you&#x27;re a Web2 business or fintech, you can integrate via APIs. If you&#x27;re a Web3 or crypto-native business or protocol needing to bridge stablecoins and fiat or fiat stablecoin, you can even integrate via smart contracts. Yes, you can actually, if you&#x27;re a dApp, for example, decentralized app, you can integrate via smart contracts. So those are the 2 routes, API integration or smart contracts integration. And that way you can create payment orders that are moved instantly.</p>
+<p id="s1161"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1161s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:21 on YouTube (opens in a new tab)">19:21</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Interesting.</p>
+<p id="s1162"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1162s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:22 on YouTube (opens in a new tab)">19:22</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Just go to our website, paypress.io. Or just go and view docs via there or docs.paycrest.io.</p>
+<p id="s1170"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1170s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:30 on YouTube (opens in a new tab)">19:30</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Interesting stuff. Check out Paycrest.</p>
+<p id="s1172"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1172s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:32 on YouTube (opens in a new tab)">19:32</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yes, please do.</p>
+<p id="s1174"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1174s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:34 on YouTube (opens in a new tab)">19:34</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s1175"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:35 on YouTube (opens in a new tab)">19:35</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Please do.</p>
+<p id="s1175-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:35 on YouTube (opens in a new tab)">19:35</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So in terms of funding, like, uh, which was your first funding? Uh, I, I know you guys raised, uh, around, uh, $400,000 USD, but, uh, what can you say was your first funding like maybe even maybe a hackathon, or who&#x27;s your- who was your first person to give you money to- or I don&#x27;t know if that&#x27;s the right question- who was the first person to fund you to build Paycrest?</p>
+<p id="s1204"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1204s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:04 on YouTube (opens in a new tab)">20:04</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yes, I think first funding was I and my co-founder. That&#x27;s first, like, use our money like to start, and the initial contractors or build this, review the- yeah. So after that, we did it like a family and friends</p>
+<p id="s1224"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1224s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:24 on YouTube (opens in a new tab)">20:24</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>round.</p>
+<p id="s1227"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1227s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:27 on YouTube (opens in a new tab)">20:27</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah. So we got money from family and friends, people that have trusted us from the past. So yeah, so we got people involved. And then before we got the VCs that come in, we went all the way from founder funding to family and friends. and then VC. Yeah, so,</p>
+<p id="s1245"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1245s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:45 on YouTube (opens in a new tab)">20:45</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>okay. So for the first funding now, family and friends, uh, just to know, like, how much of, uh, for this stage, especially for founders, or just you knew in general, how much a percentage of your company do you give or do you sell at this point?</p>
+<p id="s1261"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1261s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:01 on YouTube (opens in a new tab)">21:01</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Interesting. For me, I, I like to move, work backward. Yeah, the work backward, like in fundraising. I think that at Series A, or let&#x27;s say there&#x27;s a lot of experimentation that happens when you start a company. There&#x27;s a lot of experimentation. In fact, sometimes what you&#x27;re even doing, you don&#x27;t even know shit. Like, you don&#x27;t really know what&#x27;s going on. You&#x27;re experimenting. You probably have one or two pivots, right? Yeah. So you just really need to have enough ownership as the founder or founders enough ownership to go through that until you have like an active board. Like maybe you should usually be around Series A where you have independent people that come in and have a seat on your board and they can even fire the CEO. Yeah. So until you get to that point, I think you should have a huge amount of equity that allows you to go through the messy part of creating that company. You know what I mean? Yeah. So I like to move from that. So if I&#x27;m, if I&#x27;m, if I think that I want maybe to retain like above 50% when it gets to that price round, right, then I work back from that. to say, okay, how many rounds you want to do before that? And then you walk back and ensure that you don&#x27;t lose so much so that at the end when you have prize rounds, you can still have this certain percentage. And also beyond that, so apart from the control that allows you just create and decide your fate till when, because you don&#x27;t want to- they say too many hands sometimes spoil the meal. I can&#x27;t remember the right-</p>
+<p id="s1373"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1373s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:53 on YouTube (opens in a new tab)">22:53</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So many people touching.</p>
+<p id="s1375"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1375s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 22:55 on YouTube (opens in a new tab)">22:55</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So you want fewer people involved in what you&#x27;re doing until when you know what you&#x27;re doing. Does that make sense?</p>
+<p id="s1384"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1384s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:04 on YouTube (opens in a new tab)">23:04</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, that makes sense.</p>
+<p id="s1385"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1385s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:05 on YouTube (opens in a new tab)">23:05</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, so until you know what you&#x27;re doing, right? So when you&#x27;re raising earlier rounds like family and friends, pre-seed, seed, you just try to make sure you have the right people. It&#x27;s not much about- it&#x27;s about about the right people that will give you the space to create and you don&#x27;t give up much control. So when you say family and friends, I don&#x27;t know people&#x27;s families. Some people&#x27;s family and friends could probably be over $500K. I don&#x27;t know. That could be more. Yeah. So I don&#x27;t know your family, so I can&#x27;t really say how much is your family and friends. Yeah. Yeah. But it&#x27;s just a general rule. Try to retain as much control Until price rounds where you, you&#x27;re going to be serving a board, or depends on how your company goes though.</p>
+<p id="s1430"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1430s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:50 on YouTube (opens in a new tab)">23:50</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So, um, now before we get to now the VCs, uh, the first question I wanted to ask is how do you get funding? Now you&#x27;ve built this company, maybe you&#x27;ve received some funding from friends, how do you approach, uh, VCs, or, uh, how do you get funding? Do you attend events? Do you cold email? Do you get connected by someone who knows? Or how did it work for you?</p>
+<p id="s1456"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1456s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:16 on YouTube (opens in a new tab)">24:16</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Oh yeah, I can speak for everyone just as you said. How did it work for me at Paycrest? So after that family and friends thingy, we, I participated or we participated. We&#x27;re one of the companies or the teams that we accepted for. It was a founder residency program. You might know it, Magma. You know Magma?</p>
+<p id="s1477"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1477s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:37 on YouTube (opens in a new tab)">24:37</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, I know Magma.</p>
+<p id="s1477-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1477s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:37 on YouTube (opens in a new tab)">24:37</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, so Founder Residency Program. So we went through the 2 weeks and we met with other builders, met with, well, I say even those in investing and those building, but the most important thing is we met with founders, right? And so you can stress test or like hit ideas back and forth, see what others are building, just connect with founders. But also what that does is you build relationships. Yeah. When you do that, right? And when you build relationships, then people can recommend or refer you, right? And so that&#x27;s what happened for us after Magma. We- some of the relationships we built there kind of resulted into more interest in what we were doing, and then referrals, and then that&#x27;s how we got funding from like Microtraction, got funding from Lava. Yeah, Lava also. And then just referrals like that. But it started with showing up in communities. And so today, if you wanted to raise funds, I would say the same path basically. If you&#x27;re- I would really love if you can just get grants.</p>
+<p id="s1549"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1549s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:49 on YouTube (opens in a new tab)">25:49</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1549-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1549s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:49 on YouTube (opens in a new tab)">25:49</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Right? You know? Yeah. So just no equity kind of raise. We also got grants. Yeah, we got like, we won some, we won a hackathon, this Base Onchain Summer Buildathon. We got grants. But so you can use that to like bootstrap your company, get grants, win hackathons, as long as it&#x27;s not distracting, if it aligns with what you&#x27;re already doing. And then you show up. The easiest part would be just maybe joining residency program Founder Residency Program or an accelerator, which is very predictable. Some accelerators tell you when you join, you&#x27;re guaranteed of this funding for this percentage of your company. So that&#x27;s very predictable. You just get to accelerator, you&#x27;re receiving training and in business development and how to build a company, and you give out equity that way. So I think that will be the paths available.</p>
+<p id="s1603"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1603s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:43 on YouTube (opens in a new tab)">26:43</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Interesting.</p>
+<p id="s1605"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1605s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:45 on YouTube (opens in a new tab)">26:45</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Or you just do an ICO and be crowdfunded.</p>
+<p id="s1608"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1608s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:48 on YouTube (opens in a new tab)">26:48</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Are you planning to do an ICO for Big Chris?</p>
+<p id="s1612"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1612s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:52 on YouTube (opens in a new tab)">26:52</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>It&#x27;s high risk. I told you I&#x27;ve built ICO platforms for clients in the past, and some of those ICOs of course worked and the companies went on to be built, but it&#x27;s high risk. You get what I mean? We&#x27;ve gone through different hoops. We went from ICOs, we went to- there&#x27;s one they were doing Was it IEOs or IDOs? I can&#x27;t remember. The name kept changing. It&#x27;s just crowdfunding. So yeah, so whether we&#x27;ll do an ICO or not, never say never. I don&#x27;t know.</p>
+<p id="s1643"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1643s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:23 on YouTube (opens in a new tab)">27:23</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>What can you say is the most common mistake builders make?</p>
+<p id="s1647"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1647s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:27 on YouTube (opens in a new tab)">27:27</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>I&#x27;ll give- can I give 2? Yeah,</p>
+<p id="s1652"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1652s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:32 on YouTube (opens in a new tab)">27:32</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>yeah, sure, sure.</p>
+<p id="s1653"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1653s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:33 on YouTube (opens in a new tab)">27:33</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Number one would be not leaning in their strengths.</p>
+<p id="s1659"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1659s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:39 on YouTube (opens in a new tab)">27:39</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1659-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1659s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:39 on YouTube (opens in a new tab)">27:39</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Or not, or let&#x27;s say not having any strength at all. But I think everyone has a strength, so you need to lean in and discover and lean in on your strengths. For example, some people, their strength is their network they&#x27;ve built.</p>
+<p id="s1669"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1669s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:49 on YouTube (opens in a new tab)">27:49</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1669-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1669s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:49 on YouTube (opens in a new tab)">27:49</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Some people is the money they&#x27;ve saved through years of working in corporate. Some people is their hardworking hustle vibe.</p>
+<p id="s1677"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1677s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:57 on YouTube (opens in a new tab)">27:57</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1678"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1678s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:58 on YouTube (opens in a new tab)">27:58</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Building when everything is tough. So whichever one is your strength, Recognize that and double down on it.</p>
+<p id="s1687"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1687s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:07 on YouTube (opens in a new tab)">28:07</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Take advantage of it.</p>
+<p id="s1688"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1688s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:08 on YouTube (opens in a new tab)">28:08</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>And you can have a co-founder that complements, or team members that you can staff the other ones. But what&#x27;s core as an African builder to you, leverage that, right? On the other end, I think this also boils down to when you said difficult parts. I think builders also underestimate distribution.</p>
+<p id="s1710"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1710s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:30 on YouTube (opens in a new tab)">28:30</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1710-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1710s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:30 on YouTube (opens in a new tab)">28:30</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Or how hard that could be because you can focus on technology and not care about distribution.</p>
+<p id="s1717"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1717s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:37 on YouTube (opens in a new tab)">28:37</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1718"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1718s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:38 on YouTube (opens in a new tab)">28:38</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Right. And now with AI, it&#x27;s like, it&#x27;s, it&#x27;s technology is more and more easier, especially technology that, that has become like a commodity. Yeah. It&#x27;s easier to like shorten the time to market with AI, right? But then distribution leans on the other parts.</p>
+<p id="s1738"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1738s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:58 on YouTube (opens in a new tab)">28:58</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Oh, interesting.</p>
+<p id="s1739"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1739s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:59 on YouTube (opens in a new tab)">28:59</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Right, with your network, your, your how you&#x27;re going to sell that, partnerships, human relationships. And that&#x27;s one thing I think some builders miss.</p>
+<p id="s1749"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:09 on YouTube (opens in a new tab)">29:09</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>So do you think like, uh, AI has leveled the, the playing field?</p>
+<p id="s1755"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1755s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:15 on YouTube (opens in a new tab)">29:15</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Bro, I, I write code in English today. I&#x27;m serious, I write code in English because I have the architecture in my brain, what I want to do, and then I just, I use English prompts.</p>
+<p id="s1766"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:26 on YouTube (opens in a new tab)">29:26</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>For easy communication.</p>
+<p id="s1768"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1768s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:28 on YouTube (opens in a new tab)">29:28</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>To write code. So I don&#x27;t, I, you get what I mean? Yeah, I get you. So it&#x27;s, of course you still have to stay because it&#x27;s not vibe coding. Yeah. So it&#x27;s like pair programming with AI, right? Because especially when you&#x27;re building something like Paycrest, you&#x27;re not necessarily vibe coding as it were. It&#x27;s not like a black box. Yeah. Kind of development, but it&#x27;s more, it&#x27;s faster now to move what&#x27;s in your head to code. And to tell you the truth, I think AI writes better code than me.</p>
+<p id="s1797"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1797s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:57 on YouTube (opens in a new tab)">29:57</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1798"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1798s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:58 on YouTube (opens in a new tab)">29:58</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Right.</p>
+<p id="s1799"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1799s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:59 on YouTube (opens in a new tab)">29:59</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>And you have a lot of experience in this</p>
+<p id="s1800"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1800s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:00 on YouTube (opens in a new tab)">30:00</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>stuff. Yeah, of course, because AI is leveraging thousands</p>
+<p id="s1805"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1805s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:05 on YouTube (opens in a new tab)">30:05</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>of other</p>
+<p id="s1805-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1805s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:05 on YouTube (opens in a new tab)">30:05</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>programmers. So you can- I cannot compete with that. I just ask the right questions.</p>
+<p id="s1812"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1812s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:12 on YouTube (opens in a new tab)">30:12</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1813"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1813s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:13 on YouTube (opens in a new tab)">30:13</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>And I, I do more of asking questions as opposed to telling it what to do.</p>
+<p id="s1816"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1816s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:16 on YouTube (opens in a new tab)">30:16</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1817"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1817s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:17 on YouTube (opens in a new tab)">30:17</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>I use that for research, ask questions. Is this the best way to go about this? What, what are the- what was the most difficult part? I give you- maybe you want to stress test something security-wise. What are the vulnerable points here? Does it check? What are the standards? So you learn a lot. I&#x27;ve learned a lot coding with AI. Yeah, that I have just with a lot of documentation.</p>
+<p id="s1839"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1839s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:39 on YouTube (opens in a new tab)">30:39</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Great. Where do you see like Paycrest in the next 5 years, or how does success look to you as a company?</p>
+<p id="s1848"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1848s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:48 on YouTube (opens in a new tab)">30:48</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>For me, 2 layers. Number one is the service layer. Yeah, I want Paycrest to be that efficient cross-border tool that it&#x27;s so reliable and boring that people don&#x27;t even think about it. Yeah, like when you visit facebook.com on your phone, you</p>
+<p id="s1868"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1868s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:08 on YouTube (opens in a new tab)">31:08</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>don&#x27;t</p>
+<p id="s1868-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1868s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:08 on YouTube (opens in a new tab)">31:08</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>care about what happens. There&#x27;s a lot of things that happen for Facebook to be served, that webpage. There&#x27;s a lot of interaction, handshake, HTTP protocol or TCP/IP. There&#x27;s just things that happen that you don&#x27;t even know. Yeah, all you know is that I clicked facebook.com and I just got this. So we want money to be delivered like that, moving money across borders, and it&#x27;s just milliseconds. And there&#x27;s a lot of complexity going behind that. that you didn&#x27;t even- you&#x27;re not even thinking about, right? And so that&#x27;s at that layer. And then I want that to also be, um, we&#x27;re doing that but as a tool. What I mean, not as a platform. As a platform would mean that you have to consistently manage it, clean house, depend on it. But instead, want to build that protocol that then hands off, so it becomes permissionless, where without Paycrest as a centralized company,</p>
+<p id="s1924"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1924s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:04 on YouTube (opens in a new tab)">32:04</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s1925"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1925s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:05 on YouTube (opens in a new tab)">32:05</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Paycrest protocol still works just the way you have Ethereum today as a permissionless network.</p>
+<p id="s1931"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1931s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:11 on YouTube (opens in a new tab)">32:11</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1931-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1931s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:11 on YouTube (opens in a new tab)">32:11</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Multiple nodes. Yeah, so there&#x27;s no one central point of failure. So that&#x27;s what I want Paycrest to be- efficiency in the service layer, cross-border payments, boringly reliable. And then on under permissionlessness like a tool. So instead of- there&#x27;s this example that someone gave about like a hammer. Yeah. Maybe you use a hammer, you take a hammer, you use it, and you drop the hammer.</p>
+<p id="s1960"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1960s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:40 on YouTube (opens in a new tab)">32:40</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1960-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1960s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:40 on YouTube (opens in a new tab)">32:40</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>You&#x27;re not doing any subscription fees.</p>
+<p id="s1962"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1962s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:42 on YouTube (opens in a new tab)">32:42</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah, I get you.</p>
+<p id="s1963"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1963s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:43 on YouTube (opens in a new tab)">32:43</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>You&#x27;re not- there&#x27;s no relationship going on there. Yeah, I get you. I just use you and it gets the work done. So you can hands off.</p>
+<p id="s1973"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1973s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:53 on YouTube (opens in a new tab)">32:53</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1974"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1974s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:54 on YouTube (opens in a new tab)">32:54</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>And it works on its own.</p>
+<p id="s1976"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1976s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:56 on YouTube (opens in a new tab)">32:56</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Yeah. Interesting.</p>
+<p id="s1977"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1977s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:57 on YouTube (opens in a new tab)">32:57</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1977-2"><a class="wt-at" href="https://www.youtube.com/watch?v=01dnJRco1FA&amp;t=1977s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:57 on YouTube (opens in a new tab)">32:57</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Thank you for creating the time and all the best, man. Thank you. All the best. Peace out.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="kddnynmcci0.html">QUITTING 500K JOB TO BUILD A STARTUP ; BEN WEPUNDI-CEO PAYD</a></li>
+<li><a href="z5lkxokx0y8.html">He Quit Law School and a 500k job to a startup</a></li>
+<li><a href="tz8ozj1qeiy.html">He Built His Own Crypto Payment Network in Africa</a></li>
+<li><a href="5qrdnfzrvfk.html">Crypto Revolution in Africa</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

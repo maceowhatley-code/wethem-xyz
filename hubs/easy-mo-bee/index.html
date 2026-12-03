@@ -1,0 +1,1014 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Easy Mo Bee is a producer.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/easy-mo-bee/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Easy Mo Bee · We Them Media">
+    <meta property="og:description" content="Easy Mo Bee is a producer.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/easy-mo-bee/">
+    <meta property="og:image" content="https://wethem.xyz/og/hubs/easy-mo-bee.jpg?v=bb9908319b">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/hubs/easy-mo-bee.jpg?v=bb9908319b">
+    <meta property="og:image:alt" content="Easy Mo Bee: a We Them Media hub">
+    <meta name="twitter:image:alt" content="Easy Mo Bee: a We Them Media hub">
+    <title>Easy Mo Bee &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Easy Mo Bee",
+  "description": "Easy Mo Bee is a producer.",
+  "url": "https://wethem.xyz/hubs/easy-mo-bee/",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 32,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/2zxyxpmgbso"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/pydrtu9dkwa"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/jlqlknf1hok"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/d3llgg34qlc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/9qyu3g0fq18"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/svopuhx8vcc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/clraduhoh3k"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/gf4mwt0gwzo"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/ax5rur9stvc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/bgoxkstdgu0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/vevwhqphd1w"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/tzfalpxkheq"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/dmvhqssobd4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/5l387kn5kxy"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/ibnmopxbyjs"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/8t941btfyfo"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/jbno0dhetps"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/xoreec7uhxk"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/my9mbqrrtuc"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/rb2bpxjdp8w"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/j8fmxbaofso"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/xxgvvs-xvr8"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/4s1ptxic4ss"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/3d5q8bdwn3w"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/sdcy1cuomb4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/vbosta71uq4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/ke0qvxidlis"
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/mjx9xj4iixg"
+      },
+      {
+        "@type": "ListItem",
+        "position": 29,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/mfdtdm8dnbi"
+      },
+      {
+        "@type": "ListItem",
+        "position": 30,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/4nacjtntgnq"
+      },
+      {
+        "@type": "ListItem",
+        "position": 31,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/uc1stbqp0ng"
+      },
+      {
+        "@type": "ListItem",
+        "position": 32,
+        "url": "https://wethem.xyz/hubs/easy-mo-bee/g95zrzibyze"
+      }
+    ]
+  }
+}
+    </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Easy Mo Bee"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-11-10" data-pf-who="We Them Media" data-pf-show="Easy Mo Bee" data-pf-partner="easy-mo-bee">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li aria-current="page">Easy Mo Bee</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Easy Mo Bee</h1>
+<p class="wt-byline">Black and Nobel Bookstore, Philadelphia, Sunday 11 October 2026</p>
+<div class="hub-first">
+<p class="hub-first-k">Newest video</p>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="2ZxyXPMgBso" title="Easy Mo Bee on Sampling, &quot;Iconic Beats&quot;, &amp; Working with Tupac, The Notorious B.I.G. &amp; Miles Davis" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/2ZxyXPMgBso/mqdefault.jpg 320w, https://i.ytimg.com/vi/2ZxyXPMgBso/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/2ZxyXPMgBso/mqdefault.jpg" srcset="https://i.ytimg.com/vi/2ZxyXPMgBso/mqdefault.jpg 320w, https://i.ytimg.com/vi/2ZxyXPMgBso/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="eager" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Broken Record Podcast</span>
+<h2 class="report-title"><a href="2zxyxpmgbso.html">Easy Mo Bee on Sampling, &quot;Iconic Beats&quot;, &amp; Working with Tupac, The Notorious B.I.G. &amp; Miles Davis</a></h2>
+<p class="hub-note">Tuesday 10 November 2026 &middot; Collaborators</p>
+<p>A long conversation with Easy Mo Bee about sampling, the 1991 court ruling that changed how rap producers approached beat making, and the artists he has worked with.</p>
+<p class="hub-note hub-links"><a href="2zxyxpmgbso.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=2ZxyXPMgBso" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+</div>
+<div class="wt-prose">
+<p>Easy Mo Bee is a producer. He says he made six songs on Ready to Die. On 11 October 2026 we recorded a conversation with him at Black and Nobel Bookstore in Philadelphia. Here is the whole conversation, short moments from it, and what others have recorded with him.</p>
+</div>
+<p class="pl-q" data-pagefind-ignore><span class="mono">Browse the archive</span> <a href="../../portfolio.html">Watch</a>, <a href="../../places.html">Where we filmed</a>, <a href="../../topics/index.html">Topics</a>, <a href="../../people.html">Correspondents</a>, <a href="../../onequestion.html">One Question</a>, <a href="../../hubs/index.html">Hubs</a>, <a href="../../library.html">The library</a></p>
+<p class="hub-note">18 videos from other channels have a full transcript. <a href="transcripts.html">Read the list of transcripts</a>.</p>
+<section class="country-section" id="videos"><div class="section-wrap"><div class="country-head"><h2 class="country-name">31 more videos</h2><span class="country-meta">newest first</span></div>
+<p class="hub-note">Pictures come from YouTube or are our own stills. The player loads only when you press Play. A card marked &ldquo;Not by We Them Media&rdquo; belongs to its owner.</p>
+<div class="hub-index">
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="PyDrTu9dKWA" title="35 Years Later, They Still Play It | Philadelphia" data-short posterurl="../../stills/covers-short/PyDrTu9dKWA-720.jpg" postersrcset="../../stills/covers-short/PyDrTu9dKWA-360.jpg 360w, ../../stills/covers-short/PyDrTu9dKWA-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/PyDrTu9dKWA-360.jpg" srcset="../../stills/covers-short/PyDrTu9dKWA-360.jpg 360w, ../../stills/covers-short/PyDrTu9dKWA-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="pydrtu9dkwa.html">35 Years Later, They Still Play It | Philadelphia</a></h3>
+<p class="hub-note">Thursday 22 October 2026 &middot; Moments</p>
+<p>&quot;30 going on 35 years later, they still come up.&quot; Easy Mo Bee says WBLS in New York might still play Warning at 3 o&#x27;clock in the afternoon.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=PyDrTu9dKWA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="JlQlKNF1hok" title="Easy Mo Bee on His Book | Philadelphia" data-short posterurl="../../stills/covers-short/JlQlKNF1hok-720.jpg" postersrcset="../../stills/covers-short/JlQlKNF1hok-360.jpg 360w, ../../stills/covers-short/JlQlKNF1hok-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/JlQlKNF1hok-360.jpg" srcset="../../stills/covers-short/JlQlKNF1hok-360.jpg 360w, ../../stills/covers-short/JlQlKNF1hok-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="jlqlknf1hok.html">Easy Mo Bee on His Book | Philadelphia</a></h3>
+<p class="hub-note">Sunday 18 October 2026 &middot; Moments</p>
+<p>What should the book do? &quot;I want them to read something or find out something about me that they never knew,&quot; Easy Mo Bee says, like the Mobb Deep sample story.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=JlQlKNF1hok" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="D3LLgg34Qlc" title="Vern Volumes Gives Easy Mo Bee His Flowers | Philadelphia" data-short posterurl="../../stills/covers-short/D3LLgg34Qlc-720.jpg" postersrcset="../../stills/covers-short/D3LLgg34Qlc-360.jpg 360w, ../../stills/covers-short/D3LLgg34Qlc-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/D3LLgg34Qlc-360.jpg" srcset="../../stills/covers-short/D3LLgg34Qlc-360.jpg 360w, ../../stills/covers-short/D3LLgg34Qlc-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="d3llgg34qlc.html">Vern Volumes Gives Easy Mo Bee His Flowers | Philadelphia</a></h3>
+<p class="hub-note">Sunday 18 October 2026 &middot; Moments</p>
+<p>Vern Volumes came to tell Easy Mo Bee there are still people who &quot;still want good music,&quot; and that the right beat under a rhyme is &quot;magic.&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=D3LLgg34Qlc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="9QYU3G0Fq18" title="Easy Mo Bee on Beat-Matching by Hand | Philadelphia" data-short posterurl="../../stills/covers-short/9QYU3G0Fq18-720.jpg" postersrcset="../../stills/covers-short/9QYU3G0Fq18-360.jpg 360w, ../../stills/covers-short/9QYU3G0Fq18-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/9QYU3G0Fq18-360.jpg" srcset="../../stills/covers-short/9QYU3G0Fq18-360.jpg 360w, ../../stills/covers-short/9QYU3G0Fq18-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="9qyu3g0fq18.html">Easy Mo Bee on Beat-Matching by Hand | Philadelphia</a></h3>
+<p class="hub-note">Sunday 18 October 2026 &middot; Moments</p>
+<p>A button can sync two decks, Easy Mo Bee says; on vinyl it&#x27;s by hand, &quot;pushing the record&quot; and pitching it until &quot;they both running on the same speed.&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=9QYU3G0Fq18" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="sVopUh_8Vcc" title="Easy Mo Bee on Finishing Beats | Philadelphia" data-short posterurl="../../stills/covers-short/sVopUh_8Vcc-720.jpg" postersrcset="../../stills/covers-short/sVopUh_8Vcc-360.jpg 360w, ../../stills/covers-short/sVopUh_8Vcc-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/sVopUh_8Vcc-360.jpg" srcset="../../stills/covers-short/sVopUh_8Vcc-360.jpg 360w, ../../stills/covers-short/sVopUh_8Vcc-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="svopuhx8vcc.html">Easy Mo Bee on Finishing Beats | Philadelphia</a></h3>
+<p class="hub-note">Saturday 17 October 2026 &middot; Moments</p>
+<p>Flava in Ya Ear took &quot;about 20, 25 minutes.&quot; Other tracks take two weeks. Easy Mo Bee on knowing when to stop: &quot;save it, cut the machine off right now.&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=sVopUh_8Vcc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="ClRAduhOh3k" title="Easy Mo Bee on Panther Soundtrack | Philadelphia" data-short posterurl="../../stills/covers-short/ClRAduhOh3k-720.jpg" postersrcset="../../stills/covers-short/ClRAduhOh3k-360.jpg 360w, ../../stills/covers-short/ClRAduhOh3k-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/ClRAduhOh3k-360.jpg" srcset="../../stills/covers-short/ClRAduhOh3k-360.jpg 360w, ../../stills/covers-short/ClRAduhOh3k-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="clraduhoh3k.html">Easy Mo Bee on Panther Soundtrack | Philadelphia</a></h3>
+<p class="hub-note">Saturday 17 October 2026 &middot; Moments</p>
+<p>Two Panther soundtracks, Easy Mo Bee says: the official one on Mercury Records, and an unofficial one he worked on, with Rakim&#x27;s Shades of Black.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=ClRAduhOh3k" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Gf4mWt0Gwzo" title="Easy Mo Bee on Blues Tempo | Philadelphia" data-short posterurl="../../stills/covers-short/Gf4mWt0Gwzo-720.jpg" postersrcset="../../stills/covers-short/Gf4mWt0Gwzo-360.jpg 360w, ../../stills/covers-short/Gf4mWt0Gwzo-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/Gf4mWt0Gwzo-360.jpg" srcset="../../stills/covers-short/Gf4mWt0Gwzo-360.jpg 360w, ../../stills/covers-short/Gf4mWt0Gwzo-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="gf4mwt0gwzo.html">Easy Mo Bee on Blues Tempo | Philadelphia</a></h3>
+<p class="hub-note">Thursday 15 October 2026 &middot; Moments</p>
+<p>Chopping blues-tempo records onto a new time signature took patience few producers had back then, Easy Mo Bee says: &quot;I was one of the first to do that.&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=Gf4mWt0Gwzo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Ax5RUR9stvc" title="Easy Mo Bee on His Sound | Philadelphia" data-short posterurl="../../stills/covers-short/Ax5RUR9stvc-720.jpg" postersrcset="../../stills/covers-short/Ax5RUR9stvc-360.jpg 360w, ../../stills/covers-short/Ax5RUR9stvc-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/Ax5RUR9stvc-360.jpg" srcset="../../stills/covers-short/Ax5RUR9stvc-360.jpg 360w, ../../stills/covers-short/Ax5RUR9stvc-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="ax5rur9stvc.html">Easy Mo Bee on His Sound | Philadelphia</a></h3>
+<p class="hub-note">Thursday 15 October 2026 &middot; Moments</p>
+<p>Busta Rhymes&#x27; favorite studio was out on Long Island, so that&#x27;s where the track was cut, with his engineer. &quot;I&#x27;m real picky in particular about my sound.&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=Ax5RUR9stvc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Bgo_KstdGU0" title="ICONIC BEATS: Easy Mo Bee&#x27;s Unforgettable Tracks for Biggie, Tupac, &amp; Hip-Hop&#x27;s Greatest" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Bgo_KstdGU0/mqdefault.jpg 320w, https://i.ytimg.com/vi/Bgo_KstdGU0/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Bgo_KstdGU0/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Bgo_KstdGU0/mqdefault.jpg 320w, https://i.ytimg.com/vi/Bgo_KstdGU0/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; ONNJ - On New Jersey</span>
+<h3 class="report-title"><a href="bgoxkstdgu0.html">ICONIC BEATS: Easy Mo Bee&#x27;s Unforgettable Tracks for Biggie, Tupac, &amp; Hip-Hop&#x27;s Greatest</a></h3>
+<p class="hub-note">Wednesday 14 October 2026 &middot; The Book Tour</p>
+<p>Easy Mo Bee joins ONNJ to talk about the new book ICONIC BEATS and the stories behind the records.</p>
+<p class="hub-note hub-links"><a href="bgoxkstdgu0.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=Bgo_KstdGU0" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="vEVWHQPHd1w" title="Easy Mo Bee on Busta Rhymes | Philadelphia" data-short posterurl="../../stills/covers-short/vEVWHQPHd1w-720.jpg" postersrcset="../../stills/covers-short/vEVWHQPHd1w-360.jpg 360w, ../../stills/covers-short/vEVWHQPHd1w-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/vEVWHQPHd1w-360.jpg" srcset="../../stills/covers-short/vEVWHQPHd1w-360.jpg 360w, ../../stills/covers-short/vEVWHQPHd1w-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="vevwhqphd1w.html">Easy Mo Bee on Busta Rhymes | Philadelphia</a></h3>
+<p class="hub-note">Tuesday 13 October 2026 &middot; Moments</p>
+<p>&quot;If somebody was to ask me what&#x27;s one of the favorite beats that you ever made, that&#x27;s it.&quot; Busta Rhymes&#x27; Everything Remains Raw: about 12 to 15 tracks on the board.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=vEVWHQPHd1w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="tZfALPxKhEQ" title="I Did 6 Songs on Ready to Die | Philadelphia" data-short posterurl="../../stills/covers-short/tZfALPxKhEQ-720.jpg" postersrcset="../../stills/covers-short/tZfALPxKhEQ-360.jpg 360w, ../../stills/covers-short/tZfALPxKhEQ-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/tZfALPxKhEQ-360.jpg" srcset="../../stills/covers-short/tZfALPxKhEQ-360.jpg 360w, ../../stills/covers-short/tZfALPxKhEQ-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="tzfalpxkheq.html">I Did 6 Songs on Ready to Die | Philadelphia</a></h3>
+<p class="hub-note">Monday 12 October 2026 &middot; Moments</p>
+<p>Six songs on Ready to Die, Easy Mo Bee says, and that&#x27;s when &quot;lion&#x27;s share&quot; finally made sense: &quot;I was like, lion what?&quot;</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=tZfALPxKhEQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="DmVhqSsobd4" title="The Beats Behind Ready to Die, in Full, Philadelphia" poster="hqdefault" postersrcset="../../stills/DmVhqSsobd4-320.jpg 320w, ../../stills/DmVhqSsobd4-480.jpg 480w, ../../stills/DmVhqSsobd4-640.jpg 640w"><img class="lite-yt-fallback" src="../../stills/DmVhqSsobd4-640.jpg" srcset="../../stills/DmVhqSsobd4-320.jpg 320w, ../../stills/DmVhqSsobd4-480.jpg 480w, ../../stills/DmVhqSsobd4-640.jpg 640w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="640" height="360"></lite-yt>
+</div>
+<h3 class="report-title"><a href="dmvhqssobd4.html">The Beats Behind Ready to Die, in Full, Philadelphia</a></h3>
+<p class="hub-note">Monday 12 October 2026 &middot; The Conversation</p>
+<p>All 27 minutes at Black and Nobel Bookstore in Philadelphia. Easy Mo Bee plays records from Flava in Ya Ear to Going Back to Cali and tells how they were made.</p>
+<p class="hub-note hub-links"><a href="../../watch/making-the-beats-behind-ready-to-die-in-full-philadelphia.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=DmVhqSsobd4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="5L387KN5K_Y" title="A Chinese Restaurant, a Car and Pink Cookies | Philadelphia" data-short posterurl="../../stills/covers-short/5L387KN5K_Y-720.jpg" postersrcset="../../stills/covers-short/5L387KN5K_Y-360.jpg 360w, ../../stills/covers-short/5L387KN5K_Y-720.jpg 720w"><img class="lite-yt-fallback" src="../../stills/covers-short/5L387KN5K_Y-360.jpg" srcset="../../stills/covers-short/5L387KN5K_Y-360.jpg 360w, ../../stills/covers-short/5L387KN5K_Y-720.jpg 720w" alt="" loading="lazy" decoding="async"></lite-yt>
+</div>
+<h3 class="report-title"><a href="5l387kn5kxy.html">A Chinese Restaurant, a Car and Pink Cookies | Philadelphia</a></h3>
+<p class="hub-note">Monday 12 October 2026 &middot; Moments</p>
+<p>The Pink Cookies story starts with Chinese food from a restaurant on Myrtle Avenue, Brooklyn, a car, and Matty C from The Source.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=5L387KN5K_Y" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="IbnMoPxByJs" title="That Time Big Daddy Kane Turned Down the Beat For Warning | I Only Listen to 90s Music" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/IbnMoPxByJs/mqdefault.jpg 320w, https://i.ytimg.com/vi/IbnMoPxByJs/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/IbnMoPxByJs/mqdefault.jpg" srcset="https://i.ytimg.com/vi/IbnMoPxByJs/mqdefault.jpg 320w, https://i.ytimg.com/vi/IbnMoPxByJs/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; SOLC Network</span>
+<h3 class="report-title"><a href="ibnmopxbyjs.html">That Time Big Daddy Kane Turned Down the Beat For Warning | I Only Listen to 90s Music</a></h3>
+<p class="hub-note">Tuesday 23 June 2026 &middot; Collaborators</p>
+<p>A clip from the podcast I Only Listen to 90s Music about a beat that was turned down and became the song Warning.</p>
+<p class="hub-note hub-links"><a href="ibnmopxbyjs.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=IbnMoPxByJs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="8t941BTFyFo" title="Easy Mo Bee Reveals His Secret Role On Mobb Deep’s &#x27;The Infamous&#x27;" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/8t941BTFyFo/mqdefault.jpg 320w, https://i.ytimg.com/vi/8t941BTFyFo/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/8t941BTFyFo/mqdefault.jpg" srcset="https://i.ytimg.com/vi/8t941BTFyFo/mqdefault.jpg 320w, https://i.ytimg.com/vi/8t941BTFyFo/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Doggie Diamonds TV</span>
+<h3 class="report-title"><a href="8t941btfyfo.html">Easy Mo Bee Reveals His Secret Role On Mobb Deep’s &#x27;The Infamous&#x27;</a></h3>
+<p class="hub-note">Friday 5 June 2026 &middot; Beats and Sessions</p>
+<p>A segment from Doggie Diamonds TV where Easy Mo Bee describes a behind-the-scenes role on the 1995 album The Infamous.</p>
+<p class="hub-note hub-links"><a href="8t941btfyfo.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=8t941BTFyFo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="JBNo0dhEtps" title="Still Ahead: A conversation with Keyon Harrold and Easy Mo Bee on 100 years of Miles Davis #jazz" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/JBNo0dhEtps/mqdefault.jpg 320w, https://i.ytimg.com/vi/JBNo0dhEtps/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/JBNo0dhEtps/mqdefault.jpg" srcset="https://i.ytimg.com/vi/JBNo0dhEtps/mqdefault.jpg 320w, https://i.ytimg.com/vi/JBNo0dhEtps/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; WBGO</span>
+<h3 class="report-title"><a href="jbno0dhetps.html">Still Ahead: A conversation with Keyon Harrold and Easy Mo Bee on 100 years of Miles Davis #jazz</a></h3>
+<p class="hub-note">Tuesday 26 May 2026 &middot; Collaborators</p>
+<p class="hub-note hub-links"><a href="jbno0dhetps.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=JBNo0dhEtps" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="xoreec7Uhxk" title="Easy Mo Bee Performs Classic Biggie, Busta Rhymes &amp; Craig Mack Beats on the SP1200" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/xoreec7Uhxk/mqdefault.jpg 320w, https://i.ytimg.com/vi/xoreec7Uhxk/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/xoreec7Uhxk/mqdefault.jpg" srcset="https://i.ytimg.com/vi/xoreec7Uhxk/mqdefault.jpg 320w, https://i.ytimg.com/vi/xoreec7Uhxk/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Above The Cloudz</span>
+<h3 class="report-title"><a href="xoreec7uhxk.html">Easy Mo Bee Performs Classic Biggie, Busta Rhymes &amp; Craig Mack Beats on the SP1200</a></h3>
+<p class="hub-note">Sunday 26 April 2026 &middot; Beats and Sessions</p>
+<p>Easy Mo Bee plays the beats for It&#x27;s A Party, Warning, The What and Flava In Ya Ear live on the E-mu SP-1200.</p>
+<p class="hub-note hub-links"><a href="xoreec7uhxk.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=xoreec7Uhxk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="mY9mbQrrTUc" title="Easy Mo Bee LIVE on SP1200 + Exclusive Beatmaking Masterclass | BEATCON" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/mY9mbQrrTUc/mqdefault.jpg 320w, https://i.ytimg.com/vi/mY9mbQrrTUc/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/mY9mbQrrTUc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/mY9mbQrrTUc/mqdefault.jpg 320w, https://i.ytimg.com/vi/mY9mbQrrTUc/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Rhyme Fest</span>
+<h3 class="report-title"><a href="my9mbqrrtuc.html">Easy Mo Bee LIVE on SP1200 + Exclusive Beatmaking Masterclass | BEATCON</a></h3>
+<p class="hub-note">Monday 30 March 2026 &middot; Beats and Sessions</p>
+<p>A live SP1200 session and masterclass at BEATCON, where Easy Mo Bee plays beats and shares his techniques.</p>
+<p class="hub-note hub-links"><a href="my9mbqrrtuc.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=mY9mbQrrTUc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Rb2bp_jDP8w" title="EASY MO BEE:  It’s Not What You Use, It’s How You Use It 🎶" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Rb2bp_jDP8w/mqdefault.jpg 320w, https://i.ytimg.com/vi/Rb2bp_jDP8w/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Rb2bp_jDP8w/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Rb2bp_jDP8w/mqdefault.jpg 320w, https://i.ytimg.com/vi/Rb2bp_jDP8w/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; The Producer Lounge</span>
+<h3 class="report-title"><a href="rb2bpxjdp8w.html">EASY MO BEE:  It’s Not What You Use, It’s How You Use It 🎶</a></h3>
+<p class="hub-note">Tuesday 21 January 2025 &middot; Beats and Sessions</p>
+<p>A session on The Producer Lounge channel, where Easy Mo Bee talks about going from spinning vinyl to making beats on the SP1200.</p>
+<p class="hub-note hub-links"><a href="rb2bpxjdp8w.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=Rb2bp_jDP8w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="j8Fm_baoFso" title="Behind The Legend: Easy Mo Bee" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/j8Fm_baoFso/mqdefault.jpg 320w, https://i.ytimg.com/vi/j8Fm_baoFso/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/j8Fm_baoFso/mqdefault.jpg" srcset="https://i.ytimg.com/vi/j8Fm_baoFso/mqdefault.jpg 320w, https://i.ytimg.com/vi/j8Fm_baoFso/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Behind The Legends</span>
+<h3 class="report-title"><a href="j8fmxbaofso.html">Behind The Legend: Easy Mo Bee</a></h3>
+<p class="hub-note">Monday 20 January 2025 &middot; Collaborators</p>
+<p>A short biography, then a long interview about studio sessions behind classic 90s records.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=j8Fm_baoFso" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="XxGvvS-_vR8" title="How Easy Mo Bee Shaped Hip Hop with Wu-Tang, Biggie &amp; 2Pac On Shade 45 | The Punchline Academy" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/XxGvvS-_vR8/mqdefault.jpg 320w, https://i.ytimg.com/vi/XxGvvS-_vR8/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/XxGvvS-_vR8/mqdefault.jpg" srcset="https://i.ytimg.com/vi/XxGvvS-_vR8/mqdefault.jpg 320w, https://i.ytimg.com/vi/XxGvvS-_vR8/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Da Inphamus Amadeuz</span>
+<h3 class="report-title"><a href="xxgvvs-xvr8.html">How Easy Mo Bee Shaped Hip Hop with Wu-Tang, Biggie &amp; 2Pac On Shade 45 | The Punchline Academy</a></h3>
+<p class="hub-note">Sunday 17 November 2024 &middot; Career Interviews</p>
+<p>An interview from The Punchline Academy on Shade 45, where Easy Mo Bee talks through the stories and process behind the records.</p>
+<p class="hub-note hub-links"><a href="xxgvvs-xvr8.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=XxGvvS-_vR8" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="4S1pt_Ic4Ss" title="Easy Mo Bee talks about the making of Tupac&#x27;s &quot;Temptations&quot; and the Erick Sermon  sample (Pt 31/44)" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/4S1pt_Ic4Ss/mqdefault.jpg 320w, https://i.ytimg.com/vi/4S1pt_Ic4Ss/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/4S1pt_Ic4Ss/mqdefault.jpg" srcset="https://i.ytimg.com/vi/4S1pt_Ic4Ss/mqdefault.jpg 320w, https://i.ytimg.com/vi/4S1pt_Ic4Ss/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; The Sample Lounge</span>
+<h3 class="report-title"><a href="4s1ptxic4ss.html">Easy Mo Bee talks about the making of Tupac&#x27;s &quot;Temptations&quot; and the Erick Sermon  sample (Pt 31/44)</a></h3>
+<p class="hub-note">Tuesday 5 March 2024 &middot; Beats and Sessions</p>
+<p>Part 31 of a 44-part interview, where Easy Mo Bee breaks down how &quot;Temptations&quot; was made.</p>
+<p class="hub-note hub-links"><a href="4s1ptxic4ss.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=4S1pt_Ic4Ss" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="3d5Q8bDWn3w" title="Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/3d5Q8bDWn3w/mqdefault.jpg 320w, https://i.ytimg.com/vi/3d5Q8bDWn3w/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/3d5Q8bDWn3w/mqdefault.jpg" srcset="https://i.ytimg.com/vi/3d5Q8bDWn3w/mqdefault.jpg 320w, https://i.ytimg.com/vi/3d5Q8bDWn3w/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; The Sample Lounge</span>
+<h3 class="report-title"><a href="3d5q8bdwn3w.html">Easy Mo Bee talks about &#x27;pause tapes&#x27; and how technology has restricted creativity (Pt 5/44)</a></h3>
+<p class="hub-note">Thursday 22 February 2024 &middot; Beats and Sessions</p>
+<p class="hub-note hub-links"><a href="3d5q8bdwn3w.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=3d5Q8bDWn3w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="SdCy1cuOmb4" title="Rhythm Roulette: Easy Mo Bee | Mass Appeal" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/SdCy1cuOmb4/mqdefault.jpg 320w, https://i.ytimg.com/vi/SdCy1cuOmb4/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/SdCy1cuOmb4/mqdefault.jpg" srcset="https://i.ytimg.com/vi/SdCy1cuOmb4/mqdefault.jpg 320w, https://i.ytimg.com/vi/SdCy1cuOmb4/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Mass Appeal</span>
+<h3 class="report-title"><a href="sdcy1cuomb4.html">Rhythm Roulette: Easy Mo Bee | Mass Appeal</a></h3>
+<p class="hub-note">Wednesday 12 October 2022 &middot; Collaborators</p>
+<p>Crate-digging at Amoeba Music in Los Angeles, then a beat made from what Easy Mo Bee finds.</p>
+<p class="hub-note hub-links"><a href="sdcy1cuomb4.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=SdCy1cuOmb4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="VbosTa71UQ4" title="Easy Mo Bee Interview : The Danger Zone Podcast #22" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/VbosTa71UQ4/mqdefault.jpg 320w, https://i.ytimg.com/vi/VbosTa71UQ4/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/VbosTa71UQ4/mqdefault.jpg" srcset="https://i.ytimg.com/vi/VbosTa71UQ4/mqdefault.jpg 320w, https://i.ytimg.com/vi/VbosTa71UQ4/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; ILL Mannered Films</span>
+<h3 class="report-title"><a href="vbosta71uq4.html">Easy Mo Bee Interview : The Danger Zone Podcast #22</a></h3>
+<p class="hub-note">Sunday 26 June 2022 &middot; Collaborators</p>
+<p>A long conversation with Easy Mo Bee, with talk of the song Machine Gun Funk and of sampling.</p>
+<p class="hub-note hub-links"><a href="https://www.youtube.com/watch?v=VbosTa71UQ4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Ke0qVxIDlIs" title="Easy Mo Bee talks Life After Death studio sessions, and wine pairings on Wine and Hip Hop TV - Ep2" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Ke0qVxIDlIs/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ke0qVxIDlIs/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Ke0qVxIDlIs/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Ke0qVxIDlIs/mqdefault.jpg 320w, https://i.ytimg.com/vi/Ke0qVxIDlIs/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; The Original Wine &amp; Hip Hop</span>
+<h3 class="report-title"><a href="ke0qvxidlis.html">Easy Mo Bee talks Life After Death studio sessions, and wine pairings on Wine and Hip Hop TV - Ep2</a></h3>
+<p class="hub-note">Monday 26 April 2021 &middot; Collaborators</p>
+<p>Easy Mo Bee recalls the Life After Death recording sessions, and a 1997 Puligny Montrachet is paired with Love the Dough.</p>
+<p class="hub-note hub-links"><a href="ke0qvxidlis.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=Ke0qVxIDlIs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="mJ_9Xj4iIXg" title="Easy Mo Bee on Watching Puffy Create a Story with Biggie’s “Ready To Die” &amp; Big D on Idolizing Gotti" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/mJ_9Xj4iIXg/mqdefault.jpg 320w, https://i.ytimg.com/vi/mJ_9Xj4iIXg/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/mJ_9Xj4iIXg/mqdefault.jpg" srcset="https://i.ytimg.com/vi/mJ_9Xj4iIXg/mqdefault.jpg 320w, https://i.ytimg.com/vi/mJ_9Xj4iIXg/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; Unique Access Ent.</span>
+<h3 class="report-title"><a href="mjx9xj4iixg.html">Easy Mo Bee on Watching Puffy Create a Story with Biggie’s “Ready To Die” &amp; Big D on Idolizing Gotti</a></h3>
+<p class="hub-note">Tuesday 23 February 2021 &middot; Collaborators</p>
+<p>Easy Mo Bee talks about watching the story of the album Ready to Die come together.</p>
+<p class="hub-note hub-links"><a href="mjx9xj4iixg.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=mJ_9Xj4iIXg" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="mFdTDM8DnBI" title="Easy Mo Bee: Miles Davis&#x27; Last LP is Greatest Feat of My Career" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/mFdTDM8DnBI/mqdefault.jpg 320w, https://i.ytimg.com/vi/mFdTDM8DnBI/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/mFdTDM8DnBI/mqdefault.jpg" srcset="https://i.ytimg.com/vi/mFdTDM8DnBI/mqdefault.jpg 320w, https://i.ytimg.com/vi/mFdTDM8DnBI/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; djvlad</span>
+<h3 class="report-title"><a href="mfdtdm8dnbi.html">Easy Mo Bee: Miles Davis&#x27; Last LP is Greatest Feat of My Career</a></h3>
+<p class="hub-note">Wednesday 1 July 2015 &middot; Collaborators</p>
+<p>Easy Mo Bee talks with VladTV about producing Doo-Bop, an album still being recorded in 1991.</p>
+<p class="hub-note hub-links"><a href="mfdtdm8dnbi.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=mFdTDM8DnBI" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="4NAcJTNtgNQ" title="Easy Mo Bee Details Working With B.I.G. &amp; 2Pac During Their Beef" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/4NAcJTNtgNQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/4NAcJTNtgNQ/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/4NAcJTNtgNQ/mqdefault.jpg" srcset="https://i.ytimg.com/vi/4NAcJTNtgNQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/4NAcJTNtgNQ/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; djvlad</span>
+<h3 class="report-title"><a href="4nacjtntgnq.html">Easy Mo Bee Details Working With B.I.G. &amp; 2Pac During Their Beef</a></h3>
+<p class="hub-note">Friday 26 June 2015 &middot; Collaborators</p>
+<p>Easy Mo Bee talks about working with two artists at the height of their public beef.</p>
+<p class="hub-note hub-links"><a href="4nacjtntgnq.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=4NAcJTNtgNQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="Uc1stBQp0ng" title="Easy Mo Bee: There&#x27;s a Ton of Unreleased Music From Biggie" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/Uc1stBQp0ng/mqdefault.jpg 320w, https://i.ytimg.com/vi/Uc1stBQp0ng/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/Uc1stBQp0ng/mqdefault.jpg" srcset="https://i.ytimg.com/vi/Uc1stBQp0ng/mqdefault.jpg 320w, https://i.ytimg.com/vi/Uc1stBQp0ng/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; djvlad</span>
+<h3 class="report-title"><a href="uc1stbqp0ng.html">Easy Mo Bee: There&#x27;s a Ton of Unreleased Music From Biggie</a></h3>
+<p class="hub-note">Thursday 18 June 2015 &middot; Collaborators</p>
+<p>Easy Mo Bee, a Bed-Stuy producer, talks about unreleased music.</p>
+<p class="hub-note hub-links"><a href="uc1stbqp0ng.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=Uc1stBQp0ng" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+<article class="hub-vid">
+<div class="hub-vid-frame"><lite-yt videoid="g95zRZiBYzE" title="Easy Mo Bee Stripes Interview" poster="hqdefault" postersrcset="https://i.ytimg.com/vi/g95zRZiBYzE/mqdefault.jpg 320w, https://i.ytimg.com/vi/g95zRZiBYzE/hqdefault.jpg 480w"><img class="lite-yt-fallback" src="https://i.ytimg.com/vi/g95zRZiBYzE/mqdefault.jpg" srcset="https://i.ytimg.com/vi/g95zRZiBYzE/mqdefault.jpg 320w, https://i.ytimg.com/vi/g95zRZiBYzE/hqdefault.jpg 480w" sizes="(max-width: 899px) calc(100vw - 64px), 420px" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"></lite-yt>
+</div>
+<span class="report-eyebrow">Not by We Them Media &middot; JUMPOFF</span>
+<h3 class="report-title"><a href="g95zrzibyze.html">Easy Mo Bee Stripes Interview</a></h3>
+<p class="hub-note">Sunday 3 August 2008 &middot; Career Interviews</p>
+<p>An interview in which Easy Mo Bee tells of growing up in a Brooklyn housing project, a first job, DJing and the road to producing.</p>
+<p class="hub-note hub-links"><a href="g95zrzibyze.html">Read the transcript</a> &middot; <a href="https://www.youtube.com/watch?v=g95zRZiBYzE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</article>
+</div></div></section>
+<div class="wt-prose">
+<h2>The book</h2>
+<p>ICONIC BEATS, by Easy Mo Bee, with a foreword by Big Daddy Kane. The publisher says it is his own story of Ready to Die, Me Against the World and Miles Davis&#x27;s last album. Amazon showed it as #1 Best Seller in Music Recording &amp; Sound on 10 Nov 2026.</p>
+<p><a class="btn btn-line" href="https://www.amazon.com/Iconic-Beats-Unforgettable-Hip-Hops-Greatest/dp/1957954884" target="_blank" rel="noopener noreferrer">Get the book</a></p>
+<h2>Whose videos these are</h2>
+<p>Videos marked Not by We Them Media belong to their owners and play from their channels.</p>
+<h2>Timeline</h2>
+<ul>
+<li><strong>Sunday 11 October 2026</strong> We record the conversation at Black and Nobel Bookstore. <a href="https://www.youtube.com/watch?v=DmVhqSsobd4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></li>
+<li><strong>Monday 12 October 2026</strong> The whole conversation is published. <a href="https://www.youtube.com/watch?v=DmVhqSsobd4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></li>
+</ul>
+</div>
+<div class="wt-prose">
+<h2>More hubs</h2>
+<p class="hub-note">Also in Philadelphia</p>
+<ul class="hub-links">
+<li><a href="../../hubs/black-and-nobel/">Black and Nobel</a></li>
+<li><a href="../../city-arts-salon.html">City Arts Salon</a></li>
+<li><a href="../../hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a></li>
+</ul>
+<p class="hub-note"><a class="wt-at" href="../../hubs/">All hubs</a></p>
+</div>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

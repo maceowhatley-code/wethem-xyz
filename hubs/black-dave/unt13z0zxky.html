@@ -1,0 +1,591 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="This is a full album and is almost entirely music: Black Dave MK2 raps with references to Gundam, Naruto, Dragon Ball and One Piece, and sampled anime and game dialogue sits between the songs.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/black-dave/unt13z0zxky">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM] · Black Dave MK2 · We Them Media">
+    <meta property="og:description" content="This is a full album and is almost entirely music: Black Dave MK2 raps with references to Gundam, Naruto, Dragon Ball and One Piece, and sampled anime and game dialogue sits between the songs.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/black-dave/unt13z0zxky">
+    <meta property="og:image" content="https://i.ytimg.com/vi/UNT13Z0Z_KY/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/UNT13Z0Z_KY/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]">
+    <title>Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM] · Black Dave MK2 &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Black Dave MK2",
+   "item": "https://wethem.xyz/hubs/black-dave"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2025-03-08" data-pf-who="Black Dave MK2" data-pf-show="Black Dave MK2" data-pf-partner="black-dave">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Black Dave MK2</a></li><li aria-current="page">Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]</h1>
+<p class="wt-byline">Black Dave MK2 &middot; The music</p>
+<button type="button" class="hub-play hub-thumb" data-v="UNT13Z0Z_KY" data-t="Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]" aria-label="Play the video: Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]"><img src="https://i.ytimg.com/vi/UNT13Z0Z_KY/hqdefault.jpg" alt="Thumbnail of the video: Black Dave MK2 - Aspiring Gunda Pilot [FULL ALBUM]" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>This is a full album and is almost entirely music: Black Dave MK2 raps with references to Gundam, Naruto, Dragon Ball and One Piece, and sampled anime and game dialogue sits between the songs.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Black Dave MK2. Published Saturday 8 March 2025.</p>
+<p>The full album, called Aspiring Gundam Pilot in the owner&#x27;s description, with a timestamp for each of its 14 tracks, from AEUG to Justice.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=UNT13Z0Z_KY" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Black Dave MK2. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I&#x27;m vicious, chasing after the spike like Hinata. 8 trigrams, 64 palms like Hinata. Want my girl covered in pearls or maybe Prada. Black Dave shooting the shots till I have nada. Hopping in the RX-78. If you wanna save the colony, you better be great. When you aiming down your beam rifle, you better shoot straight. Aight, open the gate &#x27;cause I&#x27;m ready for fate. I got something I gotta protect. Come into my world and I&#x27;m coming for your neck. Black Dave shooting all kinds of disrespect. I said I&#x27;m shooting all kinds of disrespect. So is you ready for war? Black Dave&#x27;s packing like I&#x27;m going on tour. So is you ready for war? Are you ready for war? I&#x27;m the Black Comet, bitch, you can&#x27;t stop it.</p>
+<p id="s54"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=54s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:54 on YouTube (opens in a new tab)">0:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>If you want the problem, I&#x27;mma aim before I pop it. If you want the static, I&#x27;mma let you have it. If you coming for my Gundam, know the aim is automatic. Traders should be more cautious. Don&#x27;t worry though, I don&#x27;t pay much attention to the temple these days.</p>
+<p id="s105"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=105s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:45 on YouTube (opens in a new tab)">1:45</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Like your guardian over there. So, are you up to the task? Oh, you again. You&#x27;re quite the notorious trader these days. All I can hope to do now is help out a young summoner on her quest, if she&#x27;s willing. Hmm, changed your mind? Impressive. Remarkable talent. That is enough. You are stronger, but you have much to learn yet. So, are you up to the task?</p>
+<p id="s149"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=149s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:29 on YouTube (opens in a new tab)">2:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It reminds me of the old me. Evenings by getting everything He can accomplish whatever he wants to. And he makes himself believe that he can&#x27;t fail, even if that really amounts to a lot of times failing. My chance has passed me by, but he can still forgive himself.</p>
+<p id="s175"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=175s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:55 on YouTube (opens in a new tab)">2:55</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Bitch, you hear me coming when I come through wishing Dory. Yeah, first thing I see, I&#x27;m smashing, bitch. I look like Dumb and Dory. Yeah, better watch your throne. I&#x27;m coming for it like a story. Yeah, ruler of the shadows, bitch. I look like Gekkomori. Yeah, bitch, I look like Gru. I&#x27;m living in a true euphoria. I don&#x27;t mosh, I&#x27;m posh, bitch. I&#x27;m looking like Victoria, black comet taking off. I&#x27;m taking on like Borea. When I go berserk, I&#x27;m taking on 100 Moria. If you want a battle, then this boy has no name. Coming for the king, just know the throne ain&#x27;t a game. And when you take this L, just so you know who to blame. When you coming for my Gundam, but you in a jet plane. These niggas talking drip, but these niggas looking lame. These niggas getting likes and they confusing it for fame. These niggas lost they soul like the Legacy of Kain. Erupting burning finger if you niggas want the flame. Ah! The saga begins. Begin war, I draw first blood, be the first to set it off. My cause, tap all jaws, lay down laws. We take over yours &#x27;cause we lit fire force. Heavy arms, Gatling guns sound like Morse code. Upside down defense mode, taking the Alpha spin. Tetsuo, Neo Tokyo is about to explode. Yo! Black Dave, back where I began, back in the land of the infinite sand. Got a dot hat for the infinite win, filling up the super sheet &#x27;cause I do can. In the gun game, bitch, I look like Glenn. Got a Charmed gun, I just need me a rim. The verse of Death Note if you doubting the pen. I&#x27;ll see you at the end.</p>
+<p id="s342"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=342s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:42 on YouTube (opens in a new tab)">5:42</a> <span class="wt-spk" title="Speaker E" data-pagefind-ignore>E<span class="visually-hidden">: </span></span>Katon! Those who have laid eyes on a Gundam shall not live to tell about it.</p>
+<p id="s476"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=476s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:56 on YouTube (opens in a new tab)">7:56</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Never forget, becoming Hokage isn&#x27;t about getting people to acknowledge you. Only those already acknowledged will ever become Hokage. Never forget your friends. You know, you know, you know, you know, put me in your head like Jiro, Jiro. You know you&#x27;re my hero, hero. You&#x27;re the X to my zero, zero. Watch it, nigga. I could transform like the Sonny. I got a good fortune, ain&#x27;t talking about money. Unique, this is a joke, ain&#x27;t talking about funny. Ain&#x27;t shit sweet unless we talking about money. It&#x27;s the young new type, the black new hype. Black Comet, that&#x27;s right. Whatever you like, you already know what the fuck going on. When I say fuck, I ain&#x27;t talking about porn. Worst generation.</p>
+<p id="s540"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=540s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:00 on YouTube (opens in a new tab)">9:00</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Captain, the Sharingan you possess wasn&#x27;t originally yours, was it? You aren&#x27;t an Uchiha, Captain, and yet you possess the Sharingan. This Sharingan was entrusted to me by a friend to never let a comrade get killed. You said that a friend gave you the Sharingan that you possess. Yes, I know about the incident with Shisui Uchiha. Is everything okay? She&#x27;s waiting. Things have gotten much worse.</p>
+<p id="s576"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=576s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:36 on YouTube (opens in a new tab)">9:36</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Hit &#x27;em dead off in they mouth! This comes as no surprise! Sharingan in my eyes! When mind control steps lead to your demise! Use my energy! All my enemies! Hit &#x27;em with a Fire Style Fireball Jutsu! Use my energy! All my enemies! Use my energy. You already know, you already know what the fuck going on. You already know what the fuck going on. You already know what the fuck going on. You already know what the fuck going on. Death burn! Death end! Death burn! Death off! Death burn! Death end! Death burn! Death off!</p>
+<p id="s652"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=652s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:52 on YouTube (opens in a new tab)">10:52</a> <span class="wt-spk" title="Speaker G" data-pagefind-ignore>G<span class="visually-hidden">: </span></span>Wow, that man doesn&#x27;t trust me at all. You&#x27;re the only one I can count on, my best friend. Protect the village and the Uchiha name. I&#x27;ve left a note.</p>
+<p id="s669"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=669s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:09 on YouTube (opens in a new tab)">11:09</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Shisui, wait! Don&#x27;t try to stop me, Itachi. Shisui! Rumor has it you&#x27;d kill a comrade for the sake of a mission. I&#x27;d never let my friends get killed. I never imagined that Itachi Uchiha would be put in the bingo book. It just goes to show, in the end, I really knew nothing about him. Before I came to this place, before I got into the situation that led me to all of you, do you have any idea what I did with my life? I did nothing, that&#x27;s what! I&#x27;ve never done a single thing worth mentioning! I had all that time and freedom, but I just squandered it away on nothing! I could have done anything with my life, but I never did a damn thing!</p>
+<p id="s734"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=734s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:14 on YouTube (opens in a new tab)">12:14</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>And what you&#x27;re looking at now is the result! This cowardly, weak, worthless crybaby! I&#x27;m sorry.</p>
+<p id="s744"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=744s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:24 on YouTube (opens in a new tab)">12:24</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, I&#x27;m talking wild and I mastered the 3-sword style. Give an inch and I&#x27;m taking miles. I&#x27;m a monster, you niggas snails. And I&#x27;m flipping like Simone Biles. And you niggas is clones like tiles. And you looking like ranking files. And you niggas ain&#x27;t got no style. We the worst and we gonna win. You don&#x27;t know where to begin. The final boss like I&#x27;m Sin. I dunk on you like number 10. Niggas pretend to be friends. People don&#x27;t wanna see me win. Keep you around just in case. Get the fuck out of my face. Is he in this? Watch a nigga transform like Nero. It&#x27;s a young new type in the wing zero. Black Dave, Black Comet, young Black hero. Niggas fighting demons looking like Tanjiro. Watch a nigga transform like Vincent.</p>
+<p id="s800"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=800s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:20 on YouTube (opens in a new tab)">13:20</a> <span class="wt-spk" title="Speaker I" data-pagefind-ignore>I<span class="visually-hidden">: </span></span>Why yo bitch trying to ring Those who have laid eyes on a Gundam shall not live to tell about it.</p>
+<p id="s816"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=816s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:36 on YouTube (opens in a new tab)">13:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Buck with me, I&#x27;ll take you to your final heaven. At the goal starts the going for the triple 7. Buck with me, I&#x27;ll take you to your final heaven.</p>
+<p id="s847"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=847s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:07 on YouTube (opens in a new tab)">14:07</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>There&#x27;s nothing easy about giving up! Nothing! You think I&#x27;m just doing nothing? Thinking about nothing? Cutting myself off from everything? Throwing my entire life away? Leaving every last thing I know and care about behind? And that&#x27;s all it took for me to call it quits? That&#x27;s a lie! It was never that easy for me! It was so much easier for me to go on thinking that there was something I could do to make a real difference! But I know now that there&#x27;s nothing I can do! There&#x27;s no way out, understand?! The only path everything leads to is giving up!</p>
+<p id="s879"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=879s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:39 on YouTube (opens in a new tab)">14:39</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Girl, I didn&#x27;t know that you got it like that. Girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that. Girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that. Girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that. Girl, I didn&#x27;t know that you got it like that. When I see your face, it&#x27;s a nosebleed. Now I&#x27;m trying to go kale, can&#x27;t speak. I see you with your girls, but they ain&#x27;t me. Looking good together, that&#x27;s an HD. Feeling like a potion to my HP or a rare candy. There is no plan B, get off your island, it is too sandy. Just close your eyes and see what we can be. Got a hyper beam if it&#x27;s gonna go down. I see all your moves, there&#x27;s no need to slow down. Teaching you a lesson if you need to know now. Gonna self-destruct since you wanna blow now. Girl, it&#x27;s pretty crazy that you got it like that. Ain&#x27;t no other option &#x27;cause you got it like that. I know how I sound, you don&#x27;t gotta like rap. I know how it sounds, but you got it like that.</p>
+<p id="s979"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=979s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:19 on YouTube (opens in a new tab)">16:19</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>You know, there&#x27;s no need for you to worry yourself. It was for my own sake that I did all that. It wasn&#x27;t for you in particular. It&#x27;s just my nature. I&#x27;d rather fight with my sword than run away, that&#x27;s all.</p>
+<p id="s996"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=996s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:36 on YouTube (opens in a new tab)">16:36</a> <span class="wt-spk" title="Speaker J" data-pagefind-ignore>J<span class="visually-hidden">: </span></span>So that&#x27;s the only reason? You fought 100 men because it&#x27;s not in your nature to run away?</p>
+<p id="s1010"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1010s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:50 on YouTube (opens in a new tab)">16:50</a> <span class="wt-spk" title="Speaker F" data-pagefind-ignore>F<span class="visually-hidden">: </span></span>Yeah, pretty much. Besides, I owed that bastard some payback.</p>
+<p id="s1016"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1016s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:56 on YouTube (opens in a new tab)">16:56</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>You got it like that, you got it like that, girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that, girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that, girl, I didn&#x27;t know that you got it like that. You got it like that, you got it like that, girl, I didn&#x27;t know that you got it like that. Dropping a couple bitches, throwing a couple pitches, taking a couple pictures, and trying to decide if you spike or is you vicious. Mastering my Bankai like I&#x27;m Ichigo. Don&#x27;t rush to find the answers, even if this world acts like you should know. Don&#x27;t stress about the past, not even a week ago. I&#x27;m reading with the staff, I&#x27;ma focus on how we can grow. Get up off your ass, let&#x27;s see how far out we can go. Don&#x27;t shatter like a glass, let&#x27;s try to make these speakers blow. My nigga, what&#x27;s the rush? You don&#x27;t gotta go fast, sometimes you gotta charge it up like a ki blast. Life is like the Spirit Bomb, Bomb charged up by others. We can reach full power with the right brothers and mothers. I&#x27;m a Tetsusui, the fire of 100 summers. Just know that your worth isn&#x27;t determined by a number. Hoes on my dick &#x27;cause I unlocked my Byakugan. I mean, I did, but that&#x27;s not what this is about. Word of advice, stop chasing the clout. Word of advice, look for another route. Word of advice, don&#x27;t take my advice. Play another song, maybe play something nice. Maybe hop on a Labrys and shoot a beam of ice. Make your own path. Or you pay the price. You don&#x27;t gotta rap, you don&#x27;t gotta make beats. Don&#x27;t try to be Black Dave, you don&#x27;t wanna be me. You don&#x27;t gotta be light, I mean, this isn&#x27;t IG. If you can be yourself, then you can truly be free. Yeah, yeah. Those who have laid eyes on a Gundam somewhat lit can tell about It&#x27;s been a long time since I had you on my mind. Steady decline from my heart and my mind. It&#x27;s been a long time, I haven&#x27;t been calling you mine. Steady decline, looks like I&#x27;ve run out of time. Yeah, put my heart at ease, spend some time with me. Yeah, yeah, spend some time with me. What&#x27;s it gonna be? Yeah, yeah, what&#x27;s it gonna be? Who you wanna see? Yeah, yeah, who you wanna see? Girl, I hope it&#x27;s me. Some call me Cynthia Senpai, Sharingan in my left eye. Master the wind style, watch me shine like a sundial. Yeah, some call me Cynthia Senpai, Byakugan in my right eye. Ice, ice, ice, ice, ice. Put my heart at ease, spend some time with me. Yeah, yeah, spend some time with me. What&#x27;s it gonna be? Yeah, yeah, what&#x27;s it gonna be? Who you wanna see? Yeah, yeah, who you wanna see? Girl, I hope it&#x27;s me. Yeah.</p>
+<p id="s1526"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1526s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:26 on YouTube (opens in a new tab)">25:26</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>You can destroy planets, but you can never destroy what I am, friend.</p>
+<p id="s1530"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1530s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:30 on YouTube (opens in a new tab)">25:30</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>You- what, what are you?</p>
+<p id="s1535"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1535s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:35 on YouTube (opens in a new tab)">25:35</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>I am the hope of the universe. I am the answer to all living things that I cry out for peace. I am protector of the innocent. I am the light in the darkness. I am truth. Ally to good, nightmare to you!</p>
+<p id="s1597"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1597s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:37 on YouTube (opens in a new tab)">26:37</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>When I summon Digimon, the flame will go through you. I&#x27;m the 6th Hokage when I&#x27;m casting Chidori. I&#x27;m the 4th Hokage, Yellow Flash and Distortion. I&#x27;m the 5th Hokage with the damage absorption. And when I hit the scene, these niggas salty like more ants. Bitch, I look like Gabe, but you can call me Young Swordsman. Bitch, I look like Mugi, you can call me Young Swordsman. Bitch, I look like Ichigo, but call me Young Swordsman. Bitch, I look like Kirito, but call me Young Swordsman. Bitch, I look like Kenshin, you can call me Young Swordsman. I&#x27;m not gonna lie, this nigga is actually pretty cool. Take 2 of these and call me back in the morning. Bitch, I look like Yugi summoning the Dark Magician. Bitch, I look like Joey summoning Red-Eyes Black Dragon. Bitch, I&#x27;m Davy Jones, it&#x27;s time to summon the Kraken. Bitch, I&#x27;m Black Dave, it&#x27;s time to get this shit cracking. Time to play me in shogi, nigga, watch your tail in case there might be a bogey. Bitch, I look like Falco when I&#x27;m calling the shots. Bitch, I look like Jagan when I&#x27;m Calling the shots. Yuri Nakamura when I&#x27;m calling the shots. Summon Charizard and then I&#x27;m making it hot. Summon Charizard and then I&#x27;m flying the skies. Carmen Sandiego when I&#x27;m in a disguise. Pitch up Chun-Li with the spinning bird kick. Pulling out the claws, bitch, I look like Birdshit. And I don&#x27;t need a head start when I get the first hit. Bitch, I look like Tekken when it&#x27;s with the perfect- We cannot be stopped!</p>
+<p id="s1687"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1687s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:07 on YouTube (opens in a new tab)">28:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, oh, oh, oh, oh, yeah! No respect, no regrets, never forget all my friends, don&#x27;t call next from Wet England. Oh.</p>
+<p id="s1712"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=1712s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:32 on YouTube (opens in a new tab)">28:32</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, we the best. Yeah, never forget. Yeah, all my flex. Yeah, don&#x27;t call Tex. Yeah, cross with the left. Yeah, swooshes and jets. Yeah, full court press. Yeah, Gundam jets. Yeah, nothing less. Yeah, epic breath. Yeah, like I&#x27;m flying through space. Yeah, enemies looking to race. Yeah, get the fuck out of my face. Yeah, one stripe, nigga, first First place, yeah. No respect, huh, yeah. No regrets, huh, yeah. We the best, huh, yeah. Ever forget, huh, yeah. All my flex, huh, yeah. Don&#x27;t call Tex, huh, yeah. Cross to the left, huh, yeah. Yes! Checks, huh, yeah. Worst gen looking like the best, yes. Squad pulling up to the sesh, yes. Pirates looking for the chest, yes. Blade to the back of the neck, yes. Taking off, no jets, Yes, calling off all bets. Yes, better than the rest. Yes, power off, reset. Yes, looking like Tekken with the kicks. Yes, niggas can&#x27;t see me on the sticks. Yes, niggas wanna talk about bits. Yes, but niggas not concept rich. Yes, niggas looking concept poor. Yes, niggas always looking for some more. Yes, niggas ain&#x27;t ready for the war. Like they&#x27;ve settled the score. Yes, yes, looking I carry a big sword, soldier first class. Black Dave shooting like a nigga named Bash. Black Dave shooting like, give me the cash. You already know what the fuck going on. I&#x27;m the real Mima, shout out Satoshi Kon. I got a big pole looking like gold. Young Black Yoda, the attack of the clones. I&#x27;m the Black Comet, I&#x27;m shooting my shot. Niggas gotta show me what they got. Niggas gotta get off the pot. Niggas wanna get shot. I&#x27;m the black comet, I&#x27;m shooting my shot. Niggas gotta show me what they got. Niggas gotta get off the pot. Niggas wanna get shot. 8 trowel grams, 64 balls. Yakumo blades up in both arms. First generation, we the best charms. If you coming for my bounty, better come with heavy arms. Hit &#x27;em with a triple step, twin line fist. Hit &#x27;em with a Falcon Punch and I&#x27;mma hit &#x27;em with a stick. If they try to be supreme, then I&#x27;mma hit &#x27;em with a brick. Blowin&#x27; those doors with the 3-sword. Yeah. Do it for the love, ain&#x27;t no rewards. Yeah. We stay winning, ain&#x27;t no scoreboards. Yeah. We the Power Rangers, you the Beetleborgs. Yeah. It&#x27;s the Black Comet taking to the sky. Space is cold and the moon is dry. If you wanna fight my Gundam, I mean, you can try. If you wanna lose it all, I could be that guy. Running up a check. We gonna win, so we taking bets. Hopping in my Gundam. Since you wanna chat, I&#x27;m coming next. Counting down the days, counting down the hours, counting down the minutes, and we counting down the seconds. Can&#x27;t cut us out, you can&#x27;t cut us down. We the worst generation and we got the best sound. Yeah, yeah. Yeah, yeah. Yeah, yeah, yeah. A little off top, started with a tingle and it ended with a pop. You&#x27;re already dead. Looking like I&#x27;m Luffy, hit you with the gum gum for acting like a newfie. You&#x27;re already dead. I&#x27;m fighting for Sanji. See, you want the problem so your soul can leave your body. You&#x27;re already dead. I&#x27;m the showstopper, niggas gonna make me get the Tony Tony Chopper. You&#x27;re already dead. Bitch, I look like Nami, I got the thunder. Underboat, since you wanna need your mommy. You already dead, bitch, I&#x27;m Nico Robin. If we talking hands, then we got nothing in common. You already dead. I might look like Brook, the Blade of the Soul King. Got these niggas shook. You already dead, you already dead, you already dead, you already dead. Get it through your head, get it through your head. You already dead, you already dead. You&#x27;re already dead. You&#x27;re already dead. You&#x27;re already dead. You&#x27;re already dead. You&#x27;re already dead. Get into your head. Get into your head. You&#x27;re already dead. You&#x27;re already dead. You&#x27;re already dead. You&#x27;re my enemy looking for defeat. Got the will to eat, traveling the seas. You&#x27;re my enemy. You&#x27;re my enemy. You&#x27;re already dead.</p>
+<p id="s2127"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2127s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:27 on YouTube (opens in a new tab)">35:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You wanted to go, but you&#x27;re already dead. You&#x27;re already dead.</p>
+<p id="s2154"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2154s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:54 on YouTube (opens in a new tab)">35:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>3, 2, 1, go!</p>
+<p id="s2159"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2159s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:59 on YouTube (opens in a new tab)">35:59</a> <span class="wt-spk" title="Speaker I" data-pagefind-ignore>I<span class="visually-hidden">: </span></span>Those who have laid eyes on a Gundam shall not live to tell.</p>
+<p id="s2173"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2173s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:13 on YouTube (opens in a new tab)">36:13</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Black Comet in the Gundam, bitch, you know just what I&#x27;m shooting like. Gotcha, Ikirashi, bitch, you know just what I&#x27;m shooting like. Special Beam Cannon, bitch, you know just what I&#x27;m shooting like. Get my hands on BJ, bitch, you know just what I&#x27;m shooting like. Save a life, it&#x27;s time to ride, nigga. Better pop a senzu bean &#x27;cause it&#x27;s time to fly, nigga. Is you feeling high, nigga? Is you on my side, nigga? Hope you know the fusion dance &#x27;cause it&#x27;s time to fight, nigga. I get it from the best. I&#x27;m in the land of fire and I&#x27;m training with my feet with no abilities and I&#x27;m turning up the speed. Finna go initial B. If you challenge the Black Comet, then you asking for defeat. What&#x27;s up?</p>
+<p id="s2210"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2210s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:50 on YouTube (opens in a new tab)">36:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You asked me why I&#x27;m doing all this. But even if I told you why, I doubt very strongly that the knowledge would change anything at all. But let&#x27;s say that I take the time to explain it to you. What do you think would happen then? My goal is to fulfill the dream even Jiraiya-sensei was unable to achieve. What I want is to create peace and bring about justice.</p>
+<p id="s2233"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2233s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:13 on YouTube (opens in a new tab)">37:13</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Oh, once again, you can call me Sideway. I get it with the Hajime no Ippo, leave you with the crimson chin. Bitch, I&#x27;m Solid Snake and you don&#x27;t hear me coming in. Whoa, cut the track. I hit my final form and nigga, I ain&#x27;t going back. I&#x27;m the ace of diamonds and I&#x27;m pulling up the bat. My day shoot like Sogeking in case you want the static. Yeah, yeah, yeah. Yugi with the trap, I&#x27;m Joey with the dragon. Vincent with the strap, materia my magic. Fight the world like Tetsuo, aggressive like Retsuko. Black Comet, I&#x27;m set to go. Black Comet&#x27;s the best you know.</p>
+<p id="s2270"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2270s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:50 on YouTube (opens in a new tab)">37:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Create peace? Justice? Are you kidding? Give me a break! You killed my master and my sensei, hurt my friends, destroyed my village!</p>
+<p id="s2283"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2283s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:03 on YouTube (opens in a new tab)">38:03</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>After all of the horrible things that you&#x27;ve done, don&#x27;t you dare talk about peace and justice!</p>
+<p id="s2289"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2289s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:09 on YouTube (opens in a new tab)">38:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Then tell me, what is your goal?</p>
+<p id="s2295"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2295s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:15 on YouTube (opens in a new tab)">38:15</a> <span class="wt-spk" title="Speaker H" data-pagefind-ignore>H<span class="visually-hidden">: </span></span>First, I&#x27;m gonna kill you! And then I&#x27;m gonna bring peace to the ninja world!</p>
+<p id="s2301"><a class="wt-at" href="https://www.youtube.com/watch?v=UNT13Z0Z_KY&amp;t=2301s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:21 on YouTube (opens in a new tab)">38:21</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, I see. That is noble of you. That would be justice. However, if one comes to call vengeance justice, such justice will only breed further vengeance and trigger a vicious cycle of hatred.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="9areu9xlvtu.html">BLACK DAVE MK2 LIVE AT THE ROYAL AMERICAN NOVEMBER 15, 2025</a></li>
+<li><a href="wdmd4drytya.html">Black Dave Energy Co.</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

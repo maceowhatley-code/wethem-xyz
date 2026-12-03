@@ -282,7 +282,7 @@
             srcBase = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + playlistId + '&autoplay=1';
         }
         if (extraParams) srcBase += '&' + extraParams;
-        srcBase += '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        srcBase += '&enablejsapi=1&playsinline=1&origin=' + encodeURIComponent(location.origin);
 
         var iframe = document.createElement('iframe');
         iframe.setAttribute('src', srcBase);
@@ -514,22 +514,26 @@
         var frame = document.querySelector('.wt-frame');
         if (!frame || !window.IntersectionObserver) return;
         if (frame.classList.contains('hh-trailer')) return;
+        if (frame.parentNode && frame.parentNode.classList && frame.parentNode.classList.contains('wt-short')) return;
         var phone = window.matchMedia ? window.matchMedia('(max-width: 820px) and (orientation: portrait)') : { matches: true };
         var placeholder = document.createElement('div');
         placeholder.className = 'wt-frame-placeholder';
         placeholder.hidden = true;
         frame.parentNode.insertBefore(placeholder, frame.nextSibling);
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                var above = phone.matches && !entry.isIntersecting && entry.boundingClientRect.top < 0;
-                frame.classList.toggle('wt-frame-stuck', above);
-                placeholder.hidden = !above;
-            });
+        var byline = document.querySelector('.wt-piece .wt-byline');
+        function gone(el) { return el.getBoundingClientRect().bottom <= 0; }
+        var observer = new IntersectionObserver(function () {
+            var slot = frame.classList.contains('wt-frame-stuck') ? placeholder : frame;
+            var above = phone.matches && gone(slot) && (!byline || gone(byline));
+            frame.classList.toggle('wt-frame-stuck', above);
+            placeholder.hidden = !above;
         }, { threshold: 0 });
-        observer.observe(placeholder.hidden ? frame : placeholder);
+        observer.observe(frame);
+        if (byline) observer.observe(byline);
         function watch() {
             observer.disconnect();
             observer.observe(frame.classList.contains('wt-frame-stuck') ? placeholder : frame);
+            if (byline) observer.observe(byline);
         }
         new MutationObserver(watch).observe(frame, { attributes: true, attributeFilter: ['class'] });
         if (phone.addEventListener) phone.addEventListener('change', watch);

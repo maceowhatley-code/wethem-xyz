@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The founder of StoryPod says African writers can publish but rarely get paid, and that people read in small bits.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/eti8ggxux8c">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Why African Writers Were Never Paid: Until This App · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="The founder of StoryPod says African writers can publish but rarely get paid, and that people read in small bits.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/eti8ggxux8c">
+    <meta property="og:image" content="https://i.ytimg.com/vi/ETi8gGxux8c/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/ETi8gGxux8c/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Why African Writers Were Never Paid: Until This App">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Why African Writers Were Never Paid: Until This App">
+    <title>Why African Writers Were Never Paid: Until This App · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Why African Writers Were Never Paid: Until This App"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2026-03-15" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">Why African Writers Were Never Paid: Until This App</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Why African Writers Were Never Paid: Until This App</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="ETi8gGxux8c" data-t="Why African Writers Were Never Paid: Until This App" aria-label="Play the video: Why African Writers Were Never Paid: Until This App"><img src="https://i.ytimg.com/vi/ETi8gGxux8c/hqdefault.jpg" alt="Thumbnail of the video: Why African Writers Were Never Paid: Until This App" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>The founder of StoryPod says African writers can publish but rarely get paid, and that people read in small bits. He shows an app that serves stories in a tap-through format like a status update, with live comments, tips and paid locked stories. He and his technical co-founder describe the engineering behind it, and he urges founders to build with friends and stay the course.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Sunday 15 March 2026.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=ETi8gGxux8c" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>For African writers, publishing is easy. Getting paid is almost impossible. You can upload music to Spotify. You can upload videos to YouTube. But if you write stories, the internet has no real place for you. Today I&#x27;m meeting a founder who thinks the problem is not writing. The problem is format.</p>
+<p id="s24"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=24s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:24 on YouTube (opens in a new tab)">0:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>StoryPod is an app where you can post content, written content, and get paid for it. They have around 100K downloads on Play Store.</p>
+<p id="s31"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=31s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:31 on YouTube (opens in a new tab)">0:31</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Because we read in tiny, tiny bits mostly. A lot of us, we don&#x27;t have that time. As you&#x27;re reading an ebook, there&#x27;s a WhatsApp message, there&#x27;s this distracting you. But feeling familiar, like checking your WhatsApp status, Instagram story snap, is the same way you&#x27;re reading a novel in tiny, tiny bits.</p>
+<p id="s48"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=48s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:48 on YouTube (opens in a new tab)">0:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nice. Let&#x27;s</p>
+<p id="s49"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=49s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:49 on YouTube (opens in a new tab)">0:49</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>take you on</p>
+<p id="s51"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=51s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:51 on YouTube (opens in a new tab)">0:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>a journey.</p>
+<p id="s51-2"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=51s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:51 on YouTube (opens in a new tab)">0:51</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I have here my CTO, Prince. Prince is always working. Essentially, he keeps us alive. He does so many things in the background. He&#x27;s built the incredible architecture on Web3 because the entire payout infrastructure is built on Coinbase. He&#x27;s done all the incredible things that we see, and it makes the app look seamless. And I feel like the bar for social media has been set so high because when you look at Storyboard, you&#x27;re envisioning an Instagram, you know, they have tens of thousands of engineers, but we just have friends.</p>
+<p id="s86"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=86s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:26 on YouTube (opens in a new tab)">1:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Before Storyboard, James Nelson was a blogger. Every week he would write an article and spend the next week begging people to read it, sending links, posting everywhere. And slowly he realized something: people were not refusing to read, they were refusing to click.</p>
+<p id="s105"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=105s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:45 on YouTube (opens in a new tab)">1:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So they have used, uh, this method where you can post stories like, uh, like WhatsApp status.</p>
+<p id="s113"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=113s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:53 on YouTube (opens in a new tab)">1:53</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>When you write a blog, you- a blog post, you have to like spam everybody to come click on it. So I just felt the need to actually build something that speaks to people that were creating great content and had a very niche audience that not necessarily wanted to be on Twitter.</p>
+<p id="s129"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=129s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:09 on YouTube (opens in a new tab)">2:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s130"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=130s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:10 on YouTube (opens in a new tab)">2:10</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Right. So there was that closed space that I used to write a lot on, on WhatsApp status. So my WhatsApp status used to be very widely read. You know, I&#x27;ll just talk about my day, talk about challenges I was facing at work, talk about different characters in the office. I used to give them pseudonyms. You know, my pseudonyms were typically Femi, Chioma, And Fumi. And like, I used to have names of like characters with my colleagues, and I used to like just talk about them, and it was super interesting. And there was a story I was telling sometime, and then I was like, hey, if you guys want to know the balance of this story, here&#x27;s my account number. And people like sent me money, like, hey, finish the story. And from there, we&#x27;re very certain that, you know, there&#x27;s a product here. And it was more of now finding the right team, the right co-founders, pitching it to my really good friends to say, hey, Yeah. I have this audience, I have this idea, um, I have the skill sets, you have the skill sets. If we come together, we can build something really great and that will scale. So we pretty much started around 2023, 2024, and we went live early 2025, and we&#x27;ve been growing since then.</p>
+<p id="s199"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=199s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:19 on YouTube (opens in a new tab)">3:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Building a social media app might be the hardest startup in the world. Users compare you to Instagram, even if you&#x27;re just 3 people. Storyport burned through developer after developer, 15 mobile engineers, rejected App Store builds.</p>
+<p id="s216"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=216s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:36 on YouTube (opens in a new tab)">3:36</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I think being a founder, there&#x27;s so much to learn and there&#x27;s so much growth. Yeah. All right. So, but I feel fundamentally ensure that your co-founders are your really good friends, that, you know, you guys are actually friends before you build, because that&#x27;s the only thing that would keep you guys together. And that&#x27;s what has kept us as friends. We fight a lot, you know. Some days we&#x27;ve called our lawyers to mediate, you know, like, I&#x27;m kicking you out of this company, I&#x27;m not going to take this, you&#x27;re not putting your best. I&#x27;m like, you, you have to quit this job, you know. So yeah, but we know that when we are done, because we have the same goal, when we are done fighting, we know that the fight is for what we are building. All right, so it was hard, and, um, it was really hard starting. But key thing is we&#x27;re really good friends. We have super technical, uh, knowledge on what we&#x27;re doing and what we do for so many companies, right? Assembling the team was not easy. It was getting different people. So we moved through, we used Indians, we used Pakistanis, because we started from Nigerians, and then, you know, Nigerians can be very- hey, if it&#x27;s not their money- Nigerians are money-centric.</p>
+<p id="s288"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=288s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:48 on YouTube (opens in a new tab)">4:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah.</p>
+<p id="s289"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=289s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:49 on YouTube (opens in a new tab)">4:49</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>I don&#x27;t know how- Kenyans are not as money-centric as Nigerians. Oh, we are money-centric. And then it&#x27;s like, you&#x27;re not paying too much money. I mean, I was- we were spending our life savings. I&#x27;m like, if you&#x27;re not paying so much money, they ain&#x27;t gonna take your work seriously. It&#x27;s gonna be like super excuse. Oh, I don&#x27;t have light, my light went off, my laptop crashed, my internet is not bad, that is bad. It&#x27;s gonna be like so much excuses, right? So I tried, you know, I used an Indian You know, I used a Pakistani, and there was Hamid. Hamid&#x27;s from Iran. Oh, it was great working with these different- and trying to at least get an MVP first. Because I, for me, I was like, if I get an MVP, then I can have Nigerians like who are, you know, within my country. Yeah. And, you know, labor is affordable. I can say, hey, please help work on this, help fix this. So for me, it was like, okay, you know what, since we cannot start from scratch, we&#x27;ll get an MVP and then Have some of our friends in tech come say, see, I built something, just help me fix this, just help me fix this. So that was the strategy we used and it worked. So we&#x27;ve moved across 15 mobile developers.</p>
+<p id="s350"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=350s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:50 on YouTube (opens in a new tab)">5:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How can you say it stands out from other platforms like Substack, like Medium?</p>
+<p id="s357"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=357s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:57 on YouTube (opens in a new tab)">5:57</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So all those other platforms, right? It&#x27;s traditional one-page reading, one dimension. Have you seen how hard it is to comment on Substack? When you&#x27;re done reading, you wait and then scroll down, down, down, down, down, down, down. Right, it&#x27;s- I mean, it&#x27;s boring, and that&#x27;s why people don&#x27;t read as much. But StoryPod is very sociable, it&#x27;s more fun. It&#x27;s like reading something, you, you feel like it&#x27;s not serious, but it&#x27;s actually- you&#x27;re actually grabbing so many things. You are, you are either reading for pleasure or education, or, you know, you want to- or information, informative reading. So it feels very like WhatsApp status where it&#x27;s tap, tap, tap. And the beautiful thing for writers is that you can see what your audiences are saying as the story is being told. So it&#x27;s modeled against Instagram Live. So as it&#x27;s- you&#x27;re tapping, you have people that are commenting, you get to any part of the story, you are feeling the pulse of your audience. You don&#x27;t get that on Medium, you don&#x27;t get that on Substack, right? You only get that on StoryPod. And then on Substack, nobody can tip you. On Medium, I don&#x27;t even think they have payout for the entire Africa. But here, I mean, if you like your work, automatically I could just send you a tip and you see it in your wallet directly. And you can decide to lock it. When it&#x27;s locked, you can&#x27;t take screenshots, right? So once it&#x27;s locked, people have to pay to unlock your story. You don&#x27;t get that on any other platform. And essentially now we have more books and more publishing houses that are using Storyport to distribute. So incredible lineup of books that are coming later this month. So I think Storyport is like no other platform.</p>
+<p id="s443"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=443s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:23 on YouTube (opens in a new tab)">7:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting stuff. Interesting. So in terms of payment, you know, in terms of content creation, like the biggest challenge is content creators getting paid. So for Storyport, how are you going about this? Like, you know, the payment, making sure the creatives are paid?</p>
+<p id="s461"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=461s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:41 on YouTube (opens in a new tab)">7:41</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>So when we started out, it was a naira-based thing, but now we&#x27;re proud to say that we&#x27;re one of the first creator apps that pretty much are on-chain, the largest creator economy platform. Everything runs on stablecoin, on USDC, and is built on the Base network on Coinbase. infrastructure. So it&#x27;s so super easy. Every money you make, you&#x27;re seeing it on-chain and you can move it to any wallet. I mean, USDC is available in the entire world. So this means that we can pay anybody anywhere. We&#x27;re not limited to any, um, any, any payment provider. You know, it&#x27;s on-chain there. Whatever money you get on USDC, you take it out easily. And I think that that infrastructure connects the entire Africa as one. in one USDC approach, and that&#x27;s why we went for that. You know, we migrated sometime last year in 2025, November. We added, you know, all the wallets. So once you have a wallet infrastructure that is really incredible and it&#x27;s instant payout automatically, and it&#x27;s now everybody can, you know, we&#x27;re not gatekeeping anything. It&#x27;s there, the money is yours, it&#x27;s in your crypto wallet. You basically can use it anywhere you want. It&#x27;s USDC, which is 1:1.</p>
+<p id="s529"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=529s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:49 on YouTube (opens in a new tab)">8:49</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So can I see like, you know, what happens behind the scenes? Maybe you can show me like, you know, the different software you use to build this stuff to make sure everything is done.</p>
+<p id="s538"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=538s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:58 on YouTube (opens in a new tab)">8:58</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah. So Storyport runs on a programming language, right? It&#x27;s called Node.js.</p>
+<p id="s544"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=544s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:04 on YouTube (opens in a new tab)">9:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, Node.js.</p>
+<p id="s545"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=545s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:05 on YouTube (opens in a new tab)">9:05</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>So this is, uh, this pretty much, yeah. Node.js, which, uh, site is backend?</p>
+<p id="s551"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=551s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:11 on YouTube (opens in a new tab)">9:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Which platform is this?</p>
+<p id="s552"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=552s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:12 on YouTube (opens in a new tab)">9:12</a> <span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah, this is the backend, right? This is the backend. We have like code bases for the mobile application. We have, yeah, we have, we have, you know, Pod Plus. Pod Plus is our, um, business platform, right, for, you know, our users to be able to create advertisements and all of that, pay for adverts, right? We have HomePod. HomePod is our admin dashboard, right? And these are different code bases, right? This- there are a lot of code bases, right? We have the recommendation engine, right, that runs on a separate code- that&#x27;s a separate code database on its own and is managed by someone. We have the mobile application, we have Storyboard Web, we have, um, the website, the landing page, right? So there are lots. So this is just the backend bits, right? So this is just a very minute part of the entire system.</p>
+<p id="s596"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=596s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:56 on YouTube (opens in a new tab)">9:56</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>You can&#x27;t, you need to, for you to succeed, you need to be able to track so many things, and which we really do well because you don&#x27;t know, you have, you have to know what you don&#x27;t know and be able to fix them really quickly. So for, a lot of our marketing strategies to ensure that we are tackling it from a marketing standpoint and also from a very, very technical standpoint. So you see some of those ads that once you even touch it, you see install now. What it means is that, you know, we ensure that we ship a lot of the MMPs, things we use to track them, like the Meta SDK, TikTok SDK, you know, the app flyers, so that when they get into the stores, it&#x27;s easy for people to just touch download. There&#x27;s no drop-off when we run an ad. Now that&#x27;s one aspect one aspect of it, ensuring that when you&#x27;re running awareness and campaigns, that we&#x27;re able to get the best out of it. And we have very, very little- our CAC is one of the lowest. We have as low as 5 cents, 7 cents, and the max we typically have is 10 cents when we run different kinds of campaigns across Meta, TikTok, and Google, and the rest of them. So we ensure we keep our CAC really low. That helps us run a lot of awareness and say, hey, this news platform is there. We discovered that when we run awareness, when people people find the app themselves and use it themselves, they&#x27;re interested in it. So one of the significant things was when we were just on our own and a lady said, hi guys, there&#x27;s this app that, you know, I want to introduce you to an app where you can make money from day one. And that kind of went viral, people started talking about it, we got like 16,000 downloads and signups from that. So there is that as well. Last year, one of the things that created a network effect was when we launched the Creators Fund. What does that mean? As of today, there&#x27;s a reason why people are on YouTube. People do videos and podcasters will say, hey, watch the full video on YouTube, right? Because YouTube pays them. So we started paying a lot of our, you know, our writers for views. So every morning they get a message that, hey, this is your views of yesterday and this has been added to your wallet. So it was such a big deal. It kind of inspired people to write more. So there&#x27;s that creating network effect, the Creators Fund which we launched, there&#x27;s heavily tracking that we do. There are other, you know, some other, you know, using the right content, the right, um, the right brand. Also finding that our users actually love it. Um, fundamentally, we listen to them, we see what they like. We have the best-in-class algorithm for recommendation in terms of the writing segment. Our recommendation is equally as good as, uh, the big boys, TikTok and the rest of them. So again, we see what- we listen to our users, we see what they like, how they read on it, how they engage, and we&#x27;re able to comment stories in real time, we update the algorithms to say, oh, if you&#x27;re reading love and romance, hey, you want to check out this love and romance, you want to do this, you want to do this, you want to see this, you want to see this. So stuff like those are some of the metrics that we pretty much use to, you know, grow and do so much awareness for this new app for African creators. And I think that, you know, knowing what you&#x27;re doing from a very technical standpoint, tracking, ensuring you&#x27;re doing the right things, using the right tools, segment amplitude, doing a lot of cohorts, monitoring drop-offs, monitoring retention, all those aspects actually help your marketing to be super efficient. So there&#x27;s that, and then there&#x27;s other campaign strategies and different gimmicks here and there and tips and tricks to using content creators, influencer videos, and stuff like that. So yeah, I think we&#x27;ll do more. We still have so much to do, and we&#x27;ll be on track to do so much more in the coming months.</p>
+<p id="s786"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=786s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:06 on YouTube (opens in a new tab)">13:06</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>If Storypod reaches 1 million users, What will you do?</p>
+<p id="s791"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=791s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:11 on YouTube (opens in a new tab)">13:11</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>You know, I mean, Storypod reaches 100 million users, actually, maybe like 200 million users, more like 1 billion users. But I think by then Amazon will be like, hey guys, let&#x27;s buy this shit.</p>
+<p id="s803"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=803s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:23 on YouTube (opens in a new tab)">13:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Will you exit?</p>
+<p id="s804"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=804s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:24 on YouTube (opens in a new tab)">13:24</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Of course. I mean, we exit to Amazon because it means that a lot of our writers and storytellers, right, a lot of publishing houses, they are really coming on Storypod more. And you start to see that you&#x27;re making- you&#x27;re already making money. from chapter 1 in tiny, tiny bits. So why are you waiting to say buy my book on Amazon, buy my book on Amazon? So when they start to see where the world is tilting towards story beats books and people are making money directly from it, it won&#x27;t make sense to actually go write a book and just put it on Amazon. You also want to put it on- I mean, say I&#x27;m making more money on story, but you want to do much more. Take for instance, before now, the world used to be like, hey, my movie must be on Netflix. And then Netflix will buy your movie. But I mean, now there&#x27;s YouTube, right? So it&#x27;s the same thing we&#x27;re doing for the writing industry. Not everybody&#x27;s going to get a publishing deal, not everybody&#x27;s going to get a book deal, right? But we think that, you know, we&#x27;re democratizing how people write and tell stories, and we&#x27;re trying to make that sector change. And it&#x27;s up to- you know, we look up to the Amazons, Amazon Books, to say, hey, let&#x27;s take this thing over. So I mean, for the right price, we would consolidate and be one. So there&#x27;s a read on Audible, read on Kindle, read on Storyport. So that&#x27;s somewhere we look up to in the next couple of years. We are honest about that, to say, hey, this is the next category for reading.</p>
+<p id="s878"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=878s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:38 on YouTube (opens in a new tab)">14:38</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, nice.</p>
+<p id="s879"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=879s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:39 on YouTube (opens in a new tab)">14:39</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s879-2"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=879s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:39 on YouTube (opens in a new tab)">14:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>As a CEO, what can you say, like, success looks like for you?</p>
+<p id="s883"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=883s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:43 on YouTube (opens in a new tab)">14:43</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Um, I mean, success looks like me taking the entire Africa.</p>
+<p id="s888"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=888s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:48 on YouTube (opens in a new tab)">14:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s888-2"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=888s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:48 on YouTube (opens in a new tab)">14:48</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Where if you guys, if anybody wants to do anything, you want to reach out to any, you want to reach out to the to Africa for something, there&#x27;s a program or there&#x27;s something you want to run, the first thing that comes to mind is, ah, let&#x27;s do it on StoryPod. StoryPod has both literate and both- all segments of the spectrum. So, I mean, we would like to cover the entire Africa so that it&#x27;s the biggest platform for writers by Africans for Africans. There&#x27;s nothing like it. So that&#x27;s what success looks like. I mean, we don&#x27;t make as much money yet, But we think that if we stay on course and grow our user base across Africa- I mean, we still, we still have a lot of users from UK, US, Canada, but I mean, it centers- monetization never favors here. You see platforms saying that, oh, our streams are less than- you know, we&#x27;re human beings as well. You say, oh, the streams of Africa is not, you know, the spending power, and all kinds of things. I mean, why beg to sit at their table when you can- we are smart minds here, we can build our own. And I think that&#x27;s all StoryPod and myself and my co-founders have done. And yeah, we see- we&#x27;re excited for what&#x27;s to come. We&#x27;re excited for this year. This year is such an incredible year for us.</p>
+<p id="s959"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=959s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:59 on YouTube (opens in a new tab)">15:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ah, nice. So as we end this interview, uh, what should we expect from StoryPod next? Like, uh, what will you guys be launching?</p>
+<p id="s966"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=966s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:06 on YouTube (opens in a new tab)">16:06</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Oh yeah, so later this month we are expanding our original. So you&#x27;re going to see so many books coming out, like We have over 100 and something books, uh, lined up.</p>
+<p id="s977"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=977s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:17 on YouTube (opens in a new tab)">16:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s978"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=978s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 16:18 on YouTube (opens in a new tab)">16:18</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Coming to StoryPod. So just give us the next couple of months to say, hey, any book you can think of, yeah, it&#x27;s on StoryPod. You&#x27;re just like, yeah, I&#x27;ve got it on StoryPod. Yeah, I&#x27;ve listened to StoryPod. You know, that&#x27;s where, you know, that&#x27;s, that&#x27;s what to look for, what to look for in the coming months. We&#x27;re working tirelessly putting all those books, loading them, you know, ingesting them into the system, reformatting them to story style, you know, ensuring that it works and the experience is great. Such a lot- it&#x27;s a lot of work. And but I think we&#x27;re super excited that, you know, um, in the coming months we&#x27;re announcing very huge partnerships. Like, not just one, there are about 5 partnerships that we are announcing. And this is like really huge, uh, sectors to distribute, uh, digital copies of this book. So look out for that. Super excited. You know, again, just keep an eye on the books coming out. All right,</p>
+<p id="s1029"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1029s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:09 on YouTube (opens in a new tab)">17:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>so on the last one, what can you tell other founders, like, from your experience?</p>
+<p id="s1035"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1035s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:15 on YouTube (opens in a new tab)">17:15</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Stay on course, but be true to yourself and be true to the business model. Don&#x27;t be scared to allow people stress test your idea. If it&#x27;s a good idea, tell it, right? You never know when someone will ship in it. Every idea can be- I mean, I&#x27;m super inspired by the, um, Spotify story.</p>
+<p id="s1051"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1051s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:31 on YouTube (opens in a new tab)">17:31</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah.</p>
+<p id="s1052"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1052s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:32 on YouTube (opens in a new tab)">17:32</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>All right, any idea can be shifted, any idea can be pivoted, but stay on course. And you need to, you need to think through executing first, delivering the work quietly. You know, where we are today, 2 years ago we&#x27;re not telling stories. We&#x27;re actually- our heads are buried down and we&#x27;re working. But I see a lot of people today, they just do some AI website and they start, you know, they start to even raise funding. I&#x27;m like, you don&#x27;t even know why you want to scale. You don&#x27;t even know if people really want this You don&#x27;t even know- you don&#x27;t try to grow users without cash, you know. So I, I think bury your head down, try to get the work, leave the flashy stuff alone, you know. Take your time out, know that there&#x27;ll be dark days, you know. Know that- be friends with your co-founders first because that&#x27;s what will hold the team. I mean, that was one of the most very sad days for us, and my team- it took a lot for me to like, guys, guys, guys, guys, guys, we&#x27;re just early on and like get everybody back. So, you know, ensure that you&#x27;re- as a founder, in as much as you have your own dark moments, the team feeds off on your energy. So you need to know how to say- you need to know how to always put positive energy. Tell them this thing we are doing, this is why we are doing it, and this is where we are going to, and it has a purpose. And your team is able to see- if you can distill that, your team is able to see a purpose in what you are doing, right? They see the vision. They know that there&#x27;s clarity of purpose, I think everybody will come on board. Because I tell them we&#x27;re like broomsticks, where if we come together, we can actually sweep, and we can sweep an entire compound, we can sweep an entire street. So it&#x27;s us putting all our talents together and like working really closely. I tell founders it&#x27;s hard, you know, you need to know why you are doing it. Don&#x27;t chase the flashy stuff, chase things that you&#x27;re passionate about, that you believe in. Because when the dark days- like one of our angel investors once said, she said, these will take you through- she said a lot of things. And she said, the dark days will come, but we hope that all of us who have invested in you- we have small angel investors who have said, I love this thing, I love, you know, the team, you know- like, this will take you guys through those dark moments when you are tired, when it feels like this thing is not working, when it feels like people are not acknowledging this thing that you&#x27;re building. You need to stay on course. I mean, I can go on and on and talk about it because Because I see a lot of founders failing. I see a lot of founders, a lot of founders that started with us in 2022, 2023, they&#x27;ve all changed because some have gone to school, some are in US now, some have done Global Talents. But we still stayed on course. We&#x27;re not chasing a US visa, we&#x27;re not chasing anything. We&#x27;re like, okay, this is what we want to do. There&#x27;s a why behind it. We&#x27;ll solve this problem in Africa. We&#x27;ll make reading accessible and we&#x27;ll make people read much and enjoy reading in the form format that they like. We&#x27;ll bring books, novels, educational literature, fiction, nonfiction. We&#x27;ll bring it to you in story style and you&#x27;ll be able to consume as much content as you want at the lowest possible cost. Thank you.</p>
+<p id="s1222"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1222s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:22 on YouTube (opens in a new tab)">20:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Stay on course. That&#x27;s the story of StoryPod.</p>
+<p id="s1226"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1226s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:26 on YouTube (opens in a new tab)">20:26</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Stay on course. Stay on course.</p>
+<p id="s1227"><a class="wt-at" href="https://www.youtube.com/watch?v=ETi8gGxux8c&amp;t=1227s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:27 on YouTube (opens in a new tab)">20:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You have to stay on course.</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="ja3rvdc6hco.html">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="4gy9jos65mq.html">Why This Startup Lost $1.5 Million in 2022</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="qaqchvq4ocg.html">FROM LAW TO TECH INNOVATION</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="3ogxum8d70i.html">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="cwjg5puscfc.html">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

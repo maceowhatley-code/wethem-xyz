@@ -1,0 +1,898 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Brian Nduhiu, a senior engineer at the travel startup Triply, describes a working day of standups and coding.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../wtm-v2.css">
+    <link rel="stylesheet" href="../../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/hubs/hustle-yangu/ja3rvdc6hco">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co · Hustle Yangu Show · We Them Media">
+    <meta property="og:description" content="Brian Nduhiu, a senior engineer at the travel startup Triply, describes a working day of standups and coding.">
+    <meta property="og:url" content="https://wethem.xyz/hubs/hustle-yangu/ja3rvdc6hco">
+    <meta property="og:image" content="https://i.ytimg.com/vi/JA3rVDC6hco/hqdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/JA3rVDC6hco/hqdefault.jpg">
+    <meta property="og:image:alt" content="Thumbnail of the video: Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co">
+    <meta name="twitter:image:alt" content="Thumbnail of the video: Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co">
+    <title>Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co · Hustle Yangu Show &middot; We Them Media</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://wethem.xyz"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hubs",
+   "item": "https://wethem.xyz/hubs"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hustle Yangu Show",
+   "item": "https://wethem.xyz/hubs/hustle-yangu"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co"
+  }
+ ]
+}
+</script>
+</head>
+<body class="orange o4 o5 o7 s1 s2 s3 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../../index.html" class="brand">
+            <picture><source srcset="../../wtm-mark-64.webp 1x, ../../wtm-mark-128.webp 2x" type="image/webp"><img src="../../wtm-mark-64.png" srcset="../../wtm-mark-64.png 1x, ../../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../../portfolio.html" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<nav class="tabbar" aria-label="Sections"><a href="../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tabbar-l">Home</span></a><a href="../../learn.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.6-1.9-5.6-2.5-9-1.6v13c3.4-.9 6.4-.3 9 1.6"/><path d="M12 7c2.6-1.9 5.6-2.5 9-1.6v13c-3.4-.9-6.4-.3-9 1.6"/><path d="M12 7v13"/></svg><span class="tabbar-l">Learn</span></a><a href="../../search.html" aria-label="Search every transcript"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="tabbar-l">Search</span></a><a href="../../onequestion.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span class="tabbar-l">One Question</span></a></nav>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+<style>.wt-at{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.hub-play{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:4px;font:inherit;font-size:20px;cursor:pointer;min-height:44px}iframe.hub-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}.hub-figs{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.hub-figs figure{margin:0}.hub-figs img{display:block;max-width:100%;height:auto;border-radius:4px}.hub-card-cap{margin:6px 0 0}.hub-note{margin:8px 0 16px}.hub-detail{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:16px;margin:0 0 20px;max-width:640px}@media (max-width:700px){.hub-detail{border:0;padding:0}}.hub-index{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:900px){.hub-index{grid-template-columns:1fr 1fr}}.hub-vid{border:1px solid var(--border-strong);border-radius:var(--r-card,4px);padding:12px;min-width:0}.hub-vid-frame{margin:0 0 10px}.hub-vid p{margin:6px 0}.hub-still{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-still img{display:block;width:100%;height:100%;object-fit:cover}.hub-watch{position:absolute;left:8px;bottom:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:rgba(12,11,9,.88);color:var(--text)}.hub-more summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.hub-years{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px}.hub-years a{display:inline-flex;align-items:center;min-height:44px}.hub-year{margin:24px 0 8px;scroll-margin-top:160px}.hub-links{display:flex;flex-wrap:wrap;gap:0 16px}.hub-links.hub-col{display:block;padding-left:1.1rem}.hub-col li{padding:2px 0}.hub-links a,.hub-chapters a,.hub-vid .hub-quote a,.hub-vid .report-title a{display:inline-flex;align-items:center;min-height:44px}.hub-vid .report-title a{display:inline-block;padding:9px 0;min-height:44px}.hub-chapters{list-style:none;padding:0}.hub-detail a{text-decoration:underline;text-underline-offset:3px}.hub-detail a.report-thumb{text-decoration:none}.hub-vid a,.hub-vid summary{text-underline-offset:3px}.hub-vid a.hub-still{text-decoration:none}.hub-detail .wt-thumb{display:block;margin:0 0 12px}.hub-chapters{margin:0 0 12px;padding-left:1.1rem}.hub-chapters li{margin:2px 0}.hub-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--border-strong)}.hub-quote p{margin:0}.hub-play.hub-thumb{position:relative;padding:0;overflow:hidden;background:#0b0e10}.hub-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hub-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(12,11,9,.88);color:#fff;font-weight:700}.hub-pbtn::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}.hub-thumb:focus-visible{outline:0}.hub-thumb:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #000;pointer-events:none}.hub-tx-list{list-style:none;padding:0;margin:0}.hub-tx-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-strong)}.hub-tx-list .hub-tx-pic{flex:none;display:block;width:160px;aspect-ratio:16/9;overflow:hidden;background:#0b0e10}.hub-tx-list .hub-tx-pic img{display:block;width:100%;height:100%;object-fit:cover}.hub-tx-list .hub-tx-text{min-width:0}.hub-tx-list .hub-tx-text a{display:inline-flex;align-items:center;min-height:44px}.hub-first{max-width:640px;margin:0 0 20px}.hub-first-k{margin:0 0 6px;font-weight:700}@media (max-width:720px){.tw-row{display:none}.pw-hub .wt-title{margin-top:4px}}</style>
+<article class="wrap wt-piece pw-hub" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], who[data-pf-who], show[data-pf-show]" data-pagefind-filter="kind[data-pf-kind], partner[data-pf-partner]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="partner" data-pf-date="2024-11-28" data-pf-who="Hustle Yangu Show" data-pf-show="Hustle Yangu Show" data-pf-partner="hustle-yangu">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../">Hubs</a></li><li><a href="./">Hustle Yangu Show</a></li><li aria-current="page">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</li></ol></nav>
+<h1 class="wt-title" data-pagefind-weight="10">Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co</h1>
+<p class="wt-byline">Hustle Yangu Show &middot; Things Being Built</p>
+<button type="button" class="hub-play hub-thumb" data-v="JA3rVDC6hco" data-t="Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co" aria-label="Play the video: Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co"><img src="https://i.ytimg.com/vi/JA3rVDC6hco/hqdefault.jpg" alt="Thumbnail of the video: Meet Brian Nduhiu: The Travel Tech Wizard at Triply.co" width="480" height="360" referrerpolicy="no-referrer" decoding="async"><span class="hub-pbtn" aria-hidden="true">Play</span></button>
+<p class="hub-note">The picture loads from YouTube. The player loads only when you press Play. Turn on captions in the player if you need them.</p>
+<div class="wt-prose">
+<p>Brian Nduhiu, a senior engineer at the travel startup Triply, describes a working day of standups and coding. He looks back at school, where he held leadership roles and taught himself Morse code, and at time after high school with an education startup, learning from developers and selling to schools. He covers student tech clubs at university, a hackathon project and a data analytics startup.</p>
+</div>
+<p><span class="report-eyebrow">Not by We Them Media</span> Channel: Hustle Yangu Show. Published Thursday 28 November 2024.</p>
+<p class="hub-note">Titles are the owner&rsquo;s. It plays from their channel.</p>
+<p class="hub-links"><a href="https://www.youtube.com/watch?v=JA3rVDC6hco" target="_blank" rel="noopener noreferrer">Watch it on YouTube (opens in a new tab)</a></p>
+<section class="wrap wt-transcript" aria-labelledby="tx-h">
+<h2 id="tx-h">Transcript</h2>
+<p class="wt-note">This transcript may contain errors. This video belongs to Hustle Yangu Show. Letters mark each change of speaker.</p>
+<p class="wt-note">These are the speakers&rsquo; own words. We have not checked their claims.</p>
+<div class="wt-body wt-read" data-pagefind-body>
+<p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=0s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:00 on YouTube (opens in a new tab)">0:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So you&#x27;re cleaning up the data and now refining the AI to be able to learn from this data that you just cleaned up.</p>
+<p id="s7"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=7s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:07 on YouTube (opens in a new tab)">0:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How do you work together? That is, uh, the CTO and you as the senior engineer.</p>
+<p id="s12"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=12s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:12 on YouTube (opens in a new tab)">0:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Triply is a travel tech startup.</p>
+<p id="s16"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=16s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:16 on YouTube (opens in a new tab)">0:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, uh, tell us about your first role.</p>
+<p id="s19"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=19s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:19 on YouTube (opens in a new tab)">0:19</a> <span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Before I finished high school, um, we got to have a new principal, school principal, yeah, and he came from Mang&#x27;u.</p>
+<p id="s27"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=27s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 0:27 on YouTube (opens in a new tab)">0:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&#x27;s called Mr. Olloch. Big credits to Mr. Olloch if you&#x27;re watching this. He got to introduce me to one of his best performers who at the time I believe was the best in the country in KCSE and got to go study in Harvard, Harvard University in the States. And so being one of his favorite students, of course, he introduced me to him and we got to become really good friends. And it&#x27;s through that friendship that immediately after high school, I was able to go and actually see what exactly he&#x27;s working on. And turns out he was working on a very big company. Well, right now it&#x27;s very big, but at the time it was now in the early stages of it called-</p>
+<p id="s76"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=76s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:16 on YouTube (opens in a new tab)">1:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Hi guys, Kalibuni to another episode of Asiwangu Show where I spotlight African entrepreneurs. Now here we have a senior engineer. He works at a company here in Nairobi. called Tripoli. Kalibu, welcome to the show, Brian.</p>
+<p id="s89"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=89s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:29 on YouTube (opens in a new tab)">1:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Thank you so much, thank you so much. Hi guys, my name is Brian. I&#x27;m the senior engineer here at Tripoli and I&#x27;m glad to be here.</p>
+<p id="s96"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=96s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:36 on YouTube (opens in a new tab)">1:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How are you, man? How has your week been?</p>
+<p id="s99"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=99s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:39 on YouTube (opens in a new tab)">1:39</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>My week has been quite busy, but yeah, I&#x27;m thankful.</p>
+<p id="s103"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=103s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:43 on YouTube (opens in a new tab)">1:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So on a day-to-day, how is your work like?</p>
+<p id="s107"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=107s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 1:47 on YouTube (opens in a new tab)">1:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, my day starts with, uh, standup. So it&#x27;s a Slack standup, it&#x27;s called Standup and Prosper, basically where we draft out what we did yesterday, uh, we plan out what we&#x27;re going to do today, and we&#x27;re able to iron out like any challenges we&#x27;re having. And so basically it involves filling that in and then reviewing my team&#x27;s standup.</p>
+<p id="s135"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=135s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:15 on YouTube (opens in a new tab)">2:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s135-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=135s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:15 on YouTube (opens in a new tab)">2:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, from there now goes to any possible meetings that we have, so maybe a meeting with the product team The product manager, the CTO, then meet up with the engineers and follow up with them and see any blockers that they have. Then from there, now become an engineer and develop software.</p>
+<p id="s157"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=157s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:37 on YouTube (opens in a new tab)">2:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So as a senior engineer, how can you describe this company, that is Triply? How can you describe it?</p>
+<p id="s163"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=163s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 2:43 on YouTube (opens in a new tab)">2:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Triply is a travel tech startup. We aim to become the backbone of travel in the continent of Africa. We basically bring together all elements of travel, from accommodation- we provide you with accommodation all around the country. We ticket events, and so you&#x27;ll find very big events on our platform. We have packages of our own, and we also provide B2B services to the accommodation providers, event organizers, and most of all, the tour operators. Yes,</p>
+<p id="s200"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=200s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:20 on YouTube (opens in a new tab)">3:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>interesting. So let&#x27;s go to, to the beginning now, that is to your childhood. So when you look at your childhood, did you think like, you know, it encouraged you to, to get into tech? Like, like, let&#x27;s say, like, did you- did your parents buy you like, you know, computers, that is when you were a kid, or even like, you know, Game Boy? I don&#x27;t know, like people like Elon Musk say, like, you know, we started coding when we were like, we were small. I coded my own game. So how was your childhood like? Was it like that?</p>
+<p id="s229"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=229s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 3:49 on YouTube (opens in a new tab)">3:49</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Not really. So I was born in Ongata Rongai. I had a pretty normal childhood for age. Um, computers were really not existent back then, um, but I got to experience a bit of computer in school.</p>
+<p id="s245"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=245s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:05 on YouTube (opens in a new tab)">4:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s246"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=246s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:06 on YouTube (opens in a new tab)">4:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>but the only things we were doing with them is just play games. So even during the computer class Yeah, we just sneak off and just play those like high pixelated games. Yeah, but they were really fun back then.</p>
+<p id="s259"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=259s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:19 on YouTube (opens in a new tab)">4:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>In terms of, uh, parents, did they like, you know, push you or encourage you to, to get into this career as a developer?</p>
+<p id="s267"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=267s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:27 on YouTube (opens in a new tab)">4:27</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So not directly. Um, I would say they pushed me to be the best that I could be, and so every time they ensured that I had the best grades. Every time they ensured that, you know, I wasn&#x27;t slacking off. And so I would say through that, that&#x27;s what has been able to build that character in order to actually transition into becoming a software engineer.</p>
+<p id="s292"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=292s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:52 on YouTube (opens in a new tab)">4:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting.</p>
+<p id="s293"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=293s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:53 on YouTube (opens in a new tab)">4:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s293-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=293s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 4:53 on YouTube (opens in a new tab)">4:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So what about, let&#x27;s say, like, uh, your finances, uh, especially as a kid? Was it like, you know, did you guys have like, let&#x27;s say, like enough or more, or did your situation, that is financially affect, uh, these decisions that you made?</p>
+<p id="s309"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=309s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:09 on YouTube (opens in a new tab)">5:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I&#x27;d say I grew up in a moderately middle-income household. Um, we weren&#x27;t rich, but we&#x27;re able to live by. But one thing I thank my mom for is that she ensured that I went to the best of schools, and I think it&#x27;s through that that I was now able to be exposed to various elements that maybe brought me to who I am today. Yes.</p>
+<p id="s335"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=335s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:35 on YouTube (opens in a new tab)">5:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how was your school like, especially the, the lower school? How was your performance?</p>
+<p id="s340"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=340s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:40 on YouTube (opens in a new tab)">5:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So my performance was actually good. Um, at the time, you know, we weren&#x27;t really so, so keen on who&#x27;s having the best of grades, but still, um, my performance was actually really good. I was becoming top 5 in the class most of the time.</p>
+<p id="s357"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=357s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:57 on YouTube (opens in a new tab)">5:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Top 5?</p>
+<p id="s357-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=357s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:57 on YouTube (opens in a new tab)">5:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s358"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=358s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 5:58 on YouTube (opens in a new tab)">5:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, and in terms of leadership, did you take any leadership role, especially that is, uh, in the beginning of, uh, that is lower school?</p>
+<p id="s366"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=366s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:06 on YouTube (opens in a new tab)">6:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, yes. Um, actually, throughout my entire academic history, I&#x27;ve taken up, uh, leadership roles. So, um, I&#x27;ve been a prefect ever since, uh, actually since preschool. Yeah, as far back as I can remember, I&#x27;ve always been appointed to do either one thing or another.</p>
+<p id="s384"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=384s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:24 on YouTube (opens in a new tab)">6:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how did you balance, that is, uh, both of them? That is, uh, your school life, that is your performance in terms of grades And now the, the leadership parts?</p>
+<p id="s393"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=393s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 6:33 on YouTube (opens in a new tab)">6:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, I think it was intuitive for me. For most of the time, um, I just could have time for leadership roles, so do those exact things. They&#x27;re not really as demanding. And then for my main job now, just go study, uh, be a normal student. Yeah, so at the time it wasn&#x27;t really more of a burden or responsibility. It was just doing something extra.</p>
+<p id="s421"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=421s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:01 on YouTube (opens in a new tab)">7:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So what pushed you, or what drove you, to take up leadership roles, especially at that young age, that is in lower school?</p>
+<p id="s430"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=430s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:10 on YouTube (opens in a new tab)">7:10</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, um, I won&#x27;t really say I had any big motivations, you know. I was just asked and called to do a job, and I did it. So it wasn&#x27;t really because, um, I was really close to the teachers, and so by them asking for more responsibility from me, uh, I took it, uh, quite well. And yeah, I stood up to the task.</p>
+<p id="s457"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=457s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:37 on YouTube (opens in a new tab)">7:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So other than, let&#x27;s say, like, uh, that is school, the leadership role, did you have any hobbies, that is, when you&#x27;re growing up? And what kind of friends did you, did you make?</p>
+<p id="s467"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=467s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:47 on YouTube (opens in a new tab)">7:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, interesting. Um, back then, I think the biggest hobbies were Traveling.</p>
+<p id="s474"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=474s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:54 on YouTube (opens in a new tab)">7:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Traveling?</p>
+<p id="s475"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=475s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 7:55 on YouTube (opens in a new tab)">7:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. Okay. So going anywhere I&#x27;ve not been before was just exciting. Um, and I think also swimming, because back then, you know, swimming pools are limited.</p>
+<p id="s487"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=487s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:07 on YouTube (opens in a new tab)">8:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s487-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=487s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:07 on YouTube (opens in a new tab)">8:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So it was really fun to actually just go learn how to swim. Actually, remember, um, there&#x27;s this swimming pool in the now Multimedia University That&#x27;s where actually we- I learned how to swim myself. And so we used to pay, I believe, 100 shillings and just go there, have fun. It&#x27;s a whole clubhouse. You go there, sometimes you sneak in for free because we&#x27;re really small back then. But then we go, we all go to the Shalow End and then now train ourselves and now build up that knowledge until we are brave enough to go to the deep end.</p>
+<p id="s525"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=525s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 8:45 on YouTube (opens in a new tab)">8:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, interesting, interesting. So, uh, the traveling part, I know, like, you know, getting an opportunity as a young kid, like, you know, to travel different parts. So I don&#x27;t know which part you traveled, but did that affect you, like, you know, how you, you view the world, especially, like, you know, the career side? Like, you know, when people do something different and you&#x27;ll be motivated, like, you know, to pursue that. So how did traveling affect your, your, your, your personal life and also your career life?</p>
+<p id="s556"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=556s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:16 on YouTube (opens in a new tab)">9:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I would say traveling, uh, exposed me to the country. So I traveled to, at the time, different places around the, the country, uh, like Mombasa, Nakuru, uh, Meru, uh, the western side, and so even Namanga and some parts of Tanzania. But all this just exposed me to a life where there are different cultures within our country, and I got to experience various ways of living and not just what I was used to in our small town in Rongai.</p>
+<p id="s594"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=594s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:54 on YouTube (opens in a new tab)">9:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s595"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=595s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:55 on YouTube (opens in a new tab)">9:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yes,</p>
+<p id="s595-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=595s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 9:55 on YouTube (opens in a new tab)">9:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>interesting. So in terms of, uh, school, so how was your performance at- that is, uh, KRAZIT, that is, uh, in lower school?</p>
+<p id="s604"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=604s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:04 on YouTube (opens in a new tab)">10:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, so, um, In class 8, I believe I got 392.</p>
+<p id="s610"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=610s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:10 on YouTube (opens in a new tab)">10:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>392?</p>
+<p id="s611"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=611s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:11 on YouTube (opens in a new tab)">10:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, out of 500.</p>
+<p id="s613"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=613s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:13 on YouTube (opens in a new tab)">10:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Out of 500?</p>
+<p id="s614"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=614s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:14 on YouTube (opens in a new tab)">10:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s614-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=614s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:14 on YouTube (opens in a new tab)">10:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Was it like, uh, let&#x27;s say like a private school, or was it just a public school?</p>
+<p id="s619"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=619s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:19 on YouTube (opens in a new tab)">10:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, no, no. For my, uh, primary school, I finished it off in a public boarding school in Meru.</p>
+<p id="s625"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=625s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:25 on YouTube (opens in a new tab)">10:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s626"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=626s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:26 on YouTube (opens in a new tab)">10:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, yeah.</p>
+<p id="s627"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=627s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:27 on YouTube (opens in a new tab)">10:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>A public boarding school?</p>
+<p id="s629"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=629s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:29 on YouTube (opens in a new tab)">10:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s629-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=629s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:29 on YouTube (opens in a new tab)">10:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, interesting. So why did you go to public, that is boarding school?</p>
+<p id="s635"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=635s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 10:35 on YouTube (opens in a new tab)">10:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, that&#x27;s a mistake I regret until date. Why is that? Because, um, so, um, in the school I was before, a lot of kids were now transitioning to boarding school. Those are around class 4 there, you could hear next term sit a KUA and end up boarding. And so this was, uh, I would say peer pressure. So I went home and complained and said I want to go to boarding school, not really knowing what exactly that entailed. And, um, yeah, um, as they say, because a boarding school, especially a public boarding school, is, is a very different, um, lifestyle compared to what I was used to. I was used to waking up in the morning, having breakfast at home, going to school, having good lunch, um, playing maybe in the afternoon and then going back home and maybe watching cartoons and just relaxing at home. But now I go to this sort of foreign place that&#x27;s, um, completely new culture.</p>
+<p id="s700"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=700s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:40 on YouTube (opens in a new tab)">11:40</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s700-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=700s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:40 on YouTube (opens in a new tab)">11:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, with a whole new set of rules. Um, you wake up at this time, you dress this way, this is the only food you get to eat. Um, yeah. It was really-</p>
+<p id="s714"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=714s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:54 on YouTube (opens in a new tab)">11:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>you felt that is limited?</p>
+<p id="s715"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=715s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 11:55 on YouTube (opens in a new tab)">11:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, definitely. Like, I believe every person who&#x27;s been to a boarding school has, has felt some sense of culture shock because now you, you&#x27;re eating rice and meat maybe a couple of times a week. Now you only see that maybe during visiting day only. Yeah,</p>
+<p id="s734"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=734s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:14 on YouTube (opens in a new tab)">12:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I know, I know the experience. So, uh, that is, uh, after after lower school, that is, you got into high school.</p>
+<p id="s742"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=742s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:22 on YouTube (opens in a new tab)">12:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s742-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=742s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:22 on YouTube (opens in a new tab)">12:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>What inspired you, that is, to pursue a career in tech? Was it during high school or before high school, or when did it happen?</p>
+<p id="s751"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=751s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:31 on YouTube (opens in a new tab)">12:31</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So during high school, um, I got to- I had, I had a good batch of friends, so I went to 2 high schools, but the high school I, I spent most of my time in, where I finished, um, It was a really small community.</p>
+<p id="s767"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=767s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:47 on YouTube (opens in a new tab)">12:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s768"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=768s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 12:48 on YouTube (opens in a new tab)">12:48</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And, um, we were sort of like a nerd group, a group of nerds who used to share ideas, learn off of each other, sort of compete very aggressively.</p>
+<p id="s780"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=780s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:00 on YouTube (opens in a new tab)">13:00</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Which school was this?</p>
+<p id="s782"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=782s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:02 on YouTube (opens in a new tab)">13:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is Ongata Senior School.</p>
+<p id="s784"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=784s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:04 on YouTube (opens in a new tab)">13:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ongata Senior School. Is it a national school? No,</p>
+<p id="s786"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=786s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:06 on YouTube (opens in a new tab)">13:06</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>it&#x27;s a private school.</p>
+<p id="s787"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=787s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:07 on YouTube (opens in a new tab)">13:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>It&#x27;s a private school?</p>
+<p id="s788"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=788s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:08 on YouTube (opens in a new tab)">13:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. So, um, I believe the first 4 positions in the class were hotcakes. They were very competitive.</p>
+<p id="s797"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=797s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:17 on YouTube (opens in a new tab)">13:17</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So you&#x27;re among those positions?</p>
+<p id="s800"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=800s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 13:20 on YouTube (opens in a new tab)">13:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, and so, um, yeah, it was, it was a fight for the first 4, but in between these 4 people, uh, we usually made good friends. We, we were very good friends with them, and we used to share a lot of ideas. And for the guys in that category who were doing computer, we used to exchange computer ideas. And so I remember there was a time I went back home and learned Morse code, and I had this notebook of mine where I used to write, um, both things I learned and also had a long list of things that I would love to invent. Yeah, and so I learned Morse code over the holiday and came back and sort of presented it even to the computer teacher, but at the time I wasn&#x27;t taking computer. And so through that, now it started the conversation and we were able now to exchange way more ideas, and I got to learn a lot from that.</p>
+<p id="s858"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=858s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:18 on YouTube (opens in a new tab)">14:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting.</p>
+<p id="s859"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=859s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:19 on YouTube (opens in a new tab)">14:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s859-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=859s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:19 on YouTube (opens in a new tab)">14:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So when did you come across that? During that period, did you come across, that is, any programming language, that is coding?</p>
+<p id="s865"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=865s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 14:25 on YouTube (opens in a new tab)">14:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, not really. I got to understand the basics of building software. I got to see like they&#x27;re actually programming languages, got to understand what a programming language is. I think one question that dwelled in my mind for quite a long time was how, like, what&#x27;s a line of code? Like, what does that define? Yeah, but I believe I got the answer to that, uh, quite soon after. Um, yeah, but it was it was more or less just, uh, learning the basics, not really going in depth. Yeah.</p>
+<p id="s902"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=902s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:02 on YouTube (opens in a new tab)">15:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, so in terms of like, uh, let&#x27;s say, can you say that is you learned a discipline that is in, in high school? And when I mean discipline is like, you know, being dedicated at working on something, focusing, committing until it&#x27;s done. Did you learn any of that that is in In your high school life?</p>
+<p id="s921"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=921s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 15:21 on YouTube (opens in a new tab)">15:21</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, um, credits to the school actually. Um, I really attribute a lot of who I am today to that school because it&#x27;s through that school that, um, if you really want to be successful, they will give you the guidelines and the skills required to be successful. And so I had teachers around me. I had even the school&#x27;s management mentoring me. And so through both what I could verbally get from the teachers and the staff and the directors, I could also see how the director was running the school and how the kind of discipline that she had in managing such an entire, such a big organization because Ongata Academy is a very big school. So it isn&#x27;t, it&#x27;s at this point now a group of schools because it has other branches now in Narok and different other places. But you could see the dedication that, you know, sometimes you think that once you have money, you can now relax and go and retire somewhere. But You could see this lady wake up at like 3 or 4 AM and come and inspect the classes, come and inspect the dorms, come and just look around the offices, and be with you when you&#x27;re taking breakfast and she&#x27;s already in the office. And she goes to sleep way late in the evening. Yeah. And so I believe that&#x27;s what made me to fully understand what, what&#x27;s the kind of discipline that&#x27;s required to achieve that level of success. Yes.</p>
+<p id="s1029"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1029s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:09 on YouTube (opens in a new tab)">17:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So I feel like your parents really like invested in giving you the best education. How was your parents&#x27;, uh, like education background like?</p>
+<p id="s1039"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1039s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:19 on YouTube (opens in a new tab)">17:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, well, for my mom, I believe, uh, she went to college. Um, but, um, for my dad, he went to university. into Egerton. Yes.</p>
+<p id="s1056"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1056s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:36 on YouTube (opens in a new tab)">17:36</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So did they pursue any career, let&#x27;s say, related to tech, or what was your- No,</p>
+<p id="s1062"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1062s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:42 on YouTube (opens in a new tab)">17:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>no, no. So my mom, um, did more of office work, so like civil servant. Uh, my dad pursued business.</p>
+<p id="s1073"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1073s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:53 on YouTube (opens in a new tab)">17:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Business?</p>
+<p id="s1073-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1073s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:53 on YouTube (opens in a new tab)">17:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1074"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1074s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 17:54 on YouTube (opens in a new tab)">17:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And let&#x27;s say, like, among them, both of them, who can you say, like, uh, really, like, you know, pushed you that is school?</p>
+<p id="s1082"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1082s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:02 on YouTube (opens in a new tab)">18:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&#x27;ll be my mom.</p>
+<p id="s1083"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1083s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:03 on YouTube (opens in a new tab)">18:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Your mom?</p>
+<p id="s1084"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1084s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:04 on YouTube (opens in a new tab)">18:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1085"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1085s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:05 on YouTube (opens in a new tab)">18:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Kudos to your mom.</p>
+<p id="s1087"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1087s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:07 on YouTube (opens in a new tab)">18:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, she ensured that homework was done.</p>
+<p id="s1090"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1090s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:10 on YouTube (opens in a new tab)">18:10</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1091"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1091s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:11 on YouTube (opens in a new tab)">18:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>she ensured that, um, my grades were still on top. Yeah.</p>
+<p id="s1096"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1096s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:16 on YouTube (opens in a new tab)">18:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So talking about, uh, the grades, uh, let&#x27;s say, did you do all the sciences and how was your performance with subjects, uh, with subjects like, uh, maths?</p>
+<p id="s1105"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1105s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:25 on YouTube (opens in a new tab)">18:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, yes, I did do- my combination was 3 science, history, and business. Um, my performance in the sciences was really good. I believe in math I got an A in KCSE. Um, for physics, chemistry, and biology, I believe I got an A-. Yes. Yeah.</p>
+<p id="s1131"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1131s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 18:51 on YouTube (opens in a new tab)">18:51</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So, uh, That is in high school, which, uh, which course or which career did you plan to pursue? Was it tech or was it something different?</p>
+<p id="s1143"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1143s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 19:03 on YouTube (opens in a new tab)">19:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, with, uh, high school, um, it&#x27;s a time when you get to experience different things. And so this time I will come to school and think about medicine and think, um, what would life look like as a a doctor. And now do some research on doctors, because the school had internet and you could just- it had a library and you could just go and do your research. And so just look at doctors, watch videos of doctors, just, uh, there&#x27;s this day in the life of a doctor. And now ask myself, is this really what I want? Then the next time I come as an engineer and I say I want to be a civil engineer, let&#x27;s look at how that life looks like. Yeah, uh, but slowly by slowly I started gravitating towards technology and more or less technology business, so building businesses, uh, anchored on technology. Yeah. Yes. So that&#x27;s basically what really, uh, hit me hard and inspired me quite the most out of all those careers. Yes.</p>
+<p id="s1208"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1208s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:08 on YouTube (opens in a new tab)">20:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So let me ask, uh, something else. you say you are a bookworm or a gamer that is in high school?</p>
+<p id="s1215"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1215s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:15 on YouTube (opens in a new tab)">20:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, I had a very interesting high school life. Um, so in the group of 4 that I was talking about, um, there was one person we all couldn&#x27;t beat.</p>
+<p id="s1227"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1227s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:27 on YouTube (opens in a new tab)">20:27</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And he was one person you could never beat?</p>
+<p id="s1230"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1230s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:30 on YouTube (opens in a new tab)">20:30</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. Or the first position, uh, we got to beat him like once, but he got his position again and</p>
+<p id="s1237"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1237s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:37 on YouTube (opens in a new tab)">20:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think in every school there was that guy. There was that guy who you&#x27;d never meet.</p>
+<p id="s1243"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1243s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 20:43 on YouTube (opens in a new tab)">20:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Exactly. Definitely. Yeah. But he was a bookworm, so he was always in class. Always when you go to the dorm, he&#x27;s in his own- he&#x27;s in the study rooms just studying. He&#x27;s always with books. Yeah. He&#x27;s meditating on books. But for me, I think I wanted to prove him wrong. So I just, I freestyled through a lot of it in the sense that, um, I, I could go without like actively reading, like, you know, doing that whole, um, wake up at 3 AM and start reading, sleep at 12. Yeah, for me, um, I believe, and that like my system was that first of all attend class.</p>
+<p id="s1292"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1292s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:32 on YouTube (opens in a new tab)">21:32</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1292-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1292s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 21:32 on YouTube (opens in a new tab)">21:32</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Listen to the teacher, interact with the teacher, and through that, like, I was able to grasp everything. Yeah. And maybe I just needed a bit of reminder here and there, but I think one very good example of this is my history teacher. So I believe I had a beef with my history teacher because he was very vocal about the importance of writing notes. But for me, um, like, I felt that notes were not really important, especially for history, because I felt like I&#x27;m just repeating the book. Yeah. It&#x27;s like I&#x27;m writing a whole new book. But, um, how, how I got to prove my point was, um, during, like, when he&#x27;s bringing the exams like after they&#x27;ve been marked. So he first comes and then says, you know, you people, you&#x27;re not writing notes, so that&#x27;s why you&#x27;re failing. And then to his surprise, the first paper that he gives out of the highest performer is me, and I have like 90 or 96, and the next person, uh, behind me has like 60. And so it was really hard for him to push that agenda when I&#x27;m around because I always disproved him. But, um, I think on my end, um, I, I still believe that learning is not really conventional. Like, there&#x27;s no one straight way of learning.</p>
+<p id="s1385"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1385s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:05 on YouTube (opens in a new tab)">23:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1385-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1385s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:05 on YouTube (opens in a new tab)">23:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, one person may learn through writing, someone else may learn just through hearing, another person may learn through practicing. Yeah. And so Yeah, I believe we should actually change our entire system to cater for all these people.</p>
+<p id="s1402"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1402s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:22 on YouTube (opens in a new tab)">23:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1402-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1402s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:22 on YouTube (opens in a new tab)">23:22</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yes,</p>
+<p id="s1403"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1403s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:23 on YouTube (opens in a new tab)">23:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>for sure, for sure. So let&#x27;s say after that, is after high school, uh, first, what was your performance like, that is, in high school? And what did you do, that is, after high school? How was your- before that, is you got into campus, how was your life like, that is, that, uh, that&#x27;s capito?</p>
+<p id="s1421"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1421s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 23:41 on YouTube (opens in a new tab)">23:41</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, so maybe just to mention something Um, before I finished high school, um, we got to have a new principal, school principal. Yeah. And he came from Mang&#x27;u. He&#x27;s called Mr. Oloch. Uh, big credits to Mr. Oloch if you&#x27;re watching this. Um, he got to introduce me to one of his best performers who at the time I believe was the best in the country in KCSE and got to go study in Harvard, Harvard University in the States. And so, um, being one of his favorite students, of course, uh, he introduced me to him and we got to become really good friends. And it&#x27;s through that friendship that immediately after high school I was able to go and actually see what exactly he&#x27;s working on. And, uh, turns out he was working on a very big company Well, right now it&#x27;s very big, but at the time, uh, it was now in the early stages of it, uh, called Zeraki.</p>
+<p id="s1481"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1481s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:41 on YouTube (opens in a new tab)">24:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay.</p>
+<p id="s1482"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1482s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:42 on YouTube (opens in a new tab)">24:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. And I got to join him as an intern, and it&#x27;s through there now that I sort of started my professional career. The first day really didn&#x27;t feel like a first day because, uh, it was more just interacting with the team.</p>
+<p id="s1498"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1498s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:58 on YouTube (opens in a new tab)">24:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1498-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1498s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 24:58 on YouTube (opens in a new tab)">24:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Getting to learn what everybody does. Um, I didn&#x27;t even know myself I was working. Yeah, it&#x27;s just learning, um, brainstorming new ideas, like just crafting out new ways of marketing, new ways of just, um, spreading out the knowledge about the product because the product was quite new back then. Yeah, so that ideally was the first day.</p>
+<p id="s1522"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1522s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:22 on YouTube (opens in a new tab)">25:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And so maybe there are some people who don&#x27;t know what Zelaki is. And so what does Zeraki do?</p>
+<p id="s1528"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1528s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:28 on YouTube (opens in a new tab)">25:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay, so, uh, Zeraki is an edtech platform. Um, currently there is a branch of Zeraki called Zeraki Analytics, of which, um, if you ask any high schooler right now, most likely they know Zeraki Analytics. Yeah, because, uh, once they do the exams and the exams are marked, uh, the results are sent directly to the parents. And Zeraki is a system that handles all of that.</p>
+<p id="s1557"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1557s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:57 on YouTube (opens in a new tab)">25:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1557-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1557s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 25:57 on YouTube (opens in a new tab)">25:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. There&#x27;s also a branch of Zeraki that does, uh, content for high school, the high school curriculum. So video content. So you can just go to Zeraki, sign up, and learn from Form 1 to Form 4. And there are quizzes there, there are questions. Yeah. So ideally you can just go through the entire system and prepare for your exams.</p>
+<p id="s1581"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1581s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:21 on YouTube (opens in a new tab)">26:21</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>But there&#x27;s something I&#x27;ve noted about edtech companies.</p>
+<p id="s1586"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1586s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:26 on YouTube (opens in a new tab)">26:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes,</p>
+<p id="s1586-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1586s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:26 on YouTube (opens in a new tab)">26:26</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>they are quite like, you know, doing well, that is, in Africa compared to other like, you know, startups. Yes, like, you know, fintech, especially the East African side. What- why do you think that is so?</p>
+<p id="s1598"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1598s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 26:38 on YouTube (opens in a new tab)">26:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I would say probably because Africa is the youngest continent and by being the youngest continent, software like education and, uh, companies that revolutionize education are very important right now and going forward. Because being the youngest population, you find that majority of the population is under the age of 20.</p>
+<p id="s1627"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1627s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:07 on YouTube (opens in a new tab)">27:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1628"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1628s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:08 on YouTube (opens in a new tab)">27:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And so these are people who are still learning. And the old systems of learning cannot work with this generation. Yes,</p>
+<p id="s1638"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1638s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:18 on YouTube (opens in a new tab)">27:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>that&#x27;s an interesting point of view. So, um, when you got into Zeraki, what was your first, like, uh, work did you do? Or did you maybe deal with code, uh, at any point? Or when did you start beginning dealing with, uh, code or programming?</p>
+<p id="s1653"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1653s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 27:33 on YouTube (opens in a new tab)">27:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So at Zeraki, um, you know, this was straight after high school. And so Zeraki was just a learning base. So I mostly interacted with developers and just sat with them and asked them a lot of questions. Um, I saw how they were writing code. Um, I also interacted with the business side of things where I went to pitch with the software. I went to sell the software to different, um, schools. And that was a big learning moment because it was the first time I got to wear a suit and go and sell something. Um, at least right now, most of those schools that I went to are now closed, and they are actually part of Zeraki. Yes.</p>
+<p id="s1702"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1702s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:22 on YouTube (opens in a new tab)">28:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, uh, let me ask you, so you got into the business side of things, that is when you got into this internship, internship role. Did you feel like it was like a dilemma, like, you know, where you choose either to go to the business side or the technical side of, uh, of the company?</p>
+<p id="s1716"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1716s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:36 on YouTube (opens in a new tab)">28:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, for me, I&#x27;ve never really felt like it&#x27;s a dilemma.</p>
+<p id="s1722"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1722s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:42 on YouTube (opens in a new tab)">28:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1722-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1722s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:42 on YouTube (opens in a new tab)">28:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>because, uh, my whole inspiration is not just to be a good engineer but to be a good tech business person.</p>
+<p id="s1732"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1732s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:52 on YouTube (opens in a new tab)">28:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1733"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1733s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 28:53 on YouTube (opens in a new tab)">28:53</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>so build tech that can change the world. Yeah. And so I believe that&#x27;s what Xeraki was doing back then and still doing right now. And that&#x27;s why for me it was quite easy to sell that software, because it&#x27;s software that I believed in.</p>
+<p id="s1749"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:09 on YouTube (opens in a new tab)">29:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1749-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:09 on YouTube (opens in a new tab)">29:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1749-3"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1749s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:09 on YouTube (opens in a new tab)">29:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So which, uh, programming language did you first come across, that is, uh, that is starting out as a dev?</p>
+<p id="s1760"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1760s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:20 on YouTube (opens in a new tab)">29:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So starting out, um, at Zeraki, I was exposed to languages like Java.</p>
+<p id="s1766"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:26 on YouTube (opens in a new tab)">29:26</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1766-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1766s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:26 on YouTube (opens in a new tab)">29:26</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, but I didn&#x27;t really go deep into them. Uh, but when I actually started learning, I started learning with the web technologies. So I started with HTML, uh, CSS, and now JavaScript, of which now they were quite rewarding for me because I could see what I was doing. So like, I just called out a button and I see a button appear. I called out an animation and the button starts bouncing.</p>
+<p id="s1797"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1797s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:57 on YouTube (opens in a new tab)">29:57</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Which, uh, which language is this?</p>
+<p id="s1799"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1799s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 29:59 on YouTube (opens in a new tab)">29:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is basically HTML and CSS.</p>
+<p id="s1801"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1801s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:01 on YouTube (opens in a new tab)">30:01</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1801-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1801s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:01 on YouTube (opens in a new tab)">30:01</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>and JavaScript. Yeah, so it was just, um, basic web technologies. And so this is what I started out with. Yes.</p>
+<p id="s1814"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1814s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:14 on YouTube (opens in a new tab)">30:14</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So, uh, did you feel like- why did you choose, uh, to move ahead with, uh, with Java?</p>
+<p id="s1818"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1818s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:18 on YouTube (opens in a new tab)">30:18</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, I continued with Java because- so with JavaScript, especially JavaScript, I did JavaScript for web technologies. But in school, now when I joined campus, we started learning Java. And so this is now when, of course, you have to now land a job.</p>
+<p id="s1842"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1842s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:42 on YouTube (opens in a new tab)">30:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah. So let&#x27;s go back to your career, that is, uh, at Zeraki.</p>
+<p id="s1846"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1846s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:46 on YouTube (opens in a new tab)">30:46</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1847"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1847s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:47 on YouTube (opens in a new tab)">30:47</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, um, at what point did you, like, you know, start, like, you know, focusing more on coding rather than on the pitching side?</p>
+<p id="s1855"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1855s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:55 on YouTube (opens in a new tab)">30:55</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>At Zeraki, it was just a mix of both.</p>
+<p id="s1858"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1858s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 30:58 on YouTube (opens in a new tab)">30:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1860"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1860s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:00 on YouTube (opens in a new tab)">31:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>just learning about both the business side and the development side of things. And so it was more of a 50-50 role. Wherever I could provide value, I provided value.</p>
+<p id="s1872"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1872s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:12 on YouTube (opens in a new tab)">31:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yes. So when you got into campus, how was your life like?</p>
+<p id="s1876"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1876s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:16 on YouTube (opens in a new tab)">31:16</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>With the changes in life, sometimes it hits you quite hard, and the transition from high school to campus was very drastic. Yeah, because now I&#x27;m used to having a system. You wake up at a certain time, you eat at a certain time, you go to classes at a certain time. And now you go to campus where now you make your own system,</p>
+<p id="s1899"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1899s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:39 on YouTube (opens in a new tab)">31:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>or you gotta do your own things.</p>
+<p id="s1900"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1900s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:40 on YouTube (opens in a new tab)">31:40</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, you can choose not to go to class.</p>
+<p id="s1903"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1903s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:43 on YouTube (opens in a new tab)">31:43</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1903-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1903s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 31:43 on YouTube (opens in a new tab)">31:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>you can choose not to go to school. Uh, of course I skipped a couple of classes here and there, but all in all, um, I got to learn the system and Uh, the first semester was a bit of a learning curve, just adapting to how things operate. But slowly by slowly, you know, I just adapted and knew what are the dos and don&#x27;ts of university. Um, how do I achieve my objectives when I&#x27;m here? Yes.</p>
+<p id="s1935"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1935s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:15 on YouTube (opens in a new tab)">32:15</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So which campus were you in?</p>
+<p id="s1937"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1937s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:17 on YouTube (opens in a new tab)">32:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, I was called to- there&#x27;s a story behind that actually. I was called to technical-</p>
+<p id="s1944"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1944s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:24 on YouTube (opens in a new tab)">32:24</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>before we get there, So when you finish, that is your KCSE.</p>
+<p id="s1948"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1948s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:28 on YouTube (opens in a new tab)">32:28</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s1949"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1949s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:29 on YouTube (opens in a new tab)">32:29</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Which are- which universities, which campuses did you choose, and which courses did you choose?</p>
+<p id="s1954"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1954s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:34 on YouTube (opens in a new tab)">32:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, so, um, I chose computer science, but, uh,</p>
+<p id="s1961"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1961s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:41 on YouTube (opens in a new tab)">32:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>that is in all the 4 choices.</p>
+<p id="s1963"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1963s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:43 on YouTube (opens in a new tab)">32:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. Um, the universities I picked were- the first one was Nairobi University because in the rankings, it was the best university back then.</p>
+<p id="s1974"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1974s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:54 on YouTube (opens in a new tab)">32:54</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s1974-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1974s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:54 on YouTube (opens in a new tab)">32:54</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>right now it&#x27;s Kenyatta University.</p>
+<p id="s1976"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1976s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:56 on YouTube (opens in a new tab)">32:56</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1977"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1977s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 32:57 on YouTube (opens in a new tab)">32:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, but my second choice was, um, the Technical University of Mombasa. So honestly, maybe out of pride, I didn&#x27;t really care about anything else from number 2 going down.</p>
+<p id="s1988"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1988s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:08 on YouTube (opens in a new tab)">33:08</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s1988-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=1988s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:08 on YouTube (opens in a new tab)">33:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>But for the second one, it was more or less, um, you know, a dream I had of just going to class, leaving class in the afternoon, going and just relaxing by the beach in shorts with my laptop. You know, if I&#x27;m tired, I just hop in the ocean. So that&#x27;s, that&#x27;s a picture of what I imagine studying in coast would look like.</p>
+<p id="s2014"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2014s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:34 on YouTube (opens in a new tab)">33:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why did this happen?</p>
+<p id="s2015"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2015s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:35 on YouTube (opens in a new tab)">33:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I was actually called to that school, to that university.</p>
+<p id="s2021"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2021s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:41 on YouTube (opens in a new tab)">33:41</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2022"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2022s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:42 on YouTube (opens in a new tab)">33:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And my mom found it best in her wisdom that, um, if this boy goes to Mombasa- Had</p>
+<p id="s2029"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2029s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:49 on YouTube (opens in a new tab)">33:49</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>you told her about your dreams?</p>
+<p id="s2031"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2031s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 33:51 on YouTube (opens in a new tab)">33:51</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, no, of course not. That would maybe make things worse. But, um, yeah, I think she, she knew what kind of person I was, and she knew that this would be too much fun for me. And so she found it best to just, uh, find a place for me in Kenyatta University.</p>
+<p id="s2053"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2053s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:13 on YouTube (opens in a new tab)">34:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>How was the tech ecosystem like? Was it supportive? Was it huge? Like, was it energetic?</p>
+<p id="s2060"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2060s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 34:20 on YouTube (opens in a new tab)">34:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, the tech ecosystem in Kenyatta University, I would say, is more or less student-driven. So there are a lot of student communities that are able to impact other students with more skills and sort of mentor them into the tech ecosystem. And so we had student groups, various clubs. There was a Microsoft club, the Google club. Yeah. Yeah. And so these are the groups that I would say built that foundation of what does it mean to actually be a player in the tech space. Yes.</p>
+<p id="s2102"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2102s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:02 on YouTube (opens in a new tab)">35:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. So, uh, which was your- like, did you build any, any project that is in, in campus?</p>
+<p id="s2109"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2109s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:09 on YouTube (opens in a new tab)">35:09</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, there were the projects that are mandatory for class, and there are the projects that you just build out of just boredom and pure fun, pure excitement. Uh, to be honest, of course the first one is the Hello World, the infamous Hello World. Yes, Hello World. So it&#x27;s just basically displaying Hello World. But, uh, you should- you soon learn later on that that&#x27;s really not a very big project. You can do that in your first 3 minutes. But, uh, yeah, you slowly by slowly now start building a bit more complicated applications. You build a website, you build different libraries. Yeah. Yes.</p>
+<p id="s2153"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2153s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 35:53 on YouTube (opens in a new tab)">35:53</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>In terms of hackathons, like, did you build any project for hackathons, or did you involve yourself in hackathons?</p>
+<p id="s2160"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2160s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:00 on YouTube (opens in a new tab)">36:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, uh, there were some hackathons that were hosted in school, some that were hosted by different developer communities, but I think, uh, the most prominent hackathon that I, I don&#x27;t think I&#x27;ll forget was one that was hosted by the Kenyan government, the ICT Ministry.</p>
+<p id="s2178"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2178s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:18 on YouTube (opens in a new tab)">36:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2179"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2179s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:19 on YouTube (opens in a new tab)">36:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>and it&#x27;s called Connected- the Connected Summit.</p>
+<p id="s2182"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2182s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:22 on YouTube (opens in a new tab)">36:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Connected Summit.</p>
+<p id="s2183"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2183s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:23 on YouTube (opens in a new tab)">36:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, and they were in partnership with Cellulant, a company called Cellulant. And so the objective of this hackathon was to hack the Big Four.</p>
+<p id="s2195"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2195s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:35 on YouTube (opens in a new tab)">36:35</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2196"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2196s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 36:36 on YouTube (opens in a new tab)">36:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>so basically build a project that supports one of the Big Four agendas. That, um, was a plan set out by the then President Uhuru Kenyatta. Um, so me and a friend of mine now brainstormed and came up with a very interesting idea to support the manufacturing industry.</p>
+<p id="s2222"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2222s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:02 on YouTube (opens in a new tab)">37:02</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2222-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2222s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:02 on YouTube (opens in a new tab)">37:02</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And our idea was basically to create a barter trade system within both the manufacturing industry, but all industries at large, where a small-scale manufacturer who might not have a lot of cash at hand-</p>
+<p id="s2243"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2243s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:23 on YouTube (opens in a new tab)">37:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2244"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2244s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 37:24 on YouTube (opens in a new tab)">37:24</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>To support maybe their legal side, to buy new supplies, but they&#x27;ve already manufactured some items that maybe, uh, have not been sold yet. They would trade these items through the system, and the system would match their items with someone in need, and they would receive the services and goods that they need through that entire system. So the system may, uh, change the entire, um, business, the entire community, to ensure that what you need, what you needed, you&#x27;re able to get it, and what you&#x27;re able to provide, someone else could benefit from that. Yeah, and the entire system was cashless. Yes. And through the hackathon, we were actually able to become, um, the second runners-up.</p>
+<p id="s2298"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2298s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:18 on YouTube (opens in a new tab)">38:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So you were able to build that as a working project? Yes, it was out there.</p>
+<p id="s2303"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2303s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:23 on YouTube (opens in a new tab)">38:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, we built an entire prototype and we demoed it, uh, before the panel. I believe, um, the panel was very, uh, vast in terms of the experience. We had, um, the then, uh, permanent secretary for ICT and a couple of other big shots in the industry, uh, judging the entire presentation. And so, yeah, through that, now we&#x27;re actually able to become the second runners-up.</p>
+<p id="s2329"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2329s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:49 on YouTube (opens in a new tab)">38:49</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So how much, uh, did you- was the award?</p>
+<p id="s2332"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2332s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 38:52 on YouTube (opens in a new tab)">38:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, the awards were- well, uh, the awards were not monetary per se. There were goods. So you&#x27;re getting, uh, number one, you&#x27;re getting networks. So you&#x27;re getting people who can actually help you build this further and actually make a real business out of it. Uh, 2, there were other goodies by companies like Pace by Jay Blessing. Um, that was actually a very big, uh, sponsor for the event. And actually, until date, until today, I still use some of the products from that company because I was exposed to Pace products back then.</p>
+<p id="s2373"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2373s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:33 on YouTube (opens in a new tab)">39:33</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>You mean a company by J Blessings?</p>
+<p id="s2376"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2376s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:36 on YouTube (opens in a new tab)">39:36</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. So J Blessings, uh, I don&#x27;t believe he still has the company now, but, um, back then had a company called Pace. Pace Sol is one of their products, but, um, Pace basically is a sound manufacturer and it produces-</p>
+<p id="s2395"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2395s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:55 on YouTube (opens in a new tab)">39:55</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yes, because their blessing is in music videos.</p>
+<p id="s2398"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2398s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:58 on YouTube (opens in a new tab)">39:58</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Exactly.</p>
+<p id="s2399"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2399s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:59 on YouTube (opens in a new tab)">39:59</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2399-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2399s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 39:59 on YouTube (opens in a new tab)">39:59</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yeah. So they are producing very high quality earphones,</p>
+<p id="s2404"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2404s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:04 on YouTube (opens in a new tab)">40:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>uh,</p>
+<p id="s2405"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2405s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:05 on YouTube (opens in a new tab)">40:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>very high quality headphones, very high quality, um, wireless, uh, ear- like AirPods.</p>
+<p id="s2413"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2413s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:13 on YouTube (opens in a new tab)">40:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>When was this?</p>
+<p id="s2415"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2415s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:15 on YouTube (opens in a new tab)">40:15</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This was Um, I believe around 2019.</p>
+<p id="s2418"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2418s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:18 on YouTube (opens in a new tab)">40:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, 2019?</p>
+<p id="s2419"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2419s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:19 on YouTube (opens in a new tab)">40:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. Yeah. And, uh, I became a customer actually of them from that day.</p>
+<p id="s2425"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2425s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:25 on YouTube (opens in a new tab)">40:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2425-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2425s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:25 on YouTube (opens in a new tab)">40:25</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s2425-3"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2425s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:25 on YouTube (opens in a new tab)">40:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Do you still have any, like, you know, their products that maybe-</p>
+<p id="s2429"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2429s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:29 on YouTube (opens in a new tab)">40:29</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes, I still- I, I up to this day have the Pace sole. So they, uh, they did a collaboration. Yes.</p>
+<p id="s2437"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2437s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:37 on YouTube (opens in a new tab)">40:37</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Do they still work?</p>
+<p id="s2438"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2438s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:38 on YouTube (opens in a new tab)">40:38</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2439"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2439s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:39 on YouTube (opens in a new tab)">40:39</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah. How is the quality compared to Like other-</p>
+<p id="s2443"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2443s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:43 on YouTube (opens in a new tab)">40:43</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I can compare their sound quality with AirPods.</p>
+<p id="s2446"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2446s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:46 on YouTube (opens in a new tab)">40:46</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Nice.</p>
+<p id="s2447"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2447s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:47 on YouTube (opens in a new tab)">40:47</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>They&#x27;re that good.</p>
+<p id="s2448"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2448s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:48 on YouTube (opens in a new tab)">40:48</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Were they like manufactured in Kenya or did they buy the product then?</p>
+<p id="s2452"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2452s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 40:52 on YouTube (opens in a new tab)">40:52</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I believe, um, they designed- they designed them in Kenya and then outsourced the manufacturing. Yes, but the quality of the product compared to the price was- is just phenomenal.</p>
+<p id="s2467"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2467s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:07 on YouTube (opens in a new tab)">41:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2467-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2467s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:07 on YouTube (opens in a new tab)">41:07</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s2469"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2469s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:09 on YouTube (opens in a new tab)">41:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, uh, let&#x27;s go back to your project. So after the hackathon,</p>
+<p id="s2472"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2472s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:12 on YouTube (opens in a new tab)">41:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yes,</p>
+<p id="s2472-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2472s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:12 on YouTube (opens in a new tab)">41:12</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>did you proceed with it?</p>
+<p id="s2473"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2473s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:13 on YouTube (opens in a new tab)">41:13</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh, to be honest, not really.</p>
+<p id="s2476"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2476s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:16 on YouTube (opens in a new tab)">41:16</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Why is that?</p>
+<p id="s2477"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2477s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:17 on YouTube (opens in a new tab)">41:17</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, you know, I&#x27;m still in school, so this was just an exciting, um, event. I got to go to Bomas, I got to meet like high, uh, high-profile people, but, um, the vision behind the product itself itself required a lot more work for it to actually work within the Kenyan space. And so at the time, I found it best not to really pursue it further because I wasn&#x27;t ready to make that level of commitment to such a project. Yes.</p>
+<p id="s2512"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2512s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 41:52 on YouTube (opens in a new tab)">41:52</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, um, so while still in, in campus, uh, that is before, that is graduating, did you hold, that is any role, or did you build another project or another product?</p>
+<p id="s2524"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2524s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:04 on YouTube (opens in a new tab)">42:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, uh, in Compass, uh, the only projects I did were maybe, uh, small-scale contracts that I did here and there.</p>
+<p id="s2533"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2533s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:13 on YouTube (opens in a new tab)">42:13</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2534"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2534s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:14 on YouTube (opens in a new tab)">42:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, but at the time I got to join the Andela Learning Community, of which was more or less like a boot camp.</p>
+<p id="s2543"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2543s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:23 on YouTube (opens in a new tab)">42:23</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2543-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2543s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:23 on YouTube (opens in a new tab)">42:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>To teach you, uh, software engineering and to impact with practical skills. And so for majority of that time, that&#x27;s what I was doing. Yeah. Uh, on top of that, maybe other short courses like Cisco CCNA classes.</p>
+<p id="s2562"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2562s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:42 on YouTube (opens in a new tab)">42:42</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2562-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2562s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:42 on YouTube (opens in a new tab)">42:42</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, I took some classes by ABM on cybersecurity and, uh, networking.</p>
+<p id="s2570"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2570s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:50 on YouTube (opens in a new tab)">42:50</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2570-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2570s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 42:50 on YouTube (opens in a new tab)">42:50</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And a couple of other short courses. At the time also, Huawei were coming into the market and they were targeting university students to do their courses. So I did a couple of those classes as well.</p>
+<p id="s2583"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:03 on YouTube (opens in a new tab)">43:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2583-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:03 on YouTube (opens in a new tab)">43:03</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s2583-3"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2583s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:03 on YouTube (opens in a new tab)">43:03</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Oh, you did a Huawei course?</p>
+<p id="s2585"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2585s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:05 on YouTube (opens in a new tab)">43:05</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+<p id="s2585-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2585s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:05 on YouTube (opens in a new tab)">43:05</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So was it like a workshop or what were they looking at? That is when they were educated- that is when they were educating you guys for their courses.</p>
+<p id="s2594"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2594s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:14 on YouTube (opens in a new tab)">43:14</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So, um, it&#x27;s basically The course is a networking course.</p>
+<p id="s2599"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2599s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:19 on YouTube (opens in a new tab)">43:19</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2600"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2600s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:20 on YouTube (opens in a new tab)">43:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So they teach you about the Huawei networking devices, so the Huawei routers, the switches, the firewalls, so the entire IT infrastructure built by Huawei. So that&#x27;s what they were teaching you, and I didn&#x27;t get to go to advanced classes for it because the networking bit of it didn&#x27;t really fascinate me. fascinate me as much. Yes.</p>
+<p id="s2625"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2625s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:45 on YouTube (opens in a new tab)">43:45</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So the, uh, after that is, uh, going through the course and finishing, uh, did Huawei give those who were able to finish any employment, or what was their end goal?</p>
+<p id="s2637"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2637s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 43:57 on YouTube (opens in a new tab)">43:57</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, actually, um, a couple of classmates of mine, uh, really benefited from the program.</p>
+<p id="s2644"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2644s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:04 on YouTube (opens in a new tab)">44:04</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2644-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2644s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:04 on YouTube (opens in a new tab)">44:04</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>um, I believe one of them, uh, works at Oracle.</p>
+<p id="s2649"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2649s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:09 on YouTube (opens in a new tab)">44:09</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2651"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2651s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:11 on YouTube (opens in a new tab)">44:11</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yes.</p>
+<p id="s2651-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2651s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:11 on YouTube (opens in a new tab)">44:11</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Ah, nice.</p>
+<p id="s2652"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2652s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:12 on YouTube (opens in a new tab)">44:12</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, another one I think works at KCB. Yeah, but there are a couple of guys who actually really benefited from the program. They got employment opportunities through that.</p>
+<p id="s2662"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2662s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:22 on YouTube (opens in a new tab)">44:22</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah,</p>
+<p id="s2663"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2663s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:23 on YouTube (opens in a new tab)">44:23</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>and they advanced in that, uh, line of work.</p>
+<p id="s2665"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2665s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:25 on YouTube (opens in a new tab)">44:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Interesting. Do you regret, uh, missing, like, you know, that kind of a moment, not finishing the, the course? Or maybe did you have different, uh, goals?</p>
+<p id="s2673"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2673s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:33 on YouTube (opens in a new tab)">44:33</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Not really, because Personally, I feel like it&#x27;s more- it&#x27;s the most back office element of software engineering because now you&#x27;re dealing with actual cables, you&#x27;re dealing with routers, you&#x27;re dealing with hubs, you&#x27;re dealing with switches, you&#x27;re configuring. You know the IT guy in the office? You&#x27;re the IT guy.</p>
+<p id="s2698"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2698s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 44:58 on YouTube (opens in a new tab)">44:58</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Or the one who does the wires.</p>
+<p id="s2700"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2700s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:00 on YouTube (opens in a new tab)">45:00</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes. And for me, I didn&#x27;t really fathom that in my future.</p>
+<p id="s2707"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2707s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:07 on YouTube (opens in a new tab)">45:07</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2708"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2708s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:08 on YouTube (opens in a new tab)">45:08</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because I&#x27;m still more of a person who likes to get at the intersection between business and software.</p>
+<p id="s2718"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2718s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:18 on YouTube (opens in a new tab)">45:18</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>And software.</p>
+<p id="s2719"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2719s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:19 on YouTube (opens in a new tab)">45:19</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And this one felt too, too much in the background to ever interact with the business. Yes.</p>
+<p id="s2725"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2725s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:25 on YouTube (opens in a new tab)">45:25</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Did you have a- did you start a startup because, um, Most engineers are like, I want to start a startup in campus and drop out. Did you ever think of building a startup?</p>
+<p id="s2734"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2734s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:34 on YouTube (opens in a new tab)">45:34</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I actually did start a startup. And, um, so it started off with the Hult program. There&#x27;s a program called the Hult Prize,</p>
+<p id="s2744"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2744s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:44 on YouTube (opens in a new tab)">45:44</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s2744-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2744s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 45:44 on YouTube (opens in a new tab)">45:44</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>of which you pitch an idea or a product that impacts the world, and you&#x27;re able to go up in ranks. So there&#x27;s a, there&#x27;s a campus, um, competition, there&#x27;s a national competition, there&#x27;s a continental competition, and there&#x27;s a global competition. And so I started off from that program in campus, but I now advanced this, uh, program now to get into an incubator.</p>
+<p id="s2780"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2780s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 46:20 on YouTube (opens in a new tab)">46:20</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+<p id="s2780-2"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2780s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 46:20 on YouTube (opens in a new tab)">46:20</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>And I got into the Chandaria Incubator at KU, at Kenyatta University. So at Kenyatta University, we have, uh, a business and incubation center,</p>
+<p id="s2794"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2794s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 46:34 on YouTube (opens in a new tab)">46:34</a> <span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>yeah,</p>
+<p id="s2795"><a class="wt-at" href="https://www.youtube.com/watch?v=JA3rVDC6hco&amp;t=2795s" target="_blank" rel="noopener noreferrer" data-pagefind-ignore aria-label="Play from 46:35 on YouTube (opens in a new tab)">46:35</a> <span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>uh, sponsored by Chandaria, of which, uh, they take in young startups and provide them with office space, with resources, with a network. to be able to grow their business and make something out of it. Yeah. And so me and a friend of mine, we, through the HALT program and now into Chandaria, we got to build a sort of big data analytics product of which would be able to use big data analytics to influence business decisions. And we&#x27;re able to really, uh, scale that up. We did a lot of market research. I remember we have some photos just going to different shops, uh, asking different questions like how</p>
+</div>
+</section>
+<h2>More from this hub</h2>
+<ul class="hub-links hub-col">
+<li><a href="gpdraltogi4.html">Building in the hardest part of tech in Africa</a></li>
+<li><a href="f9ybufk2vem.html">Why this Kenyan is building Robots</a></li>
+<li><a href="3x59yzyffhc.html">The Silent Electric Buses Takeover: Basigo</a></li>
+<li><a href="omh8be96wcc.html">This Company Is Replacing Petrol Stations in Kenya</a></li>
+<li><a href="gcpvmbybe8u.html">Inside The Company eletrifying Kenya Transport</a></li>
+<li><a href="eti8ggxux8c.html">Why African Writers Were Never Paid: Until This App</a></li>
+<li><a href="xxzjxtztdck.html">Buenos Aires – The Paris of South America(Devconnect)</a></li>
+<li><a href="wb7mmmgis8s.html">The Remarkable Journey of Munene Mathendu in the Crypto World with Binance &amp; BitGet</a></li>
+<li><a href="4gy9jos65mq.html">Why This Startup Lost $1.5 Million in 2022</a></li>
+<li><a href="c6itojqricq.html">How To Get a Job in Major Fintech Companies: Yellow Card Regional Manager</a></li>
+<li><a href="o4zzwocqemm.html">BUILDING A CRYPTO STARTUP</a></li>
+<li><a href="wrhpjzz9nlg.html">Mwenda Thuranira; Kenya Real Estate Millionnaire</a></li>
+<li><a href="nilbnc45qok.html">10 yrs after his studies in UK he is Tokenizing Real Estate In Kenya.</a></li>
+<li><a href="qaqchvq4ocg.html">FROM LAW TO TECH INNOVATION</a></li>
+<li><a href="w0og8raqype.html">KICK-STARTING TECH CAREERS-AN EVENT BY SHE CODE NAIROBI RECAP.</a></li>
+<li><a href="b1ipvgbj20e.html">GAMBLING TO GADGETS; BUILDING A LAPTOP RETAIL BUSINESS IN NAIROBI.</a></li>
+<li><a href="msbpeyz7yii.html">BEANS TO BYTES; A NIGERIAN AGRITECH STARTUP.</a></li>
+<li><a href="xj9qx3emgeg.html">GROWING IN A TECH COMMUNITY; THE STORY OF ALT SCHOOL AFRICA COMMUNITY MANAGER.</a></li>
+<li><a href="mnozuilomqu.html">SARUNI MAINA; FROM A TECH BLOGGER TO AN ASSOCIATE VP AT FLUTTERWAVE</a></li>
+<li><a href="24onx8xjfjs.html">Why I left medicine for crypto</a></li>
+<li><a href="3ogxum8d70i.html">Tedd Josiah: The Kenyan Music Legend Dominating the Leather Scene!</a></li>
+<li><a href="w9eopfki6ii.html">JANET MBUGUA SHARES JOURNEY SINCE LEAVING TV AND WRITING HER FIRST BOOK; MY FIRST TIME</a></li>
+<li><a href="s67jlmxfesw.html">TRIUMPH AND TRIAL: The Cyber Security Expert Conquering the African Tech Scene!</a></li>
+<li><a href="fswwpxkrnjk.html">One on one with Janet Mbugua #hustleyangu</a></li>
+<li><a href="878huzry1i0.html">ART MEETS TECH IN KENYA: THE STORY OF MBOGI YA NFTS</a></li>
+<li><a href="qhgwbxsdxjw.html">INSIDE THE TECH COMPANY MAKING DATA CABLES: Making data cables in a company based in Kirinyaga</a></li>
+<li><a href="9pwzx0ssuei.html">THE STORY OF SHANGA TATU; THE MOMBASA DJ WHO PERFORMED AT OKTOBERFEST.(Getting a job on Oktabafest).</a></li>
+<li><a href="oohxzktrzzg.html">VIBOKOS; KENYA TECH TITANS UNITE; THE WEB3 REVOLUTION (What is Web3)</a></li>
+<li><a href="ulioa00zonm.html">HOW EXPERIENCE FROM A FAILED CRYPTO START-UP LANDED GEORGE MWAKISHA A JOB IN BINANCE</a></li>
+<li><a href="jyma36njvok.html">STARTING A DENTAL CLINIC DURING THE BEGINING OF COVID WAS MENTALLY CHALLENGING-DR BRANICE</a></li>
+<li><a href="xlfvevklfu0.html">A ZETECH UNI STUDENT WHO HAS CREATED A NAME FOR HIMSELF IN NAIROBI LARGE SCALE PRINTING HOTSPOT.</a></li>
+<li><a href="vmbnposma6g.html">HOW A YOUNG INTERIOR DESIGN STUDENT BUILT A BUSINESS OUT OF HIS PASSION IN PHOTOGRAPHY.</a></li>
+<li><a href="cwjg5puscfc.html">ONE ON ONE WITH AZZIAD NASENYA MANAGER, TALKS ABOUT HOW THEY MANAGER ALL HER SOCIAL MEDIA ACCOUNTS.</a></li>
+<li><a href="zfrdwsrtot0.html">ONE ON ONE WITH A SEASONED MAKE UP ARTIST WHO HAS BEEN IN THE INDUSTRY FOR A DECADE.#HUSTLEYANGU</a></li>
+<li><a href="nmqtkopmpe0.html">HUSTLE YANGU featuring CRYPTO HUB KE founder FAIZAH Naserian</a></li>
+<li><a href="a666vt1gm4o.html">Hustle Yangu featuring Vichabs; Lachbags owner. Started making Luxurious bags after loosing his job.</a></li>
+<li><a href="diwugapbqqm.html">HUSTLE YANGU FEATURING COLLINS OCHIENG;A JUAKALI ARTIST MAKING METALLIC SCULPTURES.</a></li>
+<li><a href="aexgkt6zbym.html">On the next episode we will be featuring a Juakali Artist. Dropping at 1800hrs #hustletangu</a></li>
+<li><a href="zxlunc7bpw0.html">HUSTLE YANGU featuring JULIA MAJALE-TUKO MANAGING DIRECTOR</a></li>
+<li><a href="lvzkxqsjuza.html">HUSTLE YANGU featuring MUMO PHOTOGRAPHY.</a></li>
+<li><a href="hxneujfamt4.html">HUSTLE YANGU featuring SIRNARE, Director SIRNARE ANIMATION STUDIOS</a></li>
+<li><a href="jdcweqeoubc.html">HUSTLE YANGU featuring JUICY TREATS OWNER</a></li>
+<li><a href="fxghtyvdu9q.html">Hustle Yangu featuring Mwende Frey owner of Man&#x27;s Chamber barbershop and SPA.</a></li>
+<li><a href="gekx0cgio30.html">HUSTLE YANGU featuring YVONNE KAGONDU founder KENYA BLOCKCHAIN LADIES DAO.</a></li>
+<li><a href="arqvarqytps.html">Hustle Yangu featuring Co-founder of HISA APP; Challenges buying stock motivated us to build HISA.</a></li>
+<li><a href="wophndvr22y.html">HUSTLE YANGU featuring Wanjiku Miringu; From a SOCIAL MEDIA MANAGER to a CAR DEALER</a></li>
+<li><a href="luhbko18k4a.html">Hustle Yangu featuring the CEO of 254 Brewing: The Craft of making beer.</a></li>
+<li><a href="7fxqk7ctogo.html">HUSTLE YANGU featuring AZZIAD NASENYA; Azziad Nasenya lands a state job.</a></li>
+<li><a href="ebw7ywk0rym.html">HUSTLE YANGU featuring NICK MUTHUMBI;How young people are remotely working while making millions.</a></li>
+<li><a href="qszzoqreggq.html">HUSTLE YANGU featuring BETWEEN TWO BUNS;How a local restaurant has created a burger culture.</a></li>
+<li><a href="m3qtbhepf5y.html">HUSTLE YANGU featuring METAMETA CLUB;A Kenyan holds the first Metaverse summit in Africa.</a></li>
+<li><a href="ndlxeelhp3c.html">HUSTLE YANGU featuring JANET MACHUKA; How startups can use Digital Marketing to grow their brands.</a></li>
+<li><a href="ed0khqyuxgm.html">HUSTLE YANGU featuring CEO MORINGA SCHOOL How to build a career in the Tech industry.</a></li>
+<li><a href="a4zarnknsrq.html">HUSTLE YANGU featuring CLYDE RAY DESIGNS;From Gikomba to Dressing The Cast of Selina-Maisha Magic.</a></li>
+<li><a href="dv55thahzdc.html">HUSTLE YANGU featuring LETS DISCOVER TRAVEL;How to make money in the Travel and Tour Industry.</a></li>
+<li><a href="yxhihhsaqbs.html">HUSTLE YANGU featuring KIMANZI: How to make money as a social media influencer.</a></li>
+<li><a href="4thn5252yva.html">HUSTLE YANGU featuring BWIBO RESTAURANT; What it takes to build a restaurant in Westlands.</a></li>
+<li><a href="2evcg1wkrrs.html">HUSTLE YANGU featuring CEO ABOJANI INVESTMENT: A financial advisory firm.</a></li>
+<li><a href="3izejo5xlnq.html">HUSTLE YANGU featuring DJ YOBBY; Working in Nairobi night clubs.</a></li>
+<li><a href="fhqpprxjwfa.html">HUSTLE YANGU featuring TAM TAM SEA  FOOD; How I sell fresh seafood in Nairobi from Mombasa.</a></li>
+<li><a href="4qz5igho5bu.html">HUSTLE YANGU featuring  EUGENE MBUGUA CEO D&amp;R STUDIOS; My first TV show on K24.</a></li>
+<li><a href="susmmnzk8iu.html">HUSTLE YANGU featuring MOH WINGZ RESTAURANT; Competing with KFC and Chicken Inn for Kenyan Market.</a></li>
+<li><a href="jxvufanopic.html">HUSTLE YANGU featuring BITLIPA CO-FOUNDER; A Bitcoin company in Kenya.</a></li>
+<li><a href="14ouv2qyfay.html">HUSTLE YANGU featuring LIQUID DELIVERY; How a local strategically going toe on toe with Glovo</a></li>
+<li><a href="byoeqsbwcdq.html">HUSTLE YANGU featuring HANNAH THEE BAKER; How I built a Banana Bread Business.</a></li>
+<li><a href="do2ppqapgae.html">HUSTLE YANGU featuring BIG FISH RESTAURANT; Selling Fresh Fish From Kisumu.</a></li>
+<li><a href="bv8y0bxksga.html">The Bitcoin Debate</a></li>
+<li><a href="sh9aw6ow0ps.html">The Kenyan Metaverse Summit 2022 - 3rd session</a></li>
+<li><a href="twmktltxfcs.html">The Kenyan Metaverse Summit 2022 - 2nd Session</a></li>
+<li><a href="p8oksjdzw6g.html">The Kenyan Metaverse Summit 2022 - 1st Session</a></li>
+</ul>
+<p class="hub-note">Something wrong, or a video you want off this page? Write to <a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a> and it is fixed or taken down within 48 hours.</p>
+</article>
+<script>(function(){document.querySelectorAll('button.hub-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);f.title=b.getAttribute('data-t');f.className='hub-frame';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus();});});})();</script>
+<div class="wrap wtm-share"></div>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../../where-to-start.html">Watch first</a></li>
+                    <li><a href="../../portfolio.html">Watch</a></li>
+                    <li><a href="../../learn.html">Learn</a></li>
+                    <li><a href="../../fascism.html">Fascism</a></li>
+                    <li><a href="../../clips.html">Clips</a></li>
+                    <li><a href="../../library.html">The library</a></li>
+                    <li><a href="../../places.html">Where we filmed</a></li>
+                    <li><a href="../../guests.html">Who is on the tape</a></li>
+                    <li><a href="../../hubs/">Hubs</a></li>
+                    <li><a href="../../dispatches.html">Updates</a></li>
+                    <li><a href="../../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../../start.html">About</a></li>
+                    <li><a href="../../about.html">Mission</a></li>
+                    <li><a href="../../history.html">How this started</a></li>
+                    <li><a href="../../people.html">Correspondents</a></li>
+                    <li><a href="../../team.html">The editor roster</a></li>
+                    <li><a href="../../books.html">Books from the community</a></li>
+                    <li><a href="../../state.html">State of the network</a></li>
+                    <li><a href="../../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../../ledger.html">What we have not published</a></li>
+                    <li><a href="../../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../../supporter.html">Support</a></li>
+                    <li><a href="../../work-with-us.html">Work with us</a></li>
+                    <li><a href="../../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../../onequestion.html">One Question</a></li>
+                    <li><a href="../../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../../wtm-player.js" defer></script>
+<script src="../../wtm-core.js" defer></script>
+</body>
+</html>

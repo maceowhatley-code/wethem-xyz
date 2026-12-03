@@ -1,0 +1,787 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Qai of Qai City Talks talks with Maceo about journalism, self-love and staying consistent, at the Cloudy Donut Co.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../wtm-v2.css">
+    <link rel="stylesheet" href="../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia">
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="Cloudy Donut Co. and 7 Streams: Qai City Talks | Philly">
+    <meta property="og:description" content="Qai of Qai City Talks talks with Maceo about journalism, self-love and staying consistent, at the Cloudy Donut Co.">
+    <meta property="og:image" content="https://wethem.xyz/og/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.jpg?v=378bf494db">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Qai City Talks on Cloudy Donut Co. and 7 Streams">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.jpg?v=378bf494db">
+    <meta property="og:url" content="https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia">
+    <title>Cloudy Donut Co. and 7 Streams: Qai City Talks | Philly &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia#video",
+  "name": "Cloudy Donut Co. and 7 Streams: Qai City Talks | Philly",
+  "description": "Qai of Qai City Talks talks with Maceo about journalism, self-love and staying consistent, at the Cloudy Donut Co. and 7 Streams pop-up at American Grammar in Philadelphia. Qai says she has a great relationship with Cloudy Donut Co. She says she helped its founders, Derrick Faulcon and Zewiditu Jewel, find a space for their second pop-up in Philadelphia this year. She wanted it to be Black-owned, she says, and a friend pointed her to a coffee spot run by a husband and wife. She says she has been a journalist for ten years and has hosted Qai City Talks for one. As a nosy kid she interviewed her grandparents. Her mother told her self-love is the best love. The work, she says, is simple: \"you gotta help people share their stories.\" If you could ask people around the world one question, what would you ask them? Qai's is \"How are you inspiring other people?\" Answer it in the comments. Visit Cloudy Donut Co.: 209 Mott Street, New York, NY 10012. Hours as posted at cloudydonut.com/order-online-locations on Sunday 8 November 2026: Friday, Saturday and Sunday, 11 am to 6 pm. Event dates, when announced, are on the company's own page. Interview by Maceo. Filmed by Maceo at American Grammar, Philadelphia, Saturday 7 November 2026, during the 7 Streams event. Qai City Talks is on Instagram, TikTok and YouTube; Qai says where near the end of the video.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/wAuXxyqsJfk/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-11-08T09:35:20Z",
+  "embedUrl": "https://www.youtube.com/embed/wAuXxyqsJfk",
+  "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://wethem.xyz/#organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "duration": "PT8M29S",
+  "inLanguage": "en",
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "Meeting Qai, and why she came out",
+      "startOffset": 0,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=0",
+      "endOffset": 42
+    },
+    {
+      "@type": "Clip",
+      "name": "How she found the space for the pop-up",
+      "startOffset": 42,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=42",
+      "endOffset": 74
+    },
+    {
+      "@type": "Clip",
+      "name": "What Qai does: interviews and a year of Qai City Talks",
+      "startOffset": 74,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=74",
+      "endOffset": 126
+    },
+    {
+      "@type": "Clip",
+      "name": "How she got started: her grandparents and self-love",
+      "startOffset": 126,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=126",
+      "endOffset": 195
+    },
+    {
+      "@type": "Clip",
+      "name": "Why journalism matters",
+      "startOffset": 195,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=195",
+      "endOffset": 256
+    },
+    {
+      "@type": "Clip",
+      "name": "Favorite journalists and where Qai City goes next",
+      "startOffset": 256,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=256",
+      "endOffset": 329
+    },
+    {
+      "@type": "Clip",
+      "name": "The hardest part, and what consistency taught her",
+      "startOffset": 329,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=329",
+      "endOffset": 383
+    },
+    {
+      "@type": "Clip",
+      "name": "One question for the world",
+      "startOffset": 383,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=383",
+      "endOffset": 438
+    },
+    {
+      "@type": "Clip",
+      "name": "A message for Philadelphia and for kids under 12",
+      "startOffset": 438,
+      "url": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia?t=438",
+      "endOffset": 509
+    }
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Maceo",
+    "url": "https://wethem.xyz/people/maceo"
+  },
+  "actor": {
+    "@type": "Person",
+    "name": "Qai City Talks"
+  },
+  "transcript": "But yeah, it's nice to meet you. So I'm Maceo, and who are we here with? Qai City Talks Okay, what brings you out to the event? I'm sorry? What brings you out to the event? So as far as the event um, I have a great relationship with Cloudy Donuts.\nShout out to Derrick Faulcon and Zewiditu Jewel. Um, we're like family at this point, so to be able to help them find a space to have the second pop-up shop in Philly this year meant a lot. So I'm here for family and support and comfort. It feels great to be surrounded by so many of us.\nUm, it's like excellence, the beautifulness of it, the energy is great, and that's why I'm here today. And what had you tell him you should come through to this spot? Man, so I want to say shout out to my best friend Adriana as well because We had a couple, I had a couple places in mind.\nI wanted it to be Black-owned though. That's how they move anyway, like Black-owned um, you know, great, uh, energy and spirit toward it. So shout out to my best friend for saying, yo, listen, it's this crazy coffee spot in Fisherman's Wharf. And then I did my research on it.\nIt was Black-owned by a husband and wife, and I got on the phone with them, we talked and then it was just up from there. That's beautiful. That's beautiful. So tell us a little about yourself. What kind of stuff do you do? So I am what I like to say a journalist.\nOh yeah, we got it. So this is meta journalism. I like that. That's my thing. Yeah, yeah, yeah. So, um, I do, uh, interviews. I started off in, um, our Philadelphia staple called Reading Something on the Market. Really? Yeah. So I do interviews.\nI give people the opportunity to share their story and their purpose and what they do and how they're inspiring other people. Basically, that's it. And look how you started doing that. That's a beautiful thing to do. That's, I mean, that's kind of what I'm trying to do, right?\nYeah. Well, I've been doing journalism for 10 years. But as far as my Qai City Talk series, it's been one year, and basically I just needed something sweet short, straight to the point to build my community and a little bit entertaining. Ever since I started my first episode, it's been like crazy.\nThat's beautiful. So you've been a journalist for a decade, so how did you get started in journalism? You went to journalism school? Yeah, I went to school for, yes, journalism. And, uh Basically, when I was younger, I was nosy as hell. Oh yeah, everybody's nosy.\nI just love to ask questions. And my grandparents, I wrote like my first book was about them. So I would go interview family members and ask them questions about their life and how they met and like their romantic story, their love story. And that was really the beginning for me.\nSo, um, growing up, my mom would always say self-love is the best love. So I actually wanted to share that to me like a mantra to people. So, you know, pour into yourself. And it's not a selfish thing. It's like when you pour into yourself, the more you'll be able to give to other people that you love. So that's really how I'm moving in life.\nThat's remarkable. I love that. So you say, so you're a published author? I wouldn't say published author. So I never You said my first book. When I was younger. So it was like not published, published out there like a real deal book. When I was younger, yeah, I wrote a book about my grandparents.\nIt never got published or anything. I still have it. It's like old. It's like I was 12 years old. Yeah, yeah, yeah. That's cool. So you're a writer too? Yeah. And so do you write now at all? I journal, but I don't write like for people more for yourself.\nThat's cool. So what's been your favorite part of being a journalist? Like, why is that work important? Right. I'm building an international journalism cooperative. That's my goal. So I have a team in Nigeria some friends in Ethiopia and Kenya who go out and do some interviews sometimes.\nAnd we'd have people actually go out and do interviews in Uganda, in Nigeria, in Kenya, in India in Pakistan, outside the US. You know, and I'm trying to help people understand why I think that work is important. A lot of people are just like, why should you go out and do these interviews?\nSo I'm curious for you, like, why is journalism important? No, man, you gotta help people share their stories. Like, there's so much greatness in the world, there's so much that people have to offer, and most times people don't know what they're actually looking for.\nSometimes you got to give it to them, you got to give them the positive outlook, you got to give them a new way to look at life that'll probably help shape their whole mind frame and how they think about things and their perspective. So I think that that's Giving people different perspectives and different ways to look at things but something that can empower.\nThat's why I feel like journalism, just the media aspect is so important. Who's your favorite journalist outside of yourself? Outside of myself? Growing up, my favorites were like, I had multiple. Of course, Oprah Winfrey, stuff like that. Robin, uh, Robin Roberts. And then Um, even people like, like Cameron Simmons, like those are people that do great things in media and journalism that I kind of like looked up to and said that's something that I would like to aspire to be, you know, take pieces of what they do and incorporate it into my own lifestyle.\nAnd so what's your vision like 10 years from now? Where are you? Where are you on your way to right now? What are you in the making of? More travel, more travel, taking Qai City to different other cities because Qai City is not just Philly, it's Philly, New York, Chicago, DC.\nLondon, even all different types of places. So that's the, that's the next step for me travel and then taking that. And Qai City is a show you've been doing? Yeah. Okay, so talk to us about how that season's been going, how the work is going.\nSo you've been doing it for a year? Amazing, amazing, amazing. All that I was able to accomplish in one year is like people accomplish in like 5 to 10 years. And I don't say that in a boastful way it's just like I'm very grateful of how much I was able to do and how much support I was able to gain.\nLike The support and the love is everything to me, so it feels really good. What's been the hardest part? Dang, the hardest part? I don't really think it's no hard part. Like, I'm so optimistic, and people told me it's not really optimism, it's inner joy.\nAnd I really believe that. Like, I have so much joy inside that I don't really look at, like, it's just good. I take it day by day, and it's just been awesome. That's it. I have no difficult things to say. I hear that.\nI hear that. What's been the biggest learning for you this season? The biggest evolution for you? You're not challenged by growth. It's just what's there for you. Consistency. I think that's the main thing. Like people say, stay consistent, things change. You might hear it like, yeah, yeah, everybody say that. But no, it's like the real thing.\nLike you stay consistent, things will change and work out for the greater good of you. And then it'll be like a domino effect. Once one thing happens, a lot of other things will lead up to that. So it's just about being consistent and being prepared for your life to change.\nAnd so we do this thing, we ask people if you could ask people around the world one question, what would you ask them?\nHow are you inspiring other people? How are you using your purpose to inspire other people to be themselves to continue to love themselves and other people, and just build and add greatness to the world? Because we're all created to do great things. So how are you using your purpose to inspire others?\nAnd what's your answer in your own perspective? Man, I'm using my idea of self-love and how I pour into myself to learn and grow and pour into other people to just simply inspire them. Whatever, whatever you want your success or your life to look like for you I'm in support of that thing.\nAs long as you're using that to build up and help other people, I'm all for it. That's how I'm living my truth.\nWell, I appreciate that. You have a message for the city? Let's continue and keep showing up for each other. Let's continue to, to keep showing love, and let's just welcome people into our city and show us, and show them the greatness that we have, because we have so much culture, so much style, so much grace here, and people love Philly all over the world.\nSo we're doing great. Let's continue to keep doing great. And it's just up from here. For people under the age of 12? Y'all have so much time. Shout out to my teammate. Y'all got so much time. Um, y'all have so much to look forward to.\nLife is just beginning for y'all. Stay, uh, stay willing to learn. Stay willing to grow. Listen, right? Listen more than you speak because there's so much to learn. And, and God got y'all. Continue to walk in what your true purpose is and everything is out for y'all to grab.\nSo the world is yours. Thank you. And where can we find you? Qai City on Instagram. So that's Q-A-I-C-I-T-Y, Qai City. And that's where you can find me at, on TikTok as well. Your YouTube? YouTube, yes. Everywhere. Yeah, I appreciate you.",
+  "contentLocation": {
+    "@type": "Place",
+    "name": "Philadelphia",
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "url": "https://wethem.xyz/places#philadelphia"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Philadelphia",
+    "url": "https://wethem.xyz/portfolio#p-philadelphia"
+  },
+  "dateModified": "2026-12-03"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wethem.xyz"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://wethem.xyz/portfolio"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Philadelphia",
+      "item": "https://wethem.xyz/portfolio#p-philadelphia"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Qai City Talks on Cloudy Donut Co. and 7 Streams",
+      "item": "https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia"
+    }
+  ]
+}
+    </script>
+</head>
+<body class="orange o4 o5 o6 s1 s2 s3 s4 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../index.html" class="brand">
+            <picture><source srcset="../wtm-mark-64.webp 1x, ../wtm-mark-128.webp 2x" type="image/webp"><img src="../wtm-mark-64.png" srcset="../wtm-mark-64.png 1x, ../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../portfolio.html" aria-current="true" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+
+<article class="wrap wt-piece" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], vid[data-pf-vid], k[data-pf-k], place[data-pf-place], who[data-pf-who]" data-pagefind-filter="kind[data-pf-kind], place[data-pf-place], country[data-pf-country], project[data-pf-project], series[data-pf-series]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="watch" data-pf-date="2026-11-08" data-pf-vid="wAuXxyqsJfk" data-pf-k="{&quot;h&quot;:360,&quot;l&quot;:&quot;8:29&quot;,&quot;s&quot;:1,&quot;w&quot;:640}" data-pf-place="Philadelphia" data-pf-country="United States" data-pf-project="Philadelphia" data-pf-who="Maceo" data-pf-series="7 streams">
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+        <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../portfolio.html">Projects</a></li>
+            <li><a href="../portfolio.html#p-philadelphia">Philadelphia</a></li>
+            <li aria-current="page">Qai City Talks on Cloudy Donut Co. and 7 Streams</li>
+        </ol>
+    </nav>
+
+    <h1 class="wt-title">Qai City Talks on Cloudy Donut Co. and 7 Streams</h1>
+
+    <p class="wt-byline"><strong>Qai City Talks</strong>, Reported by <strong><a href="../people/maceo.html">Maceo</a></strong>, Philadelphia, 8 min</p>
+    <p class="wt-note wt-ask-fix" data-pagefind-ignore>In this video? <a href="../privacy.html#in-a-video" data-fix-open="takedown">Ask for a change or have it taken down.</a></p>
+
+    <div class="wt-cols">
+    <div class="wt-maincol">
+    <div class="wt-frame">
+        <lite-yt videoid="wAuXxyqsJfk" live postersrcset="../stills/wAuXxyqsJfk-320.jpg 320w, ../stills/wAuXxyqsJfk-480.jpg 480w, ../stills/wAuXxyqsJfk-640.jpg 640w"><iframe src="https://www.youtube-nocookie.com/embed/wAuXxyqsJfk?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Qai City Talks on Cloudy Donut Co. and 7 Streams, We Them Media" width="760" height="428" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></lite-yt>
+    </div>
+    <p class="wt-news" data-pagefind-ignore><span class="wt-news-lead">Keep up with new releases.</span> <a class="btn btn-coral wt-news-btn" href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">Get the newsletter, once a week</a></p>
+    <p class="wt-note wt-cite">To quote this piece: Qai City Talks, &ldquo;Qai City Talks on Cloudy Donut Co. and 7 Streams,&rdquo; We Them Media, https://wethem.xyz/watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia. Each transcript line links to its second.</p>
+
+    <div class="wt-prose">
+            <p>Qai of Qai City Talks talks with Maceo about journalism, self-love and staying consistent, at the Cloudy Donut Co. and 7 Streams pop-up at American Grammar in Philadelphia.</p>
+            <p>Qai says she has a great relationship with Cloudy Donut Co. She says she helped its founders, Derrick Faulcon and Zewiditu Jewel, find a space for their second pop-up in Philadelphia this year. She wanted it to be Black-owned, she says, and a friend pointed her to a coffee spot run by a husband and wife.</p>
+            <p>She says she has been a journalist for ten years and has hosted Qai City Talks for one. As a nosy kid she interviewed her grandparents. Her mother told her self-love is the best love. The work, she says, is simple: &ldquo;you gotta help people share their stories.&rdquo;</p>
+            <p>If you could ask people around the world one question, what would you ask them? Qai&rsquo;s is &ldquo;How are you inspiring other people?&rdquo; Answer it in the comments.</p>
+            <p>Visit Cloudy Donut Co.: 209 Mott Street, New York, NY 10012. Hours as posted at cloudydonut.com/order-online-locations on Sunday 8 November 2026: Friday, Saturday and Sunday, 11 am to 6 pm. Event dates, when announced, are on the company&rsquo;s own page.</p>
+            <p>Interview by Maceo. Filmed by Maceo at American Grammar, Philadelphia, Saturday 7 November 2026, during the 7 Streams event.
+Qai City Talks is on Instagram, TikTok and YouTube; Qai says where near the end of the video.</p>
+            
+    </div>
+    <p class="wt-back" data-pagefind-ignore><a href="../supporter.html?s=watch-support">Become a supporter</a></p>
+    </div>
+    <aside class="wt-rail" aria-label="More on this piece" data-pagefind-ignore="all">
+        <p class="wt-rail-head">More from here</p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same place:</span> <a href="../places.html#philadelphia">Everything filmed in Philadelphia</a></p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same hub:</span> <a href="../hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a></p>
+        <p class="wt-rail-head">More like this</p>
+        <a class="wt-rail-card" href="cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/sCnnHNsW-HI-640.jpg" srcset="../stills/sCnnHNsW-HI-320.jpg 320w, ../stills/sCnnHNsW-HI-480.jpg 480w, ../stills/sCnnHNsW-HI-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>44:28</span></span><span>Cloudy Donut Co. pop-up and 7 Streams activation: the panel</span></a>
+        <a class="wt-rail-card" href="alyssa-vasquez-on-supporting-black-and-brown-owned-spaces-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/P9Gz3dOvOR8-640.jpg" srcset="../stills/P9Gz3dOvOR8-320.jpg 320w, ../stills/P9Gz3dOvOR8-480.jpg 480w, ../stills/P9Gz3dOvOR8-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>3:33</span></span><span>Alyssa Vásquez on supporting Black and Brown-owned spaces</span></a>
+        <a class="wt-rail-card" href="olive-on-analog-lovers-club-and-vinyl-meetups-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/Yl4ktss1UV8-640.jpg" srcset="../stills/Yl4ktss1UV8-320.jpg 320w, ../stills/Yl4ktss1UV8-480.jpg 480w, ../stills/Yl4ktss1UV8-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>5:08</span></span><span>Olive on Analog Lovers Club and vinyl meetups</span></a>
+        <a class="wt-rail-card" href="i-learned-to-surrender-to-life-bashir-germantown-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/YMW6MtMeOL4-640.jpg" srcset="../stills/YMW6MtMeOL4-320.jpg 320w, ../stills/YMW6MtMeOL4-480.jpg 480w, ../stills/YMW6MtMeOL4-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>3:12</span></span><span>I learned to surrender to life: Bashir.</span></a>
+    </aside>
+    </div>
+</article>
+
+    <section class="wrap wt-transcript">
+        <h2>What is in it?</h2>
+        <p class="wt-note">Jump straight to a moment.</p>
+        <ul class="wt-body" data-pagefind-body>
+                <li class="wt-line" id="c0"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=0s" target="_blank" rel="noopener" data-pagefind-ignore>0:00</a><span class="wt-s">Meeting Qai, and why she came out</span></li>
+                <li class="wt-line" id="c42"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=42s" target="_blank" rel="noopener" data-pagefind-ignore>0:42</a><span class="wt-s">How she found the space for the pop-up</span></li>
+                <li class="wt-line" id="c74"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=74s" target="_blank" rel="noopener" data-pagefind-ignore>1:14</a><span class="wt-s">What Qai does: interviews and a year of Qai City Talks</span></li>
+                <li class="wt-line" id="c126"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=126s" target="_blank" rel="noopener" data-pagefind-ignore>2:06</a><span class="wt-s">How she got started: her grandparents and self-love</span></li>
+                <li class="wt-line" id="c195"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=195s" target="_blank" rel="noopener" data-pagefind-ignore>3:15</a><span class="wt-s">Why journalism matters</span></li>
+                <li class="wt-line" id="c256"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=256s" target="_blank" rel="noopener" data-pagefind-ignore>4:16</a><span class="wt-s">Favorite journalists and where Qai City goes next</span></li>
+                <li class="wt-line" id="c329"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=329s" target="_blank" rel="noopener" data-pagefind-ignore>5:29</a><span class="wt-s">The hardest part, and what consistency taught her</span></li>
+                <li class="wt-line" id="c383"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=383s" target="_blank" rel="noopener" data-pagefind-ignore>6:23</a><span class="wt-s">One question for the world</span></li>
+                <li class="wt-line" id="c438"><a class="wt-t" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=438s" target="_blank" rel="noopener" data-pagefind-ignore>7:18</a><span class="wt-s">A message for Philadelphia and for kids under 12</span></li>
+        </ul>
+    </section>
+
+    <section class="wrap wt-transcript" id="transcript" aria-labelledby="tx-h">
+        <h2 id="tx-h">Transcript</h2>
+        <p class="wt-note wt-skip"><a href="#after-transcript">Skip the transcript &darr;</a></p>
+        <p class="wt-note wt-fix-hint" data-pagefind-ignore>Spotted a wrong word? Tap its timestamp, then <a href="../privacy.html#in-a-video" data-fix-open="transcript">tell us</a>.</p>
+        <p class="wt-note">Who speaks, by their own introduction on the tape: <a href="../guests.html#g-maceo">Maceo</a> at <a class="wt-at" data-seek="0" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=0s" target="_blank" rel="noopener" data-pagefind-ignore>0:00</a>. Transcribed from the original audio and corrected for names. <a href="../search.html">Search every transcript</a></p>
+        <p class="wt-note">These are the speaker&rsquo;s own words. We have not checked their claims.</p>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=0s" target="_blank" rel="noopener" aria-label="Play from 0:00" data-pagefind-ignore>0:00</a>But yeah, it&rsquo;s nice to meet you. So I&rsquo;m Maceo, and who are we here with? Qai City Talks Okay, what brings you out to the event? I&rsquo;m sorry? What brings you out to the event? So as far as the event um, I have a great relationship with Cloudy Donuts.</p>
+            <p id="s14"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=14s" target="_blank" rel="noopener" aria-label="Play from 0:14" data-pagefind-ignore>0:14</a>Shout out to Derrick Faulcon and Zewiditu Jewel. Um, we&rsquo;re like family at this point, so to be able to help them find a space to have the second pop-up shop in Philly this year meant a lot. So I&rsquo;m here for family and support and comfort. It feels great to be surrounded by so many of us.</p>
+            <p id="s32"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=32s" target="_blank" rel="noopener" aria-label="Play from 0:32" data-pagefind-ignore>0:32</a>Um, it&rsquo;s like excellence, the beautifulness of it, the energy is great, and that&rsquo;s why I&rsquo;m here today. And what had you tell him you should come through to this spot? Man, so I want to say shout out to my best friend Adriana as well because We had a couple, I had a couple places in mind.</p>
+        </div>
+        <details class="wt-fold" open>
+        <summary class="wt-fold-open">Read the full transcript &#9656;</summary>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s49"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=49s" target="_blank" rel="noopener" aria-label="Play from 0:49" data-pagefind-ignore>0:49</a>I wanted it to be Black-owned though. That&rsquo;s how they move anyway, like Black-owned um, you know, great, uh, energy and spirit toward it. So shout out to my best friend for saying, yo, listen, it&rsquo;s this crazy coffee spot in Fisherman&rsquo;s Wharf. And then I did my research on it.</p>
+            <p id="s64"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=64s" target="_blank" rel="noopener" aria-label="Play from 1:04" data-pagefind-ignore>1:04</a>It was Black-owned by a husband and wife, and I got on the phone with them, we talked and then it was just up from there. That&rsquo;s beautiful. That&rsquo;s beautiful. So tell us a little about yourself. What kind of stuff do you do? So I am what I like to say a journalist.</p>
+            <p id="s77"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=77s" target="_blank" rel="noopener" aria-label="Play from 1:17" data-pagefind-ignore>1:17</a>Oh yeah, we got it. So this is meta journalism. I like that. That&rsquo;s my thing. Yeah, yeah, yeah. So, um, I do, uh, interviews. I started off in, um, our Philadelphia staple called Reading Something on the Market. Really? Yeah. So I do interviews.</p>
+            <p id="s90"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=90s" target="_blank" rel="noopener" aria-label="Play from 1:30" data-pagefind-ignore>1:30</a>I give people the opportunity to share their story and their purpose and what they do and how they&rsquo;re inspiring other people. Basically, that&rsquo;s it. And look how you started doing that. That&rsquo;s a beautiful thing to do. That&rsquo;s, I mean, that&rsquo;s kind of what I&rsquo;m trying to do, right?</p>
+            <p id="s102"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=102s" target="_blank" rel="noopener" aria-label="Play from 1:42" data-pagefind-ignore>1:42</a>Yeah. Well, I&rsquo;ve been doing journalism for 10 years. But as far as my Qai City Talk series, it&rsquo;s been one year, and basically I just needed something sweet short, straight to the point to build my community and a little bit entertaining. Ever since I started my first episode, it&rsquo;s been like crazy.</p>
+            <p id="s121"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=121s" target="_blank" rel="noopener" aria-label="Play from 2:01" data-pagefind-ignore>2:01</a>That&rsquo;s beautiful. So you&rsquo;ve been a journalist for a decade, so how did you get started in journalism? You went to journalism school? Yeah, I went to school for, yes, journalism. And, uh Basically, when I was younger, I was nosy as hell. Oh yeah, everybody&rsquo;s nosy.</p>
+            <p id="s134"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=134s" target="_blank" rel="noopener" aria-label="Play from 2:14" data-pagefind-ignore>2:14</a>I just love to ask questions. And my grandparents, I wrote like my first book was about them. So I would go interview family members and ask them questions about their life and how they met and like their romantic story, their love story. And that was really the beginning for me.</p>
+            <p id="s148"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=148s" target="_blank" rel="noopener" aria-label="Play from 2:28" data-pagefind-ignore>2:28</a>So, um, growing up, my mom would always say self-love is the best love. So I actually wanted to share that to me like a mantra to people. So, you know, pour into yourself. And it&rsquo;s not a selfish thing. It&rsquo;s like when you pour into yourself, the more you&rsquo;ll be able to give to other people that you love. So that&rsquo;s really how I&rsquo;m moving in life.</p>
+            <p id="s166"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=166s" target="_blank" rel="noopener" aria-label="Play from 2:46" data-pagefind-ignore>2:46</a>That&rsquo;s remarkable. I love that. So you say, so you&rsquo;re a published author? I wouldn&rsquo;t say published author. So I never You said my first book. When I was younger. So it was like not published, published out there like a real deal book. When I was younger, yeah, I wrote a book about my grandparents.</p>
+            <p id="s181"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=181s" target="_blank" rel="noopener" aria-label="Play from 3:01" data-pagefind-ignore>3:01</a>It never got published or anything. I still have it. It&rsquo;s like old. It&rsquo;s like I was 12 years old. Yeah, yeah, yeah. That&rsquo;s cool. So you&rsquo;re a writer too? Yeah. And so do you write now at all? I journal, but I don&rsquo;t write like for people more for yourself.</p>
+            <p id="s196"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=196s" target="_blank" rel="noopener" aria-label="Play from 3:16" data-pagefind-ignore>3:16</a>That&rsquo;s cool. So what&rsquo;s been your favorite part of being a journalist? Like, why is that work important? Right. I&rsquo;m building an international journalism cooperative. That&rsquo;s my goal. So I have a team in Nigeria some friends in Ethiopia and Kenya who go out and do some interviews sometimes.</p>
+            <p id="s210"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=210s" target="_blank" rel="noopener" aria-label="Play from 3:30" data-pagefind-ignore>3:30</a>And we&rsquo;d have people actually go out and do interviews in Uganda, in Nigeria, in Kenya, in India in Pakistan, outside the US. You know, and I&rsquo;m trying to help people understand why I think that work is important. A lot of people are just like, why should you go out and do these interviews?</p>
+            <p id="s222"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=222s" target="_blank" rel="noopener" aria-label="Play from 3:42" data-pagefind-ignore>3:42</a>So I&rsquo;m curious for you, like, why is journalism important? No, man, you gotta help people share their stories. Like, there&rsquo;s so much greatness in the world, there&rsquo;s so much that people have to offer, and most times people don&rsquo;t know what they&rsquo;re actually looking for.</p>
+            <p id="s233"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=233s" target="_blank" rel="noopener" aria-label="Play from 3:53" data-pagefind-ignore>3:53</a>Sometimes you got to give it to them, you got to give them the positive outlook, you got to give them a new way to look at life that&rsquo;ll probably help shape their whole mind frame and how they think about things and their perspective. So I think that that&rsquo;s Giving people different perspectives and different ways to look at things but something that can empower.</p>
+            <p id="s251"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=251s" target="_blank" rel="noopener" aria-label="Play from 4:11" data-pagefind-ignore>4:11</a>That&rsquo;s why I feel like journalism, just the media aspect is so important. Who&rsquo;s your favorite journalist outside of yourself? Outside of myself? Growing up, my favorites were like, I had multiple. Of course, Oprah Winfrey, stuff like that. Robin, uh, Robin Roberts. And then Um, even people like, like Cameron Simmons, like those are people that do great things in media and journalism that I kind of like looked up to and said that&rsquo;s something that I would like to aspire to be, you know, take pieces of what they do and incorporate it into my own lifestyle.</p>
+            <p id="s286"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=286s" target="_blank" rel="noopener" aria-label="Play from 4:46" data-pagefind-ignore>4:46</a>And so what&rsquo;s your vision like 10 years from now? Where are you? Where are you on your way to right now? What are you in the making of? More travel, more travel, taking Qai City to different other cities because Qai City is not just Philly, it&rsquo;s Philly, New York, Chicago, DC.</p>
+            <p id="s300"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=300s" target="_blank" rel="noopener" aria-label="Play from 5:00" data-pagefind-ignore>5:00</a>London, even all different types of places. So that&rsquo;s the, that&rsquo;s the next step for me travel and then taking that. And Qai City is a show you&rsquo;ve been doing? Yeah. Okay, so talk to us about how that season&rsquo;s been going, how the work is going.</p>
+            <p id="s310"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=310s" target="_blank" rel="noopener" aria-label="Play from 5:10" data-pagefind-ignore>5:10</a>So you&rsquo;ve been doing it for a year? Amazing, amazing, amazing. All that I was able to accomplish in one year is like people accomplish in like 5 to 10 years. And I don&rsquo;t say that in a boastful way it&rsquo;s just like I&rsquo;m very grateful of how much I was able to do and how much support I was able to gain.</p>
+            <p id="s325"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=325s" target="_blank" rel="noopener" aria-label="Play from 5:25" data-pagefind-ignore>5:25</a>Like The support and the love is everything to me, so it feels really good. What&rsquo;s been the hardest part? Dang, the hardest part? I don&rsquo;t really think it&rsquo;s no hard part. Like, I&rsquo;m so optimistic, and people told me it&rsquo;s not really optimism, it&rsquo;s inner joy.</p>
+            <p id="s340"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=340s" target="_blank" rel="noopener" aria-label="Play from 5:40" data-pagefind-ignore>5:40</a>And I really believe that. Like, I have so much joy inside that I don&rsquo;t really look at, like, it&rsquo;s just good. I take it day by day, and it&rsquo;s just been awesome. That&rsquo;s it. I have no difficult things to say. I hear that.</p>
+            <p id="s351"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=351s" target="_blank" rel="noopener" aria-label="Play from 5:51" data-pagefind-ignore>5:51</a>I hear that. What&rsquo;s been the biggest learning for you this season? The biggest evolution for you? You&rsquo;re not challenged by growth. It&rsquo;s just what&rsquo;s there for you. Consistency. I think that&rsquo;s the main thing. Like people say, stay consistent, things change. You might hear it like, yeah, yeah, everybody say that. But no, it&rsquo;s like the real thing.</p>
+            <p id="s370"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=370s" target="_blank" rel="noopener" aria-label="Play from 6:10" data-pagefind-ignore>6:10</a>Like you stay consistent, things will change and work out for the greater good of you. And then it&rsquo;ll be like a domino effect. Once one thing happens, a lot of other things will lead up to that. So it&rsquo;s just about being consistent and being prepared for your life to change.</p>
+            <p id="s383"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=383s" target="_blank" rel="noopener" aria-label="Play from 6:23" data-pagefind-ignore>6:23</a>And so we do this thing, we ask people if you could ask people around the world one question, what would you ask them?</p>
+            <p id="s390"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=390s" target="_blank" rel="noopener" aria-label="Play from 6:30" data-pagefind-ignore>6:30</a>How are you inspiring other people? How are you using your purpose to inspire other people to be themselves to continue to love themselves and other people, and just build and add greatness to the world? Because we&rsquo;re all created to do great things. So how are you using your purpose to inspire others?</p>
+            <p id="s409"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=409s" target="_blank" rel="noopener" aria-label="Play from 6:49" data-pagefind-ignore>6:49</a>And what&rsquo;s your answer in your own perspective? Man, I&rsquo;m using my idea of self-love and how I pour into myself to learn and grow and pour into other people to just simply inspire them. Whatever, whatever you want your success or your life to look like for you I&rsquo;m in support of that thing.</p>
+            <p id="s431"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=431s" target="_blank" rel="noopener" aria-label="Play from 7:11" data-pagefind-ignore>7:11</a>As long as you&rsquo;re using that to build up and help other people, I&rsquo;m all for it. That&rsquo;s how I&rsquo;m living my truth.</p>
+            <p id="s438"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=438s" target="_blank" rel="noopener" aria-label="Play from 7:18" data-pagefind-ignore>7:18</a>Well, I appreciate that. You have a message for the city? Let&rsquo;s continue and keep showing up for each other. Let&rsquo;s continue to, to keep showing love, and let&rsquo;s just welcome people into our city and show us, and show them the greatness that we have, because we have so much culture, so much style, so much grace here, and people love Philly all over the world.</p>
+            <p id="s459"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=459s" target="_blank" rel="noopener" aria-label="Play from 7:39" data-pagefind-ignore>7:39</a>So we&rsquo;re doing great. Let&rsquo;s continue to keep doing great. And it&rsquo;s just up from here. For people under the age of 12? Y&rsquo;all have so much time. Shout out to my teammate. Y&rsquo;all got so much time. Um, y&rsquo;all have so much to look forward to.</p>
+            <p id="s474"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=474s" target="_blank" rel="noopener" aria-label="Play from 7:54" data-pagefind-ignore>7:54</a>Life is just beginning for y&rsquo;all. Stay, uh, stay willing to learn. Stay willing to grow. Listen, right? Listen more than you speak because there&rsquo;s so much to learn. And, and God got y&rsquo;all. Continue to walk in what your true purpose is and everything is out for y&rsquo;all to grab.</p>
+            <p id="s490"><a class="wt-at" href="https://www.youtube.com/watch?v=wAuXxyqsJfk&amp;t=490s" target="_blank" rel="noopener" aria-label="Play from 8:10" data-pagefind-ignore>8:10</a>So the world is yours. Thank you. And where can we find you? Qai City on Instagram. So that&rsquo;s Q-A-I-C-I-T-Y, Qai City. And that&rsquo;s where you can find me at, on TikTok as well. Your YouTube? YouTube, yes. Everywhere. Yeah, I appreciate you.</p>
+        </div>
+        </details>
+        <p class="wt-tape-end">That was the whole tape.</p>
+        <p class="wt-tape-ask"><a href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">The We Them Weekly, once a week by email</a> What went up, and what we are asking next.</p>
+        <div class="visually-hidden wt-live" id="wt-live" role="status" aria-live="polite"></div>
+    </section>
+<div id="after-transcript" tabindex="-1"><p class="wt-support" hidden>This piece is free to watch and read, like everything on this site. <a href="../supporter.html">Support us</a> if you want more of it.</p></div>
+    <section class="wrap wt-more">
+        <div class="country-head">
+            <h2 class="country-name">More from Philadelphia.</h2>
+            <span class="country-meta"><a href="../portfolio.html#p-philadelphia">The whole project</a></span>
+        </div>
+        <div class="report-grid">
+            <a href="why-a-job-stopped-adding-up-germantown.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/Cyv1UwE_K3w-640.jpg" srcset="../stills/Cyv1UwE_K3w-320.jpg 320w, ../stills/Cyv1UwE_K3w-480.jpg 480w, ../stills/Cyv1UwE_K3w-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>21:24</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Selected work, Philadelphia, 2026</span>
+                    <h3 class="report-title">“The numbers don’t add up to work for nobody.” Mr. P on Haines Street.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="what-we-the-people-looks-like-germantown-philadelphia.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/p3Oq_LZuOmE-640.jpg" srcset="../stills/p3Oq_LZuOmE-320.jpg 320w, ../stills/p3Oq_LZuOmE-480.jpg 480w, ../stills/p3Oq_LZuOmE-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>8:06</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Philadelphia, Germantown</span>
+                    <h3 class="report-title">Neighbors organizing music and speakers in Germantown.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="what-do-you-think-about-the-usa-germantown-philadelphia.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/2xGaR6sXFNE-640.jpg" srcset="../stills/2xGaR6sXFNE-320.jpg 320w, ../stills/2xGaR6sXFNE-480.jpg 480w, ../stills/2xGaR6sXFNE-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>5:41</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Philadelphia, Germantown</span>
+                    <h3 class="report-title">The USA, the city, and a cleared record.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+        </div>
+        <p class="wt-keep"><span class="wt-keep-k">Same place:</span> <a href="../places.html#philadelphia">Everything filmed in Philadelphia</a>; <span class="wt-keep-k">Same hub:</span> <a href="../hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a>.</p>
+    </section>
+
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../where-to-start.html">Watch first</a></li>
+                    <li><a href="../portfolio.html">Watch</a></li>
+                    <li><a href="../learn.html">Learn</a></li>
+                    <li><a href="../fascism.html">Fascism</a></li>
+                    <li><a href="../clips.html">Clips</a></li>
+                    <li><a href="../library.html">The library</a></li>
+                    <li><a href="../places.html">Where we filmed</a></li>
+                    <li><a href="../guests.html">Who is on the tape</a></li>
+                    <li><a href="../hubs/">Hubs</a></li>
+                    <li><a href="../dispatches.html">Updates</a></li>
+                    <li><a href="../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../start.html">About</a></li>
+                    <li><a href="../about.html">Mission</a></li>
+                    <li><a href="../history.html">How this started</a></li>
+                    <li><a href="../people.html">Correspondents</a></li>
+                    <li><a href="../team.html">The editor roster</a></li>
+                    <li><a href="../books.html">Books from the community</a></li>
+                    <li><a href="../state.html">State of the network</a></li>
+                    <li><a href="../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../ledger.html">What we have not published</a></li>
+                    <li><a href="../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../supporter.html">Support</a></li>
+                    <li><a href="../work-with-us.html">Work with us</a></li>
+                    <li><a href="../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../onequestion.html">One Question</a></li>
+                    <li><a href="../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../wtm-player.js" defer data-like data-moments></script>
+<script src="../wtm-core.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Derrick Faulcon of Cloudy Donut Co.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../wtm-v2.css">
+    <link rel="stylesheet" href="../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia">
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">
+    <meta property="og:description" content="Derrick Faulcon of Cloudy Donut Co.">
+    <meta property="og:image" content="https://wethem.xyz/og/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.jpg?v=42aeaba2c7">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.jpg?v=42aeaba2c7">
+    <meta property="og:url" content="https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia">
+    <title>Cloudy Donut Co. pop-up and 7 Streams activation: the panel &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia#video",
+  "name": "Cloudy Donut Co. pop-up and 7 Streams activation: the panel",
+  "description": "Derrick Faulcon of Cloudy Donut Co. and 7 Streams hosts the panel at American Grammar in Philadelphia on Saturday 7 November 2026, with panelists Russell Barnes, Kur and Kamal. Derrick Faulcon runs Cloudy Donut Co. and 7 Streams. He opens with the idea behind the day, in his words \"hope, celebration, and collaboration\" (0:44). Then he talks with three guests. Russell Barnes talks about staying focused and building a business. Kur talks about early fame, ego and becoming a dad. Kamal talks about rap, real estate and owning what you build. Near the end the owner of the space talks about how hard it is to find collaborators who follow through. Who held a door open for you? Tell us in the comments.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/sCnnHNsW-HI/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-11-08T09:27:02Z",
+  "embedUrl": "https://www.youtube.com/embed/sCnnHNsW-HI",
+  "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://wethem.xyz/#organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "duration": "PT44M28S",
+  "inLanguage": "en-US",
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "The host on hope, celebration and collaboration",
+      "startOffset": 0,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=0",
+      "endOffset": 254
+    },
+    {
+      "@type": "Clip",
+      "name": "Russell Barnes on staying focused and building a business",
+      "startOffset": 254,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=254",
+      "endOffset": 637
+    },
+    {
+      "@type": "Clip",
+      "name": "Kur on early fame and learning to speak first",
+      "startOffset": 637,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=637",
+      "endOffset": 1123
+    },
+    {
+      "@type": "Clip",
+      "name": "Kamal on rap, real estate and ownership",
+      "startOffset": 1123,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=1123",
+      "endOffset": 1457
+    },
+    {
+      "@type": "Clip",
+      "name": "Relationships, patience and walking away",
+      "startOffset": 1457,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=1457",
+      "endOffset": 1688
+    },
+    {
+      "@type": "Clip",
+      "name": "Kur on ego, image and becoming a dad",
+      "startOffset": 1688,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=1688",
+      "endOffset": 1899
+    },
+    {
+      "@type": "Clip",
+      "name": "The host on hope, collaboration and seven principles",
+      "startOffset": 1899,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=1899",
+      "endOffset": 2224
+    },
+    {
+      "@type": "Clip",
+      "name": "How the pop-up came to American Grammar",
+      "startOffset": 2224,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=2224",
+      "endOffset": 2449
+    },
+    {
+      "@type": "Clip",
+      "name": "The space's owner on following through",
+      "startOffset": 2449,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=2449",
+      "endOffset": 2595
+    },
+    {
+      "@type": "Clip",
+      "name": "Sweat equity, tagging the space and a closing chant",
+      "startOffset": 2595,
+      "url": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia?t=2595",
+      "endOffset": 2668
+    }
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Maceo",
+    "url": "https://wethem.xyz/people/maceo"
+  },
+  "actor": {
+    "@type": "Person",
+    "name": "Derrick Faulcon"
+  },
+  "transcript": "You know, I always put Black people first. I say put Black people first, you never come last. Um, and, um, we excited to be here, you feel me? And, um, my goal with coming in was just to let y'all know, like, the same energy you feel online, n***** on the same shit up in person, you feel me?\nMhm. Um, it's a lot of love for the city of Phil, uh, Philadelphia. My grandfather's brother lived here, so we always had roots in Philly. And, um, for the men who know me from being incarcerated, I was in, uh, locked up in Smithfield, Grady for Canfield, all that type of shit.\nSo I got a lot of ties with the guys in the system. And, you know, Philly for me is always like a second home, you know what I'm saying? I love y'all, I appreciate the energy every time I pull up, and it's some real m************ here, you know what I'm saying?\nSo we really appreciate that. Um, the premise of the panel today is really about hope, celebration, and collaboration, right? So my whole shit is about uplifting Black people, you know. I don't believe in all that shit, all them fake narratives they put out there about like we won't work together or we can't stick together or we won't give each other a chance don't really exist.\nThe 3 men that's on the panel are definitely like superstars to me. They are people that I see every day putting in the work, um, and they are for me an inspiration, not only to me as a Black man and an entrepreneur, but also more specifically as a person who come from the struggle, you know what I mean?\nAnd like, it's this bullshit narrative out there that like when you up here, like you can't open up the door and reach back type shit. Or like if you got a million followers and a n**** got a half a million, like you can't f*** with him, you know what I'm saying?\nBut that shit is over with, you know. The whole premise of the 7 Streams is to wake you n***** up like a cup of coffee. That's what it is with me, you know. Top of the morning, you know. And, um, um, I really can't thank y'all enough for showing up for me.\nSo what we're gonna do today is we're gonna have a conversation with these men about their personal journeys, about some of their struggles, and also some of their successes. And, um, what I really want people to see specifically in this moment is all the Black people that show up for one another when we have our events, right?\nYes, for sure. So like, and we forward-facing Black people, like we not trying to, we don't got no, uh, what you call them shit, like brand deals, or like it's not sponsored by, ain't no ad gonna run across the wall, no shit like that, you feel what I'm saying?\nAnd it's really about possibility and visibility. How can I see it and now know that I can be it? If the next m*********** did it, then it's possible for me. And you know, I always tell the men, you know, the next man got to swing a dick just like you.\nAnd whatever's possible for him is also possible for you too, you know what I'm saying? So what we're going to do is we're going to kick off the conversation with just giving, giving you guys some sort of background about the people who are here today.\nAnd we're gonna have about 3 or 4 questions for each individual, and then we're gonna do a Q&A, and we're gonna get into, you know, some bullshit with the donuts. So, the first person I want to start with, I want to start with Rusty.\nSo, and another thing I want to be clear about, about this panel is like, I don't know none of these men, like, personally. Like, we ain't been friends for years, and it's no fake shit, you know what I'm saying? Basically, I just tap in with n***** on the grind because I love them.\nMm-hmm. They circle back with me, they f*** with me, I ain't paying them It's no gimmicks, there's no ulterior motives, there's no backdoor shit. It's just straight like, yo, I f*** with you, could you give me 5 or 10 minutes of your time?\nAnd I know you're extremely important, so let's build, let's have a conversation about you, your life, and how I can add value and amplify your message. And the reason why that's so important too is because a lot of times, especially when I talk to the men, it's a lot of ego involved.\nSo a lot of n***** is like, Well, how'd you get this deal? Or how you friends with that person? I just reached out to a n****. You know what I'm saying? Like, stop acting too cool for school, n****. You might get somewhere in life.\nYou know what I'm saying? So, it's really about humility. I think everything in life is about holding the door open for the next man and him holding the door open for the next man. I always tell y'all, every day that we wake up, you living in the middle, which means that you can pick somebody up and somebody can pick you up.\nSo, like, this is a time where these n***** can pick me up and they put me in a space where I can add some value to our community with this conversation. So we're going to start with Russell. Hey, what's going on, y'all? How y'all feeling?\nIs this working? All right, so, you know, I'm from this city, of course, South Philly. I grew up there. My name is Russell Barnes. Um, I, I made some mistakes early on. I wouldn't even call them mistakes. It's just things that I wanted to do and I did it, you know what I'm saying?\nI went to jail behind it, came back home, was trying to do the right thing, went back to jail for something that I ain't had nothing to do with. But What that happened is it just built me up to who I am right now.\nWhen I came home from jail in 2020, I looked at Instagram from the rip as a business promotion. That's it. Everything else, you know what I'm saying, whatever come with it, I never get on there and troll nobody. I'm not worrying about what this person not doing or doing.\nMy main thing was, all right, this is for a business platform, and that's what I turned it into. So basically, I was able to get over a million followers On all of the platforms and built a 6-figure business, you know what I'm saying?\nNow basically what I do is I'm trying to teach the people that's training in person or the people that's training in general how to actually turn it into a business instead of a hustle. So, so let's talk about that. Yes, sir. So, so you spent 14 years in prison and you came home, and I know it's really difficult for you to transition into the community, but When I see your page and when I see the work that you're doing, you appear to be an anomaly, like an immense success, because we also struggle sometimes with returning back to prison.\nAnd how did you really overcome that? And what were the mental, what was the mindset that you had? And what action did you take immediately? I had no choice. After doing 14 years, my mom passed away when I went back the second time.\nMy whole mindset and my goal, and then I had a son. That was my first child. So my whole mindset and goal was I can't get out here, allow him to get used to me, and then go back. So I really had no choice.\nNo matter how bad things was going, it never mattered to me. I just stayed focused on the goal. I got up every day when I, when I didn't feel like it. Every day I got up and was like, yo, this is what I'm doing.\nAnd, and that's one of the principles that I try to teach the men, right? Because a lot of times, specifically amongst the younger men, they struggle with mental health. You know, they struggle with anxiety, they struggle with doubt, and they struggle with fear and uncertainty.\nAnd the things that came so innate to us, because we, I'm an '80s baby, right? So if anybody here is over 40, you know, we from around the same age, you know, the '80s. We grew up like, we grew up rough as shit too.\nYou know what I'm saying? You couldn't really have no excuses. You really had to get to it. And like, why was like sometimes just so you don't get your ass whipped. Mm-hmm. You know what I mean? And, and that's what I wanted to talk about, him having his why, right?\nSo he had a child on the way and he had hit a crossroads because he came home and he felt like he had no other reason other than just to push forward because of his responsibilities. And that's key with men, you know what I'm saying?\nBecause a lot of times we're seeing men out here having kids recklessly, you know what I mean? They get a job, they quit the job, they blame the smallest level of discomfort on their mental health, and the next thing you know, the m*********** just giving up.\nAnd one of the main principles that we talk about is persistency, the ability to move forward despite obstacles, despite distractions, you know what I'm saying? One thing that I want y'all to know within the midst of your journey is that you're always going to hit a roadblock.\nYou're always going to hit a detour sign. Like, nothing is peachy keen. Like, we're not rich white folks. Right. Like, that's just, don't even, that don't even exist. I think the number one thing that you need to do is have a level of preparedness that the problems are going to come.\nand being willing to take them on. So like when I hear you talk about your why, that means a lot to me because from coming up how I came up, we subconsciously had whys already innately in us because we from the ghetto. But that's what you guys are gonna have to figure out, like how are you gonna find your deep why and what's gonna push you forward despite it all.\nSo thank you for that. No, absolutely, man. I appreciate you having me. Yeah, um, so yeah, so elaborate upon that. So So you get started, and then now what's the first step for you? Figuring out the business. So when I first came home, I was able to get a gym within 4 months, another gym within another 3 months, something like that, and then another one, right?\nBut I wasn't growing. I was making money, but I wasn't growing. I didn't, I wasn't knowing what I was actually trying to do. Okay. So basically what I had to do is I had to take a step back, and with that, I had to learn, and I just I did whatever I had to do to learn.\nI spent thousands on top of thousands and thousands of dollars and hours learning my craft and investing in myself. And I think that's, you know, that's the part that I feel like a lot of people were scared to do, that I was scared to do at first.\nYeah. But then I did it. So you doubled down despite the fear? Exactly. Yeah, yeah, yeah. And that's kind of like some of the things that like me and Cool was talking about the other day, right? He was talking about like having like a lot of followers but not having the dollars to match it, right?\nAnd like being in this space where you can have a level of immense popularity but then like your bank account depleted, you know, you struggle with certain issues. So like how you said, like you was growing but you wasn't growing, right? And a lot of people struggle with that because like, you know, you got the thing, you know, you got the talent, you know, you got the product, you know, you got the service, and this shit just won't crack.\nAnd I think For me, what really helped me during that time was like, I'm going to be honest with y'all, you got to have a like, f*** it, I'm willing to go to jail for this shit type mentality. Yes. Just really just keeping it a buck, you know what I'm saying?\nThat's just where I was at, because when I was on all the safe shit, the receipts and the permits and trying to file all the licenses and shit, man, that shit ain't working for a n**** like me. You know what I'm saying? So that's another thing that I think is extremely important, like how we were saying, like doubling down.\nSo I want to talk to you about your journey a little bit when it comes to like doubling down. I'm gonna give you my mic if your mic don't work. It works. All right, so I want also like to piggyback off of what Russ was saying, right, about like he was growing but he wasn't growing.\nHave you ever had that feeling? For sure, for sure. I kind of, I kind of, all right, so I've been doing this since probably like 2012 as far as music, and like the journey's been so crazy, right? Because it's like when I first started, I kind of, all right, so I started in 2012.\nBy 2013, I already had a cosign, like, he gave me a cosign, right? So I kind of, a year in, I'm already a little popular. I started like I was super like nonchalant, kind of standoffish. I ain't really kind of deal with nobody but my block, the neighborhood, you feel what I'm saying?\nAnd that kind of hurt me more than, it's like this thing in Philly, right, where it'd be like, m************ be like, yo, you kind of diggy. And if you, I like super had that. Like, I don't got it now. But I super had it, and it like I'm playing catch-up now because I had it early on.\nEarly on, I might have been the hottest thing smoking, but I was like, all right, I walk past n***** even if I f*** with them because I'm like, that's dick eating to even speak. And that mentality kind of crazy though, bro, when you think about it.\nLike, even speak to another human is dick eating. Yeah. Like, you feel me though? When you really think about it, when I get older, I'm like, damn, that's kind of f******, bro. Like, you feel me though? But I think that me learning now, and I'm like Now it's like I just speak, like, even if you feel me, I just speak to a person that even didn't, even if they didn't speak to me.\nYeah, yeah. Like, I'm one of those kids, but I didn't learn that until now. So, so, so, and I'm glad that you touched on that. So, that's called a lack of social progression, right? So, like, for example, right, as Black people, we have a lot of habits that are innately within us that's meant to hold us back.\nLike all the, like, like I stated, myself energy, or I just, like, focus on me and what I got going on, or like, like you said, I ain't gonna be overly gentle, or I ain't gonna dick eat, right? Like, all that shit is set up for white people to win because them m************ is having mixers and talking to strangers and passing out business cards and like, they don't even, But that's how we grew up, right?\nSo like, for example, like me, I kind of take the opposite approach and that's how I was able to grow my brand, right? Like how you said, like I reached out to y'all in the cold, you know? I never really cared about that.\nSo I think that when it comes to that topic of like socialization of oneself as individuals, right? We can't fear what we haven't experienced, and we can't fear what a m*********** think of us, right? So like, I could come down here and a m*********** be like, yo, this n**** is 7'3 and fat, and he Joey Simmons in a pop-up.\nYeah, n****, 'cause I'm happy to be Black and free. You n***** got it f***** up. To the core. When we establish a level of innate joy and happiness, you can give that energy to your community and it comes back around. I grew up rough, rough, rough.\nSo like, for example, I'm from South Baltimore. Yeah. Um, fentanyl crazy now my way. Like, can you hear me? Oh yeah. Fentanyl crazy now my way. I can't really, like, say that it was a lot of joyous moments outside of me when I was a kid, but I was genuinely happy.\nYou know what I mean? I was smart, I read, I always explored, always believed that there was something better for me out there, and I didn't allow my outside circumstances to dictate my internal feeling. You know what I'm saying? A lot of us, like, we be growing up in the house, your mother calling you bitches and whores, they putting hands on you, you know what I'm saying?\nIt's a lot of trauma going on in the Black community that caused you to kind of take it and run with it, right? So, this is what I tell them, man. Y'all gotta excuse my language, right? So, like, when men have a bad interaction with another man, then they'll carry that and be like, yeah, that's why I don't f*** with n***** from North Philly.\nYou got one bad experience, now you don't f*** with a whole neighborhood. Right. That's stupid. Like, that's not gonna get us nowhere, you know what I'm saying? But, like, they're fine. Have some bad sex and keep f******. Mm-hmm. Huh? You feel what I'm saying?\nOr they'll run a red light, get a ticket, and still drive with no license. And the premise of it is that life is about taking chances and giving people chances. That's the only real way that we all gonna get to the top. Some people gonna f*** you over.\nSome people gonna lie. Some people gonna play games. The art of it is not to be perfect, it's to get to your destination. So how I always describe life to people is like, if you on the road, you run into a stop sign, you run into a red light, a dick could cross the road, but you know where the f*** you going.\nYou don't really know how many times your tire spun, but you got there. And that's what n***** gotta focus on. Like, my whole shit is like, yo, keep the main thing the main thing. And sometimes being number one is playing number two. Yeah, right.\nI got a strong relationship with Wild 'N Out. I haven't known [name] long. I've known [name] like 2 years. And how I met [name] was another friend of mine, the People's Gallery, Maurice, he had a platform. And I seen [name] on the street and I know Maurice wanted to get him on the fashion tip.\nSo I was like, yo, my friend wanna meet you. I know exactly who you are. I don't play dumb or none of that. Like, yo, you [name]. I think you magnificent. You great. My friend would like to meet you and get you on his platform.\n[name] go on the platform with Maurice. I don't say shit about me. I don't get on like nothing I got or none of that type of shit, right? And I see him in the world a couple of times and he just always got good energy though, always, right?\nSo he said, man, you got great energy, what you do? But we in SoHo. I said, yeah, I own this shop right here in SoHo. He said, shit, I'm gonna come in there and I'm gonna f*** with the donuts. So he came in there, he had the donuts, and like, like you say, the joke shit, right?\nLike, I ain't mind that. Like, I ain't mind like, yo, thank you for coming to handle you got large platform. Thank you for highlighting me in my business. I know who the f*** I am. I don't like none of that shit don't matter.\nLike as long as I ain't really put me in a situation where I gotta harm you, like I'm open to anything where I can grow and build. So the only thing we really gonna have in this modern-day AI age is unity, is socialization, is opportunity.\nSo like, I'm glad that you brought that up. I didn't want to elaborate on it so long, but I think that like that, that was, that was key that you grew out of that, and I want to give you a round of applause for that.\nSo, Kamal, I'd like to ask you a question. So for those of y'all not familiar with Kamal, I think he's phenomenal. Um, I done played his music on the 7 Streams a couple of times. He is a great artist and a great human being in general.\nBut the thing that I think about that's so unique about Kamal is that he's so humble and he's so great, right? So his story is he is a rapper also from Philadelphia, but he's also a real estate owner and a consummate businessman, right?\nSo a lot of the conversations that we have are just about life and business and in general, right? So Kamal represents a fabric of people who are forgotten, right? Because he don't got 100,000 followers on Instagram, but he really got that shit. Like, he got that shit like, yeah, yeah, yeah.\nAnd he don't make a lot of money from his art, but he really owns 3 residential properties. Right. He really is on the path to being a self-made millionaire. He really is doing everything with his wife. He really also has a 9-to-5, and that concept comes from what I call having what you're working in and what you're working on.\nRight. You know what I mean? And what I mean by that is like, a lot of y'all got 9-to-5s. I don't look down on a 9-to-5 because I was hustling. I got lucky. Like, I was hustling, I invested my drug money, illegal money, and got, you know, I was scamming, all that type of shit, you know what I'm saying?\nAnd got on. I got lucky. But like, it's much harder to do that than, it's much harder to do the 9 to 5. Yeah. Because like, yo, when you working, like, you really f****** working, bro. You know, it's not a game. You're taking care of your family, you're taking care of your kids.\nSo I want to talk to you about your journey, and I want to talk about ownership and economic empowerment in your community, right? So how did you get into the real estate?\nY'all can hear me? Yes. First of all, thank y'all for coming. Appreciate it. You're welcome. My name is Kamal from West Philly. Born and raised. Shout out to y'all. But when I was young, my pop passed in 2007. Before he passed, he was an accountant off of 59th and Baltimore.\nAnd before he passed, he was like, What would you want to do? Uh, it was like a couple Christmases before that. He like bought me and my brother all this like music equipment and shit like that. And I'm like, I want to do this.\nHe was just like, all right, well, you gotta understand what come with it, whatever. So he passed in, uh, 2007. Fast forward to now, I'm still doing the music, but at the same time, bills need to be paid. I'm not getting paid, you know, off of music just yet.\nBut when he was living, he also had real estate. He was an accountant. He had real estate, and I just picked up that from him. So I'm like, all right, well, shit, if I gotta figure it out, he was making money. I was fed.\nI had S dots. I had butters. So it's like all that shit back then he had. I had the girls mall, all that shit. So all that shit, I'm like, damn, I want I want the version of that. But you know, for me and Bob, when it comes to that, it's family.\nSo the way that I got into real estate was. Uh, I moved out of my family's, I know it's long-winded, I'll get to it. I moved out of my family's crib, I got my own crib across the street from the crib that I, like, the apartment that I rented was a new development that was coming up, and they was looking for somebody to lease the whole building.\nMm-hmm. So, you know, if you're leasing, you get incentives, you get all the money. So you, you really a hustler, you go after it. It's like a real estate agent. So I started my career in real estate there. I just felt like I had to fast forward.\nI left that company, stacked some cheese off of the commissions that I, off the commissions that I was making. And from there, me and my wife, she was sitting on some cheese, I was sitting on some cheese. It was time for us to get married.\nSo we was just like, damn, do you want to blow this cheese on this wedding? Like, do you want, you want the ballroom shit, or you want to stay down until we come up? So we was just like, f*** that shit, we gonna do it small.\nAnd then, uh, a year after we got married, we bought our first investment property. So we bought 8 bedrooms, 4 bathrooms off of Broad and Dorsey. So we still got there.\nAnd of course she was in my ears like, you know, it's time for the, it's time for the dream house. I'm like, no, not yet, we gotta build. So fast forward, we, uh, we used the equity from that crib bought another one and did the same thing.\nSo now we up 3. So right now we in like a nice little townhouse, like way out there, f****** Sesame Police car shit. So still no dream house just yet, but we got a business where when we lay down and we go to sleep, we don't got to worry about nothing, and the money is making itself.\nSo, so this is, and the money that we make off of the businesses Of course, we tuck some for the next property, right? But then I'm able to then use some of that money for the music, right? And then start to grow the music from there.\nAnd it's just been rap and real estate really since, since I was young. So appreciate it. That's beautiful, man. Thank you for that. I appreciate it. And, um, what I want to say about that particular, uh, story that Kamal got is I focus on the 3 S's: saving plus sacrifice equals scaling.\nRight. If you can put yourself in a space where you can deprive yourself of life's pleasures, you can get to where you gotta go. True happiness is the ability to subordinate what you want today for what you truly want tomorrow. So like the second story, um, when I came home, I lived in my father's basement for like 6 months.\nUm, I was actually personal training at the time. Um, I was talking to Russ about that the other day, and, um, I was f****** with the weed, you feel what I'm saying? But even when I got a plug and I got a line on the grass, like, it was crazy.\nI still drove a Mini Cooper. Like, I went and bought a Mini Cooper. I had like a bullshit studio apartment. It was in a nice neighborhood, I believe. Like, like, nice neighborhood but like cheap, you know? Yeah, like, right, you feel me? So, um, I had a bullshit studio apartment and I kept that for like 3 and a half years.\nAnd that's what I always encourage y'all to do. Like, saving plus sacrifice equals scaling, right? Like, f****** pressing these dumbass n***** who don't got shit. Like, that shit don't really amount to nothing. Half the shit you be wearing today, you don't want in 4 or 5 years.\nYou get cars, next thing you know, insurance highs and bitch, you gotta gas it up. You're dealing with all these m************ problems. And it's like, yo, I could just run to financial freedom. Yeah. Um, I don't know what happened in our community where like the next n**** opinion became so important, right?\nBecause I don't know how we're talking about N**** tease you for wearing bullshit, you punch him in the face, and that's just that. You know what I'm saying? But to, to, to second what, what Kamal was saying was like, the real pivotal moment in his story was when his wife said we could go get the dream house, and he said, no, we got to stay down.\nAnd I think that's the importance of relationship and balance, right? And that's another thing that I wanted to get into and segue into, like relationships and How meaningful are those to you guys? Because y'all in relationships, y'all do business with your wives, you work with them, and, um, obviously like Russ, like you got a family, you came home, and a lot of pressure has been on you as a dad and as a husband in general.\nSo how has that worked for you? How has the pressure worked? No, how has that family dynamic, like being a dad, having to make certain decisions decisions outside of yourself. And then, you know, obviously, like, you could be selfish and say, because a lot of fathers don't take care of their kids, you could say f*** it, but you commit to the commitment, right?\nLike, I see you online with your wife, you forward-facing. Like, you know, n***** be going out with they people with emojis over the face and shit.\nAnd you're not in that space, right? And those are one of the things that I'm proud of because everybody know I know my relationship, and me and [name] been together for 7 years, and we move as a unit. And, and for me, I've always prided myself on that.\nLike, I hate the stress of trying to juggle like 3 or 4 different women and lives and all that type of shit. So you seem to be walking like, and Kamal seem to be walking in the same stride as myself. So how was that for you?\nI love it, you know what I mean? I embraced it from the first. Yeah, that's what I wanted. Yeah. You know what I mean? That's what I prayed for. So when I got it, I did what I had to do. You dig me?\nYeah, yeah. I mean, provide everything that I gotta do, I do it. And I never complain about it because I actually don't. No matter if things is going left for a second, no matter what's going on, this what I put my, this the position I put myself to be ahead.\nSo you know what I mean? What type of advice would you have for for men who may struggle in their relationship or just trying to get it together and get to the other side? Because I mean, for me, before So Beat You, I only had 2 girlfriends, so I used to be like crazy outside type boy, you feel me?\nLike, so I know that that's, that was a transition for me. So what advice would you give like some of the men in the crowd when it comes to, And women. Okay, okay. And women. Any crowd, when it comes to, um, stability and a healthy relationship?\nStay patient with the partner. If you chose that person, you gotta stay patient with them, you know what I mean? I think that that's the major key because everybody feel like everything is so instant nowadays. So it's like, yo, I got options, but you really don't.\nYou do, but you don't, you know what I'm saying? It's just you're gonna go to the next option and get another issue that you wasn't Dealing with, with this person. Yeah. So if you love this person enough, you feel like you, all right, I can deal with this, you know what I'm saying?\nBut ain't no telling where I go over here, what I gotta deal with over here, that I'm gonna be ready to walk away from too. So it's just all about what you willing to walk away from and what you willing to say, all right, then I can deal with this.\nAnd that's right. Yeah, I appreciate it. I appreciate that. Appreciate that. So, I wanted to ask you a question, right? Because we were talking the other day on the phone when He was like, yo, one of the things that's really slept on amongst us as men in general is mental stability, you know?\nBecause like, so like when people see us up here forward-facing, it's like, yo, they all successful. Because you know, n****, n**** big, especially with me, like, n****, you already got money. Like, you know, n****, well, you already got it figured out. And like nobody really had it all the way figured out or got all the money.\nThat's why I say we in the middle. Right? So you talked about like just being successful. Like when I see your Instagram, you do crazy work, bro. Your shit is phenomenal. Like you always working. Like the reason why I asked all of these guys to be up here was because like they did the work.\nSo that's another thing I want to talk about. Like it's a lot of n***** just talk because they got lips. It's a lot of n***** like you give them a microphone and like they got all these m************ opinions and they don't do shit.\nBut the thing that I really admire about You is like, you really do the work. You constantly got music, you constantly doing content. Same thing with Mo, he constantly working on a real estate project. Russ, you can't, this n****'* APAC, you know what I'm saying?\nYou can't, you can't duck the work. So like, how is that for you when it comes to your mental health balance and just being a successful man and dealing with all the work? I feel like I'm getting better with it now that I'm older.\nI feel like in the beginning Like, me being 18 and I'm just starting off rapping, and then it's like I turned 19, I'm damn near 20, and I'm on BET. My mom like, yo, they paid you to be on BET? It's like, that shit don't work like that, you feel me though?\nLike, I kind of dealt with so much shit in the beginning stages of just people thinking that you actually got more than you actually got, you know what I'm saying? Like, even now, it don't even stop now though. Like, even now they'd be like, you got too much.\nLike straight up, that's not how that work though. You know what I'm saying though? And then you would catch yourself like trying to take care of so much shit to kind of like if you moving with ego, you want to try to like step into the role of whatever they saying.\nYou feel what I'm saying? You'll catch yourself going pop. Like I don't want pop twenty nights just trying to you feel what I'm saying? Trying to maintain that image of on an ego tip like. They think that, so you feel me? That's what I'm rolling with.\nAnd then I just feel like as I get older, bro, I learn like a lot of shit that used to be like icy to me. That shit don't even matter no more. Like whatever. But I feel like I kind of, I'm not gonna say it's too late, but I learned like now versus, I think I'm 32.\nI started when I was 18. You feel what I'm saying? I'm learning all this shit now though. Like what's wrong, what's right, you feel me? What not to do, what to do, you feel what I'm saying? Like it's a Energy thing too, though.\nLike, as a as a part, so outside of rap, just me as a person, I'm a I got super good energy. I'm goofy, all of that, right, bro? But I feel like sometimes, like the trauma from your neighborhood or just shit you're going through that has you so standoffish where people can see another side and be like, man, I don't know how to take the n****.\nYou feel what I'm saying? And I think that I put that image out for so long, for years, that now I'm trying to undo. Do it. You get what I'm saying? Show people like, damn, I'm actually hard. Sometimes where the first impression be the best impression, where a m*********** be like, no, bro, I already tried years ago.\nYou know what I'm saying? So you'll catch yourself playing catch-up on that too. 100%. And in your journey, right, uh, like you said, like growth and evolution, have you been able to discover new forms of happiness? Like, do you got any new hobbies you enjoy or any, or anything that you found yourself like, damn, I wouldn't have did this shit when I was 15?\nWhat changed from doing that? Uh, I'm gonna say being a dad. I think that was like super icy for me. Yeah, because like me and my pop had like a super like weird relationship coming up. So like my girl had, she had miscarried probably like, like a year ago, year and a half ago.\nShe had miscarried. It was a girl, right? And when she miscarried, probably like 2 months after She got pregnant again and it was a boy. And I just felt like that was the universe, like, no, bro, it wasn't meant for y'all to have a girl, it was meant for you to have a boy so you could kind of make up for what you feel like your pop didn't do, if you get what I'm saying.\nSo I just think that like now just being a dad, it just feels different for me where I'm like, damn, everything I ever felt like my pop didn't do right, yeah, I could kind of do right. You can fill the void. I can fill the void though.\nBut just fill the void and it's like I learned like I used to chase love, like chasing the feeling of somebody f****** with me, like, hey man, go love me, or this person love me. Now when I go to their parents, they be like, my son don't really know.\nIt don't matter if I'm famous, if I got money, if I got this amount of money, or if it's low or if it's high, he love me regardless. And I think that's, you feel me? I think that's who the universe blesses with. For real.\nSo self-fulfillment is, is a part of his journey, right? Being in a space where he comfortable with himself and he willing to like turn cheek to some of the f***** up qualities that he had that got him where he at. Always tell a n**** like, yo, the f***** up qualities gonna have you at the bottom all the time.\nThey gonna have you at the bottom every time. Like a shit-ass n**** gonna be a shit-ass n****. Bad morals and values gonna end up dead in jail. You know what I'm saying? Being standoffish, you gonna be in isolation. You know what I'm saying?\nSo principles prevail. So, you know, what I want to talk about was like just on my journey, the principles that I applied that helped me get to where I got to go, right? So, and maybe you guys can use them in your life.\nSo the premise of the 7 Streams is about hope, collaboration, and celebration, right? And it's kind of in the order of the collaboration leads the celebration, which provides you with hope. So you kind of in the midst of it right now, right, with the pop-up.\nLike, I know it's a lot of n***** who probably know each other here or who probably could have collaborated and didn't. Or I know some people here seeing people they ain't seen in years, right? And that's the collaboration part. But the celebration is what, is what we're going to do while we're here.\nAnd then I think if we put ourselves in a space where we can always have hope to inspire one another, to celebrate one another, then I think the culture in general could be more fruitful. You know, we could put ourselves in a space where like if the energy is good, you typically get a good byproduct from that.\nYou know what I'm saying? Like without events and like all my shit, I go across the country, bro. I be with all kinds of n***** like Bloods, Crips, GDs, BDs, you know what I mean? And we don't, I don't hire security like, and I tell my girl, My girl be a little nervous sometimes, you feel me?\nBut it be like, 'cause I know n***** know I got good energy. N***** not letting up my name. I ain't on shit, I'm legal. What I'mma do? I ain't gossiping about a n****. I ain't gonna throw a n**** under the bus. I'm not shady.\nI'm not acting tough. I'm just waking up every day trying to inspire my people. So that's the premise of this whole meetup. Hope, celebration, and collaboration. So the hope is that we all come in here, we celebrate one another, we collaborate, and then the goal is for you to go out into the world and do it.\nSo when I do a lot of my pop-ups, a lot of people gravitate towards my energy, and it's a segue for like a, uh, Zewiditu just looking at me crazy. I must be, I take too much time, Zewiditu? No. Oh, all right. It's a segue for like, yo, we should get up afterwards, right?\nBut like, you're one n****. Like, I can't get up with everybody in the world, like, you know what I'm saying? But it's really about like, damn, that n**** just said some funny shit because it's a n**** I could have been DMing. I didn't DM, you know what I'm saying?\nAnd then all you thinking to yourself like, yo, it's a n**** that I want to DM and ask him for opportunity. But a lot of n***** really miss that. So like, say for example, like, you know, I'm gonna just use some practical shit.\nLike, you selling hair, like you selling bundles and shit. right? And I'm like, all right, I'm selling bundles, I got 50,000 followers and I make $4,000 a week, right? It's another n**** selling bundles, he got 100,000 followers, he make $10,000 a week. That n**** can educate me, so I'mma DM him and be like, yo, I love to provide you with sweat equity and work with you.\nAnd then underneath him is a n**** who like, yo, I'm only making $2,000 a week. I could mentor and give that n**** some advice to get him to the 4. I love you. You see what I'm saying? So like, you in the middle.\nLike, I made 5, a n**** who made 10, I'm gonna hit him up and be like, yo, I'm gonna work with you. A n**** who made 2, I'm gonna hit him up, be like, yo, I wanna help you out. You kind of create this ecosystem.\nLike, I'm not big as [name], but I'm not as small as a n**** who got like 10,000 followers. So I feel like, like, as long as you create an ecosystem of value where you able to give a n**** some sort of So value, like, you know what I'm saying?\nthe value, the value is always this. It's not just money. It's education, experience, time, and labor. The n**** who got all the money don't got all the time. That's why they got the assistance. You know what I'm saying? The n**** who got all the time probably don't got no money, but he got the labor.\nSo it's really like, how do you really crack the code? So principles gonna help you crack the code. So a lot of things I was talking to a n**** yesterday, he's like, yo, what apply for you might not apply for me. about very much.\nYeah. So I'm gonna give it to you real quick, right? So everything starts with a vision. So as I had a vision of a life that I wanted, it took initiative for me to come upon it, consistency so that I can stay at it, but persistency as to not be distracted, authenticity to listen to my voice, as well as discipline to block out the noise, ambition that forever kept me driven, These are the 7 principles that made my life worthwhile.\nIf we become principle-based, we can accomplish anything. Right now I'm in a space that I don't own. It's a Black man who allowed us to be in this space today. Humble Black man, he back there behind the cafe. [name], give him a round of applause.\nAnd I'm gonna give you my story and then we out of here. Zewiditu next to me, so I'm not gonna wrap this shit up, right? So, so Qai from Qai City. So where Qai at? Qai City South. Qai City South, yeah, yeah, yeah.\nSo Qai like my little cousin and shit. She was like, Lil Darryl, you should pop up at this space, right? American Grammar. I'm like, all right, cool, you know, because people, people who love me I take him serious, you know what I'm saying?\nSo I'm not like no celebrity, like fake type n****, you feel me? So she was like, you should check out this guy, he got a great bookshop, cafe, retail space. He's actually, he's in the education field. And then Fred, I don't think Fred, but Frederick Scott, he's another friend of mine.\nHe's outside. Oh, Fred outside. Yeah, Fred co-signed it like too, like, Dirk, I think you should f*** with him, right? So man's only had the day off last week. I ain't know this n**** last week.\nYeah, yeah, yeah. I had a day off. I was like, f*** it, let's go to Philly. Let's pull up on a n****. If the n**** cool on the spot, cool. F*** it, we doing it, right? We walked in here, we probably talked for maybe like 30 minutes, and I was like, yo, I'm telling you the truth.\nLike, I'm like, yo, I want to pop up in your spot. I want to pop up here. I want to add some value. I want to bring some Black people to the space. I want to have some people in Philly that don't know about you come in and enjoy this space, and I want to do something phenomenal for the the culture, right?\nAnd I don't got no, like, I ain't send a n**** no contract. No, no, no. Maybe [name] might send him an email. I ain't send no email. I don't use emails. I never emailed a n****. So anybody ever email me, I definitely ain't answering.\nLike, I don't need that shit. So he was like, yo, you could come in here and you could do it. Maybe like 2 or 3 phone calls back and forth, how I was going to set the table up and shit, the menu. He curating the music, um, he got the beverage And we just did this shit.\nYo, everything that y'all n***** see me doing, I'm doing with strangers. All the n***** that I know, because I was born in South Baltimore, raised in West Baltimore, I don't f*** with none of them n*****. Like, you ain't never see me like in my hood, 60 or 50 young n***** behind me, telling n***** be outside.\nI don't do none of that shit. That shit corny. I believe in myself as a man. I'm confident. Half of them n*****, when we go over to jail, they can't fight. They gonna join the gang. They gonna do some sucker shit. to try to fit in.\nWhen I do my time in the penitentiary, I'm gonna show you my paperwork. I'm gonna walk the tier as a man and be by myself. And I'm saying all that to say, like, yo, just be yourself. Be centered in yourself. Spend a lot of time alone.\nRead. Focus on introspection. All of these guys up here at some point in their life had pivotal moments where they had to make decisions that were contrast to how they were raised. Whether it was Kamau saying, like, yo, you know what, I'm gonna keep my father's legacy going.\non, despite the fact that I want to rap. I put the real estate first. Whether it was Kur saying like, yo, f*** all the Joe shit and all the, you know, Diddy and shit. This is who I am and this is what I want to do, and fatherhood is cool to me.\nWhether it was Russell saying like, yo, I'm gonna come home and I'm gonna be a man. I'm responsible for my kids and I'm gonna do the right thing despite me wanting to innately get around them. It really ain't rocket science. I ain't really smarter than none of the n***** in here.\nI ain't super sharp. I spent a lot of time alone in the principle-based. I never been broke as a grown man, I'm not gonna lie. I never been f***** up, I never been popped. I always had principles that got me here. The same principles that I'm using legally, I used illegally and made even more.\nSo when Ty put me on with that n****, it was just a handshake. I called these n***** maybe like 4 or 5 days ago and they just said they was gonna come and they came. What's your name? It's not this whole, like, 7 streams cloudy donut thing.\nI think it's a Black celebration, hope, and collaboration thing. So what I want you to take with you today is to find the means to live your m************ dreams. But more than just Derrick and Seven Streams, you guys have a great opportunity to talk to people on this panel that are from your city.\nI hope you talk amongst yourselves. This is an opportunity to build with one No, seriously, I want to thank everyone for coming. That's the first thing. Yeah, um, it's encouraging when people show up. Yeah, yeah. And a lot, a lot of what's happening on the streets is about, it's talking about how How you get through the periods where no one's showing up, believing in yourself.\nAnd, um, a lot of these entrepreneurial exploits, no matter what you do in life, if people are achieving, they worked hard, incredibly hard. And one of the things that's been surprising for me about this entrepreneurial context is how hard it is to find collaborators.\nYeah. Man, I done offered people so much free whatever. And if you look in this space, homie right here, I just told him, he's gonna holla at me, a furniture maker. Everything in here pretty much is a sketchpad that we working with, like some, some map here.\nAnd it's so hard to find Black folks to do stuff. I'm talking about incredibly hard. And I don't want to contradict some of the things that have been said, but if you put out one open track or another, you tell people you're gonna pop up, community organizers, politicians, rappers, teachers, nurses, You don't, it don't matter.\nThe space is here for people to use, and people do not follow through. And so when a, basically, a perfect stranger rolls up and he's committed to the community, like, I'm here. And everything, we know, like, I'm rigid on some levels. I am.\nAnd I'm not the easiest person to work with. But if you're committed to the things that I'm committed to, I'll work with you as much as I can. And our limitations, require us sort of working through some of the conflict and some of the tension, that's real too.\nBut in, in this space where Black folk are trying to do things creatively together, I just encourage you to follow up, reach out, take the note, and keep it moving because it's the yeses that will be very important. And this is like very important for me just because it's encouraging.\nAnd so I thank you all for coming through. Thank you. Even if you don't come back, like, support somebody else. All these Black businesses, all these people doing their thing in Philadelphia. And I see people walk by all sorts of shops with products made and sold by people that they on some level say they don't mess with.\nYeah, crackers. You know what I'm saying? Nah, it's a real thing. Nah, it's real. Look at the f***. Nah, it's real. So, so just thank you all for coming out. Um, no, no, I'm with you. Yeah, no, most of them though. And, and, and, yeah, give him a clap.\nSo no, like I said, like the second day, like the best thing we can do for [name] is sweat equity, right? So we in his space today, n***** should be tagging American Grammar. Anybody who trying to do an event, it's the f****** spot.\nThe n**** let me come in for free. I'm just being honest with you. But that's cause Swagway, he knew I'mma bring the traction, I'mma overcommit to the commitment, I'mma make the content, I'mma bring the people, people gonna buy product, they gonna show up.\nThat's how this shit gotta work. It's real easy. So on the count of 3, can I get a 7 Streams, y'all mind? Yo, don't be trying with none of that dry-ass shit. All that n**** 2 Cool 4 School type shit, n****. When you in LA, all that fake shit over with, n****.\nYeah, yeah, yeah. 1, 2, 3. 7 Streams! Thank y'all, man.\nYou what? If I get a copy of the video, like send me, send me, send me.",
+  "contentLocation": {
+    "@type": "Place",
+    "name": "Philadelphia",
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "url": "https://wethem.xyz/places#philadelphia"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Philadelphia",
+    "url": "https://wethem.xyz/portfolio#p-philadelphia"
+  },
+  "dateModified": "2026-12-03"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wethem.xyz"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://wethem.xyz/portfolio"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Philadelphia",
+      "item": "https://wethem.xyz/portfolio#p-philadelphia"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Cloudy Donut Co. pop-up and 7 Streams activation: the panel",
+      "item": "https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia"
+    }
+  ]
+}
+    </script>
+</head>
+<body class="orange o4 o5 o6 s1 s2 s3 s4 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../index.html" class="brand">
+            <picture><source srcset="../wtm-mark-64.webp 1x, ../wtm-mark-128.webp 2x" type="image/webp"><img src="../wtm-mark-64.png" srcset="../wtm-mark-64.png 1x, ../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../portfolio.html" aria-current="true" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../watch/reading-the-birth-of-power-the-next-great-migration.html" title="Reading The Birth of Power: the next great migration">Reading The Birth of Power</a></li><li><a href="../watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia.html" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel">Cloudy Donut Co. pop-up and 7 Streams activation</a></li><li><a href="../watch/qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html" title="Qai City Talks on Cloudy Donut Co. and 7 Streams">Qai City Talks on Cloudy Donut Co. and 7 Streams</a></li><li><a href="../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+
+<article class="wrap wt-piece" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], vid[data-pf-vid], k[data-pf-k], place[data-pf-place], who[data-pf-who]" data-pagefind-filter="kind[data-pf-kind], place[data-pf-place], country[data-pf-country], project[data-pf-project], series[data-pf-series]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="watch" data-pf-date="2026-11-08" data-pf-vid="sCnnHNsW-HI" data-pf-k="{&quot;h&quot;:360,&quot;l&quot;:&quot;44:28&quot;,&quot;s&quot;:1,&quot;w&quot;:640}" data-pf-place="Philadelphia" data-pf-country="United States" data-pf-project="Philadelphia" data-pf-who="Maceo" data-pf-series="7 streams">
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+        <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../portfolio.html">Projects</a></li>
+            <li><a href="../portfolio.html#p-philadelphia">Philadelphia</a></li>
+            <li aria-current="page">Cloudy Donut Co. pop-up and 7 Streams activation: the panel</li>
+        </ol>
+    </nav>
+
+    <h1 class="wt-title">Cloudy Donut Co. pop-up and 7 Streams activation: the panel</h1>
+
+    <p class="wt-byline"><strong>Derrick Faulcon</strong>, Reported by <strong><a href="../people/maceo.html">Maceo</a></strong>, Philadelphia, 44 min</p>
+    <p class="wt-note wt-ask-fix" data-pagefind-ignore>In this video? <a href="../privacy.html#in-a-video" data-fix-open="takedown">Ask for a change or have it taken down.</a></p>
+
+    <div class="wt-cols">
+    <div class="wt-maincol">
+    <div class="wt-frame">
+        <lite-yt videoid="sCnnHNsW-HI" live postersrcset="../stills/sCnnHNsW-HI-320.jpg 320w, ../stills/sCnnHNsW-HI-480.jpg 480w, ../stills/sCnnHNsW-HI-640.jpg 640w"><iframe src="https://www.youtube-nocookie.com/embed/sCnnHNsW-HI?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Cloudy Donut Co. pop-up and 7 Streams activation: the panel, We Them Media" width="760" height="428" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></lite-yt>
+    </div>
+    <p class="wt-news" data-pagefind-ignore><span class="wt-news-lead">Keep up with new releases.</span> <a class="btn btn-coral wt-news-btn" href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">Get the newsletter, once a week</a></p>
+    <p class="wt-note wt-cite">To quote this piece: Derrick Faulcon, &ldquo;Cloudy Donut Co. pop-up and 7 Streams activation: the panel,&rdquo; We Them Media, https://wethem.xyz/watch/cloudy-donuts-pop-up-and-7-streams-activation-the-panel-philadelphia. Each transcript line links to its second.</p>
+
+    <div class="wt-prose">
+            <p>Derrick Faulcon of Cloudy Donut Co. and 7 Streams hosts the panel at American Grammar in Philadelphia on Saturday 7 November 2026, with panelists Russell Barnes, Kur and Kamal.</p>
+            <p>Derrick Faulcon runs Cloudy Donut Co. and 7 Streams. He opens with the idea behind the day, in his words &ldquo;hope, celebration, and collaboration&rdquo; (0:44). Then he talks with three guests. Russell Barnes talks about staying focused and building a business. Kur talks about early fame, ego and becoming a dad. Kamal talks about rap, real estate and owning what you build. Near the end the owner of the space talks about how hard it is to find collaborators who follow through.</p>
+            <p>Who held a door open for you? Tell us in the comments.</p>
+            
+    </div>
+    <p class="wt-back" data-pagefind-ignore><a href="../supporter.html?s=watch-support">Become a supporter</a></p>
+    </div>
+    <aside class="wt-rail" aria-label="More on this piece" data-pagefind-ignore="all">
+        <p class="wt-rail-head">More from here</p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same place:</span> <a href="../places.html#philadelphia">Everything filmed in Philadelphia</a></p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same hub:</span> <a href="../hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a></p>
+        <p class="wt-rail-head">More like this</p>
+        <a class="wt-rail-card" href="qai-city-talks-on-cloudy-donut-co-and-7-streams-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/wAuXxyqsJfk-640.jpg" srcset="../stills/wAuXxyqsJfk-320.jpg 320w, ../stills/wAuXxyqsJfk-480.jpg 480w, ../stills/wAuXxyqsJfk-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>8:29</span></span><span>Qai City Talks on Cloudy Donut Co. and 7 Streams</span></a>
+        <a class="wt-rail-card" href="russell-barnes-on-moving-his-gyms-online-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/Hy7b4YULSJM-640.jpg" srcset="../stills/Hy7b4YULSJM-320.jpg 320w, ../stills/Hy7b4YULSJM-480.jpg 480w, ../stills/Hy7b4YULSJM-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>4:22</span></span><span>Russell Barnes on moving gyms online, Philadelphia</span></a>
+        <a class="wt-rail-card" href="why-a-job-stopped-adding-up-germantown.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/Cyv1UwE_K3w-640.jpg" srcset="../stills/Cyv1UwE_K3w-320.jpg 320w, ../stills/Cyv1UwE_K3w-480.jpg 480w, ../stills/Cyv1UwE_K3w-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>21:24</span></span><span>“The numbers don’t add up to work for nobody.” Mr. P on Haines Street.</span></a>
+        <a class="wt-rail-card" href="social-anxiety-youth-suicide-and-the-1-percent-bobby-germantown-philadelphia.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/fhGghXrP0Ww-640.jpg" srcset="../stills/fhGghXrP0Ww-320.jpg 320w, ../stills/fhGghXrP0Ww-480.jpg 480w, ../stills/fhGghXrP0Ww-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>16:05</span></span><span>Social anxiety, youth suicide and the 1%: Bobby.</span></a>
+    </aside>
+    </div>
+</article>
+
+    <section class="wrap wt-transcript">
+        <h2>What is in it?</h2>
+        <p class="wt-note">Jump straight to a moment.</p>
+        <ul class="wt-body" data-pagefind-body>
+                <li class="wt-line" id="c0"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=0s" target="_blank" rel="noopener" data-pagefind-ignore>0:00</a><span class="wt-s">The host on hope, celebration and collaboration</span></li>
+                <li class="wt-line" id="c254"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=254s" target="_blank" rel="noopener" data-pagefind-ignore>4:14</a><span class="wt-s">Russell Barnes on staying focused and building a business</span></li>
+                <li class="wt-line" id="c637"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=637s" target="_blank" rel="noopener" data-pagefind-ignore>10:37</a><span class="wt-s">Kur on early fame and learning to speak first</span></li>
+                <li class="wt-line" id="c1123"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1123s" target="_blank" rel="noopener" data-pagefind-ignore>18:43</a><span class="wt-s">Kamal on rap, real estate and ownership</span></li>
+                <li class="wt-line" id="c1457"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1457s" target="_blank" rel="noopener" data-pagefind-ignore>24:17</a><span class="wt-s">Relationships, patience and walking away</span></li>
+                <li class="wt-line" id="c1688"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1688s" target="_blank" rel="noopener" data-pagefind-ignore>28:08</a><span class="wt-s">Kur on ego, image and becoming a dad</span></li>
+                <li class="wt-line" id="c1899"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1899s" target="_blank" rel="noopener" data-pagefind-ignore>31:39</a><span class="wt-s">The host on hope, collaboration and seven principles</span></li>
+                <li class="wt-line" id="c2224"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2224s" target="_blank" rel="noopener" data-pagefind-ignore>37:04</a><span class="wt-s">How the pop-up came to American Grammar</span></li>
+                <li class="wt-line" id="c2449"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2449s" target="_blank" rel="noopener" data-pagefind-ignore>40:49</a><span class="wt-s">The space&#x27;s owner on following through</span></li>
+                <li class="wt-line" id="c2595"><a class="wt-t" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2595s" target="_blank" rel="noopener" data-pagefind-ignore>43:15</a><span class="wt-s">Sweat equity, tagging the space and a closing chant</span></li>
+        </ul>
+    </section>
+
+    <section class="wrap wt-transcript" id="transcript" aria-labelledby="tx-h">
+        <h2 id="tx-h">Transcript</h2>
+        <p class="wt-note wt-skip"><a href="#after-transcript">Skip the transcript &darr;</a></p>
+        <p class="wt-note wt-fix-hint" data-pagefind-ignore>Spotted a wrong word? Tap its timestamp, then <a href="../privacy.html#in-a-video" data-fix-open="transcript">tell us</a>.</p>
+        <p class="wt-note">Who speaks, by their own introduction on the tape: <a href="../guests.html#g-russell-barnes">Russell Barnes</a> at <a class="wt-at" data-seek="257" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=257s" target="_blank" rel="noopener" data-pagefind-ignore>4:17</a>, <a href="../guests.html#g-kamal">Kamal</a> at <a class="wt-at" data-seek="1123" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1123s" target="_blank" rel="noopener" data-pagefind-ignore>18:43</a>. Transcribed from the original audio and corrected for names. <a href="../search.html">Search every transcript</a></p>
+        <p class="wt-note">These are the speaker&rsquo;s own words. We have not checked their claims.</p>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=0s" target="_blank" rel="noopener" aria-label="Play from 0:00" data-pagefind-ignore>0:00</a>You know, I always put Black people first. I say put Black people first, you never come last. Um, and, um, we excited to be here, you feel me? And, um, my goal with coming in was just to let y&rsquo;all know, like, the same energy you feel online, n***** on the same shit up in person, you feel me?</p>
+            <p id="s13"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=13s" target="_blank" rel="noopener" aria-label="Play from 0:13" data-pagefind-ignore>0:13</a>Mhm. Um, it&rsquo;s a lot of love for the city of Phil, uh, Philadelphia. My grandfather&rsquo;s brother lived here, so we always had roots in Philly. And, um, for the men who know me from being incarcerated, I was in, uh, locked up in Smithfield, Grady for Canfield, all that type of shit.</p>
+            <p id="s27"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=27s" target="_blank" rel="noopener" aria-label="Play from 0:27" data-pagefind-ignore>0:27</a>So I got a lot of ties with the guys in the system. And, you know, Philly for me is always like a second home, you know what I&rsquo;m saying? I love y&rsquo;all, I appreciate the energy every time I pull up, and it&rsquo;s some real m************ here, you know what I&rsquo;m saying?</p>
+        </div>
+        <details class="wt-fold" open>
+        <summary class="wt-fold-open">Read the full transcript &#9656;</summary>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s39"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=39s" target="_blank" rel="noopener" aria-label="Play from 0:39" data-pagefind-ignore>0:39</a>So we really appreciate that. Um, the premise of the panel today is really about hope, celebration, and collaboration, right? So my whole shit is about uplifting Black people, you know. I don&rsquo;t believe in all that shit, all them fake narratives they put out there about like we won&rsquo;t work together or we can&rsquo;t stick together or we won&rsquo;t give each other a chance don&rsquo;t really exist.</p>
+            <p id="s61"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=61s" target="_blank" rel="noopener" aria-label="Play from 1:01" data-pagefind-ignore>1:01</a>The 3 men that&rsquo;s on the panel are definitely like superstars to me. They are people that I see every day putting in the work, um, and they are for me an inspiration, not only to me as a Black man and an entrepreneur, but also more specifically as a person who come from the struggle, you know what I mean?</p>
+            <p id="s79"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=79s" target="_blank" rel="noopener" aria-label="Play from 1:19" data-pagefind-ignore>1:19</a>And like, it&rsquo;s this bullshit narrative out there that like when you up here, like you can&rsquo;t open up the door and reach back type shit. Or like if you got a million followers and a n**** got a half a million, like you can&rsquo;t f*** with him, you know what I&rsquo;m saying?</p>
+            <p id="s90"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=90s" target="_blank" rel="noopener" aria-label="Play from 1:30" data-pagefind-ignore>1:30</a>But that shit is over with, you know. The whole premise of the 7 Streams is to wake you n***** up like a cup of coffee. That&rsquo;s what it is with me, you know. Top of the morning, you know. And, um, um, I really can&rsquo;t thank y&rsquo;all enough for showing up for me.</p>
+            <p id="s106"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=106s" target="_blank" rel="noopener" aria-label="Play from 1:46" data-pagefind-ignore>1:46</a>So what we&rsquo;re gonna do today is we&rsquo;re gonna have a conversation with these men about their personal journeys, about some of their struggles, and also some of their successes. And, um, what I really want people to see specifically in this moment is all the Black people that show up for one another when we have our events, right?</p>
+            <p id="s123"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=123s" target="_blank" rel="noopener" aria-label="Play from 2:03" data-pagefind-ignore>2:03</a>Yes, for sure. So like, and we forward-facing Black people, like we not trying to, we don&rsquo;t got no, uh, what you call them shit, like brand deals, or like it&rsquo;s not sponsored by, ain&rsquo;t no ad gonna run across the wall, no shit like that, you feel what I&rsquo;m saying?</p>
+            <p id="s135"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=135s" target="_blank" rel="noopener" aria-label="Play from 2:15" data-pagefind-ignore>2:15</a>And it&rsquo;s really about possibility and visibility. How can I see it and now know that I can be it? If the next m*********** did it, then it&rsquo;s possible for me. And you know, I always tell the men, you know, the next man got to swing a dick just like you.</p>
+            <p id="s150"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=150s" target="_blank" rel="noopener" aria-label="Play from 2:30" data-pagefind-ignore>2:30</a>And whatever&rsquo;s possible for him is also possible for you too, you know what I&rsquo;m saying? So what we&rsquo;re going to do is we&rsquo;re going to kick off the conversation with just giving, giving you guys some sort of background about the people who are here today.</p>
+            <p id="s161"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=161s" target="_blank" rel="noopener" aria-label="Play from 2:41" data-pagefind-ignore>2:41</a>And we&rsquo;re gonna have about 3 or 4 questions for each individual, and then we&rsquo;re gonna do a Q&amp;A, and we&rsquo;re gonna get into, you know, some bullshit with the donuts. So, the first person I want to start with, I want to start with Rusty.</p>
+            <p id="s175"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=175s" target="_blank" rel="noopener" aria-label="Play from 2:55" data-pagefind-ignore>2:55</a>So, and another thing I want to be clear about, about this panel is like, I don&rsquo;t know none of these men, like, personally. Like, we ain&rsquo;t been friends for years, and it&rsquo;s no fake shit, you know what I&rsquo;m saying? Basically, I just tap in with n***** on the grind because I love them.</p>
+            <p id="s189"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=189s" target="_blank" rel="noopener" aria-label="Play from 3:09" data-pagefind-ignore>3:09</a>Mm-hmm. They circle back with me, they f*** with me, I ain&rsquo;t paying them It&rsquo;s no gimmicks, there&rsquo;s no ulterior motives, there&rsquo;s no backdoor shit. It&rsquo;s just straight like, yo, I f*** with you, could you give me 5 or 10 minutes of your time?</p>
+            <p id="s203"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=203s" target="_blank" rel="noopener" aria-label="Play from 3:23" data-pagefind-ignore>3:23</a>And I know you&rsquo;re extremely important, so let&rsquo;s build, let&rsquo;s have a conversation about you, your life, and how I can add value and amplify your message. And the reason why that&rsquo;s so important too is because a lot of times, especially when I talk to the men, it&rsquo;s a lot of ego involved.</p>
+            <p id="s217"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=217s" target="_blank" rel="noopener" aria-label="Play from 3:37" data-pagefind-ignore>3:37</a>So a lot of n***** is like, Well, how&rsquo;d you get this deal? Or how you friends with that person? I just reached out to a n****. You know what I&rsquo;m saying? Like, stop acting too cool for school, n****. You might get somewhere in life.</p>
+            <p id="s229"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=229s" target="_blank" rel="noopener" aria-label="Play from 3:49" data-pagefind-ignore>3:49</a>You know what I&rsquo;m saying? So, it&rsquo;s really about humility. I think everything in life is about holding the door open for the next man and him holding the door open for the next man. I always tell y&rsquo;all, every day that we wake up, you living in the middle, which means that you can pick somebody up and somebody can pick you up.</p>
+            <p id="s245"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=245s" target="_blank" rel="noopener" aria-label="Play from 4:05" data-pagefind-ignore>4:05</a>So, like, this is a time where these n***** can pick me up and they put me in a space where I can add some value to our community with this conversation. So we&rsquo;re going to start with Russell. Hey, what&rsquo;s going on, y&rsquo;all? How y&rsquo;all feeling?</p>
+            <p id="s257"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=257s" target="_blank" rel="noopener" aria-label="Play from 4:17" data-pagefind-ignore>4:17</a>Is this working? All right, so, you know, I&rsquo;m from this city, of course, South Philly. I grew up there. My name is Russell Barnes. Um, I, I made some mistakes early on. I wouldn&rsquo;t even call them mistakes. It&rsquo;s just things that I wanted to do and I did it, you know what I&rsquo;m saying?</p>
+            <p id="s276"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=276s" target="_blank" rel="noopener" aria-label="Play from 4:36" data-pagefind-ignore>4:36</a>I went to jail behind it, came back home, was trying to do the right thing, went back to jail for something that I ain&rsquo;t had nothing to do with. But What that happened is it just built me up to who I am right now.</p>
+            <p id="s286"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=286s" target="_blank" rel="noopener" aria-label="Play from 4:46" data-pagefind-ignore>4:46</a>When I came home from jail in 2020, I looked at Instagram from the rip as a business promotion. That&rsquo;s it. Everything else, you know what I&rsquo;m saying, whatever come with it, I never get on there and troll nobody. I&rsquo;m not worrying about what this person not doing or doing.</p>
+            <p id="s300"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=300s" target="_blank" rel="noopener" aria-label="Play from 5:00" data-pagefind-ignore>5:00</a>My main thing was, all right, this is for a business platform, and that&rsquo;s what I turned it into. So basically, I was able to get over a million followers On all of the platforms and built a 6-figure business, you know what I&rsquo;m saying?</p>
+            <p id="s314"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=314s" target="_blank" rel="noopener" aria-label="Play from 5:14" data-pagefind-ignore>5:14</a>Now basically what I do is I&rsquo;m trying to teach the people that&rsquo;s training in person or the people that&rsquo;s training in general how to actually turn it into a business instead of a hustle. So, so let&rsquo;s talk about that. Yes, sir. So, so you spent 14 years in prison and you came home, and I know it&rsquo;s really difficult for you to transition into the community, but When I see your page and when I see the work that you&rsquo;re doing, you appear to be an anomaly, like an immense success, because we also struggle sometimes with returning back to prison.</p>
+            <p id="s346"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=346s" target="_blank" rel="noopener" aria-label="Play from 5:46" data-pagefind-ignore>5:46</a>And how did you really overcome that? And what were the mental, what was the mindset that you had? And what action did you take immediately? I had no choice. After doing 14 years, my mom passed away when I went back the second time.</p>
+            <p id="s361"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=361s" target="_blank" rel="noopener" aria-label="Play from 6:01" data-pagefind-ignore>6:01</a>My whole mindset and my goal, and then I had a son. That was my first child. So my whole mindset and goal was I can&rsquo;t get out here, allow him to get used to me, and then go back. So I really had no choice.</p>
+            <p id="s374"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=374s" target="_blank" rel="noopener" aria-label="Play from 6:14" data-pagefind-ignore>6:14</a>No matter how bad things was going, it never mattered to me. I just stayed focused on the goal. I got up every day when I, when I didn&rsquo;t feel like it. Every day I got up and was like, yo, this is what I&rsquo;m doing.</p>
+            <p id="s386"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=386s" target="_blank" rel="noopener" aria-label="Play from 6:26" data-pagefind-ignore>6:26</a>And, and that&rsquo;s one of the principles that I try to teach the men, right? Because a lot of times, specifically amongst the younger men, they struggle with mental health. You know, they struggle with anxiety, they struggle with doubt, and they struggle with fear and uncertainty.</p>
+            <p id="s398"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=398s" target="_blank" rel="noopener" aria-label="Play from 6:38" data-pagefind-ignore>6:38</a>And the things that came so innate to us, because we, I&rsquo;m an &rsquo;80s baby, right? So if anybody here is over 40, you know, we from around the same age, you know, the &rsquo;80s. We grew up like, we grew up rough as shit too.</p>
+            <p id="s410"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=410s" target="_blank" rel="noopener" aria-label="Play from 6:50" data-pagefind-ignore>6:50</a>You know what I&rsquo;m saying? You couldn&rsquo;t really have no excuses. You really had to get to it. And like, why was like sometimes just so you don&rsquo;t get your ass whipped. Mm-hmm. You know what I mean? And, and that&rsquo;s what I wanted to talk about, him having his why, right?</p>
+            <p id="s424"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=424s" target="_blank" rel="noopener" aria-label="Play from 7:04" data-pagefind-ignore>7:04</a>So he had a child on the way and he had hit a crossroads because he came home and he felt like he had no other reason other than just to push forward because of his responsibilities. And that&rsquo;s key with men, you know what I&rsquo;m saying?</p>
+            <p id="s435"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=435s" target="_blank" rel="noopener" aria-label="Play from 7:15" data-pagefind-ignore>7:15</a>Because a lot of times we&rsquo;re seeing men out here having kids recklessly, you know what I mean? They get a job, they quit the job, they blame the smallest level of discomfort on their mental health, and the next thing you know, the m*********** just giving up.</p>
+            <p id="s447"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=447s" target="_blank" rel="noopener" aria-label="Play from 7:27" data-pagefind-ignore>7:27</a>And one of the main principles that we talk about is persistency, the ability to move forward despite obstacles, despite distractions, you know what I&rsquo;m saying? One thing that I want y&rsquo;all to know within the midst of your journey is that you&rsquo;re always going to hit a roadblock.</p>
+            <p id="s462"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=462s" target="_blank" rel="noopener" aria-label="Play from 7:42" data-pagefind-ignore>7:42</a>You&rsquo;re always going to hit a detour sign. Like, nothing is peachy keen. Like, we&rsquo;re not rich white folks. Right. Like, that&rsquo;s just, don&rsquo;t even, that don&rsquo;t even exist. I think the number one thing that you need to do is have a level of preparedness that the problems are going to come.</p>
+            <p id="s475"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=475s" target="_blank" rel="noopener" aria-label="Play from 7:55" data-pagefind-ignore>7:55</a>and being willing to take them on. So like when I hear you talk about your why, that means a lot to me because from coming up how I came up, we subconsciously had whys already innately in us because we from the ghetto. But that&rsquo;s what you guys are gonna have to figure out, like how are you gonna find your deep why and what&rsquo;s gonna push you forward despite it all.</p>
+            <p id="s495"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=495s" target="_blank" rel="noopener" aria-label="Play from 8:15" data-pagefind-ignore>8:15</a>So thank you for that. No, absolutely, man. I appreciate you having me. Yeah, um, so yeah, so elaborate upon that. So So you get started, and then now what&rsquo;s the first step for you? Figuring out the business. So when I first came home, I was able to get a gym within 4 months, another gym within another 3 months, something like that, and then another one, right?</p>
+            <p id="s517"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=517s" target="_blank" rel="noopener" aria-label="Play from 8:37" data-pagefind-ignore>8:37</a>But I wasn&rsquo;t growing. I was making money, but I wasn&rsquo;t growing. I didn&rsquo;t, I wasn&rsquo;t knowing what I was actually trying to do. Okay. So basically what I had to do is I had to take a step back, and with that, I had to learn, and I just I did whatever I had to do to learn.</p>
+            <p id="s534"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=534s" target="_blank" rel="noopener" aria-label="Play from 8:54" data-pagefind-ignore>8:54</a>I spent thousands on top of thousands and thousands of dollars and hours learning my craft and investing in myself. And I think that&rsquo;s, you know, that&rsquo;s the part that I feel like a lot of people were scared to do, that I was scared to do at first.</p>
+            <p id="s548"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=548s" target="_blank" rel="noopener" aria-label="Play from 9:08" data-pagefind-ignore>9:08</a>Yeah. But then I did it. So you doubled down despite the fear? Exactly. Yeah, yeah, yeah. And that&rsquo;s kind of like some of the things that like me and Cool was talking about the other day, right? He was talking about like having like a lot of followers but not having the dollars to match it, right?</p>
+            <p id="s565"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=565s" target="_blank" rel="noopener" aria-label="Play from 9:25" data-pagefind-ignore>9:25</a>And like being in this space where you can have a level of immense popularity but then like your bank account depleted, you know, you struggle with certain issues. So like how you said, like you was growing but you wasn&rsquo;t growing, right? And a lot of people struggle with that because like, you know, you got the thing, you know, you got the talent, you know, you got the product, you know, you got the service, and this shit just won&rsquo;t crack.</p>
+            <p id="s585"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=585s" target="_blank" rel="noopener" aria-label="Play from 9:45" data-pagefind-ignore>9:45</a>And I think For me, what really helped me during that time was like, I&rsquo;m going to be honest with y&rsquo;all, you got to have a like, f*** it, I&rsquo;m willing to go to jail for this shit type mentality. Yes. Just really just keeping it a buck, you know what I&rsquo;m saying?</p>
+            <p id="s601"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=601s" target="_blank" rel="noopener" aria-label="Play from 10:01" data-pagefind-ignore>10:01</a>That&rsquo;s just where I was at, because when I was on all the safe shit, the receipts and the permits and trying to file all the licenses and shit, man, that shit ain&rsquo;t working for a n**** like me. You know what I&rsquo;m saying? So that&rsquo;s another thing that I think is extremely important, like how we were saying, like doubling down.</p>
+            <p id="s619"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=619s" target="_blank" rel="noopener" aria-label="Play from 10:19" data-pagefind-ignore>10:19</a>So I want to talk to you about your journey a little bit when it comes to like doubling down. I&rsquo;m gonna give you my mic if your mic don&rsquo;t work. It works. All right, so I want also like to piggyback off of what Russ was saying, right, about like he was growing but he wasn&rsquo;t growing.</p>
+            <p id="s635"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=635s" target="_blank" rel="noopener" aria-label="Play from 10:35" data-pagefind-ignore>10:35</a>Have you ever had that feeling? For sure, for sure. I kind of, I kind of, all right, so I&rsquo;ve been doing this since probably like 2012 as far as music, and like the journey&rsquo;s been so crazy, right? Because it&rsquo;s like when I first started, I kind of, all right, so I started in 2012.</p>
+            <p id="s653"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=653s" target="_blank" rel="noopener" aria-label="Play from 10:53" data-pagefind-ignore>10:53</a>By 2013, I already had a cosign, like, he gave me a cosign, right? So I kind of, a year in, I&rsquo;m already a little popular. I started like I was super like nonchalant, kind of standoffish. I ain&rsquo;t really kind of deal with nobody but my block, the neighborhood, you feel what I&rsquo;m saying?</p>
+            <p id="s670"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=670s" target="_blank" rel="noopener" aria-label="Play from 11:10" data-pagefind-ignore>11:10</a>And that kind of hurt me more than, it&rsquo;s like this thing in Philly, right, where it&rsquo;d be like, m************ be like, yo, you kind of diggy. And if you, I like super had that. Like, I don&rsquo;t got it now. But I super had it, and it like I&rsquo;m playing catch-up now because I had it early on.</p>
+            <p id="s687"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=687s" target="_blank" rel="noopener" aria-label="Play from 11:27" data-pagefind-ignore>11:27</a>Early on, I might have been the hottest thing smoking, but I was like, all right, I walk past n***** even if I f*** with them because I&rsquo;m like, that&rsquo;s dick eating to even speak. And that mentality kind of crazy though, bro, when you think about it.</p>
+            <p id="s698"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=698s" target="_blank" rel="noopener" aria-label="Play from 11:38" data-pagefind-ignore>11:38</a>Like, even speak to another human is dick eating. Yeah. Like, you feel me though? When you really think about it, when I get older, I&rsquo;m like, damn, that&rsquo;s kind of f******, bro. Like, you feel me though? But I think that me learning now, and I&rsquo;m like Now it&rsquo;s like I just speak, like, even if you feel me, I just speak to a person that even didn&rsquo;t, even if they didn&rsquo;t speak to me.</p>
+            <p id="s714"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=714s" target="_blank" rel="noopener" aria-label="Play from 11:54" data-pagefind-ignore>11:54</a>Yeah, yeah. Like, I&rsquo;m one of those kids, but I didn&rsquo;t learn that until now. So, so, so, and I&rsquo;m glad that you touched on that. So, that&rsquo;s called a lack of social progression, right? So, like, for example, right, as Black people, we have a lot of habits that are innately within us that&rsquo;s meant to hold us back.</p>
+            <p id="s728"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=728s" target="_blank" rel="noopener" aria-label="Play from 12:08" data-pagefind-ignore>12:08</a>Like all the, like, like I stated, myself energy, or I just, like, focus on me and what I got going on, or like, like you said, I ain&rsquo;t gonna be overly gentle, or I ain&rsquo;t gonna dick eat, right? Like, all that shit is set up for white people to win because them m************ is having mixers and talking to strangers and passing out business cards and like, they don&rsquo;t even, But that&rsquo;s how we grew up, right?</p>
+            <p id="s749"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=749s" target="_blank" rel="noopener" aria-label="Play from 12:29" data-pagefind-ignore>12:29</a>So like, for example, like me, I kind of take the opposite approach and that&rsquo;s how I was able to grow my brand, right? Like how you said, like I reached out to y&rsquo;all in the cold, you know? I never really cared about that.</p>
+            <p id="s761"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=761s" target="_blank" rel="noopener" aria-label="Play from 12:41" data-pagefind-ignore>12:41</a>So I think that when it comes to that topic of like socialization of oneself as individuals, right? We can&rsquo;t fear what we haven&rsquo;t experienced, and we can&rsquo;t fear what a m*********** think of us, right? So like, I could come down here and a m*********** be like, yo, this n**** is 7&rsquo;3 and fat, and he Joey Simmons in a pop-up.</p>
+            <p id="s781"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=781s" target="_blank" rel="noopener" aria-label="Play from 13:01" data-pagefind-ignore>13:01</a>Yeah, n****, &rsquo;cause I&rsquo;m happy to be Black and free. You n***** got it f***** up. To the core. When we establish a level of innate joy and happiness, you can give that energy to your community and it comes back around. I grew up rough, rough, rough.</p>
+            <p id="s803"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=803s" target="_blank" rel="noopener" aria-label="Play from 13:23" data-pagefind-ignore>13:23</a>So like, for example, I&rsquo;m from South Baltimore. Yeah. Um, fentanyl crazy now my way. Like, can you hear me? Oh yeah. Fentanyl crazy now my way. I can&rsquo;t really, like, say that it was a lot of joyous moments outside of me when I was a kid, but I was genuinely happy.</p>
+            <p id="s822"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=822s" target="_blank" rel="noopener" aria-label="Play from 13:42" data-pagefind-ignore>13:42</a>You know what I mean? I was smart, I read, I always explored, always believed that there was something better for me out there, and I didn&rsquo;t allow my outside circumstances to dictate my internal feeling. You know what I&rsquo;m saying? A lot of us, like, we be growing up in the house, your mother calling you bitches and whores, they putting hands on you, you know what I&rsquo;m saying?</p>
+            <p id="s840"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=840s" target="_blank" rel="noopener" aria-label="Play from 14:00" data-pagefind-ignore>14:00</a>It&rsquo;s a lot of trauma going on in the Black community that caused you to kind of take it and run with it, right? So, this is what I tell them, man. Y&rsquo;all gotta excuse my language, right? So, like, when men have a bad interaction with another man, then they&rsquo;ll carry that and be like, yeah, that&rsquo;s why I don&rsquo;t f*** with n***** from North Philly.</p>
+            <p id="s856"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=856s" target="_blank" rel="noopener" aria-label="Play from 14:16" data-pagefind-ignore>14:16</a>You got one bad experience, now you don&rsquo;t f*** with a whole neighborhood. Right. That&rsquo;s stupid. Like, that&rsquo;s not gonna get us nowhere, you know what I&rsquo;m saying? But, like, they&rsquo;re fine. Have some bad sex and keep f******. Mm-hmm. Huh? You feel what I&rsquo;m saying?</p>
+            <p id="s870"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=870s" target="_blank" rel="noopener" aria-label="Play from 14:30" data-pagefind-ignore>14:30</a>Or they&rsquo;ll run a red light, get a ticket, and still drive with no license. And the premise of it is that life is about taking chances and giving people chances. That&rsquo;s the only real way that we all gonna get to the top. Some people gonna f*** you over.</p>
+            <p id="s884"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=884s" target="_blank" rel="noopener" aria-label="Play from 14:44" data-pagefind-ignore>14:44</a>Some people gonna lie. Some people gonna play games. The art of it is not to be perfect, it&rsquo;s to get to your destination. So how I always describe life to people is like, if you on the road, you run into a stop sign, you run into a red light, a dick could cross the road, but you know where the f*** you going.</p>
+            <p id="s902"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=902s" target="_blank" rel="noopener" aria-label="Play from 15:02" data-pagefind-ignore>15:02</a>You don&rsquo;t really know how many times your tire spun, but you got there. And that&rsquo;s what n***** gotta focus on. Like, my whole shit is like, yo, keep the main thing the main thing. And sometimes being number one is playing number two. Yeah, right.</p>
+            <p id="s914"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=914s" target="_blank" rel="noopener" aria-label="Play from 15:14" data-pagefind-ignore>15:14</a>I got a strong relationship with Wild &rsquo;N Out. I haven&rsquo;t known [name] long. I&rsquo;ve known [name] like 2 years. And how I met [name] was another friend of mine, the People&rsquo;s Gallery, Maurice, he had a platform. And I seen [name] on the street and I know Maurice wanted to get him on the fashion tip.</p>
+            <p id="s933"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=933s" target="_blank" rel="noopener" aria-label="Play from 15:33" data-pagefind-ignore>15:33</a>So I was like, yo, my friend wanna meet you. I know exactly who you are. I don&rsquo;t play dumb or none of that. Like, yo, you [name]. I think you magnificent. You great. My friend would like to meet you and get you on his platform.</p>
+            <p id="s944"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=944s" target="_blank" rel="noopener" aria-label="Play from 15:44" data-pagefind-ignore>15:44</a>[name] go on the platform with Maurice. I don&rsquo;t say shit about me. I don&rsquo;t get on like nothing I got or none of that type of shit, right? And I see him in the world a couple of times and he just always got good energy though, always, right?</p>
+            <p id="s956"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=956s" target="_blank" rel="noopener" aria-label="Play from 15:56" data-pagefind-ignore>15:56</a>So he said, man, you got great energy, what you do? But we in SoHo. I said, yeah, I own this shop right here in SoHo. He said, shit, I&rsquo;m gonna come in there and I&rsquo;m gonna f*** with the donuts. So he came in there, he had the donuts, and like, like you say, the joke shit, right?</p>
+            <p id="s970"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=970s" target="_blank" rel="noopener" aria-label="Play from 16:10" data-pagefind-ignore>16:10</a>Like, I ain&rsquo;t mind that. Like, I ain&rsquo;t mind like, yo, thank you for coming to handle you got large platform. Thank you for highlighting me in my business. I know who the f*** I am. I don&rsquo;t like none of that shit don&rsquo;t matter.</p>
+            <p id="s982"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=982s" target="_blank" rel="noopener" aria-label="Play from 16:22" data-pagefind-ignore>16:22</a>Like as long as I ain&rsquo;t really put me in a situation where I gotta harm you, like I&rsquo;m open to anything where I can grow and build. So the only thing we really gonna have in this modern-day AI age is unity, is socialization, is opportunity.</p>
+            <p id="s996"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=996s" target="_blank" rel="noopener" aria-label="Play from 16:36" data-pagefind-ignore>16:36</a>So like, I&rsquo;m glad that you brought that up. I didn&rsquo;t want to elaborate on it so long, but I think that like that, that was, that was key that you grew out of that, and I want to give you a round of applause for that.</p>
+            <p id="s1012"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1012s" target="_blank" rel="noopener" aria-label="Play from 16:52" data-pagefind-ignore>16:52</a>So, Kamal, I&rsquo;d like to ask you a question. So for those of y&rsquo;all not familiar with Kamal, I think he&rsquo;s phenomenal. Um, I done played his music on the 7 Streams a couple of times. He is a great artist and a great human being in general.</p>
+            <p id="s1025"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1025s" target="_blank" rel="noopener" aria-label="Play from 17:05" data-pagefind-ignore>17:05</a>But the thing that I think about that&rsquo;s so unique about Kamal is that he&rsquo;s so humble and he&rsquo;s so great, right? So his story is he is a rapper also from Philadelphia, but he&rsquo;s also a real estate owner and a consummate businessman, right?</p>
+            <p id="s1040"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1040s" target="_blank" rel="noopener" aria-label="Play from 17:20" data-pagefind-ignore>17:20</a>So a lot of the conversations that we have are just about life and business and in general, right? So Kamal represents a fabric of people who are forgotten, right? Because he don&rsquo;t got 100,000 followers on Instagram, but he really got that shit. Like, he got that shit like, yeah, yeah, yeah.</p>
+            <p id="s1059"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1059s" target="_blank" rel="noopener" aria-label="Play from 17:39" data-pagefind-ignore>17:39</a>And he don&rsquo;t make a lot of money from his art, but he really owns 3 residential properties. Right. He really is on the path to being a self-made millionaire. He really is doing everything with his wife. He really also has a 9-to-5, and that concept comes from what I call having what you&rsquo;re working in and what you&rsquo;re working on.</p>
+            <p id="s1080"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1080s" target="_blank" rel="noopener" aria-label="Play from 18:00" data-pagefind-ignore>18:00</a>Right. You know what I mean? And what I mean by that is like, a lot of y&rsquo;all got 9-to-5s. I don&rsquo;t look down on a 9-to-5 because I was hustling. I got lucky. Like, I was hustling, I invested my drug money, illegal money, and got, you know, I was scamming, all that type of shit, you know what I&rsquo;m saying?</p>
+            <p id="s1096"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1096s" target="_blank" rel="noopener" aria-label="Play from 18:16" data-pagefind-ignore>18:16</a>And got on. I got lucky. But like, it&rsquo;s much harder to do that than, it&rsquo;s much harder to do the 9 to 5. Yeah. Because like, yo, when you working, like, you really f****** working, bro. You know, it&rsquo;s not a game. You&rsquo;re taking care of your family, you&rsquo;re taking care of your kids.</p>
+            <p id="s1109"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1109s" target="_blank" rel="noopener" aria-label="Play from 18:29" data-pagefind-ignore>18:29</a>So I want to talk to you about your journey, and I want to talk about ownership and economic empowerment in your community, right? So how did you get into the real estate?</p>
+            <p id="s1123"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1123s" target="_blank" rel="noopener" aria-label="Play from 18:43" data-pagefind-ignore>18:43</a>Y&rsquo;all can hear me? Yes. First of all, thank y&rsquo;all for coming. Appreciate it. You&rsquo;re welcome. My name is Kamal from West Philly. Born and raised. Shout out to y&rsquo;all. But when I was young, my pop passed in 2007. Before he passed, he was an accountant off of 59th and Baltimore.</p>
+            <p id="s1146"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1146s" target="_blank" rel="noopener" aria-label="Play from 19:06" data-pagefind-ignore>19:06</a>And before he passed, he was like, What would you want to do? Uh, it was like a couple Christmases before that. He like bought me and my brother all this like music equipment and shit like that. And I&rsquo;m like, I want to do this.</p>
+            <p id="s1158"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1158s" target="_blank" rel="noopener" aria-label="Play from 19:18" data-pagefind-ignore>19:18</a>He was just like, all right, well, you gotta understand what come with it, whatever. So he passed in, uh, 2007. Fast forward to now, I&rsquo;m still doing the music, but at the same time, bills need to be paid. I&rsquo;m not getting paid, you know, off of music just yet.</p>
+            <p id="s1173"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1173s" target="_blank" rel="noopener" aria-label="Play from 19:33" data-pagefind-ignore>19:33</a>But when he was living, he also had real estate. He was an accountant. He had real estate, and I just picked up that from him. So I&rsquo;m like, all right, well, shit, if I gotta figure it out, he was making money. I was fed.</p>
+            <p id="s1184"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1184s" target="_blank" rel="noopener" aria-label="Play from 19:44" data-pagefind-ignore>19:44</a>I had S dots. I had butters. So it&rsquo;s like all that shit back then he had. I had the girls mall, all that shit. So all that shit, I&rsquo;m like, damn, I want I want the version of that. But you know, for me and Bob, when it comes to that, it&rsquo;s family.</p>
+            <p id="s1198"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1198s" target="_blank" rel="noopener" aria-label="Play from 19:58" data-pagefind-ignore>19:58</a>So the way that I got into real estate was. Uh, I moved out of my family&rsquo;s, I know it&rsquo;s long-winded, I&rsquo;ll get to it. I moved out of my family&rsquo;s crib, I got my own crib across the street from the crib that I, like, the apartment that I rented was a new development that was coming up, and they was looking for somebody to lease the whole building.</p>
+            <p id="s1218"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1218s" target="_blank" rel="noopener" aria-label="Play from 20:18" data-pagefind-ignore>20:18</a>Mm-hmm. So, you know, if you&rsquo;re leasing, you get incentives, you get all the money. So you, you really a hustler, you go after it. It&rsquo;s like a real estate agent. So I started my career in real estate there. I just felt like I had to fast forward.</p>
+            <p id="s1231"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1231s" target="_blank" rel="noopener" aria-label="Play from 20:31" data-pagefind-ignore>20:31</a>I left that company, stacked some cheese off of the commissions that I, off the commissions that I was making. And from there, me and my wife, she was sitting on some cheese, I was sitting on some cheese. It was time for us to get married.</p>
+            <p id="s1243"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1243s" target="_blank" rel="noopener" aria-label="Play from 20:43" data-pagefind-ignore>20:43</a>So we was just like, damn, do you want to blow this cheese on this wedding? Like, do you want, you want the ballroom shit, or you want to stay down until we come up? So we was just like, f*** that shit, we gonna do it small.</p>
+            <p id="s1254"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1254s" target="_blank" rel="noopener" aria-label="Play from 20:54" data-pagefind-ignore>20:54</a>And then, uh, a year after we got married, we bought our first investment property. So we bought 8 bedrooms, 4 bathrooms off of Broad and Dorsey. So we still got there.</p>
+            <p id="s1270"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1270s" target="_blank" rel="noopener" aria-label="Play from 21:10" data-pagefind-ignore>21:10</a>And of course she was in my ears like, you know, it&rsquo;s time for the, it&rsquo;s time for the dream house. I&rsquo;m like, no, not yet, we gotta build. So fast forward, we, uh, we used the equity from that crib bought another one and did the same thing.</p>
+            <p id="s1282"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1282s" target="_blank" rel="noopener" aria-label="Play from 21:22" data-pagefind-ignore>21:22</a>So now we up 3. So right now we in like a nice little townhouse, like way out there, f****** Sesame Police car shit. So still no dream house just yet, but we got a business where when we lay down and we go to sleep, we don&rsquo;t got to worry about nothing, and the money is making itself.</p>
+            <p id="s1302"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1302s" target="_blank" rel="noopener" aria-label="Play from 21:42" data-pagefind-ignore>21:42</a>So, so this is, and the money that we make off of the businesses Of course, we tuck some for the next property, right? But then I&rsquo;m able to then use some of that money for the music, right? And then start to grow the music from there.</p>
+            <p id="s1316"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1316s" target="_blank" rel="noopener" aria-label="Play from 21:56" data-pagefind-ignore>21:56</a>And it&rsquo;s just been rap and real estate really since, since I was young. So appreciate it. That&rsquo;s beautiful, man. Thank you for that. I appreciate it. And, um, what I want to say about that particular, uh, story that Kamal got is I focus on the 3 S&rsquo;s: saving plus sacrifice equals scaling.</p>
+            <p id="s1332"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1332s" target="_blank" rel="noopener" aria-label="Play from 22:12" data-pagefind-ignore>22:12</a>Right. If you can put yourself in a space where you can deprive yourself of life&rsquo;s pleasures, you can get to where you gotta go. True happiness is the ability to subordinate what you want today for what you truly want tomorrow. So like the second story, um, when I came home, I lived in my father&rsquo;s basement for like 6 months.</p>
+            <p id="s1349"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1349s" target="_blank" rel="noopener" aria-label="Play from 22:29" data-pagefind-ignore>22:29</a>Um, I was actually personal training at the time. Um, I was talking to Russ about that the other day, and, um, I was f****** with the weed, you feel what I&rsquo;m saying? But even when I got a plug and I got a line on the grass, like, it was crazy.</p>
+            <p id="s1362"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1362s" target="_blank" rel="noopener" aria-label="Play from 22:42" data-pagefind-ignore>22:42</a>I still drove a Mini Cooper. Like, I went and bought a Mini Cooper. I had like a bullshit studio apartment. It was in a nice neighborhood, I believe. Like, like, nice neighborhood but like cheap, you know? Yeah, like, right, you feel me? So, um, I had a bullshit studio apartment and I kept that for like 3 and a half years.</p>
+            <p id="s1378"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1378s" target="_blank" rel="noopener" aria-label="Play from 22:58" data-pagefind-ignore>22:58</a>And that&rsquo;s what I always encourage y&rsquo;all to do. Like, saving plus sacrifice equals scaling, right? Like, f****** pressing these dumbass n***** who don&rsquo;t got shit. Like, that shit don&rsquo;t really amount to nothing. Half the shit you be wearing today, you don&rsquo;t want in 4 or 5 years.</p>
+            <p id="s1391"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1391s" target="_blank" rel="noopener" aria-label="Play from 23:11" data-pagefind-ignore>23:11</a>You get cars, next thing you know, insurance highs and bitch, you gotta gas it up. You&rsquo;re dealing with all these m************ problems. And it&rsquo;s like, yo, I could just run to financial freedom. Yeah. Um, I don&rsquo;t know what happened in our community where like the next n**** opinion became so important, right?</p>
+            <p id="s1407"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1407s" target="_blank" rel="noopener" aria-label="Play from 23:27" data-pagefind-ignore>23:27</a>Because I don&rsquo;t know how we&rsquo;re talking about N**** tease you for wearing bullshit, you punch him in the face, and that&rsquo;s just that. You know what I&rsquo;m saying? But to, to, to second what, what Kamal was saying was like, the real pivotal moment in his story was when his wife said we could go get the dream house, and he said, no, we got to stay down.</p>
+            <p id="s1426"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1426s" target="_blank" rel="noopener" aria-label="Play from 23:46" data-pagefind-ignore>23:46</a>And I think that&rsquo;s the importance of relationship and balance, right? And that&rsquo;s another thing that I wanted to get into and segue into, like relationships and How meaningful are those to you guys? Because y&rsquo;all in relationships, y&rsquo;all do business with your wives, you work with them, and, um, obviously like Russ, like you got a family, you came home, and a lot of pressure has been on you as a dad and as a husband in general.</p>
+            <p id="s1450"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1450s" target="_blank" rel="noopener" aria-label="Play from 24:10" data-pagefind-ignore>24:10</a>So how has that worked for you? How has the pressure worked? No, how has that family dynamic, like being a dad, having to make certain decisions decisions outside of yourself. And then, you know, obviously, like, you could be selfish and say, because a lot of fathers don&rsquo;t take care of their kids, you could say f*** it, but you commit to the commitment, right?</p>
+            <p id="s1471"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1471s" target="_blank" rel="noopener" aria-label="Play from 24:31" data-pagefind-ignore>24:31</a>Like, I see you online with your wife, you forward-facing. Like, you know, n***** be going out with they people with emojis over the face and shit.</p>
+            <p id="s1481"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1481s" target="_blank" rel="noopener" aria-label="Play from 24:41" data-pagefind-ignore>24:41</a>And you&rsquo;re not in that space, right? And those are one of the things that I&rsquo;m proud of because everybody know I know my relationship, and me and [name] been together for 7 years, and we move as a unit. And, and for me, I&rsquo;ve always prided myself on that.</p>
+            <p id="s1496"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1496s" target="_blank" rel="noopener" aria-label="Play from 24:56" data-pagefind-ignore>24:56</a>Like, I hate the stress of trying to juggle like 3 or 4 different women and lives and all that type of shit. So you seem to be walking like, and Kamal seem to be walking in the same stride as myself. So how was that for you?</p>
+            <p id="s1508"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1508s" target="_blank" rel="noopener" aria-label="Play from 25:08" data-pagefind-ignore>25:08</a>I love it, you know what I mean? I embraced it from the first. Yeah, that&rsquo;s what I wanted. Yeah. You know what I mean? That&rsquo;s what I prayed for. So when I got it, I did what I had to do. You dig me?</p>
+            <p id="s1519"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1519s" target="_blank" rel="noopener" aria-label="Play from 25:19" data-pagefind-ignore>25:19</a>Yeah, yeah. I mean, provide everything that I gotta do, I do it. And I never complain about it because I actually don&rsquo;t. No matter if things is going left for a second, no matter what&rsquo;s going on, this what I put my, this the position I put myself to be ahead.</p>
+            <p id="s1534"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1534s" target="_blank" rel="noopener" aria-label="Play from 25:34" data-pagefind-ignore>25:34</a>So you know what I mean? What type of advice would you have for for men who may struggle in their relationship or just trying to get it together and get to the other side? Because I mean, for me, before So Beat You, I only had 2 girlfriends, so I used to be like crazy outside type boy, you feel me?</p>
+            <p id="s1552"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1552s" target="_blank" rel="noopener" aria-label="Play from 25:52" data-pagefind-ignore>25:52</a>Like, so I know that that&rsquo;s, that was a transition for me. So what advice would you give like some of the men in the crowd when it comes to, And women. Okay, okay. And women. Any crowd, when it comes to, um, stability and a healthy relationship?</p>
+            <p id="s1571"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1571s" target="_blank" rel="noopener" aria-label="Play from 26:11" data-pagefind-ignore>26:11</a>Stay patient with the partner. If you chose that person, you gotta stay patient with them, you know what I mean? I think that that&rsquo;s the major key because everybody feel like everything is so instant nowadays. So it&rsquo;s like, yo, I got options, but you really don&rsquo;t.</p>
+            <p id="s1585"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1585s" target="_blank" rel="noopener" aria-label="Play from 26:25" data-pagefind-ignore>26:25</a>You do, but you don&rsquo;t, you know what I&rsquo;m saying? It&rsquo;s just you&rsquo;re gonna go to the next option and get another issue that you wasn&rsquo;t Dealing with, with this person. Yeah. So if you love this person enough, you feel like you, all right, I can deal with this, you know what I&rsquo;m saying?</p>
+            <p id="s1598"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1598s" target="_blank" rel="noopener" aria-label="Play from 26:38" data-pagefind-ignore>26:38</a>But ain&rsquo;t no telling where I go over here, what I gotta deal with over here, that I&rsquo;m gonna be ready to walk away from too. So it&rsquo;s just all about what you willing to walk away from and what you willing to say, all right, then I can deal with this.</p>
+            <p id="s1609"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1609s" target="_blank" rel="noopener" aria-label="Play from 26:49" data-pagefind-ignore>26:49</a>And that&rsquo;s right. Yeah, I appreciate it. I appreciate that. Appreciate that. So, I wanted to ask you a question, right? Because we were talking the other day on the phone when He was like, yo, one of the things that&rsquo;s really slept on amongst us as men in general is mental stability, you know?</p>
+            <p id="s1625"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1625s" target="_blank" rel="noopener" aria-label="Play from 27:05" data-pagefind-ignore>27:05</a>Because like, so like when people see us up here forward-facing, it&rsquo;s like, yo, they all successful. Because you know, n****, n**** big, especially with me, like, n****, you already got money. Like, you know, n****, well, you already got it figured out. And like nobody really had it all the way figured out or got all the money.</p>
+            <p id="s1640"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1640s" target="_blank" rel="noopener" aria-label="Play from 27:20" data-pagefind-ignore>27:20</a>That&rsquo;s why I say we in the middle. Right? So you talked about like just being successful. Like when I see your Instagram, you do crazy work, bro. Your shit is phenomenal. Like you always working. Like the reason why I asked all of these guys to be up here was because like they did the work.</p>
+            <p id="s1656"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1656s" target="_blank" rel="noopener" aria-label="Play from 27:36" data-pagefind-ignore>27:36</a>So that&rsquo;s another thing I want to talk about. Like it&rsquo;s a lot of n***** just talk because they got lips. It&rsquo;s a lot of n***** like you give them a microphone and like they got all these m************ opinions and they don&rsquo;t do shit.</p>
+            <p id="s1665"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1665s" target="_blank" rel="noopener" aria-label="Play from 27:45" data-pagefind-ignore>27:45</a>But the thing that I really admire about You is like, you really do the work. You constantly got music, you constantly doing content. Same thing with Mo, he constantly working on a real estate project. Russ, you can&rsquo;t, this n****&rsquo;* APAC, you know what I&rsquo;m saying?</p>
+            <p id="s1679"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1679s" target="_blank" rel="noopener" aria-label="Play from 27:59" data-pagefind-ignore>27:59</a>You can&rsquo;t, you can&rsquo;t duck the work. So like, how is that for you when it comes to your mental health balance and just being a successful man and dealing with all the work? I feel like I&rsquo;m getting better with it now that I&rsquo;m older.</p>
+            <p id="s1691"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1691s" target="_blank" rel="noopener" aria-label="Play from 28:11" data-pagefind-ignore>28:11</a>I feel like in the beginning Like, me being 18 and I&rsquo;m just starting off rapping, and then it&rsquo;s like I turned 19, I&rsquo;m damn near 20, and I&rsquo;m on BET. My mom like, yo, they paid you to be on BET? It&rsquo;s like, that shit don&rsquo;t work like that, you feel me though?</p>
+            <p id="s1707"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1707s" target="_blank" rel="noopener" aria-label="Play from 28:27" data-pagefind-ignore>28:27</a>Like, I kind of dealt with so much shit in the beginning stages of just people thinking that you actually got more than you actually got, you know what I&rsquo;m saying? Like, even now, it don&rsquo;t even stop now though. Like, even now they&rsquo;d be like, you got too much.</p>
+            <p id="s1719"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1719s" target="_blank" rel="noopener" aria-label="Play from 28:39" data-pagefind-ignore>28:39</a>Like straight up, that&rsquo;s not how that work though. You know what I&rsquo;m saying though? And then you would catch yourself like trying to take care of so much shit to kind of like if you moving with ego, you want to try to like step into the role of whatever they saying.</p>
+            <p id="s1735"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1735s" target="_blank" rel="noopener" aria-label="Play from 28:55" data-pagefind-ignore>28:55</a>You feel what I&rsquo;m saying? You&rsquo;ll catch yourself going pop. Like I don&rsquo;t want pop twenty nights just trying to you feel what I&rsquo;m saying? Trying to maintain that image of on an ego tip like. They think that, so you feel me? That&rsquo;s what I&rsquo;m rolling with.</p>
+            <p id="s1747"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1747s" target="_blank" rel="noopener" aria-label="Play from 29:07" data-pagefind-ignore>29:07</a>And then I just feel like as I get older, bro, I learn like a lot of shit that used to be like icy to me. That shit don&rsquo;t even matter no more. Like whatever. But I feel like I kind of, I&rsquo;m not gonna say it&rsquo;s too late, but I learned like now versus, I think I&rsquo;m 32.</p>
+            <p id="s1761"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1761s" target="_blank" rel="noopener" aria-label="Play from 29:21" data-pagefind-ignore>29:21</a>I started when I was 18. You feel what I&rsquo;m saying? I&rsquo;m learning all this shit now though. Like what&rsquo;s wrong, what&rsquo;s right, you feel me? What not to do, what to do, you feel what I&rsquo;m saying? Like it&rsquo;s a Energy thing too, though.</p>
+            <p id="s1772"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1772s" target="_blank" rel="noopener" aria-label="Play from 29:32" data-pagefind-ignore>29:32</a>Like, as a as a part, so outside of rap, just me as a person, I&rsquo;m a I got super good energy. I&rsquo;m goofy, all of that, right, bro? But I feel like sometimes, like the trauma from your neighborhood or just shit you&rsquo;re going through that has you so standoffish where people can see another side and be like, man, I don&rsquo;t know how to take the n****.</p>
+            <p id="s1789"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1789s" target="_blank" rel="noopener" aria-label="Play from 29:49" data-pagefind-ignore>29:49</a>You feel what I&rsquo;m saying? And I think that I put that image out for so long, for years, that now I&rsquo;m trying to undo. Do it. You get what I&rsquo;m saying? Show people like, damn, I&rsquo;m actually hard. Sometimes where the first impression be the best impression, where a m*********** be like, no, bro, I already tried years ago.</p>
+            <p id="s1804"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1804s" target="_blank" rel="noopener" aria-label="Play from 30:04" data-pagefind-ignore>30:04</a>You know what I&rsquo;m saying? So you&rsquo;ll catch yourself playing catch-up on that too. 100%. And in your journey, right, uh, like you said, like growth and evolution, have you been able to discover new forms of happiness? Like, do you got any new hobbies you enjoy or any, or anything that you found yourself like, damn, I wouldn&rsquo;t have did this shit when I was 15?</p>
+            <p id="s1821"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1821s" target="_blank" rel="noopener" aria-label="Play from 30:21" data-pagefind-ignore>30:21</a>What changed from doing that? Uh, I&rsquo;m gonna say being a dad. I think that was like super icy for me. Yeah, because like me and my pop had like a super like weird relationship coming up. So like my girl had, she had miscarried probably like, like a year ago, year and a half ago.</p>
+            <p id="s1841"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1841s" target="_blank" rel="noopener" aria-label="Play from 30:41" data-pagefind-ignore>30:41</a>She had miscarried. It was a girl, right? And when she miscarried, probably like 2 months after She got pregnant again and it was a boy. And I just felt like that was the universe, like, no, bro, it wasn&rsquo;t meant for y&rsquo;all to have a girl, it was meant for you to have a boy so you could kind of make up for what you feel like your pop didn&rsquo;t do, if you get what I&rsquo;m saying.</p>
+            <p id="s1860"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1860s" target="_blank" rel="noopener" aria-label="Play from 31:00" data-pagefind-ignore>31:00</a>So I just think that like now just being a dad, it just feels different for me where I&rsquo;m like, damn, everything I ever felt like my pop didn&rsquo;t do right, yeah, I could kind of do right. You can fill the void. I can fill the void though.</p>
+            <p id="s1871"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1871s" target="_blank" rel="noopener" aria-label="Play from 31:11" data-pagefind-ignore>31:11</a>But just fill the void and it&rsquo;s like I learned like I used to chase love, like chasing the feeling of somebody f****** with me, like, hey man, go love me, or this person love me. Now when I go to their parents, they be like, my son don&rsquo;t really know.</p>
+            <p id="s1884"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1884s" target="_blank" rel="noopener" aria-label="Play from 31:24" data-pagefind-ignore>31:24</a>It don&rsquo;t matter if I&rsquo;m famous, if I got money, if I got this amount of money, or if it&rsquo;s low or if it&rsquo;s high, he love me regardless. And I think that&rsquo;s, you feel me? I think that&rsquo;s who the universe blesses with. For real.</p>
+            <p id="s1899"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1899s" target="_blank" rel="noopener" aria-label="Play from 31:39" data-pagefind-ignore>31:39</a>So self-fulfillment is, is a part of his journey, right? Being in a space where he comfortable with himself and he willing to like turn cheek to some of the f***** up qualities that he had that got him where he at. Always tell a n**** like, yo, the f***** up qualities gonna have you at the bottom all the time.</p>
+            <p id="s1915"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1915s" target="_blank" rel="noopener" aria-label="Play from 31:55" data-pagefind-ignore>31:55</a>They gonna have you at the bottom every time. Like a shit-ass n**** gonna be a shit-ass n****. Bad morals and values gonna end up dead in jail. You know what I&rsquo;m saying? Being standoffish, you gonna be in isolation. You know what I&rsquo;m saying?</p>
+            <p id="s1927"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1927s" target="_blank" rel="noopener" aria-label="Play from 32:07" data-pagefind-ignore>32:07</a>So principles prevail. So, you know, what I want to talk about was like just on my journey, the principles that I applied that helped me get to where I got to go, right? So, and maybe you guys can use them in your life.</p>
+            <p id="s1940"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1940s" target="_blank" rel="noopener" aria-label="Play from 32:20" data-pagefind-ignore>32:20</a>So the premise of the 7 Streams is about hope, collaboration, and celebration, right? And it&rsquo;s kind of in the order of the collaboration leads the celebration, which provides you with hope. So you kind of in the midst of it right now, right, with the pop-up.</p>
+            <p id="s1956"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1956s" target="_blank" rel="noopener" aria-label="Play from 32:36" data-pagefind-ignore>32:36</a>Like, I know it&rsquo;s a lot of n***** who probably know each other here or who probably could have collaborated and didn&rsquo;t. Or I know some people here seeing people they ain&rsquo;t seen in years, right? And that&rsquo;s the collaboration part. But the celebration is what, is what we&rsquo;re going to do while we&rsquo;re here.</p>
+            <p id="s1970"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1970s" target="_blank" rel="noopener" aria-label="Play from 32:50" data-pagefind-ignore>32:50</a>And then I think if we put ourselves in a space where we can always have hope to inspire one another, to celebrate one another, then I think the culture in general could be more fruitful. You know, we could put ourselves in a space where like if the energy is good, you typically get a good byproduct from that.</p>
+            <p id="s1989"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=1989s" target="_blank" rel="noopener" aria-label="Play from 33:09" data-pagefind-ignore>33:09</a>You know what I&rsquo;m saying? Like without events and like all my shit, I go across the country, bro. I be with all kinds of n***** like Bloods, Crips, GDs, BDs, you know what I mean? And we don&rsquo;t, I don&rsquo;t hire security like, and I tell my girl, My girl be a little nervous sometimes, you feel me?</p>
+            <p id="s2005"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2005s" target="_blank" rel="noopener" aria-label="Play from 33:25" data-pagefind-ignore>33:25</a>But it be like, &rsquo;cause I know n***** know I got good energy. N***** not letting up my name. I ain&rsquo;t on shit, I&rsquo;m legal. What I&rsquo;mma do? I ain&rsquo;t gossiping about a n****. I ain&rsquo;t gonna throw a n**** under the bus. I&rsquo;m not shady.</p>
+            <p id="s2019"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2019s" target="_blank" rel="noopener" aria-label="Play from 33:39" data-pagefind-ignore>33:39</a>I&rsquo;m not acting tough. I&rsquo;m just waking up every day trying to inspire my people. So that&rsquo;s the premise of this whole meetup. Hope, celebration, and collaboration. So the hope is that we all come in here, we celebrate one another, we collaborate, and then the goal is for you to go out into the world and do it.</p>
+            <p id="s2038"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2038s" target="_blank" rel="noopener" aria-label="Play from 33:58" data-pagefind-ignore>33:58</a>So when I do a lot of my pop-ups, a lot of people gravitate towards my energy, and it&rsquo;s a segue for like a, uh, Zewiditu just looking at me crazy. I must be, I take too much time, Zewiditu? No. Oh, all right. It&rsquo;s a segue for like, yo, we should get up afterwards, right?</p>
+            <p id="s2055"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2055s" target="_blank" rel="noopener" aria-label="Play from 34:15" data-pagefind-ignore>34:15</a>But like, you&rsquo;re one n****. Like, I can&rsquo;t get up with everybody in the world, like, you know what I&rsquo;m saying? But it&rsquo;s really about like, damn, that n**** just said some funny shit because it&rsquo;s a n**** I could have been DMing. I didn&rsquo;t DM, you know what I&rsquo;m saying?</p>
+            <p id="s2070"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2070s" target="_blank" rel="noopener" aria-label="Play from 34:30" data-pagefind-ignore>34:30</a>And then all you thinking to yourself like, yo, it&rsquo;s a n**** that I want to DM and ask him for opportunity. But a lot of n***** really miss that. So like, say for example, like, you know, I&rsquo;m gonna just use some practical shit.</p>
+            <p id="s2080"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2080s" target="_blank" rel="noopener" aria-label="Play from 34:40" data-pagefind-ignore>34:40</a>Like, you selling hair, like you selling bundles and shit. right? And I&rsquo;m like, all right, I&rsquo;m selling bundles, I got 50,000 followers and I make $4,000 a week, right? It&rsquo;s another n**** selling bundles, he got 100,000 followers, he make $10,000 a week. That n**** can educate me, so I&rsquo;mma DM him and be like, yo, I love to provide you with sweat equity and work with you.</p>
+            <p id="s2099"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2099s" target="_blank" rel="noopener" aria-label="Play from 34:59" data-pagefind-ignore>34:59</a>And then underneath him is a n**** who like, yo, I&rsquo;m only making $2,000 a week. I could mentor and give that n**** some advice to get him to the 4. I love you. You see what I&rsquo;m saying? So like, you in the middle.</p>
+            <p id="s2112"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2112s" target="_blank" rel="noopener" aria-label="Play from 35:12" data-pagefind-ignore>35:12</a>Like, I made 5, a n**** who made 10, I&rsquo;m gonna hit him up and be like, yo, I&rsquo;m gonna work with you. A n**** who made 2, I&rsquo;m gonna hit him up, be like, yo, I wanna help you out. You kind of create this ecosystem.</p>
+            <p id="s2122"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2122s" target="_blank" rel="noopener" aria-label="Play from 35:22" data-pagefind-ignore>35:22</a>Like, I&rsquo;m not big as [name], but I&rsquo;m not as small as a n**** who got like 10,000 followers. So I feel like, like, as long as you create an ecosystem of value where you able to give a n**** some sort of So value, like, you know what I&rsquo;m saying?</p>
+            <p id="s2134"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2134s" target="_blank" rel="noopener" aria-label="Play from 35:34" data-pagefind-ignore>35:34</a>the value, the value is always this. It&rsquo;s not just money. It&rsquo;s education, experience, time, and labor. The n**** who got all the money don&rsquo;t got all the time. That&rsquo;s why they got the assistance. You know what I&rsquo;m saying? The n**** who got all the time probably don&rsquo;t got no money, but he got the labor.</p>
+            <p id="s2149"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2149s" target="_blank" rel="noopener" aria-label="Play from 35:49" data-pagefind-ignore>35:49</a>So it&rsquo;s really like, how do you really crack the code? So principles gonna help you crack the code. So a lot of things I was talking to a n**** yesterday, he&rsquo;s like, yo, what apply for you might not apply for me. about very much.</p>
+            <p id="s2161"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2161s" target="_blank" rel="noopener" aria-label="Play from 36:01" data-pagefind-ignore>36:01</a>Yeah. So I&rsquo;m gonna give it to you real quick, right? So everything starts with a vision. So as I had a vision of a life that I wanted, it took initiative for me to come upon it, consistency so that I can stay at it, but persistency as to not be distracted, authenticity to listen to my voice, as well as discipline to block out the noise, ambition that forever kept me driven, These are the 7 principles that made my life worthwhile.</p>
+            <p id="s2196"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2196s" target="_blank" rel="noopener" aria-label="Play from 36:36" data-pagefind-ignore>36:36</a>If we become principle-based, we can accomplish anything. Right now I&rsquo;m in a space that I don&rsquo;t own. It&rsquo;s a Black man who allowed us to be in this space today. Humble Black man, he back there behind the cafe. [name], give him a round of applause.</p>
+            <p id="s2214"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2214s" target="_blank" rel="noopener" aria-label="Play from 36:54" data-pagefind-ignore>36:54</a>And I&rsquo;m gonna give you my story and then we out of here. Zewiditu next to me, so I&rsquo;m not gonna wrap this shit up, right? So, so Qai from Qai City. So where Qai at? Qai City South. Qai City South, yeah, yeah, yeah.</p>
+            <p id="s2228"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2228s" target="_blank" rel="noopener" aria-label="Play from 37:08" data-pagefind-ignore>37:08</a>So Qai like my little cousin and shit. She was like, Lil Darryl, you should pop up at this space, right? American Grammar. I&rsquo;m like, all right, cool, you know, because people, people who love me I take him serious, you know what I&rsquo;m saying?</p>
+            <p id="s2242"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2242s" target="_blank" rel="noopener" aria-label="Play from 37:22" data-pagefind-ignore>37:22</a>So I&rsquo;m not like no celebrity, like fake type n****, you feel me? So she was like, you should check out this guy, he got a great bookshop, cafe, retail space. He&rsquo;s actually, he&rsquo;s in the education field. And then Fred, I don&rsquo;t think Fred, but Frederick Scott, he&rsquo;s another friend of mine.</p>
+            <p id="s2255"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2255s" target="_blank" rel="noopener" aria-label="Play from 37:35" data-pagefind-ignore>37:35</a>He&rsquo;s outside. Oh, Fred outside. Yeah, Fred co-signed it like too, like, Dirk, I think you should f*** with him, right? So man&rsquo;s only had the day off last week. I ain&rsquo;t know this n**** last week.</p>
+            <p id="s2266"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2266s" target="_blank" rel="noopener" aria-label="Play from 37:46" data-pagefind-ignore>37:46</a>Yeah, yeah, yeah. I had a day off. I was like, f*** it, let&rsquo;s go to Philly. Let&rsquo;s pull up on a n****. If the n**** cool on the spot, cool. F*** it, we doing it, right? We walked in here, we probably talked for maybe like 30 minutes, and I was like, yo, I&rsquo;m telling you the truth.</p>
+            <p id="s2280"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2280s" target="_blank" rel="noopener" aria-label="Play from 38:00" data-pagefind-ignore>38:00</a>Like, I&rsquo;m like, yo, I want to pop up in your spot. I want to pop up here. I want to add some value. I want to bring some Black people to the space. I want to have some people in Philly that don&rsquo;t know about you come in and enjoy this space, and I want to do something phenomenal for the the culture, right?</p>
+            <p id="s2293"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2293s" target="_blank" rel="noopener" aria-label="Play from 38:13" data-pagefind-ignore>38:13</a>And I don&rsquo;t got no, like, I ain&rsquo;t send a n**** no contract. No, no, no. Maybe [name] might send him an email. I ain&rsquo;t send no email. I don&rsquo;t use emails. I never emailed a n****. So anybody ever email me, I definitely ain&rsquo;t answering.</p>
+            <p id="s2305"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2305s" target="_blank" rel="noopener" aria-label="Play from 38:25" data-pagefind-ignore>38:25</a>Like, I don&rsquo;t need that shit. So he was like, yo, you could come in here and you could do it. Maybe like 2 or 3 phone calls back and forth, how I was going to set the table up and shit, the menu. He curating the music, um, he got the beverage And we just did this shit.</p>
+            <p id="s2320"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2320s" target="_blank" rel="noopener" aria-label="Play from 38:40" data-pagefind-ignore>38:40</a>Yo, everything that y&rsquo;all n***** see me doing, I&rsquo;m doing with strangers. All the n***** that I know, because I was born in South Baltimore, raised in West Baltimore, I don&rsquo;t f*** with none of them n*****. Like, you ain&rsquo;t never see me like in my hood, 60 or 50 young n***** behind me, telling n***** be outside.</p>
+            <p id="s2333"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2333s" target="_blank" rel="noopener" aria-label="Play from 38:53" data-pagefind-ignore>38:53</a>I don&rsquo;t do none of that shit. That shit corny. I believe in myself as a man. I&rsquo;m confident. Half of them n*****, when we go over to jail, they can&rsquo;t fight. They gonna join the gang. They gonna do some sucker shit. to try to fit in.</p>
+            <p id="s2344"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2344s" target="_blank" rel="noopener" aria-label="Play from 39:04" data-pagefind-ignore>39:04</a>When I do my time in the penitentiary, I&rsquo;m gonna show you my paperwork. I&rsquo;m gonna walk the tier as a man and be by myself. And I&rsquo;m saying all that to say, like, yo, just be yourself. Be centered in yourself. Spend a lot of time alone.</p>
+            <p id="s2356"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2356s" target="_blank" rel="noopener" aria-label="Play from 39:16" data-pagefind-ignore>39:16</a>Read. Focus on introspection. All of these guys up here at some point in their life had pivotal moments where they had to make decisions that were contrast to how they were raised. Whether it was Kamau saying, like, yo, you know what, I&rsquo;m gonna keep my father&rsquo;s legacy going.</p>
+            <p id="s2371"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2371s" target="_blank" rel="noopener" aria-label="Play from 39:31" data-pagefind-ignore>39:31</a>on, despite the fact that I want to rap. I put the real estate first. Whether it was Kur saying like, yo, f*** all the Joe shit and all the, you know, Diddy and shit. This is who I am and this is what I want to do, and fatherhood is cool to me.</p>
+            <p id="s2382"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2382s" target="_blank" rel="noopener" aria-label="Play from 39:42" data-pagefind-ignore>39:42</a>Whether it was Russell saying like, yo, I&rsquo;m gonna come home and I&rsquo;m gonna be a man. I&rsquo;m responsible for my kids and I&rsquo;m gonna do the right thing despite me wanting to innately get around them. It really ain&rsquo;t rocket science. I ain&rsquo;t really smarter than none of the n***** in here.</p>
+            <p id="s2394"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2394s" target="_blank" rel="noopener" aria-label="Play from 39:54" data-pagefind-ignore>39:54</a>I ain&rsquo;t super sharp. I spent a lot of time alone in the principle-based. I never been broke as a grown man, I&rsquo;m not gonna lie. I never been f***** up, I never been popped. I always had principles that got me here. The same principles that I&rsquo;m using legally, I used illegally and made even more.</p>
+            <p id="s2414"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2414s" target="_blank" rel="noopener" aria-label="Play from 40:14" data-pagefind-ignore>40:14</a>So when Ty put me on with that n****, it was just a handshake. I called these n***** maybe like 4 or 5 days ago and they just said they was gonna come and they came. What&rsquo;s your name? It&rsquo;s not this whole, like, 7 streams cloudy donut thing.</p>
+            <p id="s2427"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2427s" target="_blank" rel="noopener" aria-label="Play from 40:27" data-pagefind-ignore>40:27</a>I think it&rsquo;s a Black celebration, hope, and collaboration thing. So what I want you to take with you today is to find the means to live your m************ dreams. But more than just Derrick and Seven Streams, you guys have a great opportunity to talk to people on this panel that are from your city.</p>
+            <p id="s2445"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2445s" target="_blank" rel="noopener" aria-label="Play from 40:45" data-pagefind-ignore>40:45</a>I hope you talk amongst yourselves. This is an opportunity to build with one No, seriously, I want to thank everyone for coming. That&rsquo;s the first thing. Yeah, um, it&rsquo;s encouraging when people show up. Yeah, yeah. And a lot, a lot of what&rsquo;s happening on the streets is about, it&rsquo;s talking about how How you get through the periods where no one&rsquo;s showing up, believing in yourself.</p>
+            <p id="s2466"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2466s" target="_blank" rel="noopener" aria-label="Play from 41:06" data-pagefind-ignore>41:06</a>And, um, a lot of these entrepreneurial exploits, no matter what you do in life, if people are achieving, they worked hard, incredibly hard. And one of the things that&rsquo;s been surprising for me about this entrepreneurial context is how hard it is to find collaborators.</p>
+            <p id="s2480"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2480s" target="_blank" rel="noopener" aria-label="Play from 41:20" data-pagefind-ignore>41:20</a>Yeah. Man, I done offered people so much free whatever. And if you look in this space, homie right here, I just told him, he&rsquo;s gonna holla at me, a furniture maker. Everything in here pretty much is a sketchpad that we working with, like some, some map here.</p>
+            <p id="s2494"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2494s" target="_blank" rel="noopener" aria-label="Play from 41:34" data-pagefind-ignore>41:34</a>And it&rsquo;s so hard to find Black folks to do stuff. I&rsquo;m talking about incredibly hard. And I don&rsquo;t want to contradict some of the things that have been said, but if you put out one open track or another, you tell people you&rsquo;re gonna pop up, community organizers, politicians, rappers, teachers, nurses, You don&rsquo;t, it don&rsquo;t matter.</p>
+            <p id="s2514"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2514s" target="_blank" rel="noopener" aria-label="Play from 41:54" data-pagefind-ignore>41:54</a>The space is here for people to use, and people do not follow through. And so when a, basically, a perfect stranger rolls up and he&rsquo;s committed to the community, like, I&rsquo;m here. And everything, we know, like, I&rsquo;m rigid on some levels. I am.</p>
+            <p id="s2530"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2530s" target="_blank" rel="noopener" aria-label="Play from 42:10" data-pagefind-ignore>42:10</a>And I&rsquo;m not the easiest person to work with. But if you&rsquo;re committed to the things that I&rsquo;m committed to, I&rsquo;ll work with you as much as I can. And our limitations, require us sort of working through some of the conflict and some of the tension, that&rsquo;s real too.</p>
+            <p id="s2545"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2545s" target="_blank" rel="noopener" aria-label="Play from 42:25" data-pagefind-ignore>42:25</a>But in, in this space where Black folk are trying to do things creatively together, I just encourage you to follow up, reach out, take the note, and keep it moving because it&rsquo;s the yeses that will be very important. And this is like very important for me just because it&rsquo;s encouraging.</p>
+            <p id="s2561"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2561s" target="_blank" rel="noopener" aria-label="Play from 42:41" data-pagefind-ignore>42:41</a>And so I thank you all for coming through. Thank you. Even if you don&rsquo;t come back, like, support somebody else. All these Black businesses, all these people doing their thing in Philadelphia. And I see people walk by all sorts of shops with products made and sold by people that they on some level say they don&rsquo;t mess with.</p>
+            <p id="s2581"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2581s" target="_blank" rel="noopener" aria-label="Play from 43:01" data-pagefind-ignore>43:01</a>Yeah, crackers. You know what I&rsquo;m saying? Nah, it&rsquo;s a real thing. Nah, it&rsquo;s real. Look at the f***. Nah, it&rsquo;s real. So, so just thank you all for coming out. Um, no, no, I&rsquo;m with you. Yeah, no, most of them though. And, and, and, yeah, give him a clap.</p>
+            <p id="s2600"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2600s" target="_blank" rel="noopener" aria-label="Play from 43:20" data-pagefind-ignore>43:20</a>So no, like I said, like the second day, like the best thing we can do for [name] is sweat equity, right? So we in his space today, n***** should be tagging American Grammar. Anybody who trying to do an event, it&rsquo;s the f****** spot.</p>
+            <p id="s2613"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2613s" target="_blank" rel="noopener" aria-label="Play from 43:33" data-pagefind-ignore>43:33</a>The n**** let me come in for free. I&rsquo;m just being honest with you. But that&rsquo;s cause Swagway, he knew I&rsquo;mma bring the traction, I&rsquo;mma overcommit to the commitment, I&rsquo;mma make the content, I&rsquo;mma bring the people, people gonna buy product, they gonna show up.</p>
+            <p id="s2625"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2625s" target="_blank" rel="noopener" aria-label="Play from 43:45" data-pagefind-ignore>43:45</a>That&rsquo;s how this shit gotta work. It&rsquo;s real easy. So on the count of 3, can I get a 7 Streams, y&rsquo;all mind? Yo, don&rsquo;t be trying with none of that dry-ass shit. All that n**** 2 Cool 4 School type shit, n****. When you in LA, all that fake shit over with, n****.</p>
+            <p id="s2638"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2638s" target="_blank" rel="noopener" aria-label="Play from 43:58" data-pagefind-ignore>43:58</a>Yeah, yeah, yeah. 1, 2, 3. 7 Streams! Thank y&rsquo;all, man.</p>
+            <p id="s2660"><a class="wt-at" href="https://www.youtube.com/watch?v=sCnnHNsW-HI&amp;t=2660s" target="_blank" rel="noopener" aria-label="Play from 44:20" data-pagefind-ignore>44:20</a>You what? If I get a copy of the video, like send me, send me, send me.</p>
+        </div>
+        </details>
+        <p class="wt-tape-end">That was the whole tape.</p>
+        <p class="wt-tape-ask"><a href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">The We Them Weekly, once a week by email</a> What went up, and what we are asking next.</p>
+        <div class="visually-hidden wt-live" id="wt-live" role="status" aria-live="polite"></div>
+    </section>
+<div id="after-transcript" tabindex="-1"><p class="wt-support" hidden>This piece is free to watch and read, like everything on this site. <a href="../supporter.html">Support us</a> if you want more of it.</p></div>
+    <section class="wrap wt-more">
+        <div class="country-head">
+            <h2 class="country-name">More from Philadelphia.</h2>
+            <span class="country-meta"><a href="../portfolio.html#p-philadelphia">The whole project</a></span>
+        </div>
+        <div class="report-grid">
+            <a href="why-a-job-stopped-adding-up-germantown.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/Cyv1UwE_K3w-640.jpg" srcset="../stills/Cyv1UwE_K3w-320.jpg 320w, ../stills/Cyv1UwE_K3w-480.jpg 480w, ../stills/Cyv1UwE_K3w-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>21:24</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Selected work, Philadelphia, 2026</span>
+                    <h3 class="report-title">“The numbers don’t add up to work for nobody.” Mr. P on Haines Street.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="what-we-the-people-looks-like-germantown-philadelphia.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/p3Oq_LZuOmE-640.jpg" srcset="../stills/p3Oq_LZuOmE-320.jpg 320w, ../stills/p3Oq_LZuOmE-480.jpg 480w, ../stills/p3Oq_LZuOmE-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>8:06</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Philadelphia, Germantown</span>
+                    <h3 class="report-title">Neighbors organizing music and speakers in Germantown.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="what-do-you-think-about-the-usa-germantown-philadelphia.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/2xGaR6sXFNE-640.jpg" srcset="../stills/2xGaR6sXFNE-320.jpg 320w, ../stills/2xGaR6sXFNE-480.jpg 480w, ../stills/2xGaR6sXFNE-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>5:41</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Philadelphia, Germantown</span>
+                    <h3 class="report-title">The USA, the city, and a cleared record.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+        </div>
+        <p class="wt-keep"><span class="wt-keep-k">Same place:</span> <a href="../places.html#philadelphia">Everything filmed in Philadelphia</a>; <span class="wt-keep-k">Same hub:</span> <a href="../hubs/cloudy-donut-7-streams/">Cloudy Donut Co. and 7 Streams</a>.</p>
+    </section>
+
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../where-to-start.html">Watch first</a></li>
+                    <li><a href="../portfolio.html">Watch</a></li>
+                    <li><a href="../learn.html">Learn</a></li>
+                    <li><a href="../fascism.html">Fascism</a></li>
+                    <li><a href="../clips.html">Clips</a></li>
+                    <li><a href="../library.html">The library</a></li>
+                    <li><a href="../places.html">Where we filmed</a></li>
+                    <li><a href="../guests.html">Who is on the tape</a></li>
+                    <li><a href="../hubs/">Hubs</a></li>
+                    <li><a href="../dispatches.html">Updates</a></li>
+                    <li><a href="../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../start.html">About</a></li>
+                    <li><a href="../about.html">Mission</a></li>
+                    <li><a href="../history.html">How this started</a></li>
+                    <li><a href="../people.html">Correspondents</a></li>
+                    <li><a href="../team.html">The editor roster</a></li>
+                    <li><a href="../books.html">Books from the community</a></li>
+                    <li><a href="../state.html">State of the network</a></li>
+                    <li><a href="../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../ledger.html">What we have not published</a></li>
+                    <li><a href="../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../supporter.html">Support</a></li>
+                    <li><a href="../work-with-us.html">Work with us</a></li>
+                    <li><a href="../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../onequestion.html">One Question</a></li>
+                    <li><a href="../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../wtm-player.js" defer data-like data-moments></script>
+<script src="../wtm-core.js" defer></script>
+</body>
+</html>
