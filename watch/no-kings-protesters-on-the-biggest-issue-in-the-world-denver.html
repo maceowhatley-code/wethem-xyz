@@ -1,0 +1,833 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="People at the No Kings demonstration in Denver are asked: what is the biggest issue in the world right now?">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../wtm-v2.css">
+    <link rel="stylesheet" href="../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver">
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="People at the No Kings protest in Denver on the biggest issue in the world">
+    <meta property="og:description" content="People at the No Kings demonstration in Denver are asked: what is the biggest issue in the world right now?">
+    <meta property="og:image" content="https://wethem.xyz/og/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver.jpg?v=83001fbd24">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="People at the No Kings protest in Denver on the biggest issue in the world">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver.jpg?v=83001fbd24">
+    <meta property="og:url" content="https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver">
+    <title>People at the No Kings protest in Denver on the biggest issue in the world &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver#video",
+  "name": "People at the No Kings protest in Denver on the biggest issue in the world",
+  "description": "People at the No Kings demonstration in Denver are asked: what is the biggest issue in the world right now? One says \"No one can be free until we are all free, and it begins with misogyny.\" The same speaker says \"women have never truly been liberated in all of human history.\" Another says people are not \"really listening to each other just to understand each other.\" Someone says everyone is a soup, and \"both deserve a space at the table.\" Another says it's the war.",
+  "thumbnailUrl": [
+    "https://wethem.xyz/stills/wroyhOcEODM.jpg",
+    "https://i.ytimg.com/vi/wroyhOcEODM/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-03-29T23:35:34Z",
+  "embedUrl": "https://www.youtube.com/embed/wroyhOcEODM",
+  "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://wethem.xyz/#organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "duration": "PT8M7S",
+  "inLanguage": "en",
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "Meeting people at the protest",
+      "startOffset": 0,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=0",
+      "endOffset": 21
+    },
+    {
+      "@type": "Clip",
+      "name": "This week's question",
+      "startOffset": 21,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=21",
+      "endOffset": 40
+    },
+    {
+      "@type": "Clip",
+      "name": "\"No one can be free until we are all free\"",
+      "startOffset": 40,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=40",
+      "endOffset": 192
+    },
+    {
+      "@type": "Clip",
+      "name": "People aren't listening to each other",
+      "startOffset": 192,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=192",
+      "endOffset": 238
+    },
+    {
+      "@type": "Clip",
+      "name": "Everyone is a soup: a space at the table",
+      "startOffset": 238,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=238",
+      "endOffset": 352
+    },
+    {
+      "@type": "Clip",
+      "name": "The war",
+      "startOffset": 352,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=352",
+      "endOffset": 428
+    },
+    {
+      "@type": "Clip",
+      "name": "The lack of kindness",
+      "startOffset": 428,
+      "url": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver?t=428",
+      "endOffset": 487
+    }
+  ],
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://wethem.xyz/#organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "transcript": "Camera on that thing?\nYeah, yeah, yeah. This is the camera right here.\nThat's legit. Can I be a nerd?\nYeah, you can be a nerd. You can hold it if you want to. You can be the camera person.\nYeah, let's all just be the camera person. It sounds way better.\nDJI Osmo Pocket 3.\nNo, no, no.\nGo that way.\nYeah.\nThis is the model.\nGot it.\nThe homies. So guys, this week's question is, what's the biggest issue going on in the world right now?\nDefinitely not this. There's no microphone, so you gotta stand closer to it, but it can pick it up.\nNo one can be free until we are all free, and it begins with misogyny. 50% of the population, roughly, are women, and women have never truly been liberated in all of human history. Um, maybe Sumerian, you can dig back. But it's shortcut and not enough. I believe the biggest issue today is misogyny. We need to -- in order for us to treat everyone like they are something, we must start on a base genetic level. We need to start with respecting people the way they are built. I would like to say it's 2026. March, and the word retard -- pardon my language -- has made quite the comeback. And I think --\nDidn't know that.\nIt has, especially -- I'm 23. Um, among Gen Z, it's more socially acceptable now, and I think that's because the mechanics of fascism are memonic. It's all, it's all memes. Um, it's how it has been, it's how it always will be.\nLike, that's how --\nThat's how woke girls That's how tough-ass motherfuckers grow up. It sucks. Pardon me, I'm kind of drunk and stoned. But the biggest problem in the world today is that people like to be bigger than other people, and it's ridiculous. Take a -- smoke a joint. Take a gram of mushrooms if that's what what it fucking takes. People are people no matter what. And it's -- that's the biggest issue today. No one can be free, again, as I started, because no one is free.\nIt's --\nwe're all locked into this ridiculous system built of social constructs that means nothing but breath. It's ridiculous. Wake up.\nBeautiful.\nMan of the hour.\nAre you still asking people a question?\nYes.\nOkay, who's next?\nYou could be next.\nI've already answered the question, but they have your thoughts. I have my thoughts on my YouTube, but I can't answer for you. Always offers different context, I realize.\nYeah, I'd love to know what your idea thought is.\nI think it's that people aren't listening to each other enough. Listening to each other enough.\nOkay.\nI think we think we know a lot, and we like have a lot of defined. opinions and conceptions of things, and we don't really want to be challenged. And I think that we're not really listening to each other just to understand each other. We always are like listening to agree or disagree, dispute, be right or be wrong, and nobody wants to be wrong. So we're listening to prove other people wrong, and I just think that's not ideal. I think we should just be trying to understand what we see as the same and what we see as different and trying to talk more about why -- maybe why we think -- see things differently in the first place. So I think for me that's like the biggest thing. And then it's like economics.\nYou know what I always say?\nYeah, go ahead.\nWhich, uh, I've said it a couple times tonight. I don't know, I mean, you're free to agree or disagree, but my personal way to relay points is metaphors. So what I usually say is we're all soups. What's your favorite soup?\nI like clam chowder.\nClam chowder, that's a good choice. Okay, my, my soup is loaded baked potato soup.\nThat sounds cool.\nOkay.\nJust because my favorite is loaded baked potato doesn't mean that I gotta shit on your soup. Just because you like clam chowder doesn't mean that you gotta shit on my baked potato soup. Because at the end of the day, we're both soups, both flavorful, both deserve a space at the table.\nAbsolutely, absolutely. It's a potluck. It should just be a potluck, right?\nYeah.\nEat what you want. Don't eat what you don't want.\nYeah, we all have a rotation. You know what I mean? I mean, there's a season for everything. There's times we eat a lot of butternut squash.\nsoup.\nThat's true.\nPumpkin soup.\nYeah, that's what I grew up on.\nYou know what I mean? That doesn't reduce its value any -- anymore. Or you could dislike loaded baked potato soup, but that doesn't reduce its value either. And I could dislike clam chowder. Doesn't reduce its value. It still deserves just as much space at the table.\nYeah, and I just think it's like -- it's like dignity, right? It's like, I think that's what I'll call space at the table. It's like, it all deserves dignity because it's all like a product of some human experience and context. It's not like they just pull that shit out of their ass and they're like, hahaha. You know, it's like, it's just a person.\nYeah.\nSo, you know, I think we gotta humanize these perspectives, and I think we gotta listen to each other to actually have that happen. And I think, you know, there's also a lot of people who are just hiding, you know? And so I think we gotta be able to identify people who are bullshitting us as the general public. And I think as long as we're not even aware that there's people who are trying to bullshit us as the general public all the time, we're kind of fucking, you know, jerking ourselves off and not really living life. Brilliant.\nMichael, want to give your thoughts?\nWhat do you want?\nYour biggest issue.\nMy biggest issue? It's the war, of course. It's no laughing matter, I'll tell you. These motherfuckers, they're putting our heads on the platter, and for what? I didn't vote for this. It's not even legal, and they're gonna Just gamble with like nuclear war and shit? And like China and Russia, like actual world war? Like the greatest atrocities in human history, we're just like rolling the dice? Fuck that. This is our fucking country. We didn't even vote for this shit, and we're paying for it somehow. Like they literally hijacked it. So, you know, you know, put an end to that shit. worldpac.org/peace.\nI was asking a question. I was just asking them a question. Oh yeah, do you want to give your answer?\nI mean, I could.\nYeah, why not?\nI didn't give my own. I could have turned it, huh? Could I turn it?\nYeah, yeah, maybe like --\nyeah, I could have turned it potentially.\nHere, you can still do it. Do like a self-tape.\nYeah, okay.\nIntroduce yourself. Like, now, now you're the video journalist at hand.\nUm, well, he says I have to introduce myself. So this is like first time for me. Let's go. So, uh, my idea of what -- my perception of what the biggest issue in the current world right now is, the lack of kindness.\nYeah.\nGenuinely.\nWhy?\nBecause we're all different. We've all experienced different things. We're all going different places, yet we all deserve the same amount of rights No one is better than anybody. We're all gonna have our day, our last day, and we all have our first day, and we all make memories in between. So I feel like we need to be more compassionate and kind towards each other and lack kindness.\nActually, I agree. Why?\nBecause evil is prospering. Evil is prospering.",
+  "contentLocation": {
+    "@type": "Place",
+    "name": "Denver",
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "url": "https://wethem.xyz/places#denver"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Denver Unfiltered",
+    "url": "https://wethem.xyz/portfolio#p-denver"
+  },
+  "dateCreated": "2026-03-28",
+  "dateModified": "2026-12-07"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wethem.xyz"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://wethem.xyz/portfolio"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Denver Unfiltered",
+      "item": "https://wethem.xyz/portfolio#p-denver"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "People at the No Kings protest in Denver on the biggest issue in the world",
+      "item": "https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver"
+    }
+  ]
+}
+    </script>
+</head>
+<body class="orange o4 o5 o6 s1 s2 s3 s4 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../index.html" class="brand">
+            <picture><source srcset="../wtm-mark-64.webp 1x, ../wtm-mark-128.webp 2x" type="image/webp"><img src="../wtm-mark-64.png" srcset="../wtm-mark-64.png 1x, ../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../portfolio.html" aria-current="true" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../watch/leon-knight-says-people-at-fwb-fest-2024-are-down-to-fund-ideas-idyllwild.html" title="Leon Knight says people at FWB Fest 2024 are down to fund ideas">Leon Knight says people at FWB Fest 2024 are down to fund ideas</a></li><li><a href="../watch/a-gardener-trades-dried-flowers-for-stories-idyllwild.html" title="A gardener at FWB Fest 2024 trades dried flowers for stories">A gardener at FWB Fest 2024 trades dried flowers for stories</a></li><li><a href="../watch/an-fwb-member-on-a-craigslist-clone-for-the-dao-idyllwild.html" title="An FWB member on a marketplace for the DAO, a clone of Craigslist">An FWB member on a marketplace for the DAO, a clone of Craigslist</a></li><li><a href="../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+
+<article class="wrap wt-piece" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], vid[data-pf-vid], k[data-pf-k], place[data-pf-place]" data-pagefind-filter="kind[data-pf-kind], place[data-pf-place], country[data-pf-country], project[data-pf-project]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="watch" data-pf-date="2026-03-29" data-pf-vid="wroyhOcEODM" data-pf-k="{&quot;h&quot;:360,&quot;l&quot;:&quot;8:07&quot;,&quot;s&quot;:1,&quot;w&quot;:640}" data-pf-place="Denver" data-pf-country="United States" data-pf-project="Denver Unfiltered">
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+        <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../portfolio.html">Projects</a></li>
+            <li><a href="../portfolio.html#p-denver">Denver Unfiltered</a></li>
+            <li aria-current="page">People at the No Kings protest in Denver on the biggest issue in the world</li>
+        </ol>
+    </nav>
+
+    <h1 class="wt-title">People at the No Kings protest in Denver on the biggest issue in the world</h1>
+
+    <p class="wt-byline">Denver, 8 min &middot; filmed <time datetime="2026-03-28">28 March 2026</time>&nbsp;&middot; released on YouTube <time datetime="2026-03-29">29&nbsp;March&nbsp;2026</time></p>
+    <p class="wt-note wt-ask-fix" data-pagefind-ignore>In this video? <a href="../privacy.html#in-a-video" data-fix-open="takedown">Ask for a change or have it taken down.</a></p>
+
+    <div class="wt-cols">
+    <div class="wt-maincol">
+    <div class="wt-frame">
+        <lite-yt videoid="wroyhOcEODM" live posterurl="../stills/wroyhOcEODM.jpg" postersrcset="../stills/wroyhOcEODM-320.jpg 320w, ../stills/wroyhOcEODM-480.jpg 480w, ../stills/wroyhOcEODM-640.jpg 640w"><iframe src="https://www.youtube-nocookie.com/embed/wroyhOcEODM?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="People at the No Kings protest in Denver on the biggest issue in the world, We Them Media" width="760" height="428" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></lite-yt>
+    </div>
+    <p class="wt-news" data-pagefind-ignore><span class="wt-news-lead">Keep up with new releases.</span> <a class="btn btn-coral wt-news-btn" href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">Get the newsletter, once a week</a></p>
+    <p class="wt-note wt-cite">To quote this piece: &ldquo;People at the No Kings protest in Denver on the biggest issue in the world,&rdquo; We Them Media, filmed 2026-03-28, https://wethem.xyz/watch/no-kings-protesters-on-the-biggest-issue-in-the-world-denver. Each transcript line links to its second.</p>
+
+    <div class="wt-prose">
+            <p>People at the No Kings demonstration in Denver are asked: what is the biggest issue in the world right now?</p>
+            <p>One says &ldquo;No one can be free until we are all free, and it begins with misogyny.&rdquo; The same speaker says &ldquo;women have never truly been liberated in all of human history.&rdquo; Another says people are not &ldquo;really listening to each other just to understand each other.&rdquo; Someone says everyone is a soup, and &ldquo;both deserve a space at the table.&rdquo; Another says it&rsquo;s the war.</p>
+            
+    </div>
+    <p class="wt-back" data-pagefind-ignore><a href="../supporter.html?s=watch-support">Become a supporter</a></p>
+    </div>
+    <aside class="wt-rail" aria-label="More on this piece" data-pagefind-ignore="all">
+        <p class="wt-rail-head">More from here</p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same place:</span> <a href="../places.html#denver">Everything filmed in Denver</a></p>
+        <p class="wt-rail-head">More like this</p>
+        <a class="wt-rail-card" href="no-kings-protest-del-gomez-on-imperialism-denver.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/nMbRUrfU8TU-640.jpg" srcset="../stills/nMbRUrfU8TU-320.jpg 320w, ../stills/nMbRUrfU8TU-480.jpg 480w, ../stills/nMbRUrfU8TU-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>5:35</span></span><span>No Kings: Del Gomez on empire.</span></a>
+        <a class="wt-rail-card" href="after-the-denver-protest-project-2025-in-his-own-words.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/Xtqu9LbClYU-640.jpg" srcset="../stills/Xtqu9LbClYU-320.jpg 320w, ../stills/Xtqu9LbClYU-480.jpg 480w, ../stills/Xtqu9LbClYU-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>21:00</span></span><span>On the ground at a Denver protest, talking Project 2025.</span></a>
+        <a class="wt-rail-card" href="no-winning-in-war-most-important-global-issue-denver-convenience-store.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/H4ABTa1UVw4-640.jpg" srcset="../stills/H4ABTa1UVw4-320.jpg 320w, ../stills/H4ABTa1UVw4-480.jpg 480w, ../stills/H4ABTa1UVw4-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>2:36</span></span><span>No winning in war: the most important global issue, from a convenience store.</span></a>
+        <a class="wt-rail-card" href="do-we-have-free-will-a-debate-outside-channel-5.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/pcG6qlknIOE-640.jpg" srcset="../stills/pcG6qlknIOE-320.jpg 320w, ../stills/pcG6qlknIOE-480.jpg 480w, ../stills/pcG6qlknIOE-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>2:53</span></span><span>Do we have free will?</span></a>
+    </aside>
+    </div>
+</article>
+
+    <section class="wrap wt-transcript">
+        <h2>What is in it?</h2>
+        <p class="wt-note">Jump straight to a moment.</p>
+        <ul class="wt-body" data-pagefind-body>
+                <li class="wt-line" id="c0"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=0s" target="_blank" rel="noopener" data-pagefind-ignore>0:00</a><span class="wt-s">Meeting people at the protest</span></li>
+                <li class="wt-line" id="c21"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=21s" target="_blank" rel="noopener" data-pagefind-ignore>0:21</a><span class="wt-s">This week&#x27;s question</span></li>
+                <li class="wt-line" id="c40"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=40s" target="_blank" rel="noopener" data-pagefind-ignore>0:40</a><span class="wt-s">&quot;No one can be free until we are all free&quot;</span></li>
+                <li class="wt-line" id="c192"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=192s" target="_blank" rel="noopener" data-pagefind-ignore>3:12</a><span class="wt-s">People aren&#x27;t listening to each other</span></li>
+                <li class="wt-line" id="c238"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=238s" target="_blank" rel="noopener" data-pagefind-ignore>3:58</a><span class="wt-s">Everyone is a soup: a space at the table</span></li>
+                <li class="wt-line" id="c352"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=352s" target="_blank" rel="noopener" data-pagefind-ignore>5:52</a><span class="wt-s">The war</span></li>
+                <li class="wt-line" id="c428"><a class="wt-t" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=428s" target="_blank" rel="noopener" data-pagefind-ignore>7:08</a><span class="wt-s">The lack of kindness</span></li>
+        </ul>
+    </section>
+
+    <section class="wrap wt-transcript" id="transcript" aria-labelledby="tx-h">
+        <h2 id="tx-h">Transcript</h2>
+        <p class="wt-note wt-skip"><a href="#after-transcript">Skip the transcript &darr;</a></p>
+        <p class="wt-note wt-fix-hint" data-pagefind-ignore>Spotted a wrong word? Tap its timestamp, then <a href="../privacy.html#in-a-video" data-fix-open="transcript">tell us</a>.</p>
+        <p class="wt-note">Transcribed from the original audio and corrected for names. <a href="../search.html">Search every transcript</a></p>
+        <p class="wt-note">These are the speaker&rsquo;s own words. We have not checked their claims.</p>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s0"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=0s" target="_blank" rel="noopener" aria-label="Play from 0:00" data-pagefind-ignore>0:00</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Camera on that thing?</p>
+            <p id="s1"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=1s" target="_blank" rel="noopener" aria-label="Play from 0:01" data-pagefind-ignore>0:01</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah, yeah. This is the camera right here.</p>
+            <p id="s3"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=3s" target="_blank" rel="noopener" aria-label="Play from 0:03" data-pagefind-ignore>0:03</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&rsquo;s legit. Can I be a nerd?</p>
+        </div>
+        <details class="wt-fold" open>
+        <summary class="wt-fold-open">Read the full transcript &#9656;</summary>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s5"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=5s" target="_blank" rel="noopener" aria-label="Play from 0:05" data-pagefind-ignore>0:05</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, you can be a nerd. You can hold it if you want to. You can be the camera person.</p>
+            <p id="s9"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=9s" target="_blank" rel="noopener" aria-label="Play from 0:09" data-pagefind-ignore>0:09</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, let&rsquo;s all just be the camera person. It sounds way better.</p>
+            <p id="s12"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=12s" target="_blank" rel="noopener" aria-label="Play from 0:12" data-pagefind-ignore>0:12</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>DJI Osmo Pocket 3.</p>
+            <p id="s14"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=14s" target="_blank" rel="noopener" aria-label="Play from 0:14" data-pagefind-ignore>0:14</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>No, no, no.</p>
+            <p id="s15"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=15s" target="_blank" rel="noopener" aria-label="Play from 0:15" data-pagefind-ignore>0:15</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Go that way.</p>
+            <p id="s17"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=17s" target="_blank" rel="noopener" aria-label="Play from 0:17" data-pagefind-ignore>0:17</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah.</p>
+            <p id="s18"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=18s" target="_blank" rel="noopener" aria-label="Play from 0:18" data-pagefind-ignore>0:18</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This is the model.</p>
+            <p id="s19"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=19s" target="_blank" rel="noopener" aria-label="Play from 0:19" data-pagefind-ignore>0:19</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Got it.</p>
+            <p id="s21"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=21s" target="_blank" rel="noopener" aria-label="Play from 0:21" data-pagefind-ignore>0:21</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>The homies. So guys, this week&rsquo;s question is, what&rsquo;s the biggest issue going on in the world right now?</p>
+            <p id="s34"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=34s" target="_blank" rel="noopener" aria-label="Play from 0:34" data-pagefind-ignore>0:34</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Definitely not this. There&rsquo;s no microphone, so you gotta stand closer to it, but it can pick it up.</p>
+            <p id="s40"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=40s" target="_blank" rel="noopener" aria-label="Play from 0:40" data-pagefind-ignore>0:40</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>No one can be free until we are all free, and it begins with misogyny. 50% of the population, roughly, are women, and women have never truly been liberated in all of human history. Um, maybe Sumerian, you can dig back. But it&rsquo;s shortcut and not enough. I believe the biggest issue today is misogyny. We need to -- in order for us to treat everyone like they are something, we must start on a base genetic level. We need to start with respecting people the way they are built. I would like to say it&rsquo;s 2026. March, and the word retard -- pardon my language -- has made quite the comeback. And I think --</p>
+            <p id="s93"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=93s" target="_blank" rel="noopener" aria-label="Play from 1:33" data-pagefind-ignore>1:33</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Didn&rsquo;t know that.</p>
+            <p id="s94"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=94s" target="_blank" rel="noopener" aria-label="Play from 1:34" data-pagefind-ignore>1:34</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>It has, especially -- I&rsquo;m 23. Um, among Gen Z, it&rsquo;s more socially acceptable now, and I think that&rsquo;s because the mechanics of fascism are memonic. It&rsquo;s all, it&rsquo;s all memes. Um, it&rsquo;s how it has been, it&rsquo;s how it always will be.</p>
+            <p id="s113"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=113s" target="_blank" rel="noopener" aria-label="Play from 1:53" data-pagefind-ignore>1:53</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Like, that&rsquo;s how --</p>
+            <p id="s114"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=114s" target="_blank" rel="noopener" aria-label="Play from 1:54" data-pagefind-ignore>1:54</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>That&rsquo;s how woke girls That&rsquo;s how tough-ass motherfuckers grow up. It sucks. Pardon me, I&rsquo;m kind of drunk and stoned. But the biggest problem in the world today is that people like to be bigger than other people, and it&rsquo;s ridiculous. Take a -- smoke a joint. Take a gram of mushrooms if that&rsquo;s what what it fucking takes. People are people no matter what. And it&rsquo;s -- that&rsquo;s the biggest issue today. No one can be free, again, as I started, because no one is free.</p>
+            <p id="s159"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=159s" target="_blank" rel="noopener" aria-label="Play from 2:39" data-pagefind-ignore>2:39</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s --</p>
+            <p id="s159-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=159s" target="_blank" rel="noopener" aria-label="Play from 2:39" data-pagefind-ignore>2:39</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>we&rsquo;re all locked into this ridiculous system built of social constructs that means nothing but breath. It&rsquo;s ridiculous. Wake up.</p>
+            <p id="s175"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=175s" target="_blank" rel="noopener" aria-label="Play from 2:55" data-pagefind-ignore>2:55</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Beautiful.</p>
+            <p id="s176"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=176s" target="_blank" rel="noopener" aria-label="Play from 2:56" data-pagefind-ignore>2:56</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Man of the hour.</p>
+            <p id="s180"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=180s" target="_blank" rel="noopener" aria-label="Play from 3:00" data-pagefind-ignore>3:00</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Are you still asking people a question?</p>
+            <p id="s181"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=181s" target="_blank" rel="noopener" aria-label="Play from 3:01" data-pagefind-ignore>3:01</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yes.</p>
+            <p id="s182"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=182s" target="_blank" rel="noopener" aria-label="Play from 3:02" data-pagefind-ignore>3:02</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Okay, who&rsquo;s next?</p>
+            <p id="s183"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=183s" target="_blank" rel="noopener" aria-label="Play from 3:03" data-pagefind-ignore>3:03</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You could be next.</p>
+            <p id="s184"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=184s" target="_blank" rel="noopener" aria-label="Play from 3:04" data-pagefind-ignore>3:04</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I&rsquo;ve already answered the question, but they have your thoughts. I have my thoughts on my YouTube, but I can&rsquo;t answer for you. Always offers different context, I realize.</p>
+            <p id="s192"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=192s" target="_blank" rel="noopener" aria-label="Play from 3:12" data-pagefind-ignore>3:12</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I&rsquo;d love to know what your idea thought is.</p>
+            <p id="s195"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=195s" target="_blank" rel="noopener" aria-label="Play from 3:15" data-pagefind-ignore>3:15</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think it&rsquo;s that people aren&rsquo;t listening to each other enough. Listening to each other enough.</p>
+            <p id="s199"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=199s" target="_blank" rel="noopener" aria-label="Play from 3:19" data-pagefind-ignore>3:19</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Okay.</p>
+            <p id="s199-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=199s" target="_blank" rel="noopener" aria-label="Play from 3:19" data-pagefind-ignore>3:19</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I think we think we know a lot, and we like have a lot of defined. opinions and conceptions of things, and we don&rsquo;t really want to be challenged. And I think that we&rsquo;re not really listening to each other just to understand each other. We always are like listening to agree or disagree, dispute, be right or be wrong, and nobody wants to be wrong. So we&rsquo;re listening to prove other people wrong, and I just think that&rsquo;s not ideal. I think we should just be trying to understand what we see as the same and what we see as different and trying to talk more about why -- maybe why we think -- see things differently in the first place. So I think for me that&rsquo;s like the biggest thing. And then it&rsquo;s like economics.</p>
+            <p id="s236"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=236s" target="_blank" rel="noopener" aria-label="Play from 3:56" data-pagefind-ignore>3:56</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know what I always say?</p>
+            <p id="s238"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=238s" target="_blank" rel="noopener" aria-label="Play from 3:58" data-pagefind-ignore>3:58</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, go ahead.</p>
+            <p id="s238-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=238s" target="_blank" rel="noopener" aria-label="Play from 3:58" data-pagefind-ignore>3:58</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Which, uh, I&rsquo;ve said it a couple times tonight. I don&rsquo;t know, I mean, you&rsquo;re free to agree or disagree, but my personal way to relay points is metaphors. So what I usually say is we&rsquo;re all soups. What&rsquo;s your favorite soup?</p>
+            <p id="s254"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=254s" target="_blank" rel="noopener" aria-label="Play from 4:14" data-pagefind-ignore>4:14</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I like clam chowder.</p>
+            <p id="s256"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=256s" target="_blank" rel="noopener" aria-label="Play from 4:16" data-pagefind-ignore>4:16</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Clam chowder, that&rsquo;s a good choice. Okay, my, my soup is loaded baked potato soup.</p>
+            <p id="s262"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=262s" target="_blank" rel="noopener" aria-label="Play from 4:22" data-pagefind-ignore>4:22</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That sounds cool.</p>
+            <p id="s263"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=263s" target="_blank" rel="noopener" aria-label="Play from 4:23" data-pagefind-ignore>4:23</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Okay.</p>
+            <p id="s264"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=264s" target="_blank" rel="noopener" aria-label="Play from 4:24" data-pagefind-ignore>4:24</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Just because my favorite is loaded baked potato doesn&rsquo;t mean that I gotta shit on your soup. Just because you like clam chowder doesn&rsquo;t mean that you gotta shit on my baked potato soup. Because at the end of the day, we&rsquo;re both soups, both flavorful, both deserve a space at the table.</p>
+            <p id="s280"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=280s" target="_blank" rel="noopener" aria-label="Play from 4:40" data-pagefind-ignore>4:40</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Absolutely, absolutely. It&rsquo;s a potluck. It should just be a potluck, right?</p>
+            <p id="s282"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=282s" target="_blank" rel="noopener" aria-label="Play from 4:42" data-pagefind-ignore>4:42</a><span class="wt-spk" title="Speaker D" data-pagefind-ignore>D<span class="visually-hidden">: </span></span>Yeah.</p>
+            <p id="s284"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=284s" target="_blank" rel="noopener" aria-label="Play from 4:44" data-pagefind-ignore>4:44</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Eat what you want. Don&rsquo;t eat what you don&rsquo;t want.</p>
+            <p id="s285"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=285s" target="_blank" rel="noopener" aria-label="Play from 4:45" data-pagefind-ignore>4:45</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, we all have a rotation. You know what I mean? I mean, there&rsquo;s a season for everything. There&rsquo;s times we eat a lot of butternut squash.</p>
+            <p id="s294"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=294s" target="_blank" rel="noopener" aria-label="Play from 4:54" data-pagefind-ignore>4:54</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>soup.</p>
+            <p id="s295"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=295s" target="_blank" rel="noopener" aria-label="Play from 4:55" data-pagefind-ignore>4:55</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>That&rsquo;s true.</p>
+            <p id="s296"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=296s" target="_blank" rel="noopener" aria-label="Play from 4:56" data-pagefind-ignore>4:56</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Pumpkin soup.</p>
+            <p id="s296-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=296s" target="_blank" rel="noopener" aria-label="Play from 4:56" data-pagefind-ignore>4:56</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, that&rsquo;s what I grew up on.</p>
+            <p id="s298"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=298s" target="_blank" rel="noopener" aria-label="Play from 4:58" data-pagefind-ignore>4:58</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You know what I mean? That doesn&rsquo;t reduce its value any -- anymore. Or you could dislike loaded baked potato soup, but that doesn&rsquo;t reduce its value either. And I could dislike clam chowder. Doesn&rsquo;t reduce its value. It still deserves just as much space at the table.</p>
+            <p id="s314"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=314s" target="_blank" rel="noopener" aria-label="Play from 5:14" data-pagefind-ignore>5:14</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, and I just think it&rsquo;s like -- it&rsquo;s like dignity, right? It&rsquo;s like, I think that&rsquo;s what I&rsquo;ll call space at the table. It&rsquo;s like, it all deserves dignity because it&rsquo;s all like a product of some human experience and context. It&rsquo;s not like they just pull that shit out of their ass and they&rsquo;re like, hahaha. You know, it&rsquo;s like, it&rsquo;s just a person.</p>
+            <p id="s327"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=327s" target="_blank" rel="noopener" aria-label="Play from 5:27" data-pagefind-ignore>5:27</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+            <p id="s327-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=327s" target="_blank" rel="noopener" aria-label="Play from 5:27" data-pagefind-ignore>5:27</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>So, you know, I think we gotta humanize these perspectives, and I think we gotta listen to each other to actually have that happen. And I think, you know, there&rsquo;s also a lot of people who are just hiding, you know? And so I think we gotta be able to identify people who are bullshitting us as the general public. And I think as long as we&rsquo;re not even aware that there&rsquo;s people who are trying to bullshit us as the general public all the time, we&rsquo;re kind of fucking, you know, jerking ourselves off and not really living life. Brilliant.</p>
+            <p id="s352"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=352s" target="_blank" rel="noopener" aria-label="Play from 5:52" data-pagefind-ignore>5:52</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Michael, want to give your thoughts?</p>
+            <p id="s355"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=355s" target="_blank" rel="noopener" aria-label="Play from 5:55" data-pagefind-ignore>5:55</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>What do you want?</p>
+            <p id="s356"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=356s" target="_blank" rel="noopener" aria-label="Play from 5:56" data-pagefind-ignore>5:56</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Your biggest issue.</p>
+            <p id="s358"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=358s" target="_blank" rel="noopener" aria-label="Play from 5:58" data-pagefind-ignore>5:58</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>My biggest issue? It&rsquo;s the war, of course. It&rsquo;s no laughing matter, I&rsquo;ll tell you. These motherfuckers, they&rsquo;re putting our heads on the platter, and for what? I didn&rsquo;t vote for this. It&rsquo;s not even legal, and they&rsquo;re gonna Just gamble with like nuclear war and shit? And like China and Russia, like actual world war? Like the greatest atrocities in human history, we&rsquo;re just like rolling the dice? Fuck that. This is our fucking country. We didn&rsquo;t even vote for this shit, and we&rsquo;re paying for it somehow. Like they literally hijacked it. So, you know, you know, put an end to that shit. worldpac.org/peace.</p>
+            <p id="s408"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=408s" target="_blank" rel="noopener" aria-label="Play from 6:48" data-pagefind-ignore>6:48</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>I was asking a question. I was just asking them a question. Oh yeah, do you want to give your answer?</p>
+            <p id="s416"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=416s" target="_blank" rel="noopener" aria-label="Play from 6:56" data-pagefind-ignore>6:56</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I mean, I could.</p>
+            <p id="s418"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=418s" target="_blank" rel="noopener" aria-label="Play from 6:58" data-pagefind-ignore>6:58</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, why not?</p>
+            <p id="s418-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=418s" target="_blank" rel="noopener" aria-label="Play from 6:58" data-pagefind-ignore>6:58</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I didn&rsquo;t give my own. I could have turned it, huh? Could I turn it?</p>
+            <p id="s422"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=422s" target="_blank" rel="noopener" aria-label="Play from 7:02" data-pagefind-ignore>7:02</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Yeah, yeah, maybe like --</p>
+            <p id="s423"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=423s" target="_blank" rel="noopener" aria-label="Play from 7:03" data-pagefind-ignore>7:03</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>yeah, I could have turned it potentially.</p>
+            <p id="s425"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=425s" target="_blank" rel="noopener" aria-label="Play from 7:05" data-pagefind-ignore>7:05</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Here, you can still do it. Do like a self-tape.</p>
+            <p id="s428"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=428s" target="_blank" rel="noopener" aria-label="Play from 7:08" data-pagefind-ignore>7:08</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah, okay.</p>
+            <p id="s428-2"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=428s" target="_blank" rel="noopener" aria-label="Play from 7:08" data-pagefind-ignore>7:08</a><span class="wt-spk" title="Speaker B" data-pagefind-ignore>B<span class="visually-hidden">: </span></span>Introduce yourself. Like, now, now you&rsquo;re the video journalist at hand.</p>
+            <p id="s432"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=432s" target="_blank" rel="noopener" aria-label="Play from 7:12" data-pagefind-ignore>7:12</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Um, well, he says I have to introduce myself. So this is like first time for me. Let&rsquo;s go. So, uh, my idea of what -- my perception of what the biggest issue in the current world right now is, the lack of kindness.</p>
+            <p id="s445"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=445s" target="_blank" rel="noopener" aria-label="Play from 7:25" data-pagefind-ignore>7:25</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Yeah.</p>
+            <p id="s447"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=447s" target="_blank" rel="noopener" aria-label="Play from 7:27" data-pagefind-ignore>7:27</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Genuinely.</p>
+            <p id="s450"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=450s" target="_blank" rel="noopener" aria-label="Play from 7:30" data-pagefind-ignore>7:30</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Why?</p>
+            <p id="s451"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=451s" target="_blank" rel="noopener" aria-label="Play from 7:31" data-pagefind-ignore>7:31</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because we&rsquo;re all different. We&rsquo;ve all experienced different things. We&rsquo;re all going different places, yet we all deserve the same amount of rights No one is better than anybody. We&rsquo;re all gonna have our day, our last day, and we all have our first day, and we all make memories in between. So I feel like we need to be more compassionate and kind towards each other and lack kindness.</p>
+            <p id="s479"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=479s" target="_blank" rel="noopener" aria-label="Play from 7:59" data-pagefind-ignore>7:59</a><span class="wt-spk" title="Speaker C" data-pagefind-ignore>C<span class="visually-hidden">: </span></span>Actually, I agree. Why?</p>
+            <p id="s480"><a class="wt-at" href="https://www.youtube.com/watch?v=wroyhOcEODM&amp;t=480s" target="_blank" rel="noopener" aria-label="Play from 8:00" data-pagefind-ignore>8:00</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Because evil is prospering. Evil is prospering.</p>
+        </div>
+        </details>
+        <p class="wt-tape-end">That is the end of the transcript.</p>
+        <p class="wt-tape-ask"><a href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">The We Them Weekly, once a week by email</a> What went up, and what we are asking next.</p>
+        <div class="visually-hidden wt-live" id="wt-live" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="after-transcript" tabindex="-1" class="wrap wt-more" aria-label="Filmed the same day">
+        <div class="country-head">
+            <h2 class="country-name">Filmed the same day.</h2>
+            <span class="country-meta">28 March 2026</span>
+        </div>
+        <ul class="rel-list">
+            <li class="rel-item">
+                <a class="rel-link" href="after-the-denver-protest-project-2025-in-his-own-words.html">
+                    <img class="rel-thumb" loading="lazy" width="320" height="180"
+                         src="https://i.ytimg.com/vi/Xtqu9LbClYU/maxresdefault.jpg" alt="">
+                    <span class="rel-body">
+                        <span class="rel-title">After the Denver Protest: Project 2025 in His Own Words</span>
+                        <span class="rel-why">6.56pm &middot; Denver</span>
+                    </span>
+                    <span class="rel-kind">Written up</span>
+                </a>
+            </li>
+            <li class="rel-item">
+                <a class="rel-link" href="no-kings-protest-del-gomez-on-imperialism-denver.html">
+                    <img class="rel-thumb" loading="lazy" width="320" height="180"
+                         src="https://i.ytimg.com/vi/nMbRUrfU8TU/maxresdefault.jpg" alt="">
+                    <span class="rel-body">
+                        <span class="rel-title">No Kings Denver Protest , Dell on World War III &amp; Civil Engine</span>
+                        <span class="rel-why">7.27pm &middot; Denver</span>
+                    </span>
+                    <span class="rel-kind">Written up</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+<div><p class="wt-support" hidden>This piece is free to watch and read, like everything on this site. <a href="../supporter.html">Support us</a> if you want more of it.</p></div><div class="wrap wtm-share"></div>
+    <section class="wrap wt-more">
+        <div class="country-head">
+            <h2 class="country-name">More from Denver Unfiltered.</h2>
+            <span class="country-meta"><a href="../portfolio.html#p-denver">The whole project</a></span>
+        </div>
+        <div class="report-grid">
+            <a href="a-first-interview-and-advice-back-to-newark-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/UkX8veGIl58-640.jpg" srcset="../stills/UkX8veGIl58-320.jpg 320w, ../stills/UkX8veGIl58-480.jpg 480w, ../stills/UkX8veGIl58-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>10:15</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver, ETH Denver 2024</span>
+                    <h3 class="report-title">A first interview, and advice back to Newark.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="building-a-dao-and-making-governance-a-game-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/qcTocIWf34U-640.jpg" srcset="../stills/qcTocIWf34U-320.jpg 320w, ../stills/qcTocIWf34U-480.jpg 480w, ../stills/qcTocIWf34U-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>7:45</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver</span>
+                    <h3 class="report-title">A content coin, and making governance a game.</h3>
+                    
+                </div>
+            </a>
+            <a href="from-america-to-denver-what-brought-you-here-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/DdXcCfCc26E-640.jpg" srcset="../stills/DdXcCfCc26E-320.jpg 320w, ../stills/DdXcCfCc26E-480.jpg 480w, ../stills/DdXcCfCc26E-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>7:21</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver, Street</span>
+                    <h3 class="report-title">A borrowed camera, and Denver block by block.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+        </div>
+        <p class="wt-keep"><span class="wt-keep-k">Same place:</span> <a href="../places.html#denver">Everything filmed in Denver</a>.</p>
+    </section>
+
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../where-to-start.html">Watch first</a></li>
+                    <li><a href="../portfolio.html">Watch</a></li>
+                    <li><a href="../learn.html">Learn</a></li>
+                    <li><a href="../fascism.html">Fascism</a></li>
+                    <li><a href="../clips.html">Clips</a></li>
+                    <li><a href="../library.html">The library</a></li>
+                    <li><a href="../places.html">Where we filmed</a></li>
+                    <li><a href="../guests.html">Who is on the tape</a></li>
+                    <li><a href="../hubs/">Hubs</a></li>
+                    <li><a href="../dispatches.html">Updates</a></li>
+                    <li><a href="../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../start.html">About</a></li>
+                    <li><a href="../about.html">Mission</a></li>
+                    <li><a href="../history.html">How this started</a></li>
+                    <li><a href="../people.html">Correspondents</a></li>
+                    <li><a href="../team.html">The editor roster</a></li>
+                    <li><a href="../books.html">Books from the community</a></li>
+                    <li><a href="../state.html">State of the network</a></li>
+                    <li><a href="../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../ledger.html">What we have not published</a></li>
+                    <li><a href="../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../supporter.html">Support</a></li>
+                    <li><a href="../work-with-us.html">Work with us</a></li>
+                    <li><a href="../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../onequestion.html">One Question</a></li>
+                    <li><a href="../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../wtm-player.js" defer data-like data-moments></script>
+<script src="../wtm-core.js" defer></script>
+</body>
+</html>

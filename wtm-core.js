@@ -905,13 +905,13 @@ try {
      ['Email', 'mailto:?subject=' + T + '&body=' + TU]].forEach(function (x) { more.appendChild(link(x[0], x[1])); });
 
     if (navigator.clipboard) { row.appendChild(copyBtn()); }
-    var open = el('button', 'wtm-share-btn wtm-share-open', 'More ways to share');
+    var open = el('button', 'wtm-share-btn wtm-share-open', 'Show more ways');
     open.type = 'button';
     open.setAttribute('aria-expanded', 'false');
     open.addEventListener('click', function () {
         more.hidden = !more.hidden;
         open.setAttribute('aria-expanded', more.hidden ? 'false' : 'true');
-        open.textContent = more.hidden ? 'More ways to share' : 'Fewer ways';
+        open.textContent = more.hidden ? 'Show more ways' : 'Show fewer ways';
     });
     row.appendChild(open);
     row.appendChild(more);

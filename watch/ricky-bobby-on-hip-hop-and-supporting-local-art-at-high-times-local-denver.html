@@ -1,0 +1,796 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ricky Bobby, an artist who tattoos, says hip-hop is culture and that art scenes grow on support, not rivalry.">
+<meta name="theme-color" content="#0C0B09">
+    <meta name="view-transition" content="same-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="We Them Media">
+    <meta name="version" content="2026-08-24">
+    <meta http-equiv="Cache-Control" content="public, max-age=300, must-revalidate">
+    <link rel="icon" type="image/webp" href="../wtm-logo-64.webp">
+    <link rel="icon" type="image/png" href="../wtm-logo-64.png">
+    <link rel="apple-touch-icon" href="../wtm-logo-180.png">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+
+    <link rel="stylesheet" href="../wtm.css">
+    <link rel="preload" href="/webfonts/archivo-latin-400-800-nor.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../wtm-v2.css">
+    <link rel="stylesheet" href="../cta-hierarchy.css">
+
+    <style>
+        .breadcrumb { margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; }
+        .breadcrumb li { display: flex; align-items: center; color: var(--text-muted); }
+        .breadcrumb li + li::before { content: '›'; color: var(--text-muted); margin-right: 8px; opacity: 0.6; font-size: 1.2em; }
+        .breadcrumb li[aria-current="page"] { color: var(--coral); }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .15s; padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+        .breadcrumb a:hover { color: var(--coral); }
+
+
+        .page-pager { max-width: 1320px; margin: 4rem auto 5rem; padding: 0 2rem; }
+        .page-pager-link {
+            display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+            padding: 2rem 2rem; border: 1px solid var(--border); background: var(--bg-elev);
+            text-decoration: none; color: var(--text);
+            transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .page-pager-link:hover { transform: translate(-3px, -3px); border-color: var(--coral); box-shadow: 6px 6px 0 var(--ink); }
+        .page-pager-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        .page-pager-link:hover::after { transform: scaleX(1); }
+        .page-pager-eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--coral); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .page-pager-title { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; display: block; }
+        .page-pager-title em { font-family: var(--display); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; color: var(--coral); font-weight: 500; }
+        .page-pager-arrow { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--coral); line-height: 1; transition: transform .25s var(--ease); }
+        .page-pager-link:hover .page-pager-arrow { transform: translateX(8px); }
+        @media (max-width: 720px) {
+            .page-pager { margin: 2rem auto 3rem; padding: 0 1.25rem; }
+            .page-pager-link { padding: 1.5rem; grid-template-columns: 1fr; gap: 0.5rem; }
+            .page-pager-arrow { justify-self: end; }
+        }
+        @media (hover: none) {
+            .page-pager-link:hover { transform: none; box-shadow: none; }
+        }
+
+        .featured-anchor {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 0 1rem;
+        }
+        .featured-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .featured-frame lite-yt {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+        }
+        .featured-caption {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .featured-caption .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .featured-caption h2 {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            margin: 0 0 0.55rem;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .featured-caption .byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .featured-caption .byline strong { color: var(--text); font-weight: 600; }
+
+        .net-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin: 3.5rem auto 0;
+            max-width: 1320px;
+        }
+        @media (min-width: 720px) {
+            .net-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .net-cell {
+            background: var(--bg);
+            padding: 1.75rem 1.5rem;
+        }
+        .net-num {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .net-lbl {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .country-section { padding: 4rem 0 2.5rem; }
+        .country-section + .country-section { border-top: 1px solid var(--border); }
+        .country-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-name {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 144;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 0.95;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+        .country-meta {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .25s var(--ease), border-color .25s, box-shadow .25s var(--ease);
+        }
+        .report-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--coral);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        @media (hover: none) {
+            .report-card:hover { transform: none; box-shadow: none; }
+        }
+        .report-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            display: block;
+        }
+        .report-body {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            flex: 1;
+        }
+        .report-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+        .report-title {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 96;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: -0.005em;
+        }
+        .report-byline {
+            font-family: var(--body, var(--display));
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .report-byline strong { color: var(--text); font-weight: 600; }
+
+        .origin-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .origin-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+        .origin-line {
+            font-family: var(--body, var(--display));
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+        }
+        .origin-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .podcast-note {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 0 1.5rem;
+        }
+        .podcast-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 0.85rem;
+        }
+        .podcast-h {
+            font-family: var(--display);
+            font-variation-settings: "opsz" 120;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin: 0 0 0.85rem;
+            letter-spacing: -0.01em;
+        }
+        .podcast-h em {
+            font-style: italic;
+            font-variation-settings: "opsz" 72, "SOFT" 100;
+            color: var(--coral);
+            font-weight: 500;
+        }
+        .podcast-line {
+            font-family: var(--body, var(--display));
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 1.1rem;
+        }
+        .podcast-line strong { color: var(--text); font-weight: 600; }
+        .podcast-link {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        .portfolio-hero { padding-bottom: 1rem; }
+        .portfolio-hero .page-title {
+            font-variation-settings: "opsz" 144;
+            letter-spacing: -0.015em;
+        }
+        .portfolio-hero .page-deck {
+            max-width: 64ch;
+        }
+
+        .section-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (max-width: 720px) {
+            .section-wrap { padding: 0 1.25rem; }
+            .country-section { padding: 2.75rem 0 1.75rem; }
+            .net-strip { margin-top: 2.5rem; }
+            .net-cell { padding: 1.25rem 1.1rem; }
+        }
+    </style>
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="We Them Media" href="../feed.xml">
+    <meta name="google-adsense-account" content="ca-pub-4274127674281678">
+
+    <link rel="canonical" href="https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver">
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="An artist from Colorado Springs, on hip-hop and art at High Times Local: Ricky Bobby">
+    <meta property="og:description" content="Ricky Bobby, an artist who tattoos, says hip-hop is culture and that art scenes grow on support, not rivalry.">
+    <meta property="og:image" content="https://wethem.xyz/og/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver.jpg?v=0924733500">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wethem.xyz/og/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver.jpg?v=0924733500">
+    <meta property="og:url" content="https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver">
+    <title>An artist from Colorado Springs, on hip-hop and art at High Times Local: Ricky Bobby &middot; We Them Media</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver#video",
+  "name": "An artist from Colorado Springs, on hip-hop and art at High Times Local: Ricky Bobby",
+  "description": "Ricky Bobby, at a High Times Local event in Denver, says hip-hop is more than music: \"It's all culture, man.\" Ricky Bobby makes art and tattoos, and says it is hard to get people to see your work. Asked about the art scene in Colorado Springs, where Ricky Bobby is from, the answer is support: \"It's all about support.\"",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/R5woDYCUvwY/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-09-21T18:31:10Z",
+  "embedUrl": "https://www.youtube.com/embed/R5woDYCUvwY",
+  "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://wethem.xyz/#organization",
+    "name": "We Them Media",
+    "url": "https://wethem.xyz"
+  },
+  "duration": "PT5M9S",
+  "inLanguage": "en",
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "Meeting Ricky Bobby at the event",
+      "startOffset": 0,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=0",
+      "endOffset": 26
+    },
+    {
+      "@type": "Clip",
+      "name": "Wu-Tang, Talib and hip-hop as culture",
+      "startOffset": 26,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=26",
+      "endOffset": 68
+    },
+    {
+      "@type": "Clip",
+      "name": "Art and tattoos",
+      "startOffset": 68,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=68",
+      "endOffset": 98
+    },
+    {
+      "@type": "Clip",
+      "name": "The state of art as a profession",
+      "startOffset": 98,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=98",
+      "endOffset": 140
+    },
+    {
+      "@type": "Clip",
+      "name": "Art in Denver and Colorado Springs",
+      "startOffset": 140,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=140",
+      "endOffset": 268
+    },
+    {
+      "@type": "Clip",
+      "name": "The cannabis industry",
+      "startOffset": 268,
+      "url": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver?t=268",
+      "endOffset": 309
+    }
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Maceo",
+    "url": "https://wethem.xyz/people/maceo"
+  },
+  "actor": {
+    "@type": "Person",
+    "name": "Ricky Bobby"
+  },
+  "transcript": "That's a dope-ass cam she did. Simple too.\nWhich one?\nThis little camera setup. I like that. Yeah, it's super smooth, right? That shit tight.\nIt's the DJI Osmo Pocket 3.\nThat shit hot.\nSo what's up everybody, I'm Maseya. We're out here at the High Times local event and I'm here with\nRicky. Ricky Bobby.\nRicky Bobby. So what brought you out to the event tonight?\nShit, just having a good time. Friends, watch some good hip-hop, listen to good music. That's about it.\nYeah, so, so what do you think about Wu-Tang? What do you think about Talib? How was that?\nIt's the birth, bro. It's the birth of hip-hop. It's what created the music, the soul. It's what brought jazz and R&B and everything together to make good beats, samples, to get everybody all together. It's culture. It's all culture, man.\nSo you're a huge hip-hop fan?\nOh yeah, oh yeah. I got Wu-Tang on me, tattooed up. Beatles, Doors, Pink Floyd. That's Zappa. Love music.\nOkay.\nMusic communicates to\neverybody. Okay. Hell yeah. Hell yeah. So how much do you know about High Times?\nHonestly, not much, bro. It's my first time coming here. Came with my buddy, and, you know, it's a great experience so far.\nOkay. Okay.\nIt's fucking awesome.\nOkay. You're a DJ?\nNo, no, no. Just, just kicking it, dude.\nJust kicking it.\nYeah, I just do art in general, tattoos and whatnot.\nOkay.\nYup.\nSo talk about your art.\nIt's a little rugged, a little urban type shit, like Ralph Steadman, like Fear and Loathing in Las Vegas type of OG splatter ink and whatnot. But, you know, I tattoo here and there. It's just a little hobby and whatnot. But I love art in general. Art communicates with -- through the eyes, soul, people, gets everyone together. So, yeah.\nWhat do you think about the state of art, like, as an industry, as a practice, as, like, a profession? It's hard.\nIt's definitely hard because everybody has that artistic side to them, like you. But, you know, it's Kinda hard to get them views. Kinda hard to get people to see what you're trying to do. Especially what you're trying to provide and give out to the world. Some people might be like, that's shit, or that's demonic or dark or something. Some people will be like, that's very light, that's very happy, it makes me feel good. But you know, with art, dude, it's a hit or miss, man. You gotta have good communication, good people skills.\nThat's\ntrue. And just gotta meet, just gotta go out, gotta push, strive. Strive till you can't.\nWhat do you think about being an artist here in Denver? Good vibes?\nHonestly, I'm from the Springs though, so --\nOkay.\nDenver art, I'll always support it, always love it, give everyone my 100%.\nWhat about Colorado Springs? What's the art scene there like?\nUh,\nthis community?\nYeah, it's just simple, same thing, you know. But honestly, with Colorado Springs, everybody wants to kind of beef with each other of, I'm better than you, I'm -- I got this, I got that better. But in general, they don't see the outcome of what they're doing. They're making music for the people. So instead of just being like, I'm better than your ass, like, I can hold a camera and be like, I can do this shit. But no, support. It's all about support.\nYeah, yeah.\nLiterally.\nYeah.\nPeople just are kind of too scared to click that link, hit that subscribe button.\nI hear that. I hear that. So are you building community out there at all?\nOh yeah. Since I'm type 1 diabetic, I'm building that community up, being the person to be like, You can play instruments being sick as hell. You can paint, you can draw, you can whatever you want.\nSo what does it mean to be type 1 diabetic? Like, paint that picture for me.\nSo I wear a pump. It's fucky, but I got an insulin pump. It's connected to me 24/7. If, you know, I get too sick, blood sugar's high, fucking in the hospital. If it goes low, dizzy, seizure.\nHow often does it happen though? How often does it exactly --\nIt depends. If you're a responsible one, eat healthy, do what you gotta do, perfect. It's perfect.\nOkay, where do you land on that spectrum?\nHonestly, I can cheat here and there though. I can cheat. Yeah, don't test me with my taffies, bro. Yeah, Laffy Taffy. Don't test me with my taffy game, bro, or my gummies. Shit.\nYeah, other than that, I got some gummies in my backpack.\nI eat healthy.\nI have a gummy problem.\nOh, me too. Yeah, I got Gushers in the whip right now. Yeah, shit. On God, bro. The fuck? Come on, Gushers and Fruit Roll-Ups just in case. Yeah, shit.\nSometimes I just ball up Fruit Roll-Ups and eat like way more than I ever should.\nYou gotta roll up a blunt like that, yo.\nYeah, ridiculous.\nYeah, but it tastes fire. I don't give a fuck.\nBut that's how they got us.\nExactly, bro. Exactly. The sugar. Sugar. Fuck. Love it. Corn syrup.\nSo what do you think about the cannabis industry?\nOh, I smoke weed. I love it. It's great. It's great. Sometimes, you know, I'm the type of weed smoker where I don't really give a fuck if it's indica, sativa, or hybrids. It grew from Earth. Grew from this planet. Just enjoy it and smoke it.\nYou don't get tired, though? I feel like indica definitely is like my -- the last thing I want at noon.\nI was gonna say, I don't get really tired. Nah. Nah, I don't get tired. Just chill out, watch shit. Lately I've been on fucking Amazon Prime, so watching The Boys, getting ready for that shit.\nHell yeah.\nHell yeah, brother.\nWell, it's nice to meet you.\nIt's nice to meet you, pimp. Keep that shit going.\nI appreciate it.\nFollow my boy, follow my boy. You don't even know about that shit, boy. Denver.\nHell yeah.",
+  "contentLocation": {
+    "@type": "Place",
+    "name": "Denver",
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "url": "https://wethem.xyz/places#denver"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Denver Unfiltered",
+    "url": "https://wethem.xyz/portfolio#p-denver"
+  },
+  "dateModified": "2026-12-07"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wethem.xyz"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://wethem.xyz/portfolio"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Denver Unfiltered",
+      "item": "https://wethem.xyz/portfolio#p-denver"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local",
+      "item": "https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver"
+    }
+  ]
+}
+    </script>
+</head>
+<body class="orange o4 o5 o6 s1 s2 s3 s4 s6 s7 s8 s9">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="oq-bar" role="region" aria-label="One Question" data-until="2026-12-11T07:59:00Z"><script>try{if(localStorage.getItem("wtm-oq-bar-closed")){document.documentElement.classList.add("oq-closed")}}catch(e){}</script><p class="oq-bar-t">The One Question bounty closes Thursday 10 December.</p><a class="oq-bar-go" href="../onequestion.html#join">Join in</a><button type="button" class="oq-bar-x" aria-label="Close this banner">&times;</button></div>
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="../index.html" class="brand">
+            <picture><source srcset="../wtm-mark-64.webp 1x, ../wtm-mark-128.webp 2x" type="image/webp"><img src="../wtm-mark-64.png" srcset="../wtm-mark-64.png 1x, ../wtm-mark-128.png 2x" alt="We Them Media logo" width="60" height="60"></picture>
+            <span>We Them Media</span>
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+            <ul>
+                <li class="nav-more"><a href="../index.html" title="the question of the week and the newest pieces">Home <span class="nav-d" aria-hidden="true">the question of the week and the newest pieces</span></a></li>
+                <li><a href="../portfolio.html" aria-current="true" title="every piece, by project, place, person and topic">Watch <span class="nav-d" aria-hidden="true">every piece, by project, place, person and topic</span></a></li>
+                <li><a href="../onequestion.html" title="one question, asked around the world">One Question <span class="nav-d" aria-hidden="true">one question, asked around the world</span></a></li>
+                <li><a href="../learn.html" title="from the people who use crypto">Learn <span class="nav-d" aria-hidden="true">from the people who use crypto</span></a></li>
+                <li><a href="../people.html" title="who filmed what, and the people filming with us">Correspondents <span class="nav-d" aria-hidden="true">who filmed what, and the people filming with us</span></a></li>
+                <li><a href="../start.html" title="the whole thing, in four minutes">About <span class="nav-d" aria-hidden="true">the whole thing, in four minutes</span></a></li>
+                <li><a href="../work-with-us.html" title="brand work, documented">Work with us <span class="nav-d" aria-hidden="true">brand work, documented</span></a></li>
+                <li class="nav-clips nav-more"><a href="../clips.html" title="short clips from the conversations">Clips <span class="nav-d" aria-hidden="true">short clips from the conversations</span></a></li>
+                <li class="nav-more"><a href="../supporter.html" title="how the work is paid for">Support <span class="nav-d" aria-hidden="true">how the work is paid for</span></a></li>
+                <li class="nav-more"><a href="../fascism.html" title="Jason Stanley on fascism, the ten pillars and conversations about it">Fascism <span class="nav-d" aria-hidden="true">Jason Stanley on fascism, the ten pillars and conversations about it</span></a></li>
+                <li class="nav-search"><a href="../search.html" aria-label="Search every transcript" title="every word of every transcript"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><span class="nav-search-label">Search</span> <span class="nav-d" aria-hidden="true">every word of every transcript</span></a></li>
+            </ul>
+        </nav>
+        <a href="../supporter.html" class="masthead-cta">Support us</a>
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+        </button>
+    </div>
+    <div class="masthead-search-row"><form class="masthead-search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search every transcript" aria-label="Search every transcript" autocomplete="off"><button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></form></div>
+</header>
+<aside class="wrap tw-row" aria-labelledby="tw-k"><span class="tw-k" id="tw-k">Latest</span><ul class="tw-list"><li><a href="../watch/leon-knight-says-people-at-fwb-fest-2024-are-down-to-fund-ideas-idyllwild.html" title="Leon Knight says people at FWB Fest 2024 are down to fund ideas">Leon Knight says people at FWB Fest 2024 are down to fund ideas</a></li><li><a href="../watch/a-gardener-trades-dried-flowers-for-stories-idyllwild.html" title="A gardener at FWB Fest 2024 trades dried flowers for stories">A gardener at FWB Fest 2024 trades dried flowers for stories</a></li><li><a href="../watch/an-fwb-member-on-a-craigslist-clone-for-the-dao-idyllwild.html" title="An FWB member on a marketplace for the DAO, a clone of Craigslist">An FWB member on a marketplace for the DAO, a clone of Craigslist</a></li><li><a href="../onequestion.html"><span class="tw-kind">One Question</span> what would you ask the world?</a></li></ul></aside>
+<main id="main-content">
+
+<article class="wrap wt-piece" data-pagefind-body data-pagefind-meta="kind[data-pf-kind], date[data-pf-date], vid[data-pf-vid], k[data-pf-k], place[data-pf-place], who[data-pf-who]" data-pagefind-filter="kind[data-pf-kind], place[data-pf-place], country[data-pf-country], project[data-pf-project]" data-pagefind-sort="date[data-pf-date]" data-pf-kind="watch" data-pf-date="2026-09-21" data-pf-vid="R5woDYCUvwY" data-pf-k="{&quot;h&quot;:360,&quot;l&quot;:&quot;5:09&quot;,&quot;s&quot;:1,&quot;w&quot;:640}" data-pf-place="Denver" data-pf-country="United States" data-pf-project="Denver Unfiltered" data-pf-who="Maceo">
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+        <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../portfolio.html">Projects</a></li>
+            <li><a href="../portfolio.html#p-denver">Denver Unfiltered</a></li>
+            <li aria-current="page">Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local</li>
+        </ol>
+    </nav>
+
+    <h1 class="wt-title">Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local</h1>
+
+    <p class="wt-byline"><strong>Ricky Bobby</strong>, Reported by <strong><a href="../people/maceo.html">Maceo</a></strong>, Denver, 5 min&nbsp;&middot; filmed&nbsp;circa&nbsp;2026&nbsp;&middot; released on YouTube <time datetime="2026-09-21">21&nbsp;September&nbsp;2026</time></p>
+    <p class="wt-note wt-ask-fix" data-pagefind-ignore>In this video? <a href="../privacy.html#in-a-video" data-fix-open="takedown">Ask for a change or have it taken down.</a></p>
+
+    <div class="wt-cols">
+    <div class="wt-maincol">
+    <div class="wt-frame">
+        <lite-yt videoid="R5woDYCUvwY" live postersrcset="../stills/R5woDYCUvwY-320.jpg 320w, ../stills/R5woDYCUvwY-480.jpg 480w, ../stills/R5woDYCUvwY-640.jpg 640w"><iframe src="https://www.youtube-nocookie.com/embed/R5woDYCUvwY?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local, We Them Media" width="760" height="428" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></lite-yt>
+    </div>
+    <p class="wt-news" data-pagefind-ignore><span class="wt-news-lead">Keep up with new releases.</span> <a class="btn btn-coral wt-news-btn" href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">Get the newsletter, once a week</a></p>
+    <p class="wt-note wt-cite">To quote this piece: Ricky Bobby, &ldquo;Ricky Bobby, an artist from Colorado Springs, on hip-hop and art at High Times Local,&rdquo; We Them Media, https://wethem.xyz/watch/ricky-bobby-on-hip-hop-and-supporting-local-art-at-high-times-local-denver. Each transcript line links to its second.</p>
+
+    <div class="wt-prose">
+            <p>Ricky Bobby, at a High Times Local event in Denver, says hip-hop is more than music: &ldquo;It&rsquo;s all culture, man.&rdquo;</p>
+            <p>Ricky Bobby makes art and tattoos, and says it is hard to get people to see your work. Asked about the art scene in Colorado Springs, where Ricky Bobby is from, the answer is support: &ldquo;It&rsquo;s all about support.&rdquo;</p>
+            
+    </div>
+    <p class="wt-back" data-pagefind-ignore><a href="../supporter.html?s=watch-support">Become a supporter</a></p>
+    </div>
+    <aside class="wt-rail" aria-label="More on this piece" data-pagefind-ignore="all">
+        <p class="wt-rail-head">More from here</p>
+        <p class="wt-rail-link"><span class="wt-keep-k">Same place:</span> <a href="../places.html#denver">Everything filmed in Denver</a></p>
+        <p class="wt-rail-head">More like this</p>
+        <a class="wt-rail-card" href="warehouse-raves-hard-style-and-seattle-versus-denver.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/UrpIMyx4nF8-640.jpg" srcset="../stills/UrpIMyx4nF8-320.jpg 320w, ../stills/UrpIMyx4nF8-480.jpg 480w, ../stills/UrpIMyx4nF8-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>7:40</span></span><span>Bam Bam’s first impressions of the Mile High City.</span></a>
+        <a class="wt-rail-card" href="a-model-who-grew-up-in-denver-gives-a-hot-take-on-the-city-denver.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/32_IVdqNc_Y-640.jpg" srcset="../stills/32_IVdqNc_Y-320.jpg 320w, ../stills/32_IVdqNc_Y-480.jpg 480w, ../stills/32_IVdqNc_Y-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>5:28</span></span><span>A model who grew up in Denver gives a hot take on the city</span></a>
+        <a class="wt-rail-card" href="first-friday-freestyle-on-the-corner-of-santa-fe.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/uSyxfx1ldXE-640.jpg" srcset="../stills/uSyxfx1ldXE-320.jpg 320w, ../stills/uSyxfx1ldXE-480.jpg 480w, ../stills/uSyxfx1ldXE-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>19:15</span></span><span>A First Friday freestyle, caught on camera.</span></a>
+        <a class="wt-rail-card" href="red-rocks-dreams-and-ai-agents-djs-on-a-cold-night-denver.html"><span class="wt-next-thumb wt-thumb"><img src="../stills/FoierUrUSb4-640.jpg" srcset="../stills/FoierUrUSb4-320.jpg 320w, ../stills/FoierUrUSb4-480.jpg 480w, ../stills/FoierUrUSb4-640.jpg 640w" sizes="300px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>4:06</span></span><span>Red Rocks dreams and AI agents: DJs on a cold night.</span></a>
+    </aside>
+    </div>
+</article>
+
+    <section class="wrap wt-transcript">
+        <h2>What is in it?</h2>
+        <p class="wt-note">Jump straight to a moment.</p>
+        <ul class="wt-body" data-pagefind-body>
+                <li class="wt-line" id="c0"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=0s" target="_blank" rel="noopener" data-pagefind-ignore>0:00</a><span class="wt-s">Meeting Ricky Bobby at the event</span></li>
+                <li class="wt-line" id="c26"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=26s" target="_blank" rel="noopener" data-pagefind-ignore>0:26</a><span class="wt-s">Wu-Tang, Talib and hip-hop as culture</span></li>
+                <li class="wt-line" id="c68"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=68s" target="_blank" rel="noopener" data-pagefind-ignore>1:08</a><span class="wt-s">Art and tattoos</span></li>
+                <li class="wt-line" id="c98"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=98s" target="_blank" rel="noopener" data-pagefind-ignore>1:38</a><span class="wt-s">The state of art as a profession</span></li>
+                <li class="wt-line" id="c140"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=140s" target="_blank" rel="noopener" data-pagefind-ignore>2:20</a><span class="wt-s">Art in Denver and Colorado Springs</span></li>
+                <li class="wt-line" id="c268"><a class="wt-t" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=268s" target="_blank" rel="noopener" data-pagefind-ignore>4:28</a><span class="wt-s">The cannabis industry</span></li>
+        </ul>
+    </section>
+
+    <section class="wrap wt-transcript" id="transcript" aria-labelledby="tx-h">
+        <h2 id="tx-h">Transcript</h2>
+        <p class="wt-note wt-skip"><a href="#after-transcript">Skip the transcript &darr;</a></p>
+        <p class="wt-note wt-fix-hint" data-pagefind-ignore>Spotted a wrong word? Tap its timestamp, then <a href="../privacy.html#in-a-video" data-fix-open="transcript">tell us</a>.</p>
+        <p class="wt-note">Who speaks, by their own introduction on the tape: <a href="../guests.html#g-maceo" data-pagefind-filter="person">Maceo</a> at <a class="wt-at" data-seek="12" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=12s" target="_blank" rel="noopener" data-pagefind-ignore>0:12</a>. Transcribed from the original audio and corrected for names. <a href="../search.html">Search every transcript</a></p>
+        <p class="wt-note">These are the speaker&rsquo;s own words. We have not checked their claims.</p>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s1"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=1s" target="_blank" rel="noopener" aria-label="Play from 0:01" data-pagefind-ignore>0:01</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That&rsquo;s a dope-ass cam she did. Simple too.</p>
+            <p id="s5"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=5s" target="_blank" rel="noopener" aria-label="Play from 0:05" data-pagefind-ignore>0:05</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Which one?</p>
+            <p id="s6"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=6s" target="_blank" rel="noopener" aria-label="Play from 0:06" data-pagefind-ignore>0:06</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>This little camera setup. I like that. Yeah, it&rsquo;s super smooth, right? That shit tight.</p>
+        </div>
+        <details class="wt-fold" open>
+        <summary class="wt-fold-open">Read the full transcript &#9656;</summary>
+        <div class="wt-body wt-read" data-pagefind-body>
+            <p id="s9"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=9s" target="_blank" rel="noopener" aria-label="Play from 0:09" data-pagefind-ignore>0:09</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>It&rsquo;s the DJI Osmo Pocket 3.</p>
+            <p id="s11"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=11s" target="_blank" rel="noopener" aria-label="Play from 0:11" data-pagefind-ignore>0:11</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>That shit hot.</p>
+            <p id="s12"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=12s" target="_blank" rel="noopener" aria-label="Play from 0:12" data-pagefind-ignore>0:12</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>So what&rsquo;s up everybody, I&rsquo;m Maseya. We&rsquo;re out here at the High Times local event and I&rsquo;m here with</p>
+            <p id="s16"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=16s" target="_blank" rel="noopener" aria-label="Play from 0:16" data-pagefind-ignore>0:16</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Ricky. Ricky Bobby.</p>
+            <p id="s18"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=18s" target="_blank" rel="noopener" aria-label="Play from 0:18" data-pagefind-ignore>0:18</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Ricky Bobby. So what brought you out to the event tonight?</p>
+            <p id="s20"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=20s" target="_blank" rel="noopener" aria-label="Play from 0:20" data-pagefind-ignore>0:20</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Shit, just having a good time. Friends, watch some good hip-hop, listen to good music. That&rsquo;s about it.</p>
+            <p id="s26"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=26s" target="_blank" rel="noopener" aria-label="Play from 0:26" data-pagefind-ignore>0:26</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Yeah, so, so what do you think about Wu-Tang? What do you think about Talib? How was that?</p>
+            <p id="s30"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=30s" target="_blank" rel="noopener" aria-label="Play from 0:30" data-pagefind-ignore>0:30</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s the birth, bro. It&rsquo;s the birth of hip-hop. It&rsquo;s what created the music, the soul. It&rsquo;s what brought jazz and R&amp;B and everything together to make good beats, samples, to get everybody all together. It&rsquo;s culture. It&rsquo;s all culture, man.</p>
+            <p id="s43"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=43s" target="_blank" rel="noopener" aria-label="Play from 0:43" data-pagefind-ignore>0:43</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>So you&rsquo;re a huge hip-hop fan?</p>
+            <p id="s44"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=44s" target="_blank" rel="noopener" aria-label="Play from 0:44" data-pagefind-ignore>0:44</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yeah, oh yeah. I got Wu-Tang on me, tattooed up. Beatles, Doors, Pink Floyd. That&rsquo;s Zappa. Love music.</p>
+            <p id="s52"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=52s" target="_blank" rel="noopener" aria-label="Play from 0:52" data-pagefind-ignore>0:52</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay.</p>
+            <p id="s53"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=53s" target="_blank" rel="noopener" aria-label="Play from 0:53" data-pagefind-ignore>0:53</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Music communicates to</p>
+            <p id="s54"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=54s" target="_blank" rel="noopener" aria-label="Play from 0:54" data-pagefind-ignore>0:54</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>everybody. Okay. Hell yeah. Hell yeah. So how much do you know about High Times?</p>
+            <p id="s58"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=58s" target="_blank" rel="noopener" aria-label="Play from 0:58" data-pagefind-ignore>0:58</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Honestly, not much, bro. It&rsquo;s my first time coming here. Came with my buddy, and, you know, it&rsquo;s a great experience so far.</p>
+            <p id="s64"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=64s" target="_blank" rel="noopener" aria-label="Play from 1:04" data-pagefind-ignore>1:04</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay. Okay.</p>
+            <p id="s65"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=65s" target="_blank" rel="noopener" aria-label="Play from 1:05" data-pagefind-ignore>1:05</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s fucking awesome.</p>
+            <p id="s66"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=66s" target="_blank" rel="noopener" aria-label="Play from 1:06" data-pagefind-ignore>1:06</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay. You&rsquo;re a DJ?</p>
+            <p id="s68"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=68s" target="_blank" rel="noopener" aria-label="Play from 1:08" data-pagefind-ignore>1:08</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>No, no, no. Just, just kicking it, dude.</p>
+            <p id="s72"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=72s" target="_blank" rel="noopener" aria-label="Play from 1:12" data-pagefind-ignore>1:12</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Just kicking it.</p>
+            <p id="s72-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=72s" target="_blank" rel="noopener" aria-label="Play from 1:12" data-pagefind-ignore>1:12</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, I just do art in general, tattoos and whatnot.</p>
+            <p id="s75"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=75s" target="_blank" rel="noopener" aria-label="Play from 1:15" data-pagefind-ignore>1:15</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay.</p>
+            <p id="s76"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=76s" target="_blank" rel="noopener" aria-label="Play from 1:16" data-pagefind-ignore>1:16</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yup.</p>
+            <p id="s76-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=76s" target="_blank" rel="noopener" aria-label="Play from 1:16" data-pagefind-ignore>1:16</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>So talk about your art.</p>
+            <p id="s77"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=77s" target="_blank" rel="noopener" aria-label="Play from 1:17" data-pagefind-ignore>1:17</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s a little rugged, a little urban type shit, like Ralph Steadman, like Fear and Loathing in Las Vegas type of OG splatter ink and whatnot. But, you know, I tattoo here and there. It&rsquo;s just a little hobby and whatnot. But I love art in general. Art communicates with -- through the eyes, soul, people, gets everyone together. So, yeah.</p>
+            <p id="s98"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=98s" target="_blank" rel="noopener" aria-label="Play from 1:38" data-pagefind-ignore>1:38</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>What do you think about the state of art, like, as an industry, as a practice, as, like, a profession? It&rsquo;s hard.</p>
+            <p id="s104"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=104s" target="_blank" rel="noopener" aria-label="Play from 1:44" data-pagefind-ignore>1:44</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s definitely hard because everybody has that artistic side to them, like you. But, you know, it&rsquo;s Kinda hard to get them views. Kinda hard to get people to see what you&rsquo;re trying to do. Especially what you&rsquo;re trying to provide and give out to the world. Some people might be like, that&rsquo;s shit, or that&rsquo;s demonic or dark or something. Some people will be like, that&rsquo;s very light, that&rsquo;s very happy, it makes me feel good. But you know, with art, dude, it&rsquo;s a hit or miss, man. You gotta have good communication, good people skills.</p>
+            <p id="s134"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=134s" target="_blank" rel="noopener" aria-label="Play from 2:14" data-pagefind-ignore>2:14</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>That&rsquo;s</p>
+            <p id="s134-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=134s" target="_blank" rel="noopener" aria-label="Play from 2:14" data-pagefind-ignore>2:14</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>true. And just gotta meet, just gotta go out, gotta push, strive. Strive till you can&rsquo;t.</p>
+            <p id="s140"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=140s" target="_blank" rel="noopener" aria-label="Play from 2:20" data-pagefind-ignore>2:20</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>What do you think about being an artist here in Denver? Good vibes?</p>
+            <p id="s143"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=143s" target="_blank" rel="noopener" aria-label="Play from 2:23" data-pagefind-ignore>2:23</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Honestly, I&rsquo;m from the Springs though, so --</p>
+            <p id="s146"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=146s" target="_blank" rel="noopener" aria-label="Play from 2:26" data-pagefind-ignore>2:26</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay.</p>
+            <p id="s146-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=146s" target="_blank" rel="noopener" aria-label="Play from 2:26" data-pagefind-ignore>2:26</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Denver art, I&rsquo;ll always support it, always love it, give everyone my 100%.</p>
+            <p id="s151"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=151s" target="_blank" rel="noopener" aria-label="Play from 2:31" data-pagefind-ignore>2:31</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>What about Colorado Springs? What&rsquo;s the art scene there like?</p>
+            <p id="s153"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=153s" target="_blank" rel="noopener" aria-label="Play from 2:33" data-pagefind-ignore>2:33</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Uh,</p>
+            <p id="s154"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=154s" target="_blank" rel="noopener" aria-label="Play from 2:34" data-pagefind-ignore>2:34</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>this community?</p>
+            <p id="s155"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=155s" target="_blank" rel="noopener" aria-label="Play from 2:35" data-pagefind-ignore>2:35</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, it&rsquo;s just simple, same thing, you know. But honestly, with Colorado Springs, everybody wants to kind of beef with each other of, I&rsquo;m better than you, I&rsquo;m -- I got this, I got that better. But in general, they don&rsquo;t see the outcome of what they&rsquo;re doing. They&rsquo;re making music for the people. So instead of just being like, I&rsquo;m better than your ass, like, I can hold a camera and be like, I can do this shit. But no, support. It&rsquo;s all about support.</p>
+            <p id="s180"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=180s" target="_blank" rel="noopener" aria-label="Play from 3:00" data-pagefind-ignore>3:00</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Yeah, yeah.</p>
+            <p id="s180-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=180s" target="_blank" rel="noopener" aria-label="Play from 3:00" data-pagefind-ignore>3:00</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Literally.</p>
+            <p id="s181"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=181s" target="_blank" rel="noopener" aria-label="Play from 3:01" data-pagefind-ignore>3:01</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Yeah.</p>
+            <p id="s182"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=182s" target="_blank" rel="noopener" aria-label="Play from 3:02" data-pagefind-ignore>3:02</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>People just are kind of too scared to click that link, hit that subscribe button.</p>
+            <p id="s186"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=186s" target="_blank" rel="noopener" aria-label="Play from 3:06" data-pagefind-ignore>3:06</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>I hear that. I hear that. So are you building community out there at all?</p>
+            <p id="s190"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=190s" target="_blank" rel="noopener" aria-label="Play from 3:10" data-pagefind-ignore>3:10</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh yeah. Since I&rsquo;m type 1 diabetic, I&rsquo;m building that community up, being the person to be like, You can play instruments being sick as hell. You can paint, you can draw, you can whatever you want.</p>
+            <p id="s201"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=201s" target="_blank" rel="noopener" aria-label="Play from 3:21" data-pagefind-ignore>3:21</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>So what does it mean to be type 1 diabetic? Like, paint that picture for me.</p>
+            <p id="s203"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=203s" target="_blank" rel="noopener" aria-label="Play from 3:23" data-pagefind-ignore>3:23</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>So I wear a pump. It&rsquo;s fucky, but I got an insulin pump. It&rsquo;s connected to me 24/7. If, you know, I get too sick, blood sugar&rsquo;s high, fucking in the hospital. If it goes low, dizzy, seizure.</p>
+            <p id="s219"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=219s" target="_blank" rel="noopener" aria-label="Play from 3:39" data-pagefind-ignore>3:39</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>How often does it happen though? How often does it exactly --</p>
+            <p id="s221"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=221s" target="_blank" rel="noopener" aria-label="Play from 3:41" data-pagefind-ignore>3:41</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It depends. If you&rsquo;re a responsible one, eat healthy, do what you gotta do, perfect. It&rsquo;s perfect.</p>
+            <p id="s227"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=227s" target="_blank" rel="noopener" aria-label="Play from 3:47" data-pagefind-ignore>3:47</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Okay, where do you land on that spectrum?</p>
+            <p id="s229"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=229s" target="_blank" rel="noopener" aria-label="Play from 3:49" data-pagefind-ignore>3:49</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Honestly, I can cheat here and there though. I can cheat. Yeah, don&rsquo;t test me with my taffies, bro. Yeah, Laffy Taffy. Don&rsquo;t test me with my taffy game, bro, or my gummies. Shit.</p>
+            <p id="s240"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=240s" target="_blank" rel="noopener" aria-label="Play from 4:00" data-pagefind-ignore>4:00</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Yeah, other than that, I got some gummies in my backpack.</p>
+            <p id="s242"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=242s" target="_blank" rel="noopener" aria-label="Play from 4:02" data-pagefind-ignore>4:02</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I eat healthy.</p>
+            <p id="s243"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=243s" target="_blank" rel="noopener" aria-label="Play from 4:03" data-pagefind-ignore>4:03</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>I have a gummy problem.</p>
+            <p id="s244"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=244s" target="_blank" rel="noopener" aria-label="Play from 4:04" data-pagefind-ignore>4:04</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, me too. Yeah, I got Gushers in the whip right now. Yeah, shit. On God, bro. The fuck? Come on, Gushers and Fruit Roll-Ups just in case. Yeah, shit.</p>
+            <p id="s251"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=251s" target="_blank" rel="noopener" aria-label="Play from 4:11" data-pagefind-ignore>4:11</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Sometimes I just ball up Fruit Roll-Ups and eat like way more than I ever should.</p>
+            <p id="s253"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=253s" target="_blank" rel="noopener" aria-label="Play from 4:13" data-pagefind-ignore>4:13</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>You gotta roll up a blunt like that, yo.</p>
+            <p id="s255"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=255s" target="_blank" rel="noopener" aria-label="Play from 4:15" data-pagefind-ignore>4:15</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Yeah, ridiculous.</p>
+            <p id="s257"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=257s" target="_blank" rel="noopener" aria-label="Play from 4:17" data-pagefind-ignore>4:17</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Yeah, but it tastes fire. I don&rsquo;t give a fuck.</p>
+            <p id="s259"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=259s" target="_blank" rel="noopener" aria-label="Play from 4:19" data-pagefind-ignore>4:19</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>But that&rsquo;s how they got us.</p>
+            <p id="s261"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=261s" target="_blank" rel="noopener" aria-label="Play from 4:21" data-pagefind-ignore>4:21</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Exactly, bro. Exactly. The sugar. Sugar. Fuck. Love it. Corn syrup.</p>
+            <p id="s268"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=268s" target="_blank" rel="noopener" aria-label="Play from 4:28" data-pagefind-ignore>4:28</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>So what do you think about the cannabis industry?</p>
+            <p id="s269"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=269s" target="_blank" rel="noopener" aria-label="Play from 4:29" data-pagefind-ignore>4:29</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Oh, I smoke weed. I love it. It&rsquo;s great. It&rsquo;s great. Sometimes, you know, I&rsquo;m the type of weed smoker where I don&rsquo;t really give a fuck if it&rsquo;s indica, sativa, or hybrids. It grew from Earth. Grew from this planet. Just enjoy it and smoke it.</p>
+            <p id="s283"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=283s" target="_blank" rel="noopener" aria-label="Play from 4:43" data-pagefind-ignore>4:43</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>You don&rsquo;t get tired, though? I feel like indica definitely is like my -- the last thing I want at noon.</p>
+            <p id="s288"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=288s" target="_blank" rel="noopener" aria-label="Play from 4:48" data-pagefind-ignore>4:48</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>I was gonna say, I don&rsquo;t get really tired. Nah. Nah, I don&rsquo;t get tired. Just chill out, watch shit. Lately I&rsquo;ve been on fucking Amazon Prime, so watching The Boys, getting ready for that shit.</p>
+            <p id="s298"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=298s" target="_blank" rel="noopener" aria-label="Play from 4:58" data-pagefind-ignore>4:58</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Hell yeah.</p>
+            <p id="s299"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=299s" target="_blank" rel="noopener" aria-label="Play from 4:59" data-pagefind-ignore>4:59</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Hell yeah, brother.</p>
+            <p id="s299-2"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=299s" target="_blank" rel="noopener" aria-label="Play from 4:59" data-pagefind-ignore>4:59</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Well, it&rsquo;s nice to meet you.</p>
+            <p id="s300"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=300s" target="_blank" rel="noopener" aria-label="Play from 5:00" data-pagefind-ignore>5:00</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>It&rsquo;s nice to meet you, pimp. Keep that shit going.</p>
+            <p id="s302"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=302s" target="_blank" rel="noopener" aria-label="Play from 5:02" data-pagefind-ignore>5:02</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>I appreciate it.</p>
+            <p id="s303"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=303s" target="_blank" rel="noopener" aria-label="Play from 5:03" data-pagefind-ignore>5:03</a><span class="wt-spk" title="Speaker A" data-pagefind-ignore>A<span class="visually-hidden">: </span></span>Follow my boy, follow my boy. You don&rsquo;t even know about that shit, boy. Denver.</p>
+            <p id="s306"><a class="wt-at" href="https://www.youtube.com/watch?v=R5woDYCUvwY&amp;t=306s" target="_blank" rel="noopener" aria-label="Play from 5:06" data-pagefind-ignore>5:06</a><span class="wt-spk wt-spk-named" title="Speaker B; gives the name Maceo at 0:12" data-pagefind-ignore>Maceo<span class="visually-hidden">: </span></span>Hell yeah.</p>
+        </div>
+        </details>
+        <p class="wt-tape-end">That is the end of the transcript.</p>
+        <p class="wt-tape-ask"><a href="https://buttondown.com/WeThemMedia" target="_blank" rel="noopener" data-ev="newsletter">The We Them Weekly, once a week by email</a> What went up, and what we are asking next.</p>
+        <div class="visually-hidden wt-live" id="wt-live" role="status" aria-live="polite"></div>
+    </section>
+<div id="after-transcript" tabindex="-1"><p class="wt-support" hidden>This piece is free to watch and read, like everything on this site. <a href="../supporter.html">Support us</a> if you want more of it.</p></div><div class="wrap wtm-share"></div>
+    <section class="wrap wt-more">
+        <div class="country-head">
+            <h2 class="country-name">More from Denver Unfiltered.</h2>
+            <span class="country-meta"><a href="../portfolio.html#p-denver">The whole project</a></span>
+        </div>
+        <div class="report-grid">
+            <a href="a-first-interview-and-advice-back-to-newark-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/UkX8veGIl58-640.jpg" srcset="../stills/UkX8veGIl58-320.jpg 320w, ../stills/UkX8veGIl58-480.jpg 480w, ../stills/UkX8veGIl58-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>10:15</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver, ETH Denver 2024</span>
+                    <h3 class="report-title">A first interview, and advice back to Newark.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+            <a href="building-a-dao-and-making-governance-a-game-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/qcTocIWf34U-640.jpg" srcset="../stills/qcTocIWf34U-320.jpg 320w, ../stills/qcTocIWf34U-480.jpg 480w, ../stills/qcTocIWf34U-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>7:45</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver</span>
+                    <h3 class="report-title">A content coin, and making governance a game.</h3>
+                    
+                </div>
+            </a>
+            <a href="from-america-to-denver-what-brought-you-here-denver.html" class="report-card">
+                <span class="report-thumb report-thumb-img wt-thumb"><img src="../stills/DdXcCfCc26E-640.jpg" srcset="../stills/DdXcCfCc26E-320.jpg 320w, ../stills/DdXcCfCc26E-480.jpg 480w, ../stills/DdXcCfCc26E-640.jpg 640w" sizes="(max-width: 700px) calc(100vw - 64px), (max-width: 1035px) calc(50vw - 44px), 390px" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="wt-dur"><span class="visually-hidden">Length </span>7:21</span></span>
+                <div class="report-body">
+                    <span class="report-eyebrow">Denver, Street</span>
+                    <h3 class="report-title">A borrowed camera, and Denver block by block.</h3>
+                    <p class="report-byline">By <strong>Maceo</strong></p>
+                </div>
+            </a>
+        </div>
+        <p class="wt-keep"><span class="wt-keep-k">Same place:</span> <a href="../places.html#denver">Everything filmed in Denver</a>.</p>
+    </section>
+
+</main>
+<footer>
+    <div class="wrap">
+        <div class="footer-masthead">
+            Discourse and culture<br><span class="italic">from the bottom up.</span>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>We Them Media</h2>
+                <p class="footer-bio">We Them Media: documenting the world in conversation. We have filmed in <span data-count="countries">16</span> countries: <span data-count="country_list">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, and Vietnam</span>. Commercial engagements run through We Them Worldwide LLC with production by SuperBio.</p>
+                <p class="footer-contact"><a href="mailto:wethem.xyz@gmail.com">wethem.xyz@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Watch + read</h2>
+                <ul>
+                    <li><a href="../where-to-start.html">Watch first</a></li>
+                    <li><a href="../portfolio.html">Watch</a></li>
+                    <li><a href="../learn.html">Learn</a></li>
+                    <li><a href="../fascism.html">Fascism</a></li>
+                    <li><a href="../clips.html">Clips</a></li>
+                    <li><a href="../library.html">The library</a></li>
+                    <li><a href="../places.html">Where we filmed</a></li>
+                    <li><a href="../guests.html">Who is on the tape</a></li>
+                    <li><a href="../hubs/">Hubs</a></li>
+                    <li><a href="../dispatches.html">Updates</a></li>
+                    <li><a href="../podcast.html">The podcast, archived</a></li>
+                    <li><a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener">YouTube channel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>About</h2>
+                <ul>
+                    <li><a href="../start.html">About</a></li>
+                    <li><a href="../about.html">Mission</a></li>
+                    <li><a href="../history.html">How this started</a></li>
+                    <li><a href="../people.html">Correspondents</a></li>
+                    <li><a href="../team.html">The editor roster</a></li>
+                    <li><a href="../books.html">Books from the community</a></li>
+                    <li><a href="../state.html">State of the network</a></li>
+                    <li><a href="../faq.html">FAQ</a></li>
+                </ul>
+                <h3 class="footer-subhead">What we keep, and what we don't</h3>
+                <ul>
+                    <li><a href="../ledger.html">What we have not published</a></li>
+                    <li><a href="../privacy.html">What this site keeps about you</a></li>
+                    <li><a href="../privacy.html#collect"><strong>Your privacy choices</strong></a></li>
+                    <li><a href="../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Take part</h2>
+                <ul>
+                    <li><a href="../supporter.html">Support</a></li>
+                    <li><a href="../work-with-us.html">Work with us</a></li>
+                    <li><a href="../dispatch.html" class="footer-newsletter-link">Newsletter, once a week</a></li>
+                    <li><a href="../onequestion.html">One Question</a></li>
+                    <li><a href="../commitment.html">What I am committed to</a></li>
+                    <li><span class="footer-note">Brand work or something you want documented? <a href="../work-with-us.html">Tell us about it</a> and we will set up a consultation.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFF"/></svg>
+            </a>
+            <a href="https://x.com/WeThemMediaHQ" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/we_them_media" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@wethemmedia" target="_blank" rel="noopener" class="footer-social-icon" aria-label="We Them Media on TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 We Them Worldwide LLC.</span>
+            <span>Founded by Maceo, 2021</span>
+            <span><span data-count="country_line">Bahamas, Belgium, Ethiopia, Ghana, India, Israel/Palestine, Japan, Kenya, Mexico, Nigeria, Pakistan, Switzerland, Thailand, United Kingdom, United States, Vietnam</span></span>
+        </div>
+    </div>
+</footer>
+
+<script src="../wtm-player.js" defer data-like data-moments></script>
+<script src="../wtm-core.js" defer></script>
+</body>
+</html>
